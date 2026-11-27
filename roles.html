@@ -97,6 +97,16 @@
   .ok input{ width:22px; height:22px; flex:none; accent-color:var(--red); margin-top:1px; }
   .btn[disabled]{ opacity:.4; pointer-events:none; }
   [hidden]{ display:none !important; }
+  .vt{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin:16px 0 4px; }
+  .vt button{ min-height:44px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--mu); font:inherit; font-size:14px; font-weight:800; cursor:pointer; padding:0 6px; }
+  .vt button[aria-pressed=true]{ background:var(--red); border-color:var(--red); color:#fff; }
+  .nums{ position:sticky; top:56px; z-index:4; background:var(--bg); display:flex; gap:6px; overflow-x:auto; padding:10px 0; -webkit-overflow-scrolling:touch; }
+  .nums button{ flex:none; min-width:44px; min-height:40px; border-radius:999px; border:1px solid var(--line); background:none; color:var(--mu); font:inherit; font-size:15px; font-weight:800; cursor:pointer; }
+  .nums button[aria-pressed=true]{ background:var(--tx); color:var(--bg); border-color:var(--tx); }
+  .cnt{ color:var(--mu); font-size:15px; margin:4px 0 10px; }
+  .cnt b{ color:var(--tx); }
+  .rl .n{ margin-left:auto; flex:none; font-weight:900; font-size:18px; color:var(--tx); padding-left:8px; }
+  .note{ color:var(--mu); font-size:14px; margin-top:14px; }
 </style>
 </head>
 <body>
@@ -123,6 +133,19 @@
 <div class="w pg" id="content" hidden>
   <h1 style="font-size:32px">41 ta rol</h1>
   <p class="lead" style="font-size:16px;margin:8px 0 6px">Rolingiz botdan shaxsiy xabarda keladi. Boshqalar bilmaydi.</p>
+  <div class="vt" id="vt">
+    <button type="button" data-v="list" aria-pressed="true">Barcha rollar</button>
+    <button type="button" data-v="almex" aria-pressed="false">Almex tartibi</button>
+    <button type="button" data-v="baku" aria-pressed="false">Baku klassik</button>
+  </div>
+  <div id="ord" hidden>
+    <p class="lead" style="font-size:16px;margin:12px 0 0" id="ordlead"></p>
+    <div class="nums" id="nm"></div>
+    <p class="cnt" id="cn"></p>
+    <ul class="rl" id="ol"></ul>
+    <p class="note">Guruh admini ba'zi rollarni o'chirib qo'ygan bo'lsa, uning o'rniga Tinch aholi keladi.</p>
+  </div>
+  <div id="lst">
   <div class="tabs" id="rt">
     <button type="button" data-f="all" aria-pressed="true">Hammasi 41</button>
     <button type="button" data-f="t" aria-pressed="false">Tinch aholi</button>
@@ -130,6 +153,7 @@
     <button type="button" data-f="n" aria-pressed="false">Yakka</button>
   </div>
   <ul class="rl" id="rl"></ul>
+  </div>
   <a class="btn red" style="width:100%;margin-top:22px" href="https://t.me/AlmexMafiaBot">Almex Mafia'da o'ynash</a>
 </div>
 </main>
@@ -144,6 +168,51 @@
       return '<li class="c-' + r[2] + '"><span class="e">' + r[0] + '</span><div><b>' + esc(r[1]) + '</b><span>' + esc(r[3]) + '</span></div></li>';
     }).join("");
   }
+  var KEY = {don:"Don",mafia:"Mafia",advokat:"Advokat",yollanma_qotil:"Yollanma qotil",jurnalist:"Jurnalist",zaharchi:"Zaharchi",savdogar:"Savdogar",aka:"Aka",uka:"Uka",sherif:"Komissar Kattani",serjant:"Serjant",doktor:"Doktor",tabib:"Tabib",kezuvchi:"Kezuvchi",daydi:"Daydi",afsungar:"Afsungar",janob:"Janob",omadli:"Omadli",ovchi:"Ovchi",donishmand:"Donishmand",qorovul:"Qarovul",podshoh:"Podshoh",suidsid:"Suitsid",sotqin:"Sotqin",tinch_aholi:"Tinch aholi",qotil:"Qotil",haqiqiy_vampir:"Haqiqiy vampir",bori:"Bo'ri",gazabkor:"G'azabkor",sehrgar:"Sehrgar",konchi:"Konchi",banker:"Banker",ogri:"Qaroqchi",aferist:"Aferist",tulki:"Tulki",jodugar:"Jodugar",reviver:"Reviver",qorbobo:"Qorbobo"};
+  var BY = {}; D.forEach(function(r){ BY[r[1]] = r; });
+  var SH = ["don","tinch_aholi","sherif","tinch_aholi","doktor","mafia","kezuvchi","afsungar","daydi","serjant","mafia","advokat","qorovul"];
+  var ST = ["jurnalist","jodugar","sehrgar","mafia","reviver","savdogar","tulki","mafia","sehrgar","donishmand","konchi","mafia","haqiqiy_vampir","tabib","zaharchi","banker","mafia","ovchi","ogri","qorbobo","serjant","bori","mafia"];
+  var H2 = SH.slice(); H2.splice(10,1);
+  var ALMEX = SH.concat(["podshoh"]).slice(0,14).concat([]);   // 5..14 kishi
+  var ALMEX15 = H2.concat(["podshoh","aka","uka","qotil","mafia"], ST);  // 15..40 kishi
+  var BAKU = ["don","tinch_aholi","sherif","tinch_aholi","doktor","daydi","mafia","kezuvchi","afsungar","mafia","jurnalist","advokat","mafia","serjant","suidsid","qotil","mafia","afsungar","gazabkor","sehrgar","mafia","serjant","sotqin","bori","janob","bori","omadli","yollanma_qotil","afsungar","aferist"];
+  function seq(mode, n){
+    if(mode === "baku") return BAKU.slice(0, n);
+    return n < 15 ? ALMEX.slice(0, n) : ALMEX15.slice(0, n);
+  }
+  var MAXN = {almex:40, baku:30}, curV = "list", curN = {almex:10, baku:10};
+  var vt = document.getElementById("vt"), lst = document.getElementById("lst"), ord = document.getElementById("ord");
+  var nm = document.getElementById("nm"), ol = document.getElementById("ol"), cn = document.getElementById("cn");
+  function drawOrd(){
+    var mode = curV, n = curN[mode], q = seq(mode, n), c = {}, ordr = [];
+    q.forEach(function(k){ if(!(k in c)){ c[k] = 0; ordr.push(k); } c[k]++; });
+    var team = {m:0,t:0,n:0};
+    q.forEach(function(k){ var r = BY[KEY[k]]; if(r) team[r[2]]++; });
+    cn.innerHTML = '<b>' + n + '</b> o\'yinchi · Mafiya <b>' + team.m + '</b> · Tinch <b>' + team.t + '</b> · Yakka <b>' + team.n + '</b>';
+    ol.innerHTML = ordr.map(function(k){
+      var r = BY[KEY[k]]; if(!r) return "";
+      return '<li class="c-' + r[2] + '"><span class="e">' + r[0] + '</span><div><b>' + esc(r[1]) + '</b><span>' + esc(r[3]) + '</span></div><span class="n">×' + c[k] + '</span></li>';
+    }).join("");
+  }
+  function drawNums(){
+    var mode = curV, mx = MAXN[mode], h = "";
+    for(var i = 5; i <= mx; i++) h += '<button type="button" data-n="' + i + '" aria-pressed="' + (i === curN[mode] ? "true" : "false") + '">' + i + '</button>';
+    nm.innerHTML = h;
+  }
+  function setView(v){
+    curV = v;
+    Array.prototype.forEach.call(vt.children, function(x){ x.setAttribute("aria-pressed", x.dataset.v === v ? "true" : "false"); });
+    lst.hidden = v !== "list"; ord.hidden = v === "list";
+    if(v !== "list"){
+      document.getElementById("ordlead").textContent = v === "almex"
+        ? "Almex rejimi: 5 dan 40 kishigacha. O'yinchi sonini tanlang, shu sondagi rollar chiqadi."
+        : "Baku klassik rejimi: 5 dan 30 kishigacha. O'yinchi sonini tanlang, shu sondagi rollar chiqadi.";
+      drawNums(); drawOrd();
+    }
+    window.scrollTo({top:0});
+  }
+  vt.addEventListener("click", function(e){ var b = e.target.closest("button"); if(b) setView(b.dataset.v); });
+  nm.addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; curN[curV] = +b.dataset.n; Array.prototype.forEach.call(nm.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); drawOrd(); });
   function ok(){ try{ return localStorage.getItem("almex_terms") === "1"; }catch(e){ return false; } }
   var gate = document.getElementById("gate"), content = document.getElementById("content");
   var chk = document.getElementById("chk"), acc = document.getElementById("acc");
