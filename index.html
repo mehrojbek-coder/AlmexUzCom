@@ -104,13 +104,13 @@
     <div class="botstats">
       <a class="bs" href="https://t.me/AlmexMafiaBot" id="bs-mafia">
         <em>Almex Mafia</em><small>@AlmexMafiaBot</small>
-        <b data-k="active">33 700+</b><span>oylik faol foydalanuvchi</span>
-        <i><u data-k="users">—</u> foydalanuvchi · <u data-k="groups">—</u> guruh</i>
+        <b data-k="active">33 700+</b><span data-k="label">oylik faol foydalanuvchi</span>
+        <i><u data-k="groups">—</u> guruh · <u data-k="games">—</u> o'yin</i>
       </a>
       <a class="bs" href="https://t.me/AlmexBlackBot" id="bs-black">
         <em>Almex Black</em><small>@AlmexBlackBot</small>
-        <b data-k="active">44 100+</b><span>oylik faol foydalanuvchi</span>
-        <i><u data-k="users">—</u> foydalanuvchi · <u data-k="groups">—</u> guruh</i>
+        <b data-k="active">44 100+</b><span data-k="label">oylik faol foydalanuvchi</span>
+        <i><u data-k="groups">—</u> guruh · <u data-k="games">—</u> o'yin</i>
       </a>
     </div>
     <div class="stats stats2">
@@ -214,9 +214,10 @@
     var c=new AbortController(); var t=setTimeout(function(){c.abort();},6000);
     fetch(url,{signal:c.signal}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
       clearTimeout(t); if(!d||typeof d.users!=="number") return;
-      el.querySelector('[data-k="active"]').textContent=round(d.active_30d);
-      el.querySelector('[data-k="users"]').textContent=round(d.users);
+      el.querySelector('[data-k="active"]').textContent=round(d.users);
+      el.querySelector('[data-k="label"]').textContent="foydalanuvchi";
       el.querySelector('[data-k="groups"]').textContent=round(d.groups);
+      el.querySelector('[data-k="games"]').textContent=round(d.games||0);
       el.className+=' ok';
     }).catch(function(){});
   }
