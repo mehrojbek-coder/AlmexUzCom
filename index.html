@@ -35,6 +35,16 @@
   .stats div{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 4px; }
   .stats b{ display:block; font-size:20px; line-height:1.2; }
   .stats span{ font-size:12px; color:var(--mu); }
+  .botstats{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:28px; text-align:center; }
+  .bs{ display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 6px 12px; }
+  .bs em{ display:block; font-style:normal; font-weight:700; font-size:15px; }
+  .bs small{ display:block; font-size:11px; color:var(--mu); margin-bottom:8px; }
+  .bs b{ display:block; font-size:24px; line-height:1.15; }
+  .bs span{ font-size:12px; color:var(--mu); }
+  .bs i{ display:none; font-style:normal; font-size:11px; color:var(--mu); margin-top:8px; }
+  .bs.ok i{ display:block; }
+  .bs u{ text-decoration:none; color:inherit; font-weight:600; }
+  .stats2{ margin-top:8px; }
   section{ padding:34px 0; border-top:1px solid var(--line); }
   h2{ font-size:26px; line-height:1.15; font-weight:800; letter-spacing:-.01em; margin-bottom:6px; }
   .sub{ color:var(--mu); margin-bottom:18px; }
@@ -91,9 +101,19 @@
       <a class="btn red" href="https://t.me/AlmexMafiaBot">Almex Mafia</a>
       <a class="btn" href="https://t.me/AlmexBlackBot">Almex Black</a>
     </div>
-    <div class="stats">
-      <div><b>27 700+</b><span>o'yinchi</span></div>
-      <div><b>37 800+</b><span>foydalanuvchi</span></div>
+    <div class="botstats">
+      <a class="bs" href="https://t.me/AlmexMafiaBot" id="bs-mafia">
+        <em>Almex Mafia</em><small>@AlmexMafiaBot</small>
+        <b data-k="active">33 700+</b><span>oylik faol foydalanuvchi</span>
+        <i><u data-k="users">—</u> foydalanuvchi · <u data-k="groups">—</u> guruh</i>
+      </a>
+      <a class="bs" href="https://t.me/AlmexBlackBot" id="bs-black">
+        <em>Almex Black</em><small>@AlmexBlackBot</small>
+        <b data-k="active">44 100+</b><span>oylik faol foydalanuvchi</span>
+        <i><u data-k="users">—</u> foydalanuvchi · <u data-k="groups">—</u> guruh</i>
+      </a>
+    </div>
+    <div class="stats stats2">
       <div><b>41</b><span>rol</span></div>
       <div><b>8</b><span>til</span></div>
     </div>
@@ -185,6 +205,25 @@
 <footer><div class="w">© 2026 Almex<br><br><a href="https://t.me/AlmexMafiaBot">Almex Mafia</a><a href="https://t.me/AlmexBlackBot">Almex Black</a><a href="https://t.me/almexnews">Almex News</a></div></footer>
 
 
+<script>
+(function(){
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," "); }
+  function round(n){ return fmt(Math.floor(n/100)*100)+"+"; }
+  function load(id,url){
+    var el=document.getElementById(id); if(!el||!window.fetch) return;
+    var c=new AbortController(); var t=setTimeout(function(){c.abort();},6000);
+    fetch(url,{signal:c.signal}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+      clearTimeout(t); if(!d||typeof d.users!=="number") return;
+      el.querySelector('[data-k="active"]').textContent=round(d.active_30d);
+      el.querySelector('[data-k="users"]').textContent=round(d.users);
+      el.querySelector('[data-k="groups"]').textContent=round(d.groups);
+      el.className+=' ok';
+    }).catch(function(){});
+  }
+  load("bs-mafia","https://api.almexuz.com/api/public_stats");
+  load("bs-black","https://api.almexuz.com/black/api/public_stats");
+})();
+</script>
 <script src="winter.js" defer></script>
 </body>
 </html>

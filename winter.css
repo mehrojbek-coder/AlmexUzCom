@@ -41,8 +41,8 @@ h1 em{ background:linear-gradient(100deg,#ff5a66,#ffd27a 55%,#8fd8ff); -webkit-b
 .btn:not(.red){ background:rgba(143,216,255,.08); border-color:rgba(143,216,255,.3); }
 
 /* muzlagan kartalar */
-.team,.steps li,.list li,.cmds div,.bot,.stats div,.price div,.role,.card{ -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-.stats div,.steps li,.list li,.cmds div,.bot,.team{ background:linear-gradient(160deg,rgba(143,216,255,.09),rgba(15,26,48,.82)); border-color:var(--line); box-shadow:inset 0 1px 0 rgba(255,255,255,.07); }
+.team,.steps li,.list li,.cmds div,.bot,.stats div,.bs,.price div,.role,.card{ -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+.stats div,.bs,.steps li,.list li,.cmds div,.bot,.team{ background:linear-gradient(160deg,rgba(143,216,255,.09),rgba(15,26,48,.82)); border-color:var(--line); box-shadow:inset 0 1px 0 rgba(255,255,255,.07); }
 .bot,.team{ transition:transform .2s, box-shadow .25s, border-color .25s; }
 .bot:hover,.team:hover{ transform:translateY(-3px); border-color:rgba(143,216,255,.5); box-shadow:0 12px 34px rgba(56,189,248,.16), inset 0 1px 0 rgba(255,255,255,.1); }
 .steps li::before{ background:linear-gradient(135deg,#7dd3fc,#3b82f6); box-shadow:0 0 14px rgba(125,211,252,.55); }
