@@ -36,19 +36,14 @@ textarea{padding:14px 18px;min-height:110px;resize:vertical}
 </head>
 <body>
 <main id="app"></main>
+<script src="savollar.js?v=1"></script>
 <script>
 const API = "https://api.almexuz.com/dasturxon";
-const Q = [
- ["Ertalab nima ichasan?","ertalab nima ichadi?",["Choy","Qahva","Kompot","Hech narsa, uxlayman"]],
- ["Qaysi ovqatsiz yashay olmaysan?","qaysi ovqatsiz yashay olmaydi?",["Osh","Somsa","Lag'mon","Fast food"]],
- ["Bo'sh vaqtingda nima qilasan?","bo'sh vaqtida nima qiladi?",["Uxlayman","Telefon titaman","O'yin o'ynayman","Ko'chaga chiqaman"]],
- ["Katta pul topsang, birinchi nima olasan?","katta pul topsa, birinchi nima oladi?",["Mashina","Uy","Telefon","Sayohatga ketaman"]],
- ["Jahling chiqsa nima qilasan?","jahli chiqsa nima qiladi?",["Jim bo'lib qolaman","Baqiraman","Ketib qolaman","Ovqat yeyman"]],
- ["Qaysi fasl yoqadi?","qaysi faslni yaxshi ko'radi?",["Bahor","Yoz","Kuz","Qish"]],
- ["Kechki soat 3 da nima qilayotgan bo'lasan?","kechki soat 3 da nima qilayotgan bo'ladi?",["Uxlayman","Telefonda o'tiraman","O'ylanib yotaman","Ovqat qidiraman"]],
- ["Xabarga qanday javob berasan?","xabarga qanday javob beradi?",["Darrov","Bir soatdan keyin","Ertaga","O'qib, unutaman"]],
- ["Eng katta kamchiliging?","ning eng katta kamchiligi?",["Dangasalik","Kechikish","Qaysarlik","Tez xafa bo'lish"]],
- ["Yangi yil kechasi qayerda bo'lasan?","yangi yil kechasi qayerda bo'ladi?",["Uyda, oilam bilan","Do'stlar bilan","Ko'chada","Uxlab yotaman"]]];
+// har dasturxonga 10 ta tasodifiy savol: 3 kundalik, 4 hazil, oxirida 3 yurakdan
+function pickQuestions(){
+  const take = (type,n) => SAVOLLAR.map((q,i)=>[q[0],i,Math.random()]).filter(x=>x[0]===type).sort((a,b)=>a[2]-b[2]).slice(0,n).map(x=>x[1]);
+  return [...take("K",3), ...take("H",4), ...take("Y",3)];
+}
 const DISH = s => s===10 ? ["🍛","osh","Sen do'st emas, oiladansan"] : s>=7 ? ["🎂","tort","Yaxshi taniysan"]
   : s>=4 ? ["🍊","mandarin","Salomlashib turasizlar shekilli"] : ["🍞","non","Quruq kelmaganing ham katta gap"];
 
@@ -103,13 +98,15 @@ function askName(title, onNext, onBack, value=""){
   screen(h1(title), inp, end(btn("Davom etish", next, "gold"), back(onBack)));
 }
 
-function quiz(titleOf, onDone, onBack, answers=[], i=0){
+function quiz(qs, titleOf, onDone, onBack, answers=[], i=0){
   if(i<0) return onBack();
-  screen(p(`Savol ${i+1} / ${Q.length}`),
+  const q = SAVOLLAR[qs[i]];
+  if(!q) return failed(new Error("Sahifa eskirgan, qaytadan oching"), ()=>location.reload(), onBack);
+  screen(p(`Savol ${i+1} / ${qs.length}`),
     el("div",{className:"bar"}, el("i",{style:`width:${(i+1)*10}%`})),
-    h1(titleOf(i)),
-    Q[i][2].map((t,n)=> btn(t, ()=>{ answers[i]=n; i+1<Q.length ? quiz(titleOf,onDone,onBack,answers,i+1) : onDone(answers) }, "opt")),
-    end(back(()=>quiz(titleOf,onDone,onBack,answers,i-1))));
+    h1(titleOf(q)),
+    q[3].map((t,n)=> btn(t, ()=>{ answers[i]=n; i+1<qs.length ? quiz(qs,titleOf,onDone,onBack,answers,i+1) : onDone(answers) }, "opt")),
+    end(back(()=>quiz(qs,titleOf,onDone,onBack,answers,i-1))));
 }
 
 function failed(e, retry, onBack){
@@ -118,15 +115,15 @@ function failed(e, retry, onBack){
 
 function create(){
   askName("Ismingiz nima?", name => {
-    const start = () => quiz(i=>Q[i][0], async function send(answers){
+    const qs = pickQuestions();
+    quiz(qs, q=>q[1], async function send(answers){
       screen(p("Dasturxon tayyorlanyapti..."), end(back(()=>go("#/"))));
       try{
-        const {id,key} = await api("/api/tables", {name, answers});
+        const {id,key} = await api("/api/tables", {name, answers, qs});
         const link = `#/t/${id}/o/${key}`;
         store.set("mine", link); store.set("own:"+id, key); go(link);
       }catch(e){ failed(e, ()=>send(answers), ()=>go("#/")) }
     }, create);
-    start();
   }, ()=>go("#/"));
 }
 
@@ -176,23 +173,23 @@ async function table(id, key){
     const played = store.get("played:"+id);
     screen(common,
       played ? p("Siz bu dasturxonda o'ynab bo'lgansiz")
-             : btn(`${t.name}ni taniyman!`, ()=>play(id, t.name), "gold"),
+             : btn(`${t.name}ni taniyman!`, ()=>play(id, t.name, t.qs), "gold"),
       topList(t.guests),
       end(btn("O'z dasturxoningni och", ()=>go("#/new"), played?"gold":""), back(()=>go("#/"))));
   }
 }
 
-function play(id, owner){
+function play(id, owner, qs){
   const home_ = ()=>table(id);
-  askName("O'zingizning ismingiz?", name => quiz(
-    i => i===8 ? `${owner}${Q[i][1]}` : `${owner} ${Q[i][1]}`,
+  askName("O'zingizning ismingiz?", name => quiz(qs,
+    q => q[2].replaceAll("{n}", () => owner),
     async function send(answers){
       screen(p("Hisoblanyapti..."), end(back(home_)));
       try{
         const r = await api(`/api/tables/${id}/play`, {name, device, answers});
         store.set("played:"+id, "1"); result(id, owner, r);
       }catch(e){ failed(e, ()=>send(answers), home_) }
-    }, ()=>play(id, owner)), home_);
+    }, ()=>play(id, owner, qs)), home_);
 }
 
 function result(id, owner, r){

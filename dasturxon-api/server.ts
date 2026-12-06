@@ -5,6 +5,9 @@ const db = new Database(Bun.env.DB_PATH || "/data/dasturxon.db", { create: true 
 db.exec(`PRAGMA journal_mode=WAL; PRAGMA busy_timeout=3000;
 CREATE TABLE IF NOT EXISTS tables(id TEXT PRIMARY KEY, key TEXT NOT NULL, name TEXT NOT NULL, answers TEXT NOT NULL, created INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS guests(token TEXT PRIMARY KEY, table_id TEXT NOT NULL, device TEXT NOT NULL, name TEXT NOT NULL, score INTEGER NOT NULL, wish TEXT, created INTEGER NOT NULL, UNIQUE(table_id, device));`);
+// qs: shu dasturxonga tushgan savol raqamlari (eski dasturxonlarda bo'sh = 0..9)
+try { db.exec("ALTER TABLE tables ADD COLUMN qs TEXT"); } catch {}
+const FIRST_TEN = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 // 2027-01-01 00:00 Toshkent vaqti
 const OPENS_AT = Date.parse(Bun.env.OPENS_AT || "2027-01-01T00:00:00+05:00");
@@ -25,6 +28,9 @@ const clean = (v: unknown, max: number) =>
 const validAnswers = (a: unknown): a is number[] =>
   Array.isArray(a) && a.length === QUESTIONS && a.every((x) => Number.isInteger(x) && x >= 0 && x <= 3);
 
+const validQs = (q: unknown): q is number[] =>
+  Array.isArray(q) && q.length === QUESTIONS && new Set(q).size === QUESTIONS && q.every((x) => Number.isInteger(x) && x >= 0 && x < 1000);
+
 async function handle(req: Request, ip: string): Promise<[number, unknown]> {
   const url = new URL(req.url);
   if (url.pathname === "/health") return [200, { ok: true }];
@@ -41,9 +47,12 @@ async function handle(req: Request, ip: string): Promise<[number, unknown]> {
     if (req.method !== "POST") return [405, { error: "Ruxsat yo'q" }];
     const name = clean(body.name, 24);
     if (!name || !validAnswers(body.answers)) return [400, { error: "Ism va javoblarni to'ldiring" }];
+    const qs = body.qs === undefined ? FIRST_TEN : body.qs;
+    if (!validQs(qs)) return [400, { error: "Savollar noto'g'ri, sahifani yangilang" }];
     if (limited("new:" + ip, 100)) return [429, { error: "Juda ko'p urinish, keyinroq" }];
     const newId = rand(6), key = rand(18);
-    db.query("INSERT INTO tables VALUES(?,?,?,?,?)").run(newId, key, name, JSON.stringify(body.answers), Date.now());
+    db.query("INSERT INTO tables(id,key,name,answers,created,qs) VALUES(?,?,?,?,?,?)")
+      .run(newId, key, name, JSON.stringify(body.answers), Date.now(), JSON.stringify(qs));
     return [200, { id: newId, key }];
   }
 
@@ -55,7 +64,8 @@ async function handle(req: Request, ip: string): Promise<[number, unknown]> {
     const unlocked = Date.now() >= OPENS_AT;
     const guests = (db.query("SELECT name,score,wish FROM guests WHERE table_id=? ORDER BY score DESC, created ASC").all(id) as any[])
       .map((g) => ({ name: g.name, score: g.score, hasWish: !!g.wish, wish: isOwner && unlocked ? g.wish : null }));
-    return [200, { name: table.name, isOwner, unlocked, opensAt: OPENS_AT, guests }];
+    const qs = table.qs ? JSON.parse(table.qs) : FIRST_TEN;
+    return [200, { name: table.name, qs, isOwner, unlocked, opensAt: OPENS_AT, guests }];
   }
   if (req.method !== "POST") return [405, { error: "Ruxsat yo'q" }];
 
