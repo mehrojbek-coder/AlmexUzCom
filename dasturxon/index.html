@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taniysanmi o'zi? — Yangi yil dasturxoni</title>
+<meta property="og:title" content="Taniysanmi o'zi?">
+<meta property="og:description" content="Dasturxonim bo'sh. Meni qanchalik bilasan?">
+<meta name="theme-color" content="#101a33">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#101a33;color:#f1f4ff;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:430px;min-height:100dvh;margin:0 auto;padding:24px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+h1{font-size:28px;line-height:1.2;text-align:center}
+p{color:#b8c4e6;text-align:center}
+button,input,textarea{font:inherit;width:100%;border:0;border-radius:14px;min-height:52px;padding:0 18px}
+button{font-weight:700;cursor:pointer;background:#233258;color:#f1f4ff}
+button.gold{background:#f5c451;color:#2a1c00}
+button.back{background:transparent;color:#b8c4e6}
+button.opt{text-align:left;padding:10px 18px}
+button:disabled{opacity:.5}
+input,textarea{background:#f1f4ff;color:#101a33}
+textarea{padding:14px 18px;min-height:110px;resize:vertical}
+.end{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:12px}
+.cloth{background:#8e2f3c;border:6px double #f5c451;border-radius:20px;padding:14px;min-height:190px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-content:center}
+.cloth p{grid-column:1/-1;color:#ffe9e9}
+.dish{background:#fff4;border-radius:12px;min-height:72px;padding:6px 2px;font-size:30px;color:#fff;display:flex;flex-direction:column;align-items:center}
+.dish small{font-size:11px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.row{display:flex;gap:10px;align-items:center;background:#1a2747;border-radius:14px;padding:12px 14px}
+.row b{flex:1;min-width:0;overflow-wrap:anywhere}
+.big{font-size:84px;text-align:center}
+.bar{height:8px;border-radius:4px;background:#233258}.bar i{display:block;height:8px;border-radius:4px;background:#f5c451}
+.err{color:#ffb4ab}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const API = "__API_URL__";
+const Q = [
+ ["Ertalab nima ichasan?","ertalab nima ichadi?",["Choy","Qahva","Kompot","Hech narsa, uxlayman"]],
+ ["Qaysi ovqatsiz yashay olmaysan?","qaysi ovqatsiz yashay olmaydi?",["Osh","Somsa","Lag'mon","Fast food"]],
+ ["Bo'sh vaqtingda nima qilasan?","bo'sh vaqtida nima qiladi?",["Uxlayman","Telefon titaman","O'yin o'ynayman","Ko'chaga chiqaman"]],
+ ["Katta pul topsang, birinchi nima olasan?","katta pul topsa, birinchi nima oladi?",["Mashina","Uy","Telefon","Sayohatga ketaman"]],
+ ["Jahling chiqsa nima qilasan?","jahli chiqsa nima qiladi?",["Jim bo'lib qolaman","Baqiraman","Ketib qolaman","Ovqat yeyman"]],
+ ["Qaysi fasl yoqadi?","qaysi faslni yaxshi ko'radi?",["Bahor","Yoz","Kuz","Qish"]],
+ ["Kechki soat 3 da nima qilayotgan bo'lasan?","kechki soat 3 da nima qilayotgan bo'ladi?",["Uxlayman","Telefonda o'tiraman","O'ylanib yotaman","Ovqat qidiraman"]],
+ ["Xabarga qanday javob berasan?","xabarga qanday javob beradi?",["Darrov","Bir soatdan keyin","Ertaga","O'qib, unutaman"]],
+ ["Eng katta kamchiliging?","ning eng katta kamchiligi?",["Dangasalik","Kechikish","Qaysarlik","Tez xafa bo'lish"]],
+ ["Yangi yil kechasi qayerda bo'lasan?","yangi yil kechasi qayerda bo'ladi?",["Uyda, oilam bilan","Do'stlar bilan","Ko'chada","Uxlab yotaman"]]];
+const DISH = s => s===10 ? ["🍛","osh","Sen do'st emas, oiladansan"] : s>=7 ? ["🎂","tort","Yaxshi taniysan"]
+  : s>=4 ? ["🍊","mandarin","Salomlashib turasizlar shekilli"] : ["🍞","non","Quruq kelmaganing ham katta gap"];
+
+const app = document.getElementById("app");
+const mem = {};
+const store = {
+  get(k){ try{ return localStorage.getItem(k) ?? mem[k] }catch{ return mem[k] } },
+  set(k,v){ mem[k]=v; try{ localStorage.setItem(k,v) }catch{} }
+};
+let device = store.get("device");
+if(!device){ device = Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join(""); store.set("device",device) }
+
+// matnlar faqat textContent orqali qo'yiladi (XSS bo'lmasin)
+function el(tag, props, ...kids){
+  const e = Object.assign(document.createElement(tag), props||{});
+  e.append(...kids.flat(Infinity).filter(x => x!=null && x!==false));
+  return e;
+}
+const h1 = t => el("h1",null,t), p = t => el("p",null,t);
+const btn = (t,fn,cls="") => el("button",{type:"button",className:cls,onclick:fn},t);
+const back = fn => btn("Orqaga", fn, "back");
+function screen(...kids){ app.replaceChildren(...kids.flat(Infinity).filter(Boolean)); scrollTo(0,0) }
+const end = (...kids) => el("div",{className:"end"},...kids);
+const go = h => { if(location.hash===h) route(); else location.hash=h };
+
+async function api(path, body, key){
+  let r, data;
+  try{
+    r = await fetch(API+path, {method: body?"POST":"GET",
+      headers: Object.assign(body?{"content-type":"application/json"}:{}, key?{"x-key":key}:{}),
+      body: body?JSON.stringify(body):undefined});
+    data = await r.json();
+  }catch{ throw new Error("Internet yoki server bilan aloqa yo'q") }
+  if(!r.ok) throw new Error(data.error || "Xatolik");
+  return data;
+}
+
+function home(){
+  const mine = store.get("mine");
+  screen(h1("Taniysanmi o'zi?"), p("Yil tugayapti. Seni kim qanchalik biladi?"),
+    el("div",{className:"big"},"🍽️"),
+    p("Dasturxon och, havolani tashla. Do'stlaring qanchalik bilsa, shunchalik to'kin bo'ladi. Tilaklar 1-yanvar 00:00 da ochiladi."),
+    end(btn("Dasturxon ochaman", ()=>go("#/new"), "gold"),
+      mine ? btn("Mening dasturxonim", ()=>go(mine)) : null,
+      back(()=> location.href="/")));
+}
+
+function askName(title, onNext, onBack, value=""){
+  const inp = el("input",{maxLength:24, placeholder:"Ismingiz", value, autocomplete:"off"});
+  const next = () => { const v = inp.value.trim(); if(v) onNext(v); else inp.focus() };
+  inp.onkeydown = e => { if(e.key==="Enter") next() };
+  screen(h1(title), inp, end(btn("Davom etish", next, "gold"), back(onBack)));
+}
+
+function quiz(titleOf, onDone, onBack, answers=[], i=0){
+  if(i<0) return onBack();
+  screen(p(`Savol ${i+1} / ${Q.length}`),
+    el("div",{className:"bar"}, el("i",{style:`width:${(i+1)*10}%`})),
+    h1(titleOf(i)),
+    Q[i][2].map((t,n)=> btn(t, ()=>{ answers[i]=n; i+1<Q.length ? quiz(titleOf,onDone,onBack,answers,i+1) : onDone(answers) }, "opt")),
+    end(back(()=>quiz(titleOf,onDone,onBack,answers,i-1))));
+}
+
+function failed(e, retry, onBack){
+  screen(h1("Bo'lmadi"), el("p",{className:"err"},e.message), end(retry ? btn("Qayta urinish", retry, "gold") : null, back(onBack)));
+}
+
+function create(){
+  askName("Ismingiz nima?", name => {
+    const start = () => quiz(i=>Q[i][0], async function send(answers){
+      screen(p("Dasturxon tayyorlanyapti..."), end(back(()=>go("#/"))));
+      try{
+        const {id,key} = await api("/api/tables", {name, answers});
+        const link = `#/t/${id}/o/${key}`;
+        store.set("mine", link); store.set("own:"+id, key); go(link);
+      }catch(e){ failed(e, ()=>send(answers), ()=>go("#/")) }
+    }, create);
+    start();
+  }, ()=>go("#/"));
+}
+
+function cloth(guests, onPick){
+  return el("div",{className:"cloth"}, guests.length ? guests.map(g=>
+    el("button",{type:"button",className:"dish",onclick:()=>onPick(g)}, DISH(g.score)[0] + (g.hasWish?"💌":""), el("small",null,g.name))
+  ) : p("Dasturxon hali bo'm-bo'sh"));
+}
+
+function topList(guests){
+  const chef = guests.find(g=>g.score===10);
+  return guests.length ? [p("Eng yaxshi taniganlar"), guests.slice(0,10).map((g,i)=>
+    el("div",{className:"row"}, el("span",null,`${i+1}.`), el("b",null, g.name + (g===chef?" — Oshpaz 👨‍🍳":"")), el("span",null,`${DISH(g.score)[0]} ${g.score}/10`)))] : null;
+}
+
+async function share(url, text){
+  if(navigator.share){ try{ await navigator.share({text, url}); return }catch(e){ if(e.name==="AbortError") return } }
+  open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, "_blank");
+}
+async function copy(b, url){
+  try{ await navigator.clipboard.writeText(url); b.textContent="Nusxa olindi" }catch{ prompt("Havolani nusxalang", url) }
+}
+
+async function table(id, key){
+  const retry = ()=>table(id,key);
+  screen(p("Yuklanmoqda..."), end(back(()=>go("#/"))));
+  let t;
+  try{ t = await api(`/api/tables/${id}`, null, key) }catch(e){ return failed(e, retry, ()=>go("#/")) }
+  const base = location.origin + location.pathname;
+  const publicUrl = `${base}#/t/${id}`;
+  const note = el("p",null,"");
+  const pick = g => {
+    note.textContent = !g.hasWish ? `${g.name}: ${g.score}/10, tilak yozmagan`
+      : !t.isOwner ? `${g.name} tilak qoldirgan 🔒`
+      : g.wish ? `${g.name}: ${g.wish}` : `${g.name}ning tilagi 1-yanvar 00:00 da ochiladi 🔒`;
+    note.scrollIntoView({block:"nearest"});
+  };
+  const wishes = t.guests.filter(g=>g.hasWish).length;
+  const common = [h1(t.isOwner ? "Sizning dasturxoningiz" : `${t.name} dasturxoni`),
+    p(`${t.guests.length} ta mehmon, ${wishes} ta tilak`), cloth(t.guests, pick), note];
+  if(t.isOwner){
+    const save = btn("Shaxsiy havolamni saqlash", ()=>copy(save, `${publicUrl}/o/${key}`));
+    screen(common, btn("Do'stlarga ulashish", ()=>share(publicUrl, "Dasturxonim bo'sh. Meni taniysanmi o'zi?"), "gold"),
+      save, p("Shaxsiy havola faqat sizga: tilaklarni o'qish uchun kerak bo'ladi. Uni hech kimga bermang."),
+      topList(t.guests), end(btn("Yangilash", retry), back(()=>go("#/"))));
+  } else {
+    const played = store.get("played:"+id);
+    screen(common,
+      played ? p("Siz bu dasturxonda o'ynab bo'lgansiz")
+             : btn(`${t.name}ni taniyman!`, ()=>play(id, t.name), "gold"),
+      topList(t.guests),
+      end(btn("O'z dasturxoningni och", ()=>go("#/new"), played?"gold":""), back(()=>go("#/"))));
+  }
+}
+
+function play(id, owner){
+  const home_ = ()=>table(id);
+  askName("O'zingizning ismingiz?", name => quiz(
+    i => i===8 ? `${owner}${Q[i][1]}` : `${owner} ${Q[i][1]}`,
+    async function send(answers){
+      screen(p("Hisoblanyapti..."), end(back(home_)));
+      try{
+        const r = await api(`/api/tables/${id}/play`, {name, device, answers});
+        store.set("played:"+id, "1"); result(id, owner, r);
+      }catch(e){ failed(e, ()=>send(answers), home_) }
+    }, ()=>play(id, owner)), home_);
+}
+
+function result(id, owner, r){
+  const [icon, dish, line] = DISH(r.score);
+  const text = el("textarea",{maxLength:300, placeholder:`${owner}ga yangi yil tilagingiz`});
+  const msg = el("p",null,"1-yanvar 00:00 gacha yopiq turadi");
+  const send = btn("Tilakni qoldirish", async ()=>{
+    const wish = text.value.trim(); if(!wish) return text.focus();
+    send.disabled = true;
+    try{ await api(`/api/tables/${id}/wish`, {token:r.token, wish}); text.remove(); send.remove(); msg.textContent="Tilagingiz dasturxonga qo'yildi 🔒" }
+    catch(e){ msg.textContent=e.message; send.disabled=false }
+  });
+  screen(el("div",{className:"big"},icon), h1(`${r.score}/10 — ${dish} olib keldingiz`), p(line), text, msg, send,
+    end(btn("O'z dasturxoningni och", ()=>go("#/new"), "gold"),
+      btn("Dasturxonni ko'rish", ()=>go(`#/t/${id}`)),
+      btn("Telegramda Mafia o'ynash", ()=>open("https://t.me/AlmexBlackBot","_blank")),
+      back(()=>table(id))));
+}
+
+function route(){
+  const m = location.hash.match(/^#\/t\/([\w-]{8})(?:\/o\/([\w-]+))?$/);
+  if(m){
+    const key = m[2] || store.get("own:"+m[1]);
+    if(m[2]){ store.set("own:"+m[1], m[2]); store.set("mine", location.hash) }
+    table(m[1], key);
+  } else if(location.hash==="#/new") create();
+  else home();
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
