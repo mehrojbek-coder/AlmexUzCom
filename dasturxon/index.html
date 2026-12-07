@@ -85,6 +85,13 @@ button.tag{animation:suz-ism var(--t,3s) ease-in-out var(--d,0s) infinite altern
 @keyframes suz-taom{from{transform:translateY(0)}to{transform:translateY(-9px)}}
 @keyframes suz-ism{from{transform:translate(-50%,0)}to{transform:translate(-50%,-9px)}}
 .row .orin{flex:none;width:26px;text-align:center;font-style:normal;font-weight:700;color:var(--chiroq2)}
+.fonlar{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:none}
+button.fonk{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;min-height:0;border-radius:18px}
+button.fonk img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:12px}
+button.fonk span{font-size:13px;font-weight:400;color:var(--chiroq2)}
+button.fonk.tanlangan{box-shadow:inset 0 0 0 2px var(--chiroq)}
+.fonkatta{display:block;align-self:center;max-width:100%;max-height:calc(100dvh - var(--tepa) - 260px);border-radius:20px}
+.cloth.bezak.katta{aspect-ratio:941/1672;width:min(100% + 20px, max(300px, (100dvh - var(--tepa) - 100px) * 941 / 1672))}
 .row.ozim{border-radius:12px;background:#ffffff14;box-shadow:inset 0 0 0 1px var(--chiroq2);padding-inline:10px}
 .karta{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,var(--kobalt),#142257);box-shadow:inset 0 0 0 1px var(--chiziq);text-align:left}
 .karta>.yuz{width:60px;height:60px;font-size:24px;box-shadow:0 0 0 2px var(--chiroq)}
@@ -191,7 +198,7 @@ async function profil(){
 const orqaga = () => TG ? TG.close() : location.href="/";
 const kirish = () => p("Dasturxon och, havolani tashla. Do'stlaring qanchalik bilsa, shunchalik to'kin bo'ladi. Tilaklar 1-yanvar 00:00 da ochiladi.");
 
-const boshqaSahifa = () => /^#\/(new|demo|top|mehmonlar|t\/)/.test(location.hash);
+const boshqaSahifa = () => /^#\/(new|demo|top|mehmonlar|fon|qayta|t\/)/.test(location.hash);
 // server TOP ni qo'llamaguncha tugma ko'rinmaydi
 const topTugma = () => {
   const b = btn("🏆 TOP-30 va statistika", ()=>go("#/top"));
@@ -242,6 +249,9 @@ async function home(){
     mehmon.length ? namoyish(mehmon.slice(0,9)) : namoyish(NAMUNA, "Namuna: mehmonlar kelganda sizniki shunday to'ladi."),
     btn("Mening dasturxonim", ()=>go(`#/t/${r.id}/o/${r.key}`), "gold"),
     r.stats.guests ? btn(`Hamma mehmonlarim (${r.stats.guests})`, ()=>go("#/mehmonlar")) : null,
+    // server qo'llamaguncha bu ikki tugma ko'rinmaydi
+    r.fon!==undefined ? btn("🎨 Dasturxon tanlash", ()=>go("#/fon")) : null,
+    r.fon!==undefined ? btn("🔄 Qayta dasturxon taxlash", ()=>go("#/qayta")) : null,
     topTugma(),
     el("div",{className:"stat"}, son(r.stats.guests,"mehmon"), son(r.stats.wishes,"tilak"), son(r.stats.avg,"o'rtacha ball")),
     eng ? el("div",{className:"row eng"}, yuz(eng), el("b",null, el("small",null,"Sizni eng yaxshi taniydi"), eng.name), el("span",null,`${eng.score}/10`))
@@ -315,8 +325,61 @@ async function topProfil(id){
   screen(el("div",{className:"karta"}, yuz({name:t.name, photo:t.photo}), el("div",null, el("b",null,t.name))),
     el("div",{className:"stat"}, son(el("b",null,String(t.guests.length)),"mehmon"), son(soni,"layk"), son(el("b",null,String(orta)),"o'rtacha ball")),
     t.isOwner ? p("Bu sizning profilingiz") : layk, xato,
-    cloth(t.guests, ()=>{}, true),
+    cloth(t.guests, ()=>{}, true, t.fon),
     end(back(orq)));
+}
+
+// dasturxon bezagini tanlash
+async function fonTanlash(xabar){
+  const orq = ()=>go("#/");
+  screen(p("Yuklanmoqda..."), end(back(orq)));
+  let r;
+  try{ r = await api("/api/fon") }catch(e){ return failed(e, fonTanlash, orq) }
+  if(location.hash!=="#/fon") return;
+  const karta = (f, nom) => {
+    const tanlangan = (r.fon||"oddiy")===f, bor = f==="oddiy" || r.owned.includes(f);
+    return el("button",{type:"button", className:"fonk"+(tanlangan?" tanlangan":""), onclick:()=>fonKorish(f, nom, r, tanlangan, bor)},
+      el("img",{src:fonRasm(f), alt:""}), el("b",null,nom),
+      el("span",null, tanlangan ? "✅ Tanlangan" : bor ? (f==="oddiy" ? "Bepul" : "Sizniki") : `${r.narx} 💎`));
+  };
+  screen(h1("Dasturxon tanlash"), p(`Sizda ${r.diamond.toLocaleString("ru-RU")} olmos`),
+    xabar ? el("p",{className:"err"},xabar) : null,
+    el("div",{className:"fonlar"}, karta("oddiy","Oddiy"), Object.entries(FONLAR).map(([f,v])=>karta(f, v.nom))),
+    end(back(orq)));
+}
+function fonKorish(f, nom, r, tanlangan, bor){
+  const orq = ()=>fonTanlash(), xato = el("p",{className:"err"});
+  const qil = async buy => {
+    amal.disabled = true;
+    try{ await api("/api/fon", {fon:f, buy}); kartam = null; fonTanlash() }
+    catch(e){ xato.textContent = e.message; amal.disabled = false }
+  };
+  const amal = tanlangan ? null : btn(bor ? "Shu dasturxonni tanlash" : `Sotib olish: ${r.narx} 💎`, ()=>qil(!bor), "gold");
+  screen(h1(nom), p(tanlangan ? "Hozir shu dasturxon turibdi" : bor ? "Bu dasturxon sizniki" : `Bir marta ${r.narx} olmos, keyin doim sizniki`),
+    el("img",{className:"fonkatta", src:fonRasm(f), alt:""}), xato, end(amal, back(orq)));
+  scrollTo(0,0);
+}
+
+// noldan boshlash: avval ogohlantiriladi, o'chirish faqat savollar tugagach bo'ladi
+async function qayta(){
+  const orq = ()=>go("#/");
+  screen(p("Yuklanmoqda..."), end(back(orq)));
+  let r;
+  try{ r = await profil() }catch(e){ return failed(e, qayta, orq) }
+  if(location.hash!=="#/qayta") return;
+  if(!r.id) return go("#/");
+  const boshla = ()=>{
+    const qs = pickQuestions();
+    quiz(qs, q=>q[1], async function send(answers){
+      screen(p("Dasturxon qayta taxlanyapti..."), end(back(orq)));
+      try{ await api("/api/reset", {answers, qs}); go(`#/t/${r.id}/o/${r.key}`) }
+      catch(e){ failed(e, ()=>send(answers), orq) }
+    }, qayta);
+  };
+  screen(h1("Qayta taxlaysizmi?"),
+    p(`Dasturxoningizdagi ${r.stats.guests} ta mehmon va ${r.stats.wishes} ta tilak o'chib ketadi. Qaytarib bo'lmaydi.`),
+    p("10 ta yangi savolga javob berasiz. Havolangiz o'zgarmaydi."),
+    end(btn("Ha, noldan boshlayman", boshla, "gold"), back(orq)));
 }
 
 // dasturxon faqat Telegramda: brauzerdan kirganga ilovaga o'tish tugmasi
@@ -368,6 +431,19 @@ const NOZ = [[408,545,140],[678,855,150],[408,855,150],[678,545,140],[145,855,12
 // asl dasturxonda faqat mehmonlarning taomi turadi: kam bo'lsa katta-katta, ko'paygan sari kichrayib, shaxmat tartibida
 const QATOR = [[1],[1,1],[1,2],[1,2,1],[2,1,2],[2,2,2],[2,3,2],[3,2,3],[2,3,2,2],[3,2,3,2],[2,3,2,2,2],[2,3,2,3,2],[3,2,3,2,3],[2,3,2,3,2,2],[2,3,2,3,2,3]];
 const KATTA_SONI = QATOR.length;
+// olmosga olinadigan dasturxonlar (rasm 941x1672): ichi = taom turadigan joy [chap, o'ng, tepa, past] rasm pikselida
+const FONLAR = {
+  humo:{nom:"Humo", ichi:[150,791,392,1385]},
+  sher:{nom:"Sherlar", ichi:[145,796,405,1395]},
+  muz:{nom:"Muz ajdari", ichi:[150,791,390,1345]},
+};
+const FON_NARX = 99;
+const fonRasm = f => FONLAR[f] ? `img/fon/${f}.webp` : "img/t/fon-ekran.webp";
+// oddiy dasturxondagi joyni bezakli rasm ichiga ko'chiradi
+function fonJoy([x,y,w], f){
+  const [L,R,T,B] = FONLAR[f].ichi;
+  return [(L + (x-130)/826*(R-L))/941*1086, (T + (y-170)/1520*(B-T))/1672*1930, Math.round(w*.76)];
+}
 function kattaJoy(n){
   const q = QATOR[n-1], boy = 1520/q.length;
   const joy = q.flatMap((soni,r) => {
@@ -399,17 +475,18 @@ function taomlar(guests, joylar=KATTA_SONI){
 }
 const TAOM_RASM = score => score===10 ? "osh" : score>=7 ? "tort" : score>=4 ? "mandarin" : "non";
 const RASM = n => `img/t/${n}.webp?v=2`;
-function cloth(guests, onPick, katta){
+function cloth(guests, onPick, katta, fon){
+  if(!katta || !FONLAR[fon]) fon = null;
   const soni15 = Math.min(guests.length, KATTA_SONI);
-  const joy = katta ? (soni15 ? kattaJoy(soni15) : []) : JOY, noz = katta ? [] : NOZ, boyi = katta ? 1848 : 1448;
+  const asl = katta ? (soni15 ? kattaJoy(soni15) : []) : JOY, joy = fon ? asl.map(j=>fonJoy(j,fon)) : asl, noz = katta ? [] : NOZ, boyi = fon ? 1930 : katta ? 1848 : 1448;
   const joyla = (e,[x,y,w]) => (Object.assign(e.style,{left:x/10.86+"%",top:y/boyi*100+"%",width:w/10.86+"%",zIndex:y}), e);
   const rasm = n => el("img",{src: n==="choy" ? "img/t/choy.webp" : RASM(n),alt:""});
   let soni = 0;  // har bir mehmon o'z maromida qimirlasin
   const jonli = (...ee) => { soni++; ee.forEach(e => { e.style.setProperty("--t",(3.6+soni*7%11/8)+"s"); e.style.setProperty("--d",-(soni*13%29/9)+"s") }) };
   const kim = taomlar(guests, katta ? KATTA_SONI : joy.length), band = new Set([...kim.values()].map(f=>NOM[f]));
   const bezak = arala(BEZAK, urug(guests)).filter(f => !band.has(NOM[f]) && band.add(NOM[f])).slice(0, Math.min(guests.length*3, noz.length));
-  return el("div",{className:katta ? "cloth katta" + (guests.length<=6 ? " kam" : "") : "cloth"},
-    katta && guests.length ? null : joyla(el("div",{className:"item"}, rasm("choy")), guests.length ? [543,215,175] : [543, katta ? 891 : 700, 330]),
+  const c = el("div",{className:katta ? "cloth katta" + (guests.length<=6 ? " kam" : "") + (fon ? " bezak" : "") : "cloth"},
+    katta && guests.length ? null : joyla(el("div",{className:"item"}, rasm("choy")), guests.length ? [543,215,175] : [543, fon ? 1000 : katta ? 891 : 700, 330]),
     bezak.map((n,i) => joyla(el("div",{className:"item"}, rasm(n)), noz[i])),
     guests.length ? null : p("Dasturxon hali bo'm-bo'sh"),
     guests.slice(0,joy.length).map((g,i)=>{
@@ -422,6 +499,8 @@ function cloth(guests, onPick, katta){
       jonli(taom, ism);
       return [taom, ism];
     }));
+  if(fon) c.style.backgroundImage = `url(${fonRasm(fon)})`;
+  return c;
 }
 
 // profil rasmi; yopiq yoki ochilmasa ismning birinchi harfi
@@ -508,7 +587,7 @@ async function table(id, key){
   };
   const wishes = t.guests.filter(g=>g.hasWish).length;
   const common = [h1(t.isOwner ? "Sizning dasturxoningiz" : `${t.name} dasturxoni`),
-    p(`${t.guests.length} ta mehmon, ${wishes} ta tilak`), cloth(t.guests, pick, true), note];
+    p(`${t.guests.length} ta mehmon, ${wishes} ta tilak`), cloth(t.guests, pick, true, t.fon), note];
   if(!TG && !t.isOwner) return faqatTelegram(id);
   if(t.isOwner){
     screen(common, btn("Do'stlarga ulashish", ()=>share(publicUrl, "🎄 Yangi yil dasturxonimga marhamat!\nMeni qanchalik taniysan? 10 ta savol, 1 daqiqa 🍽", id), "gold"),
@@ -610,6 +689,8 @@ function route(){
   const d = location.hash.match(/^#\/demo(?:\/(\d+))?$/);
   if(d) return demo(d[1]);
   if(location.hash==="#/mehmonlar" && TG) return mehmonlar();
+  if(location.hash==="#/fon" && TG) return fonTanlash();
+  if(location.hash==="#/qayta" && TG) return qayta();
   const m = location.hash.match(/^#\/t\/([\w-]{8})(?:\/o\/([\w-]+))?$/);
   if(m){
     const key = m[2] || store.get("own:"+m[1]);
