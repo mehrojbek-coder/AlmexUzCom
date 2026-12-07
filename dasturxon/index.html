@@ -716,7 +716,7 @@ route();
 <script>
 // fon musiqasi: telefonlar ovozni faqat bosishdan keyin qo'yadi; o'chirilsa eslab qolinadi
 (()=>{
-  const tugma = document.getElementById("ovoz"), kuy = new Audio("fon-kuy2.mp3");
+  const tugma = document.getElementById("ovoz"), kuy = new Audio("fon-kuy3.mp3");
   kuy.loop = true; kuy.preload = "none";   // ovoz balandligi faylning o'zida past (iPhone volume ni tinglamaydi)
   let yoq = true; try{ yoq = localStorage.getItem("ovoz") !== "0" }catch{}
   const chiz = () => tugma.textContent = yoq ? "🔊" : "🔇";
