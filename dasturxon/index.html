@@ -48,6 +48,7 @@ textarea{background:var(--sut);color:#1b2146;padding:16px 20px;min-height:120px;
 .bar i{width:11px;height:15px;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;background:#ffffff1f;position:relative;top:9px}
 .bar i.on{background:var(--chiroq2);box-shadow:0 0 12px 3px #f1c36aaa}
 .cloth{position:relative;aspect-ratio:3/4;flex:none;margin:0 -10px;border-radius:24px;overflow:hidden;background:#3a2a1c url(img/t/fon.webp) center/cover;box-shadow:0 0 0 1px #f1c36a66,0 0 0 5px var(--tun),0 0 0 6px #f1c36a33,0 24px 48px -18px #000c}
+.cloth.katta{aspect-ratio:1086/2248;background-image:url(img/t/fon-katta.webp)}
 .cloth img{display:block;width:100%;pointer-events:none;filter:drop-shadow(0 4px 3px #28160a80)}
 .item{position:absolute;transform:translate(-50%,-50%)}
 button.dish{background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;display:block}
@@ -240,34 +241,41 @@ const GURUH = {osh:["osh","shashlik","manti","dolma","norin","shurva","lagmon","
   tort:["tort","asaltort","shokotort","paxlava","chizkeyk","chakchak","tiramisu","ekler","holva","rulet","kunafa","pechenye","profitrol","konfet","gilostort","zefir","basbusa","kokosli","uyacha","yongoq"],
   mandarin:["mandarin","olma","uzum","anor","banan","tarvuz","qovun","qulupnay","xurmo","nok","orik","gilos","ananas","anjir","kivi","olxori","chernika","finik","lichi"],
   non:["non","patir","obinon","kulcha","qatlama","boorsoq","yoglinon","gulnon"]};
-const BEZAK = ["salat","somsa","uzum","manti","quruqmeva","paxlava","dolma","olma","holva","norin","tuzlama","baqlajon","gosht","anor","chakchak","piyola","olivye","banan","shashlik","patir","qulupnay","shurva","pechenye","meva","magiz","qovun","lagmon","nok","ekler"];
+const BEZAK = ["salat","somsa","uzum","manti","quruqmeva","paxlava","dolma","olma","holva","norin","tuzlama","baqlajon","gosht","anor","chakchak","piyola","olivye","banan","shashlik","patir","qulupnay","shurva","pechenye","meva","magiz","qovun","lagmon","nok","ekler","mandarin","kunafa","anjir","gilos","rulet","boorsoq","kivi","yongoq","orik","xurmo","tiramisu","ananas","kulcha"];
+// katta dasturxon (1086x2248): 15 joy, o'rtadagisi eng baland ball egasiniki, qolganlari undan tashqariga
+const KATTA_JOY = [400,735,1070,1405,1740].flatMap(y => [273,543,813].map(x => [x,y,220]))
+  .sort((a,b) => Math.hypot(a[0]-543,a[1]-1070) - Math.hypot(b[0]-543,b[1]-1070));
+KATTA_JOY[0] = [543,1070,245];
+const KATTA_NOZ = [...[900,1235,565,1570].flatMap(y => [[408,y,140],[678,y,140],[145,y,125],[941,y,125]]),
+  [180,225,140],[906,225,140],[408,220,130],[678,220,130],[408,2000,150],[678,2000,150],[180,2000,140],[906,2000,140],[543,2005,130]];
 // dasturxonda ko'rinadigan mehmonlarga taom: kelish tartibida beriladi
-function taomlar(guests){
+function taomlar(guests, joylar=KATTA_JOY.length){
   const band = new Set(), kim = new Map();
-  for(const g of guests.slice(0,JOY.length).sort((a,b)=>(a.at||0)-(b.at||0))){
-    const n = GURUH[TAOM_RASM(g.score)].find(x=>!band.has(x)) || BEZAK.find(x=>!band.has(x));
+  for(const g of guests.slice(0,joylar).sort((a,b)=>(a.at||0)-(b.at||0))){
+    const n = GURUH[TAOM_RASM(g.score)].find(x=>!band.has(x)) || BEZAK.find(x=>!band.has(x)) || Object.keys(NOM).find(x=>!band.has(x));
     band.add(n); kim.set(g, n);
   }
   return kim;
 }
 const TAOM_RASM = score => score===10 ? "osh" : score>=7 ? "tort" : score>=4 ? "mandarin" : "non";
-function cloth(guests, onPick){
-  const joyla = (e,[x,y,w]) => (Object.assign(e.style,{left:x/10.86+"%",top:y/14.48+"%",width:w/10.86+"%",zIndex:y}), e);
+function cloth(guests, onPick, katta){
+  const joy = katta ? KATTA_JOY : JOY, noz = katta ? KATTA_NOZ : NOZ, boyi = katta ? 2248 : 1448;
+  const joyla = (e,[x,y,w]) => (Object.assign(e.style,{left:x/10.86+"%",top:y/boyi*100+"%",width:w/10.86+"%",zIndex:y}), e);
   const rasm = n => el("img",{src:`img/t/${n}.webp`,alt:""});
   let soni = 0;  // har bir mehmon o'z maromida qimirlasin
   const jonli = (...ee) => { soni++; ee.forEach(e => { e.style.setProperty("--t",(3.6+soni*7%11/8)+"s"); e.style.setProperty("--d",-(soni*13%29/9)+"s") }) };
   const chef = guests.find(g=>g.score===10);
-  const kim = taomlar(guests), band = new Set(kim.values());
-  const bezak = BEZAK.filter(n=>!band.has(n)).slice(0, Math.min(guests.length*3, NOZ.length));
-  return el("div",{className:"cloth"},
-    joyla(el("div",{className:"item"}, rasm("choy")), guests.length ? [543,215,175] : [543,700,330]),
-    bezak.map((n,i) => joyla(el("div",{className:"item"}, rasm(n)), NOZ[i])),
+  const kim = taomlar(guests, joy.length), band = new Set(kim.values());
+  const bezak = BEZAK.filter(n=>!band.has(n)).slice(0, Math.min(guests.length*3, noz.length));
+  return el("div",{className:katta ? "cloth katta" : "cloth"},
+    joyla(el("div",{className:"item"}, rasm("choy")), guests.length ? [543,215,175] : [543, katta ? 1070 : 700, 330]),
+    bezak.map((n,i) => joyla(el("div",{className:"item"}, rasm(n)), noz[i])),
     guests.length ? null : p("Dasturxon hali bo'm-bo'sh"),
-    guests.slice(0,JOY.length).map((g,i)=>{
-      const [x,y,w] = JOY[i], n = kim.get(g);
+    guests.slice(0,joy.length).map((g,i)=>{
+      const [x,y,w] = joy[i], n = kim.get(g);
       const taom = joyla(el("button",{type:"button",className:"item dish",onclick:()=>onPick(g)}, rasm(n)), [x,y,w]);
       const ism = el("button",{type:"button",className:"tag"+(g===chef?" chef":""),onclick:()=>onPick(g)}, yuz(g), el("span",null,(g.hasWish?"💌 ":"")+g.name));
-      Object.assign(ism.style,{left:x/10.86+"%",top:(y+w*.42)/14.48+"%"});
+      Object.assign(ism.style,{left:x/10.86+"%",top:(y+w*.42)/boyi*100+"%"});
       jonli(taom, ism);
       return [taom, ism];
     }));
@@ -289,7 +297,7 @@ const NAMUNA = [["Nilufar",10,1],["Jasur",8,0],["Madina",5,1],["Sardor",9,0],["K
 
 // mehmonlar birin-ketin keladi: taom tepadan tushadi, ism chiqadi, noz-ne'matlar ko'payadi
 function namoyish(guests, izoh){
-  const kim = taomlar(guests);
+  const kim = taomlar(guests, JOY.length);
   const c = cloth(guests, ()=>{}), xabar = el("div",{className:"xabar"});
   c.append(xabar);
   const quti = el("div",{className:"namoyish"}, c, izoh ? el("p",{className:"namuna"},izoh) : null);
@@ -357,7 +365,7 @@ async function table(id, key){
   };
   const wishes = t.guests.filter(g=>g.hasWish).length;
   const common = [h1(t.isOwner ? "Sizning dasturxoningiz" : `${t.name} dasturxoni`),
-    p(`${t.guests.length} ta mehmon, ${wishes} ta tilak`), cloth(t.guests, pick), note];
+    p(`${t.guests.length} ta mehmon, ${wishes} ta tilak`), cloth(t.guests, pick, true), note];
   if(!TG && !t.isOwner) return faqatTelegram(id);
   if(t.isOwner){
     screen(common, btn("Do'stlarga ulashish", ()=>share(publicUrl, "🎄 Yangi yil dasturxonimga marhamat!\nMeni qanchalik taniysan? 10 ta savol, 1 daqiqa 🍽", id), "gold"),
