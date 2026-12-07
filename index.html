@@ -91,7 +91,8 @@
   .panel{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
   .panel a{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 4px; text-align:center; font-weight:700; font-size:14px; }
   .panel b{ display:block; font-size:24px; line-height:1.3; }
-  section{ scroll-margin-top:60px; }
+  section{ border-top:0; padding-top:22px; min-height:70vh; }
+  .orqaga{ display:inline-flex; align-items:center; min-height:42px; padding:0 18px; margin-bottom:20px; border-radius:999px; background:var(--card); border:1px solid var(--line); font-weight:700; font-size:15px; }
   @media (min-width:640px){ .dx{ display:grid; grid-template-columns:1.1fr 1fr; align-items:center; } .dx img{ height:100%; object-fit:cover; } .dx h2{ font-size:23px; } .panel{ grid-template-columns:repeat(6,1fr); } .panel a{ font-size:12px; } }
 </style>
 <link rel="stylesheet" href="winter.css">
@@ -106,6 +107,7 @@
 <main>
 <div class="w">
 
+  <div id="bosh">
   <a class="dx" href="dasturxon/">
     <img src="dasturxon/ulashish.jpg" width="1200" height="641" alt="Yangi yil dasturxoni">
     <div>
@@ -148,7 +150,10 @@
     </div>
   </div>
 
-  <section id="boshlash">
+  </div>
+
+  <section id="boshlash" hidden>
+    <a class="orqaga" href="#">← Orqaga</a>
     <h2>Qanday boshlanadi</h2>
     <p class="sub">To'rt qadam, bir daqiqa.</p>
     <ol class="steps">
@@ -159,18 +164,8 @@
     </ol>
   </section>
 
-  <section id="rollar">
-    <h2>41 ta rol, uch tomon</h2>
-    <p class="sub">Rolingiz botdan shaxsiy xabarda keladi.</p>
-    <div class="teams">
-      <a class="team t1" href="roles.html#t" style="display:block"><h3>Tinch aholi</h3><p>Mafiyani topishi kerak. Komissar Kattani, Doktor, Serjant, Daydi, Omadli, Ovchi va boshqalar.</p></a>
-      <a class="team t2" href="roles.html#m" style="display:block"><h3>Mafiya</h3><p>Shaharni egallashi kerak. Don, Advokat, Mafia, Jurnalist, Zaharchi, Yollanma qotil va boshqalar.</p></a>
-      <a class="team t3" href="roles.html#n" style="display:block"><h3>Yakka</h3><p>Faqat o'zi uchun o'ynaydi. Qotil, Vampir, Bo'ri, Jodugar, Qaroqchi va boshqalar.</p></a>
-    </div>
-    <a class="btn red" href="roles.html" style="width:100%;margin-top:14px">Barcha 41 rolni ko'rish →</a>
-  </section>
-
-  <section id="rejimlar">
+  <section id="rejimlar" hidden>
+    <a class="orqaga" href="#">← Orqaga</a>
     <h2>O'yin turlari</h2>
     <ul class="list" style="margin-top:14px">
       <li><b>Almex</b><span>asosiy rejim · <code>/mode</code></span></li>
@@ -181,7 +176,8 @@
     </ul>
   </section>
 
-  <section id="pro">
+  <section id="pro" hidden>
+    <a class="orqaga" href="#">← Orqaga</a>
     <h2>PRO</h2>
     <p class="sub">Ikkala botda ham bir xil ishlaydi.</p>
     <div class="pro">
@@ -200,7 +196,8 @@
     <p class="sub" style="margin:14px 0 0;font-size:15px">💵 dollar o'yinda yutiladi, 💎 olmos kamyob valyuta. Do'kon: <code>/dokon</code></p>
   </section>
 
-  <section id="buyruqlar">
+  <section id="buyruqlar" hidden>
+    <a class="orqaga" href="#">← Orqaga</a>
     <h2>Asosiy buyruqlar</h2>
     <div class="cmds" style="margin-top:14px">
       <div><code>/game</code>ro'yxat ochish</div>
@@ -214,7 +211,8 @@
     </div>
   </section>
 
-  <section id="botlar">
+  <section id="botlar" hidden>
+    <a class="orqaga" href="#">← Orqaga</a>
     <h2>Botlar</h2>
     <div class="bots" style="margin-top:14px">
       <a class="bot" href="https://t.me/AlmexMafiaBot"><div><b>Almex Mafia</b><span>Almex va Baku rejimlari, turnirlar, PRO</span></div><span>→</span></a>
@@ -223,17 +221,26 @@
     </div>
   </section>
 
-  <div class="final">
-    <h2 style="margin-bottom:16px">Stolda sizga joy bor</h2>
-    <a class="btn red" style="width:100%" href="https://t.me/AlmexMafiaBot">Almex Mafia'da o'ynash</a>
-  </div>
-
 </div>
 </main>
 
 <footer><div class="w">© 2026 Almex<br><br><a href="https://t.me/AlmexMafiaBot">Almex Mafia</a><a href="https://t.me/AlmexBlackBot">Almex Black</a><a href="https://t.me/almexnews">Almex News</a></div></footer>
 
 
+<script>
+// har bir bo'lim alohida oyna
+(function(){
+  function korsat(){
+    var id=location.hash.slice(1), bor=false;
+    document.querySelectorAll("main section").forEach(function(s){ var on=s.id===id; s.hidden=!on; if(on) bor=true; });
+    document.getElementById("bosh").hidden=bor;
+    window.scrollTo({top:0,behavior:"instant"});
+  }
+  window.addEventListener("hashchange",korsat); korsat();
+})();
+// Telegram ichida ochilgan bo'lsa, yopishdan oldin so'rasin
+window.addEventListener("load",function(){ var t=window.Telegram&&window.Telegram.WebApp; if(t&&t.initData){ try{ t.enableClosingConfirmation(); }catch(e){} } });
+</script>
 <script>
 (function(){
   function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," "); }

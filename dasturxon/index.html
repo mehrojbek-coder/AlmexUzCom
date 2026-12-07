@@ -116,6 +116,7 @@ const app = document.getElementById("app");
 const TG = window.Telegram?.WebApp?.initData ? window.Telegram.WebApp : null;
 if(TG){ TG.ready(); TG.expand(); try{ TG.setHeaderColor("#0b1230"); TG.setBackgroundColor("#0b1230") }catch{}
   // telefonda to'liq ekran (Telegram 8.0+)
+  try{ TG.enableClosingConfirmation() }catch{}   // yopishdan oldin Telegram so'raydi
   if(TG.isVersionAtLeast?.("8.0") && /^(ios|android)/.test(TG.platform)){ try{ TG.requestFullscreen(); TG.disableVerticalSwipes() }catch{} }
 }
 const openTg = url => TG ? TG.openTelegramLink(url) : open(url, "_blank");
