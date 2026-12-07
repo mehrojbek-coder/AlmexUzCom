@@ -803,7 +803,7 @@ async function table(id, key){
   if(!TG && !t.isOwner) return faqatTelegram(id);
   if(t.isOwner){
     screen(common, t.unlocked ? btn("🎁 Tilaklarni ochish", ()=>go("#/marosim"), "gold") : sanoq(),
-      TG && t.guests.length ? rasmTugma(id, t.name, note) : null, btn("Do'stlarga ulashish", ()=>share(publicUrl, "🎄 Yangi yil dasturxonimga marhamat!\nMeni qanchalik taniysan? 10 ta savol, 1 daqiqa 🍽", id), "gold"),
+      TG && t.guests.length ? rasmTugma(id, t.name, note) : null, btn("Do'stlarga ulashish", ()=>share(publicUrl, "❄️ Yil tugayapti...\nYonimda bo'lganlarni dasturxonimga chorlayapman.\n\nMeni qanchalik bilasan? Ketishdan oldin tilak qoldir, uni 1-yanvarda ochaman 💌", id), "gold"),
       topList(t.guests), end(btn("Yangilash", retry), back(()=>go("#/"))));
   } else {
     const played = t.played;   // faqat server biladi: qayta taxlansa yana o'ynaladi
