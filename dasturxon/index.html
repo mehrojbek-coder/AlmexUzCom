@@ -66,6 +66,13 @@ button.tag.chef::before{border-bottom-color:#fce6ae}
 .cloth .tag img.yuz,.yuz{width:24px;height:24px;flex:none;border-radius:50%;object-fit:cover;filter:none;display:inline-flex;align-items:center;justify-content:center;background:var(--kobalt);color:var(--sut);font-style:normal;font-weight:700;font-size:12px}
 .cloth p{position:absolute;left:50%;top:70%;transform:translateX(-50%);width:max-content;max-width:90%;padding:7px 16px;border-radius:14px;background:#0b1230d9;color:var(--sut);font-size:14px}
 /* mehmonning taomi va ismi BIRGA qimirlaydi (bir xil vaqt va masofa): qaysi taom kimniki ekani ko'rinib turadi. Ismsiz bezaklar joyida turadi */
+/* 10/10: oltin yog'du va toj */
+.dish.zor::before{content:"";position:absolute;inset:-13%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#fff0b8 55%,#ffc94acc 74%,#ffb52e00);animation:porla 1.8s ease-in-out infinite alternate}
+.dish.zor::after{content:"👑";position:absolute;left:50%;top:0;translate:-50% -62%;font-size:15px;line-height:1;filter:drop-shadow(0 2px 2px #0009);pointer-events:none}
+@keyframes porla{from{opacity:.65;scale:.96}to{opacity:1;scale:1.05}}
+.tanlov{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tanlov button{min-height:0;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;line-height:1.25}
+.tanlov img{width:100%;aspect-ratio:1;object-fit:contain}
 .dish img{animation:suz-taom var(--t,3s) ease-in-out var(--d,0s) infinite alternate}
 button.tag{animation:suz-ism var(--t,3s) ease-in-out var(--d,0s) infinite alternate;transition:none}
 .natija{width:72%;margin:0 auto;display:block;filter:drop-shadow(0 18px 18px #000a);animation:suz 3s ease-in-out infinite alternate}
@@ -73,7 +80,7 @@ button.tag{animation:suz-ism var(--t,3s) ease-in-out var(--d,0s) infinite altern
 @keyframes suz{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-7%) rotate(2deg)}}
 @keyframes suz-taom{from{transform:translateY(0)}to{transform:translateY(-9px)}}
 @keyframes suz-ism{from{transform:translate(-50%,0)}to{transform:translate(-50%,-9px)}}
-@media (prefers-reduced-motion:reduce){.dish img,button.tag,.natija{animation:none}}
+@media (prefers-reduced-motion:reduce){.dish img,button.tag,.natija,.dish.zor::before{animation:none}}
 /* profil */
 .men{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:8px}
 .men .yuz{width:104px;height:104px;font:600 40px Lora,Georgia,serif;box-shadow:0 0 0 3px var(--tun),0 0 0 5px var(--chiroq),0 0 34px #f1c36a66}
@@ -109,7 +116,7 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 <body>
 <main id="app"></main>
 <script src="savollar.js?v=2"></script>
-<script src="taomlar.js?v=1"></script>
+<script src="taomlar.js?v=2"></script>
 <script>
 const API = "https://api.almexuz.com/dasturxon";
 // to'g'ridan-to'g'ri Mini App havolasi (BotFather /newapp, qisqa nomi: dasturxon)
@@ -282,7 +289,11 @@ const arala = (royxatlar, s) => royxatlar.flatMap(r => r.map(f => [xesh(s+":"+f)
 function taomlar(guests, joylar=KATTA_JOY.length){
   const band = new Set(), kim = new Map(), s = urug(guests);
   const bosh = f => !band.has(NOM[f]);
-  for(const g of guests.slice(0,joylar).sort((a,b)=>(a.at||0)-(b.at||0))){
+  const navbat = guests.slice(0,joylar).sort((a,b)=>(a.at||0)-(b.at||0));
+  for(const g of navbat)   // avval o'zi tanlaganlar o'z taomini oladi
+    if(g.score===10 && TANSIQ.includes(g.taom) && bosh(g.taom)){ band.add(NOM[g.taom]); kim.set(g, g.taom) }
+  for(const g of navbat){
+    if(kim.has(g)) continue;
     const n = arala(GURUH[TAOM_RASM(g.score)], s).find(bosh) || arala(BEZAK, s).find(bosh);
     band.add(NOM[n]); kim.set(g, n);
   }
@@ -296,7 +307,6 @@ function cloth(guests, onPick, katta){
   const rasm = n => el("img",{src: n==="choy" ? "img/t/choy.webp" : RASM(n),alt:""});
   let soni = 0;  // har bir mehmon o'z maromida qimirlasin
   const jonli = (...ee) => { soni++; ee.forEach(e => { e.style.setProperty("--t",(3.6+soni*7%11/8)+"s"); e.style.setProperty("--d",-(soni*13%29/9)+"s") }) };
-  const chef = guests.find(g=>g.score===10);
   const kim = taomlar(guests, joy.length), band = new Set([...kim.values()].map(f=>NOM[f]));
   const bezak = arala(BEZAK, urug(guests)).filter(f => !band.has(NOM[f]) && band.add(NOM[f])).slice(0, Math.min(guests.length*3, noz.length));
   return el("div",{className:katta ? "cloth katta" : "cloth"},
@@ -304,9 +314,11 @@ function cloth(guests, onPick, katta){
     bezak.map((n,i) => joyla(el("div",{className:"item"}, rasm(n)), noz[i])),
     guests.length ? null : p("Dasturxon hali bo'm-bo'sh"),
     guests.slice(0,joy.length).map((g,i)=>{
-      const [x,y,w] = joy[i], n = kim.get(g);
-      const taom = joyla(el("button",{type:"button",className:"item dish",onclick:()=>onPick(g)}, rasm(n)), [x,y,w]);
-      const ism = el("button",{type:"button",className:"tag"+(g===chef?" chef":""),onclick:()=>onPick(g)}, yuz(g), el("span",null,(g.hasWish?"💌 ":"")+g.name));
+      const zor = g.score===10, [x,y,w0] = joy[i], n = kim.get(g);
+      const w = zor ? Math.round(w0 * (katta ? 1.22 : 1.15)) : w0;   // 10/10 taomi kattaroq va yog'duli
+      const taom = joyla(el("button",{type:"button",className:"item dish"+(zor?" zor":""),onclick:()=>onPick(g)}, rasm(n)), [x,y,w]);
+      if(zor) taom.style.zIndex = 1900;
+      const ism = el("button",{type:"button",className:"tag"+(zor?" chef":""),onclick:()=>onPick(g)}, yuz(g), el("span",null,(g.hasWish?"💌 ":"")+g.name));
       Object.assign(ism.style,{left:x/10.86+"%",top:(y+w*.49)/boyi*100+"%"});
       jonli(taom, ism);
       return [taom, ism];
@@ -441,11 +453,39 @@ function result(id, owner, r, n){
     try{ await api(`/api/tables/${id}/wish`, {token:r.token, wish}); text.remove(); send.remove(); msg.textContent="Tilagingiz dasturxonga qo'yildi 🔒" }
     catch(e){ msg.textContent=e.message; send.disabled=false }
   });
-  screen(el("div",{className:"taxt"}, el("img",{src:RASM(n),alt:dish,className:"natija"})), h1(`${r.score}/10 — ${dish} olib keldingiz`), p(line), text, msg, send,
+  const rasm = el("img",{src:RASM(n),alt:dish,className:"natija"});
+  const sarlavha = h1(`${r.score}/10 — ${dish} olib keldingiz`);
+  // 10/10 topgan odam taomini o'zi tanlaydi (server ruxsat bersa)
+  const tanla = r.tanlov ? btn("👑 Taomni o'zim tanlayman", ()=>{
+    const hozir = [...app.children];   // qaytganda yozilgan tilak o'chmasin
+    tanlov(id, r, f => {
+      screen(hozir);
+      if(f){ rasm.src = RASM(f); rasm.alt = NOM[f]; sarlavha.textContent = `10/10 — ${NOM[f]} olib keldingiz`; tanla.remove() }
+    });
+  }, "gold") : null;
+  screen(el("div",{className:"taxt"}, rasm), sarlavha, p(line), tanla, text, msg, send,
     end(btn("O'z dasturxoningni och", ()=>go("#/new"), "gold"),
       btn("Dasturxonni ko'rish", ()=>go(`#/t/${id}`)),
       btn("Telegramda Mafia o'ynash", ()=>openTg("https://t.me/AlmexBlackBot")),
       back(()=>table(id))));
+}
+
+async function tanlov(id, r, tayyor){
+  const orq = ()=>tayyor();
+  screen(p("Yuklanmoqda..."), end(back(orq)));
+  let band;
+  try{
+    const t = await api(`/api/tables/${id}`);
+    band = new Set([...taomlar(t.guests)].filter(([g])=>g.at!==r.at).map(([,f])=>NOM[f]));
+  }catch(e){ return failed(e, ()=>tanlov(id,r,tayyor), orq) }
+  const royxat = TANSIQ.filter(f => !band.has(NOM[f]) && band.add(NOM[f]));  // har taomdan bittadan, bandlari chiqmaydi
+  const xato = el("p",{className:"err"},"");
+  screen(h1("Taomingizni tanlang"), p("Dasturxonda eng ko'zga ko'rinadigan joy sizniki"), xato,
+    el("div",{className:"tanlov"}, royxat.map(f => el("button",{type:"button",onclick: async ()=>{
+      try{ await api(`/api/tables/${id}/taom`, {token:r.token, taom:f}); tayyor(f) }
+      catch(e){ xato.textContent = e.message; xato.scrollIntoView({block:"nearest"}) }
+    }}, el("img",{src:RASM(f),alt:"",loading:"lazy"}), NOM[f]))),
+    end(back(orq)));
 }
 
 function route(){
