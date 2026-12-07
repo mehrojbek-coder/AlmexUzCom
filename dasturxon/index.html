@@ -48,7 +48,7 @@ textarea{background:var(--sut);color:#1b2146;padding:16px 20px;min-height:120px;
 .bar i{width:11px;height:15px;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;background:#ffffff1f;position:relative;top:9px}
 .bar i.on{background:var(--chiroq2);box-shadow:0 0 12px 3px #f1c36aaa}
 .cloth{position:relative;aspect-ratio:3/4;flex:none;margin:0 -10px;border-radius:24px;overflow:hidden;background:#3a2a1c url(img/t/fon.webp) center/cover;box-shadow:0 0 0 1px #f1c36a66,0 0 0 5px var(--tun),0 0 0 6px #f1c36a33,0 24px 48px -18px #000c}
-/* asl dasturxon 15 joy bilan bir ekranga sig'adi */
+/* asl dasturxon 20 joy bilan bir ekranga sig'adi */
 .cloth.katta{aspect-ratio:1086/1848;background-image:url(img/t/fon-ekran.webp);width:min(100% + 20px, max(300px, (100dvh - var(--tepa) - 100px) * 1086 / 1848));margin:0;align-self:center}
 .cloth img{display:block;width:100%;pointer-events:none;filter:drop-shadow(0 4px 3px #28160a80)}
 .item{position:absolute;transform:translate(-50%,-50%)}
@@ -523,7 +523,7 @@ function fonKorish(f, nom, r, tanlangan, bor){
   scrollTo(0,0);
 }
 
-// noldan boshlash: avval ogohlantiriladi, o'chirish faqat savollar tugagach bo'ladi
+// savollarni yangilash: avval tushuntiriladi, almashish faqat savollar tugagach bo'ladi
 async function qayta(){
   const orq = ()=>go("#/");
   screen(p("Yuklanmoqda..."), end(back(orq)));
@@ -540,10 +540,10 @@ async function qayta(){
     }, qayta, [], 0, true);
   };
   screen(h1("Qayta taxlaysizmi?"),
-    p(`Dasturxoningizdagi ${r.stats.guests} ta mehmon o'chib ketadi. Qaytarib bo'lmaydi.`),
-    r.stats.wishes ? p(`${r.stats.wishes} ta tilak o'chmaydi: arxivda saqlanadi va 1-yanvarda ochiladi.`) : null,
+    p(`Yangi savollar tanlaysiz. ${r.stats.guests} ta mehmoningiz ro'yxatda qoladi, qayta javob bersa natijasi yangilanadi.`),
+    r.stats.wishes ? p(`${r.stats.wishes} ta tilak ham o'chmaydi, 1-yanvarda ochiladi.`) : null,
     p("10 ta yangi savolga javob berasiz. Havolangiz o'zgarmaydi."),
-    end(btn("Ha, noldan boshlayman", boshla, "gold"), back(orq)));
+    end(btn("Ha, savollarni yangilayman", boshla, "gold"), back(orq)));
 }
 
 // tilaklar ochilishigacha jonli sanoq (qulfni server ushlab turadi, bu faqat ko'rsatkich)
@@ -714,9 +714,9 @@ const JOY = [[543,700,225],[273,1010,220],[813,1010,220],[273,390,220],[813,390,
 // har bir mehmon bilan 3 tadan qo'shiladigan noz-ne'matlar uchun joylar
 const NOZ = [[408,545,140],[678,855,150],[408,855,150],[678,545,140],[145,855,125],[941,545,125],[408,1200,150],[678,1200,150],[180,225,140],[906,225,140],[145,545,125],[941,855,125],[180,1200,140],[906,1200,140],[408,220,130],[678,220,120],[543,1205,125]];
 // bitta dasturxonda hech narsa takrorlanmaydi: ball turni belgilaydi, taom shu turdan bo'shi olinadi
-// ekranga sig'adigan dasturxon (1086x1848): 15 joy, o'rtadagisi eng baland ball egasiniki
+// ekranga sig'adigan dasturxon (1086x1848): 20 joy, o'rtadagisi eng baland ball egasiniki
 // asl dasturxonda faqat mehmonlarning taomi turadi: kam bo'lsa katta-katta, ko'paygan sari kichrayib, shaxmat tartibida
-const QATOR = [[1],[1,1],[1,2],[1,2,1],[2,1,2],[2,2,2],[2,3,2],[3,2,3],[2,3,2,2],[3,2,3,2],[2,3,2,2,2],[2,3,2,3,2],[3,2,3,2,3],[2,3,2,3,2,2],[2,3,2,3,2,3]];
+const QATOR = [[1],[1,1],[1,2],[1,2,1],[2,1,2],[2,2,2],[2,3,2],[3,2,3],[2,3,2,2],[3,2,3,2],[2,3,2,2,2],[2,3,2,3,2],[3,2,3,2,3],[2,3,2,3,2,2],[2,3,2,3,2,3],[3,2,3,3,2,3],[3,3,3,2,3,3],[3,3,3,3,3,3],[3,2,3,3,2,3,3],[3,3,3,2,3,3,3]];
 const KATTA_SONI = QATOR.length;
 // olmosga olinadigan dasturxonlar (rasm 941x1672): ichi = taom turadigan joy [chap, o'ng, tepa, past] rasm pikselida
 const FONLAR = {
@@ -908,13 +908,26 @@ function play(id, owner, qs){
     }, home_);
 }
 
+// telefonda klaviatura o'zi tushmaydi: "Tayyor" tugmasi yoki yozuv maydonidan tashqariga bosish yopadi
+function klaviaturaYop(){
+  if(document.activeElement?.tagName !== "TEXTAREA") return;
+  document.activeElement.blur(); try{ TG?.hideKeyboard?.() }catch{}
+}
+let bosildi = null;
+addEventListener("pointerdown", e => bosildi = [e.clientX, e.clientY]);
+addEventListener("pointerup", e => {
+  // barmoq surilgan bo'lsa (sahifani aylantirish) yoki tugma bosilsa tegilmaydi
+  if(bosildi && Math.hypot(e.clientX-bosildi[0], e.clientY-bosildi[1]) < 10 && !e.target.closest?.("textarea,button")) klaviaturaYop();
+});
+
 function result(id, owner, r, n){
   const line = hazil(r.score, owner), dish = NOM[n];
-  const text = el("textarea",{maxLength:300, placeholder:`${owner}ga yangi yil tilagingiz`});
+  const text = el("textarea",{maxLength:300, placeholder:`${owner}ga yangi yil tilagingiz`, enterKeyHint:"done",
+    onkeydown:e=>{ if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); klaviaturaYop() } }});
   const msg = el("p",null,"1-yanvar 00:00 gacha yopiq turadi");
   const send = btn("Tilakni qoldirish", async ()=>{
     const wish = text.value.trim(); if(!wish) return text.focus();
-    send.disabled = true;
+    send.disabled = true; klaviaturaYop();
     try{
       await api(`/api/tables/${id}/wish`, {token:r.token, wish});
       send.remove(); msg.hidden = true; await jonat(wish, text);
