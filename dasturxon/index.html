@@ -169,7 +169,6 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 <script>
 const API = "https://api.almexuz.com/dasturxon";
 // to'g'ridan-to'g'ri Mini App havolasi (BotFather /newapp, qisqa nomi: dasturxon)
-const APP = "https://t.me/AlmexMafiaBot/dasturxon";
 // brauzerdan: botga START, bot videoni yuboradi, tugmasidan kiriladi
 const BOTGA = id => "https://t.me/AlmexMafiaBot?start=dx" + (id ? "_" + id : "");
 // har dasturxonga 10 ta tasodifiy savol: 3 kundalik, 4 hazil, oxirida 3 yurakdan
@@ -864,7 +863,7 @@ async function table(id, key){
   let t;
   try{ t = await api(`/api/tables/${id}`, null, key) }catch(e){ return failed(e, retry, ()=>go("#/")) }
   if(t.isOwner && t.key){ key = t.key; store.set("own:"+id, key); store.set("mine", `#/t/${id}/o/${key}`) }
-  const publicUrl = `${APP}?startapp=${id}`;
+  const publicUrl = BOTGA(id);   // avval bot ochiladi: START bosgan odam a'zo bo'ladi
   const note = el("p",null,"");
   const pick = g => {
     note.textContent = !g.hasWish ? `${g.name}: ${g.score}/10, tilak yozmagan`
@@ -1023,7 +1022,7 @@ const qt = new URLSearchParams(location.search).get("t");
 if(/^[\w-]{8}$/.test(qt||"")) history.replaceState(null, "", location.pathname + "#/t/" + qt);
 // 1-yanvar xabaridagi tugma: tilaklarni ochish marosimi
 else if(new URLSearchParams(location.search).get("m")) history.replaceState(null, "", location.pathname + "#/marosim");
-// ulashilgan tugma (t.me/bot/dasturxon?startapp=...) bilan ochilgan
+// oldin ulashilgan tugmalar (t.me/bot/dasturxon?startapp=...) ham ishlayveradi
 const sp = TG?.initDataUnsafe?.start_param || "";
 if(sp==="new") history.replaceState(null, "", location.pathname + "#/new");
 else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo");
