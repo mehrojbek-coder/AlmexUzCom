@@ -49,7 +49,7 @@ textarea{background:var(--sut);color:#1b2146;padding:16px 20px;min-height:120px;
 .bar i.on{background:var(--chiroq2);box-shadow:0 0 12px 3px #f1c36aaa}
 .cloth{position:relative;aspect-ratio:3/4;flex:none;margin:0 -10px;border-radius:24px;overflow:hidden;background:#3a2a1c url(img/t/fon.webp) center/cover;box-shadow:0 0 0 1px #f1c36a66,0 0 0 5px var(--tun),0 0 0 6px #f1c36a33,0 24px 48px -18px #000c}
 /* asl dasturxon 15 joy bilan bir ekranga sig'adi */
-.cloth.katta{aspect-ratio:1086/1848;background-image:url(img/t/fon-ekran.webp);width:min(100% + 20px, max(300px, (100dvh - var(--tepa) - 100px) * 1086 / 1848));margin:0 auto;align-self:center}
+.cloth.katta{aspect-ratio:1086/1848;background-image:url(img/t/fon-ekran.webp);width:min(100% + 20px, max(300px, (100dvh - var(--tepa) - 100px) * 1086 / 1848));margin:0;align-self:center}
 .cloth img{display:block;width:100%;pointer-events:none;filter:drop-shadow(0 4px 3px #28160a80)}
 .item{position:absolute;transform:translate(-50%,-50%)}
 button.dish{background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;display:block}
@@ -186,7 +186,7 @@ async function profil(){
 const orqaga = () => TG ? TG.close() : location.href="/";
 const kirish = () => p("Dasturxon och, havolani tashla. Do'stlaring qanchalik bilsa, shunchalik to'kin bo'ladi. Tilaklar 1-yanvar 00:00 da ochiladi.");
 
-const boshqaSahifa = () => /^#\/(new|top|mehmonlar|t\/)/.test(location.hash);
+const boshqaSahifa = () => /^#\/(new|demo|top|mehmonlar|t\/)/.test(location.hash);
 // server TOP ni qo'llamaguncha tugma ko'rinmaydi
 const topTugma = () => {
   const b = btn("🏆 TOP-30 va statistika", ()=>go("#/top"));
@@ -542,7 +542,15 @@ async function tanlov(id, r, tayyor){
     end(back(orq)));
 }
 
+// ko'rsatish uchun namuna: 15 mehmon, bazaga hech narsa yozilmaydi (#/demo)
+function demo(){
+  const m = [["Nilufar",10,1],["Jasur",10,1],["Madina",10,0],["Sardor",9,1],["Kamola",9,0],["Bekzod",8,1],["Zilola",8,0],["Otabek",7,0],
+             ["Sevinch",6,1],["Diyor",5,0],["Mohira",5,0],["Asilbek",4,0],["Gulnoza",3,0],["Farrux",2,0],["Shaxzod",1,0]]
+    .map(([name,score,w],i)=>({name, score, hasWish:!!w, at:1796600000000+i*977}));
+  screen(h1("Namuna dasturxon"), p(`${m.length} ta mehmon, ${m.filter(x=>x.hasWish).length} ta tilak`), cloth(m,()=>{},true), end(back(()=>go("#/"))));
+}
 function route(){
+  if(location.hash==="#/demo") return demo();
   if(location.hash==="#/mehmonlar" && TG) return mehmonlar();
   const m = location.hash.match(/^#\/t\/([\w-]{8})(?:\/o\/([\w-]+))?$/);
   if(m){
@@ -560,6 +568,7 @@ if(/^[\w-]{8}$/.test(qt||"")) history.replaceState(null, "", location.pathname +
 // ulashilgan tugma (t.me/bot/dasturxon?startapp=...) bilan ochilgan
 const sp = TG?.initDataUnsafe?.start_param || "";
 if(sp==="new") history.replaceState(null, "", location.pathname + "#/new");
+else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo");
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 </script>
