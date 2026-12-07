@@ -542,15 +542,28 @@ async function tanlov(id, r, tayyor){
     end(back(orq)));
 }
 
-// ko'rsatish uchun namuna: 15 mehmon, bazaga hech narsa yozilmaydi (#/demo)
-function demo(){
-  const m = [["Nilufar",10,1],["Jasur",10,1],["Madina",10,0],["Sardor",9,1],["Kamola",9,0],["Bekzod",8,1],["Zilola",8,0],["Otabek",7,0],
-             ["Sevinch",6,1],["Diyor",5,0],["Mohira",5,0],["Asilbek",4,0],["Gulnoza",3,0],["Farrux",2,0],["Shaxzod",1,0]]
-    .map(([name,score,w],i)=>({name, score, hasWish:!!w, at:1796600000000+i*977}));
-  screen(h1("Namuna dasturxon"), p(`${m.length} ta mehmon, ${m.filter(x=>x.hasWish).length} ta tilak`), cloth(m,()=>{},true), end(back(()=>go("#/"))));
+// ko'rsatish uchun namuna: 15 kishi, har birining o'z dasturxoni va umumiy statistika. Bazaga hech narsa yozilmaydi (#/demo)
+const STOL15 = (()=>{
+  const ism = ["Nilufar","Jasur","Madina","Sardor","Kamola","Bekzod","Zilola","Otabek","Sevinch","Diyor","Mohira","Asilbek","Gulnoza","Farrux","Shaxzod"];
+  const son = [14,13,12,12,11,10,10,9,8,8,7,6,5,4,3];
+  return ism.map((name,k)=>({name, guests: Array.from({length:son[k]}, (_,i)=>({
+    name: ism[(k+1+i)%ism.length], score: 10 - (k*3+i*4)%11, hasWish: (k+i)%3===0, at: 1796600000000+k*100003+i*977 })).sort((a,b)=>b.score-a.score || a.at-b.at)}));
+})();
+function demo(n){
+  const tilak = g => g.filter(x=>x.hasWish).length, t = STOL15[n];
+  if(t) return screen(h1(`${t.name}ning dasturxoni`), p(`${t.guests.length} ta mehmon, ${tilak(t.guests)} ta tilak`),
+    cloth(t.guests,()=>{},true), end(back(()=>go("#/demo"))));
+  const son = (k, m) => el("div",null, el("b",null,String(k)), el("span",null,m));
+  const hamma = STOL15.flatMap(x=>x.guests);
+  screen(h1("Namuna statistika"), p("Ismni bossangiz, o'sha odamning dasturxoni ochiladi"),
+    el("div",{className:"stat"}, son(STOL15.length,"dasturxon"), son(hamma.length,"o'ynagan"), son(tilak(hamma),"tilak")),
+    STOL15.map((x,i)=> el("button",{type:"button", className:"row", onclick:()=>go("#/demo/"+i)},
+      el("i",{className:"orin"}, ["🥇","🥈","🥉"][i] || String(i+1)), yuz({name:x.name}), el("b",null,x.name), el("span",null,`${x.guests.length} mehmon`))),
+    end(back(()=>go("#/"))));
 }
 function route(){
-  if(location.hash==="#/demo") return demo();
+  const d = location.hash.match(/^#\/demo(?:\/(\d+))?$/);
+  if(d) return demo(d[1]);
   if(location.hash==="#/mehmonlar" && TG) return mehmonlar();
   const m = location.hash.match(/^#\/t\/([\w-]{8})(?:\/o\/([\w-]+))?$/);
   if(m){
