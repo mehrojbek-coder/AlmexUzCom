@@ -100,10 +100,10 @@
   .dx{ position:relative; flex:1 0 auto; display:flex; flex-direction:column; justify-content:flex-end; min-height:250px; border-radius:26px; overflow:hidden; isolation:isolate; box-shadow:0 24px 60px -28px #f4c46a66; }
   .dx::after{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,#090c1800 42%,#090c1899 61%,#090c18e6 73%,#090c18 79.5%); }
   .dx::before{ content:""; position:absolute; inset:0; z-index:3; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 0 1px #f4c46a55; }
-  .dx img{ position:absolute; left:0; top:0; z-index:-2; width:100%; height:80%; object-fit:cover; object-position:50% 82%; }
+  .dx img{ position:absolute; left:0; top:0; z-index:-2; width:100%; height:80%; object-fit:cover; object-position:50% 40%; }
   .dx .hero{ padding:0 16px 14px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:7px; }
   .dx .ny{ position:absolute; top:10px; left:50%; translate:-50% 0; margin:0; padding:4px 12px; font-size:12px; font-weight:500; color:#fff; background:#090c1899; border:1px solid #ffffff26; box-shadow:none; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
-  .dx h2{ margin:0; font:700 clamp(32px,10vw,44px)/1.05 Lora,Georgia,serif; letter-spacing:-.01em; color:#fff; text-shadow:0 4px 24px #000a; }
+  .dx h2{ margin:0; font:700 clamp(27px,8vw,36px)/1.1 Lora,Georgia,serif; text-wrap:balance; letter-spacing:-.01em; color:#fff; text-shadow:0 4px 24px #000a; }
   .dx h2::after{ content:none; }
   .dx p{ margin:0; font-size:14px; color:#dfe4f3; }
   .cta{ display:flex; align-items:center; justify-content:center; align-self:stretch; min-height:50px; margin-top:4px; border-radius:16px; font-weight:800; font-size:16px; color:#2a1c02; background:linear-gradient(180deg,#ffe1a0,#f0b54c); box-shadow:0 10px 30px -8px #f4c46aaa, inset 0 1px 0 #fff9; }
@@ -158,7 +158,7 @@
     body.uy #bosh{ flex:none; display:grid; grid-template-columns:1.05fr 1fr; grid-template-rows:1fr auto; column-gap:40px; row-gap:18px; height:min(660px, calc(100dvh - 118px)); min-height:480px; }
     .dx{ grid-column:1; grid-row:1 / 3; min-height:0; }
     .dx .hero{ padding:0 32px 26px; gap:10px; }
-    .dx h2{ font-size:clamp(40px,7vh,60px); }
+    .dx h2{ font-size:clamp(34px,5.6vh,50px); }
     .dx p{ font-size:16px; }
     .cta{ align-self:center; width:min(100%,340px); }
     .dxstat{ align-self:center; width:min(100%,380px); }
@@ -190,10 +190,10 @@
 
   <div id="bosh">
   <div class="dx">
-    <img src="dasturxon/img/hero.webp" width="860" height="934" alt="Yangi yil dasturxoni" fetchpriority="high">
+    <img src="dasturxon/img/bosh.webp" width="960" height="887" alt="Yangi yil dasturxoni" fetchpriority="high">
     <div class="hero">
-      <h2>Yil dasturxoni</h2>
-      <p>Do'stlaringiz sizni qanchalik taniydi?</p>
+      <h2>Sizni kim yaxshi taniydi?</h2>
+      <p>Dasturxon oching, do'stlaringiz taom olib kelsin</p>
       <a class="cta" href="dasturxon/">Dasturxon ochish</a>
       <div class="dxstat" id="dxstat" aria-label="Dasturxon statistikasi" hidden>
         <a href="dasturxon/#/top"><b data-k="tables"></b><span>dasturxon</span></a>
