@@ -640,7 +640,7 @@ async function table(id, key){
     screen(common, btn("Do'stlarga ulashish", ()=>share(publicUrl, "🎄 Yangi yil dasturxonimga marhamat!\nMeni qanchalik taniysan? 10 ta savol, 1 daqiqa 🍽", id), "gold"),
       topList(t.guests), end(btn("Yangilash", retry), back(()=>go("#/"))));
   } else {
-    const played = t.played || store.get("played:"+id);
+    const played = t.played;   // faqat server biladi: qayta taxlansa yana o'ynaladi
     screen(common,
       played ? p("Siz bu dasturxonda o'ynab bo'lgansiz")
              : btn(`${t.name}ni taniyman!`, ()=>play(id, t.name, t.qs), "gold"),
@@ -656,7 +656,6 @@ function play(id, owner, qs){
       screen(p("Hisoblanyapti..."), end(back(home_)));
       try{
         const r = await api(`/api/tables/${id}/play`, {answers});
-        store.set("played:"+id, "1");
         let n = arala(GURUH[TAOM_RASM(r.score)], r.at||0)[0];   // dasturxonga qaysi taom bo'lib tushganini ko'rsatamiz
         try{
           const t = await api(`/api/tables/${id}`), kim = taomlar(t.guests);
