@@ -230,7 +230,7 @@ async function create(){
 // tepadan ko'rinish, rasm o'lchami 1086x1448: [markaz x, markaz y, kenglik]
 const JOY = [[543,700,225],[273,1010,220],[813,1010,220],[273,390,220],[813,390,220],[543,1010,220],[543,390,220],[273,700,220],[813,700,220]];
 // har bir mehmon bilan 3 tadan qo'shiladigan noz-ne'matlar
-const NOZ = [["salat",408,545,140],["somsa",678,855,150],["meva",408,855,150],["manti",678,545,140],["quruqmeva",145,855,125],["paxlava",941,545,125],["dolma",408,1200,150],["shashlik",678,1200,150],["holva",180,225,140],["norin",906,225,140],["tuzlama",145,545,125],["anor",941,855,125],["gosht",180,1200,140],["yongoq",906,1200,140],["magiz",408,220,130],["piyola",678,220,105],["piyola",543,1210,105]];
+const NOZ = [["salat",408,545,140],["somsa",678,855,150],["meva",408,855,150],["manti",678,545,140],["quruqmeva",145,855,125],["paxlava",941,545,125],["dolma",408,1200,150],["shashlik",678,1200,150],["holva",180,225,140],["norin",906,225,140],["tuzlama",145,545,125],["baqlajon",941,855,125],["gosht",180,1200,140],["lagmon",906,1200,140],["chakchak",408,220,130],["piyola",678,220,105],["olivye",543,1205,125]];
 const TAOM_RASM = score => score===10 ? "osh" : score>=7 ? "tort" : score>=4 ? "mandarin" : "non";
 function cloth(guests, onPick){
   const joyla = (e,[x,y,w]) => (Object.assign(e.style,{left:x/10.86+"%",top:y/14.48+"%",width:w/10.86+"%",zIndex:y}), e);
