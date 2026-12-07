@@ -53,11 +53,15 @@ textarea{background:var(--sut);color:#1b2146;padding:16px 20px;min-height:120px;
 .cloth img{display:block;width:100%;pointer-events:none;filter:drop-shadow(0 4px 3px #28160a80)}
 .item{position:absolute;transform:translate(-50%,-50%)}
 button.dish{background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;display:block}
-button.tag{position:absolute;transform:translate(-50%,-55%);z-index:2000;width:max-content;max-width:104px;min-height:0;padding:2px 9px 2px 2px;border-radius:16px;background:var(--sut);box-shadow:0 3px 10px #0007;color:#1b2146;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px}
-.cloth.katta button.tag{font-size:10px;max-width:88px;padding:1px 7px 1px 1px;gap:4px}
-.cloth.katta .tag img.yuz,.cloth.katta .tag .yuz{width:19px;height:19px;font-size:10px}
-.cloth.katta button.tag.chef{max-width:112px}
+button.tag{position:absolute;transform:translate(-50%,0);margin-top:5px;z-index:2000;width:max-content;max-width:104px;min-height:0;padding:2px 9px 2px 2px;border-radius:16px;background:var(--sut);box-shadow:0 3px 10px #0007;color:#1b2146;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px}
+.cloth.katta button.tag{font-size:8.5px;max-width:78px;padding:1px 5px 1px 1px;gap:3px;margin-top:4px}
+.cloth.katta .tag img.yuz,.cloth.katta .tag .yuz{width:14px;height:14px;font-size:8px}
+.cloth.katta button.tag.chef{max-width:96px}
 button.tag.chef{background:linear-gradient(180deg,#fce6ae,#eebd5f);max-width:134px}
+/* strelka: ism qaysi taomniki ekani ko'rinsin */
+button.tag::before{content:"";position:absolute;left:50%;bottom:100%;translate:-50% 0;border:6px solid transparent;border-top:0;border-bottom:8px solid var(--sut);filter:drop-shadow(0 -2px 1px #0005)}
+button.tag.chef::before{border-bottom-color:#fce6ae}
+.cloth.katta button.tag::before{border-width:0 4px 6px}
 .tag span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .cloth .tag img.yuz,.yuz{width:24px;height:24px;flex:none;border-radius:50%;object-fit:cover;filter:none;display:inline-flex;align-items:center;justify-content:center;background:var(--kobalt);color:var(--sut);font-style:normal;font-weight:700;font-size:12px}
 .cloth p{position:absolute;left:50%;top:70%;transform:translateX(-50%);width:max-content;max-width:90%;padding:7px 16px;border-radius:14px;background:#0b1230d9;color:var(--sut);font-size:14px}
@@ -68,7 +72,7 @@ button.tag{animation:suz-ism var(--t,3s) ease-in-out var(--d,0s) infinite altern
 .taxt{background:radial-gradient(closest-side,#f1c36a40,transparent);padding:8px 0}
 @keyframes suz{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-7%) rotate(2deg)}}
 @keyframes suz-taom{from{transform:translateY(0)}to{transform:translateY(-9px)}}
-@keyframes suz-ism{from{transform:translate(-50%,-55%)}to{transform:translate(-50%,calc(-55% - 9px))}}
+@keyframes suz-ism{from{transform:translate(-50%,0)}to{transform:translate(-50%,-9px)}}
 @media (prefers-reduced-motion:reduce){.dish img,button.tag,.natija{animation:none}}
 /* profil */
 .men{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:8px}
@@ -247,10 +251,10 @@ const GURUH = {osh:["osh","shashlik","manti","dolma","norin","shurva","lagmon","
   non:["non","patir","obinon","kulcha","qatlama","boorsoq","yoglinon","gulnon"]};
 const BEZAK = ["salat","somsa","uzum","manti","quruqmeva","paxlava","dolma","olma","holva","norin","tuzlama","baqlajon","gosht","anor","chakchak","piyola","olivye","banan","shashlik","patir","qulupnay","shurva","pechenye","meva","magiz","qovun","lagmon","nok","ekler","mandarin","kunafa","anjir","gilos","rulet","boorsoq","kivi","yongoq","orik","xurmo","tiramisu","ananas","kulcha"];
 // ekranga sig'adigan dasturxon (1086x1848): 15 joy, o'rtadagisi eng baland ball egasiniki
-const KATTA_JOY = [330,625,920,1215,1510].flatMap(y => [273,543,813].map(x => [x,y,215]))
-  .sort((a,b) => Math.hypot(a[0]-543,a[1]-920) - Math.hypot(b[0]-543,b[1]-920));
-KATTA_JOY[0] = [543,920,235];
-const KATTA_NOZ = [...[772,1067,477,1362].flatMap(y => [[408,y,130],[678,y,130],[140,y,115],[946,y,115]]),
+const KATTA_JOY = [305,598,891,1184,1477].flatMap(y => [273,543,813].map(x => [x,y,198]))
+  .sort((a,b) => Math.hypot(a[0]-543,a[1]-891) - Math.hypot(b[0]-543,b[1]-891));
+KATTA_JOY[0] = [543,891,212];
+const KATTA_NOZ = [...[744,1037,451,1330].flatMap(y => [[408,y,130],[678,y,130],[140,y,115],[946,y,115]]),
   [150,200,115],[936,200,115],[408,195,115],[678,195,115],[408,1665,125],[678,1665,125],[160,1665,120],[926,1665,120],[543,1668,115]];
 // dasturxonda ko'rinadigan mehmonlarga taom: kelish tartibida beriladi
 function taomlar(guests, joylar=KATTA_JOY.length){
@@ -272,14 +276,14 @@ function cloth(guests, onPick, katta){
   const kim = taomlar(guests, joy.length), band = new Set(kim.values());
   const bezak = BEZAK.filter(n=>!band.has(n)).slice(0, Math.min(guests.length*3, noz.length));
   return el("div",{className:katta ? "cloth katta" : "cloth"},
-    joyla(el("div",{className:"item"}, rasm("choy")), guests.length ? (katta ? [543,190,145] : [543,215,175]) : [543, katta ? 920 : 700, 330]),
+    joyla(el("div",{className:"item"}, rasm("choy")), guests.length ? (katta ? [543,190,145] : [543,215,175]) : [543, katta ? 891 : 700, 330]),
     bezak.map((n,i) => joyla(el("div",{className:"item"}, rasm(n)), noz[i])),
     guests.length ? null : p("Dasturxon hali bo'm-bo'sh"),
     guests.slice(0,joy.length).map((g,i)=>{
       const [x,y,w] = joy[i], n = kim.get(g);
       const taom = joyla(el("button",{type:"button",className:"item dish",onclick:()=>onPick(g)}, rasm(n)), [x,y,w]);
       const ism = el("button",{type:"button",className:"tag"+(g===chef?" chef":""),onclick:()=>onPick(g)}, yuz(g), el("span",null,(g.hasWish?"💌 ":"")+g.name));
-      Object.assign(ism.style,{left:x/10.86+"%",top:(y+w*.42)/boyi*100+"%"});
+      Object.assign(ism.style,{left:x/10.86+"%",top:(y+w*.49)/boyi*100+"%"});
       jonli(taom, ism);
       return [taom, ism];
     }));
