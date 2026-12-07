@@ -1,5 +1,6 @@
 // Dasturxon API: Bun + SQLite, tashqi paketlarsiz
 import { Database } from "bun:sqlite";
+import { createPublicKey, verify } from "node:crypto";
 
 const db = new Database(Bun.env.DB_PATH || "/data/dasturxon.db", { create: true });
 db.exec(`PRAGMA journal_mode=WAL; PRAGMA busy_timeout=3000;
@@ -7,12 +8,33 @@ CREATE TABLE IF NOT EXISTS tables(id TEXT PRIMARY KEY, key TEXT NOT NULL, name T
 CREATE TABLE IF NOT EXISTS guests(token TEXT PRIMARY KEY, table_id TEXT NOT NULL, device TEXT NOT NULL, name TEXT NOT NULL, score INTEGER NOT NULL, wish TEXT, created INTEGER NOT NULL, UNIQUE(table_id, device));`);
 // qs: shu dasturxonga tushgan savol raqamlari (eski dasturxonlarda bo'sh = 0..9)
 try { db.exec("ALTER TABLE tables ADD COLUMN qs TEXT"); } catch {}
+// tg: dasturxon egasining Telegram ID raqami (Mini App'da ochilgan bo'lsa)
+try { db.exec("ALTER TABLE tables ADD COLUMN tg INTEGER"); } catch {}
+db.exec("CREATE INDEX IF NOT EXISTS tables_tg ON tables(tg)");
 const FIRST_TEN = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 // 2027-01-01 00:00 Toshkent vaqti
 const OPENS_AT = Date.parse(Bun.env.OPENS_AT || "2027-01-01T00:00:00+05:00");
 const ORIGINS = (Bun.env.ORIGINS || "https://almexuz.com,https://www.almexuz.com").split(",");
 const QUESTIONS = 10, MAX_GUESTS = 300;
+
+// Telegram imzosi bot tokenisiz, Telegram'ning ochiq kaliti bilan tekshiriladi
+const BOT_IDS = [8153256406, 8530090189]; // AlmexBlackBot, AlmexMafiaBot
+const TG_KEY = createPublicKey({ format: "jwk", key: { kty: "OKP", crv: "Ed25519",
+  x: Buffer.from(Bun.env.TG_PUBKEY || "e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d", "hex").toString("base64url") } });
+function tgUser(initData: string | null): number | null {
+  if (!initData || initData.length > 4096) return null;
+  try {
+    const f = new URLSearchParams(initData);
+    const sign = Buffer.from(f.get("signature") || "", "base64url");
+    f.delete("signature"); f.delete("hash");
+    if (Date.now() / 1000 - Number(f.get("auth_date")) > 86400) return null;
+    const rest = [...f.keys()].sort().map((k) => `${k}=${f.get(k)}`).join("\n");
+    if (!BOT_IDS.some((b) => verify(null, Buffer.from(`${b}:WebAppData\n${rest}`), TG_KEY, sign))) return null;
+    const id = JSON.parse(f.get("user") || "{}").id;
+    return Number.isSafeInteger(id) ? id : null;
+  } catch { return null; }
+}
 
 const hits = new Map<string, { n: number; until: number }>();
 function limited(k: string, max: number) {
@@ -34,6 +56,12 @@ const validQs = (q: unknown): q is number[] =>
 async function handle(req: Request, ip: string): Promise<[number, unknown]> {
   const url = new URL(req.url);
   if (url.pathname === "/health") return [200, { ok: true }];
+  const uid = tgUser(req.headers.get("x-tg"));
+  if (url.pathname === "/api/me") {
+    if (!uid) return [401, { error: "Telegram tasdiqlanmadi" }];
+    const mine = db.query("SELECT id,key FROM tables WHERE tg=? ORDER BY created DESC LIMIT 1").get(uid) as any;
+    return [200, mine || {}];
+  }
   const m = url.pathname.match(/^\/api\/tables(?:\/([\w-]{8}))?(?:\/(play|wish))?$/);
   if (!m) return [404, { error: "Topilmadi" }];
   const [, id, action] = m;
@@ -51,8 +79,8 @@ async function handle(req: Request, ip: string): Promise<[number, unknown]> {
     if (!validQs(qs)) return [400, { error: "Savollar noto'g'ri, sahifani yangilang" }];
     if (limited("new:" + ip, 100)) return [429, { error: "Juda ko'p urinish, keyinroq" }];
     const newId = rand(6), key = rand(18);
-    db.query("INSERT INTO tables(id,key,name,answers,created,qs) VALUES(?,?,?,?,?,?)")
-      .run(newId, key, name, JSON.stringify(body.answers), Date.now(), JSON.stringify(qs));
+    db.query("INSERT INTO tables(id,key,name,answers,created,qs,tg) VALUES(?,?,?,?,?,?,?)")
+      .run(newId, key, name, JSON.stringify(body.answers), Date.now(), JSON.stringify(qs), uid);
     return [200, { id: newId, key }];
   }
 
@@ -60,12 +88,15 @@ async function handle(req: Request, ip: string): Promise<[number, unknown]> {
   if (!table) return [404, { error: "Bunday dasturxon yo'q" }];
 
   if (!action) {
-    const isOwner = req.headers.get("x-key") === table.key;
+    const byKey = req.headers.get("x-key") === table.key;
+    // eski dasturxon: egasi o'z kaliti bilan Mini App'da ochsa, akkauntiga biriktiriladi
+    if (byKey && uid && !table.tg) db.query("UPDATE tables SET tg=? WHERE id=? AND tg IS NULL").run(uid, id);
+    const isOwner = byKey || (!!uid && uid === table.tg);
     const unlocked = Date.now() >= OPENS_AT;
     const guests = (db.query("SELECT name,score,wish FROM guests WHERE table_id=? ORDER BY score DESC, created ASC").all(id) as any[])
       .map((g) => ({ name: g.name, score: g.score, hasWish: !!g.wish, wish: isOwner && unlocked ? g.wish : null }));
     const qs = table.qs ? JSON.parse(table.qs) : FIRST_TEN;
-    return [200, { name: table.name, qs, isOwner, unlocked, opensAt: OPENS_AT, guests }];
+    return [200, { name: table.name, qs, isOwner, key: isOwner ? table.key : undefined, unlocked, opensAt: OPENS_AT, guests }];
   }
   if (req.method !== "POST") return [405, { error: "Ruxsat yo'q" }];
 
@@ -98,7 +129,7 @@ const server = Bun.serve({
     const headers: Record<string, string> = { "cache-control": "no-store", vary: "origin" };
     if (ORIGINS.includes(origin)) Object.assign(headers, {
       "access-control-allow-origin": origin,
-      "access-control-allow-headers": "content-type,x-key",
+      "access-control-allow-headers": "content-type,x-key,x-tg",
       "access-control-allow-methods": "GET,POST",
       "access-control-max-age": "86400",
     });

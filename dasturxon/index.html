@@ -89,7 +89,7 @@ async function api(path, body, key){
   let r, data;
   try{
     r = await fetch(API+path, {method: body?"POST":"GET",
-      headers: Object.assign(body?{"content-type":"application/json"}:{}, key?{"x-key":key}:{}),
+      headers: Object.assign(body?{"content-type":"application/json"}:{}, key?{"x-key":key}:{}, TG?{"x-tg":TG.initData}:{}),
       body: body?JSON.stringify(body):undefined});
     data = await r.json();
   }catch{ throw new Error("Internet yoki server bilan aloqa yo'q") }
@@ -97,7 +97,14 @@ async function api(path, body, key){
   return data;
 }
 
+let found = false;  // akkauntdagi dasturxon bir marta so'raladi
 function home(){
+  // Telegram akkauntiga biriktirilgan dasturxon (boshqa telefonda ham topiladi)
+  if(TG && !found){ found = true; api("/api/me").then(r=>{
+    if(!r.id) return;
+    store.set("own:"+r.id, r.key); store.set("mine", `#/t/${r.id}/o/${r.key}`);
+    if(!location.hash || location.hash==="#/" || location.hash.startsWith("#tgWebApp")) home();
+  }).catch(()=>{ found = false }) }
   const mine = store.get("mine");
   screen(h1("Taniysanmi o'zi?"), p("Yil tugayapti. Seni kim qanchalik biladi?"),
     el("div",{className:"big"},"🍽️"),
@@ -107,7 +114,7 @@ function home(){
       back(()=> TG ? TG.close() : location.href="/")));
 }
 
-function askName(title, onNext, onBack, value=""){
+function askName(title, onNext, onBack, value=(TG?.initDataUnsafe?.user?.first_name||"").trim().slice(0,24)){
   const inp = el("input",{maxLength:24, placeholder:"Ismingiz", value, autocomplete:"off"});
   const next = () => { const v = inp.value.trim(); if(v) onNext(v); else inp.focus() };
   inp.onkeydown = e => { if(e.key==="Enter") next() };
@@ -197,6 +204,7 @@ async function table(id, key){
   screen(p("Yuklanmoqda..."), end(back(()=>go("#/"))));
   let t;
   try{ t = await api(`/api/tables/${id}`, null, key) }catch(e){ return failed(e, retry, ()=>go("#/")) }
+  if(t.isOwner && t.key){ key = t.key; store.set("own:"+id, key); store.set("mine", `#/t/${id}/o/${key}`) }
   const base = location.origin + location.pathname;
   const publicUrl = `${base}?v=2#/t/${id}`;  // v: Telegram eski preview keshini ishlatmasin
   const note = el("p",null,"");
