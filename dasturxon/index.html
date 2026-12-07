@@ -168,7 +168,20 @@ function topList(guests){
     el("div",{className:"row"}, el("span",null,`${i+1}.`), el("b",null, g.name + (g===chef?" — Oshpaz 👨‍🍳":"")), el("span",null,`${DISH(g.score)[0]} ${g.score}/10`)))] : null;
 }
 
-async function share(url, text){
+// Mini App'da: bot rasm + tugmali xabar tayyorlaydi. Bo'lmasa oddiy havola yuboriladi.
+async function shareCard(id){
+  if(!TG?.shareMessage || !TG.isVersionAtLeast?.("8.0")) return false;
+  for(const bot of ["", "/black"]){  // qaysi bot ochganini imzo hal qiladi
+    try{
+      const r = await fetch(`https://api.almexuz.com${bot}/api/dx_share`, {method:"POST",
+        headers:{"content-type":"application/json"}, body:JSON.stringify({init_data:TG.initData, id}), signal:AbortSignal.timeout?.(6000)});
+      if(r.ok){ TG.shareMessage((await r.json()).prepared_id); return true }
+    }catch{}
+  }
+  return false;
+}
+async function share(url, text, id){
+  if(await shareCard(id)) return;
   if(!TG && navigator.share){ try{ await navigator.share({text, url}); return }catch(e){ if(e.name==="AbortError") return } }
   openTg(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, "_blank");
 }
@@ -195,7 +208,7 @@ async function table(id, key){
     p(`${t.guests.length} ta mehmon, ${wishes} ta tilak`), cloth(t.guests, pick), note];
   if(t.isOwner){
     const save = btn("Shaxsiy havolamni saqlash", ()=>copy(save, `${publicUrl}/o/${key}`));
-    screen(common, btn("Do'stlarga ulashish", ()=>share(publicUrl, "🎄 Yangi yil dasturxonimga marhamat!\nMeni qanchalik taniysan? 10 ta savol, 1 daqiqa 🍽"), "gold"),
+    screen(common, btn("Do'stlarga ulashish", ()=>share(publicUrl, "🎄 Yangi yil dasturxonimga marhamat!\nMeni qanchalik taniysan? 10 ta savol, 1 daqiqa 🍽", id), "gold"),
       save, p("Shaxsiy havola faqat sizga: tilaklarni o'qish uchun kerak bo'ladi. Uni hech kimga bermang."),
       topList(t.guests), end(btn("Yangilash", retry), back(()=>go("#/"))));
   } else {
