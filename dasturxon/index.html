@@ -94,6 +94,7 @@ button.fonk.tanlangan{box-shadow:inset 0 0 0 2px var(--chiroq)}
 .cloth.bezak.katta{aspect-ratio:941/1672;width:min(100% + 20px, max(300px, (100dvh - var(--tepa) - 100px) * 941 / 1672))}
 .hazil{font-size:17px;line-height:1.45;padding:14px 18px;border-radius:18px;background:#ffffff14;color:var(--sut);text-align:center}
 button.almash{background:none;box-shadow:none;color:var(--chiroq2);font-size:15px}
+.kichik{font-size:12px;color:var(--xira);text-align:center}
 .row.ozim{border-radius:12px;background:#ffffff14;box-shadow:inset 0 0 0 1px var(--chiroq2);padding-inline:10px}
 .karta{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,var(--kobalt),#142257);box-shadow:inset 0 0 0 1px var(--chiziq);text-align:left}
 .karta>.yuz{width:60px;height:60px;font-size:24px;box-shadow:0 0 0 2px var(--chiroq)}
@@ -237,7 +238,7 @@ async function profil(){
 const orqaga = () => TG ? TG.close() : location.href="/";
 const kirish = () => p("Dasturxon och, havolani tashla. Do'stlaring qanchalik bilsa, shunchalik to'kin bo'ladi. Tilaklar 1-yanvar 00:00 da ochiladi.");
 
-const boshqaSahifa = () => /^#\/(new|demo|top|mehmonlar|fon|qayta|t\/)/.test(location.hash);
+const boshqaSahifa = () => /^#\/(new|demo|top|mehmonlar|profil|fon|qayta|t\/)/.test(location.hash);
 // server TOP ni qo'llamaguncha tugma ko'rinmaydi
 const topTugma = () => {
   const b = btn("🏆 TOP-30 va statistika", ()=>go("#/top"));
@@ -277,14 +278,17 @@ async function home(){
   const borgan = r.played.length ? [h2("Siz borgan dasturxonlar"), r.played.map(t =>
     el("button",{type:"button",className:"row",onclick:()=>go(`#/t/${t.id}`)}, yuz({name:t.name}), el("b",null,`${t.name} dasturxoni`), el("span",null,`${DISH(t.score)[0]} ${t.score}/10`)))] : null;
   const men = profilKarta();
-  if(!r.id) return screen(men, h1("Seni kim yaxshi taniydi?"), namoyish(NAMUNA, "Namuna dasturxon. Sizniki do'stlaringiz bilan to'ladi."),
+  if(r.id) yozishRuxsati();
+  // server qo'llasa, statistika va borganlar ro'yxati profil sahifasida
+  const profilTugma = r.profil ? btn("👤 Mening profilim", ()=>go("#/profil")) : null;
+  if(!r.id) return screen(men, profilTugma, h1("Seni kim yaxshi taniydi?"), namoyish(NAMUNA, "Namuna dasturxon. Sizniki do'stlaringiz bilan to'ladi."),
     btn("O'z dasturxonimni ochaman", ()=>go("#/new"), "gold"), topTugma(), kirish(), borgan, end(back(orqaga)));
   const son = (n, t) => el("div",null, el("b",null,String(n)), el("span",null,t));
   const eng = r.stats.best;
   let mehmon = [];
   if(r.stats.guests){ try{ mehmon = (await api(`/api/tables/${r.id}`, null, r.key)).guests }catch{} }
   if(boshqaSahifa()) return;
-  screen(men,
+  screen(men, profilTugma,
     mehmon.length ? namoyish(mehmon.slice(0,9)) : namoyish(NAMUNA, "Namuna: mehmonlar kelganda sizniki shunday to'ladi."),
     btn("Mening dasturxonim", ()=>go(`#/t/${r.id}/o/${r.key}`), "gold"),
     r.stats.guests ? btn(`Hamma mehmonlarim (${r.stats.guests})`, ()=>go("#/mehmonlar")) : null,
@@ -292,10 +296,39 @@ async function home(){
     r.fon!==undefined ? btn("🎨 Dasturxon tanlash", ()=>go("#/fon")) : null,
     r.fon!==undefined ? btn("🔄 Qayta dasturxon taxlash", ()=>go("#/qayta")) : null,
     topTugma(),
-    el("div",{className:"stat"}, son(r.stats.guests,"mehmon"), son(r.stats.wishes,"tilak"), son(r.stats.avg,"o'rtacha ball")),
+    r.profil ? null : el("div",{className:"stat"}, son(r.stats.guests,"mehmon"), son(r.stats.wishes,"tilak"), son(r.stats.avg,"o'rtacha ball")),
     eng ? el("div",{className:"row eng"}, yuz(eng), el("b",null, el("small",null,"Sizni eng yaxshi taniydi"), eng.name), el("span",null,`${eng.score}/10`))
         : p("Hali hech kim kelmadi. Dasturxonni do'stlaringizga ulashing."),
-    borgan, end(back(orqaga)));
+    r.profil ? null : borgan, end(back(orqaga)));
+}
+
+const vaqt = ms => {
+  const d = new Date(ms), s = d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+  return d.toDateString()===new Date().toDateString() ? "bugun "+s : `${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")} ${s}`;
+};
+// o'z profili: hamma raqamlar, kim ko'rgan, kim layk bosgan, qayerlarga borgan
+async function mening(){
+  const orq = ()=>go("#/");
+  screen(p("Yuklanmoqda..."), end(back(orq)));
+  let r;
+  try{ r = await api("/api/stats") }catch(e){ return failed(e, mening, orq) }
+  if(location.hash!=="#/profil") return;
+  const s = r.stats, son = (n, t) => el("div",null, el("b",null,String(n)), el("span",null,t));
+  const odamlar = (sarlavha, royxat, bosh) => [h2(sarlavha), royxat.length
+    ? royxat.map(o => el("div",{className:"row"}, yuz(o), el("b",null,o.name), el("span",null,vaqt(o.at))))
+    : p(bosh)];
+  screen(profilKarta(),
+    s ? [
+      el("div",{className:"stat"}, son(s.guests,"mehmon"), son(s.likes,"layk"), son(s.views,"ko'rgan")),
+      el("div",{className:"stat"}, son(s.wishes,"tilak"), son(s.avg,"o'rtacha ball"), son(s.tens,"10/10 topgan")),
+      p(s.place ? `TOP reytingda ${s.place}-o'rindasiz. Dasturxoningiz jami ${s.opens} marta ochilgan.` : `Dasturxoningiz jami ${s.opens} marta ochilgan.`),
+      s.guests ? btn(`Mehmonlar va tilaklar (${s.guests})`, ()=>go("#/mehmonlar")) : null,
+      odamlar("Kimlar ko'rgan", s.viewers, "Hali hech kim ko'rmadi. Dasturxonni ulashing."),
+      odamlar("Layk bosganlar", s.likers, "Hali layk yo'q. TOPda ismingizni ko'rsatsangiz, layk bosishadi."),
+    ] : [p("Hali dasturxoningiz yo'q."), btn("O'z dasturxonimni ochaman", ()=>go("#/new"), "gold")],
+    r.played.length ? [h2("Siz borgan dasturxonlar"), r.played.map(t =>
+      el("button",{type:"button",className:"row",onclick:()=>go(`#/t/${t.id}`)}, yuz({name:t.name}), el("b",null,`${t.name} dasturxoni`), el("span",null,`${DISH(t.score)[0]} ${t.score}/10`)))] : null,
+    end(back(orq)));
 }
 
 // egasi uchun: hamma mehmonlar (dasturxonga sig'maganlari ham), tilaklari bilan
@@ -364,6 +397,7 @@ async function topProfil(id){
   screen(el("div",{className:"karta"}, yuz({name:t.name, photo:t.photo}), el("div",null, el("b",null,t.name))),
     el("div",{className:"stat"}, son(el("b",null,String(t.guests.length)),"mehmon"), son(soni,"layk"), son(el("b",null,String(orta)),"o'rtacha ball")),
     t.isOwner ? p("Bu sizning profilingiz") : layk, xato,
+    t.isOwner ? null : el("p",{className:"kichik"},"Egasi profiliga kim kirganini ko'radi"),
     cloth(t.guests, ()=>{}, true, t.fon),
     end(back(orq)));
 }
@@ -452,6 +486,14 @@ function failed(e, retry, onBack){
   screen(h1("Bo'lmadi"), el("p",{className:"err"},e.message), end(retry ? btn("Qayta urinish", retry, "gold") : null, back(onBack)));
 }
 
+// do'sti o'ynasa va 1-yanvarda bot yoza olishi uchun ruxsat (Telegram o'zi so'raydi, berilgan bo'lsa chiqmaydi)
+let ruxsatSoralgan = false;
+function yozishRuxsati(){
+  if(ruxsatSoralgan || !TG?.requestWriteAccess || !TG.isVersionAtLeast?.("6.9") || TG.initDataUnsafe?.user?.allows_write_to_pm) return;
+  ruxsatSoralgan = true;
+  try{ TG.requestWriteAccess() }catch{}
+}
+
 async function create(){
   if(!TG) return faqatTelegram();
   screen(p("Yuklanmoqda..."), end(back(()=>go("#/"))));
@@ -464,7 +506,7 @@ async function create(){
     try{
       const {id,key} = await api("/api/tables", {name:MEN, answers, qs});
       const link = `#/t/${id}/o/${key}`;
-      store.set("mine", link); store.set("own:"+id, key); go(link);
+      store.set("mine", link); store.set("own:"+id, key); go(link); yozishRuxsati();
     }catch(e){ failed(e, ()=>send(answers), ()=>go("#/")) }
   }, ()=>go("#/"), [], 0, true);
 }
@@ -644,7 +686,7 @@ async function table(id, key){
     screen(common,
       played ? p("Siz bu dasturxonda o'ynab bo'lgansiz")
              : btn(`${t.name}ni taniyman!`, ()=>play(id, t.name, t.qs), "gold"),
-      topList(t.guests),
+      topList(t.guests), el("p",{className:"kichik"},"Dasturxon egasi kim kirganini ko'radi"),
       end(btn("O'z dasturxoningni och", ()=>go("#/new"), played?"gold":""), back(()=>go("#/"))));
   }
 }
@@ -736,6 +778,7 @@ function route(){
   if(d) return demo(d[1]);
   if(location.hash==="#/mehmonlar" && TG) return mehmonlar();
   if(location.hash==="#/fon" && TG) return fonTanlash();
+  if(location.hash==="#/profil" && TG) return mening();
   if(location.hash==="#/qayta" && TG) return qayta();
   const m = location.hash.match(/^#\/t\/([\w-]{8})(?:\/o\/([\w-]+))?$/);
   if(m){
@@ -751,6 +794,8 @@ addEventListener("hashchange", route);
 // bot tugmasi ?t=ID bilan ochadi (Telegram # qismini o'zi ishlatadi)
 const qt = new URLSearchParams(location.search).get("t");
 if(/^[\w-]{8}$/.test(qt||"")) history.replaceState(null, "", location.pathname + "#/t/" + qt);
+// 1-yanvar xabaridagi tugma: tilaklar ro'yxati
+else if(new URLSearchParams(location.search).get("m")) history.replaceState(null, "", location.pathname + "#/mehmonlar");
 // ulashilgan tugma (t.me/bot/dasturxon?startapp=...) bilan ochilgan
 const sp = TG?.initDataUnsafe?.start_param || "";
 if(sp==="new") history.replaceState(null, "", location.pathname + "#/new");
