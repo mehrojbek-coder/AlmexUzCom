@@ -87,6 +87,7 @@ button.tag{animation:suz-ism var(--t,3s) ease-in-out var(--d,0s) infinite altern
 button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color:inherit;flex:none}
 .row.eng{padding:14px 16px;border:0;border-radius:18px;background:linear-gradient(135deg,var(--kobalt),#142257);box-shadow:inset 0 0 0 1px var(--chiziq)}
 .row.eng .yuz{width:48px;height:48px;box-shadow:0 0 0 2px var(--chiroq)}
+.row.toliq small{display:block;margin-top:3px;color:var(--xira);font-weight:400;font-size:13px;white-space:pre-line}
 .row.eng small{display:block;color:var(--xira);font-weight:400;font-size:13px}
 .row.eng>span{color:var(--chiroq2);font:600 20px Lora,Georgia,serif}
 .err{color:#ffb4ab}
@@ -193,10 +194,31 @@ async function home(){
   screen(men,
     mehmon.length ? namoyish(mehmon.slice(0,9)) : namoyish(NAMUNA, "Namuna: mehmonlar kelganda sizniki shunday to'ladi."),
     btn("Mening dasturxonim", ()=>go(`#/t/${r.id}/o/${r.key}`), "gold"),
+    r.stats.guests ? btn(`Hamma mehmonlarim (${r.stats.guests})`, ()=>go("#/mehmonlar")) : null,
     el("div",{className:"stat"}, son(r.stats.guests,"mehmon"), son(r.stats.wishes,"tilak"), son(r.stats.avg,"o'rtacha ball")),
     eng ? el("div",{className:"row eng"}, yuz(eng), el("b",null, el("small",null,"Sizni eng yaxshi taniydi"), eng.name), el("span",null,`${eng.score}/10`))
         : p("Hali hech kim kelmadi. Dasturxonni do'stlaringizga ulashing."),
     borgan, end(back(orqaga)));
+}
+
+// egasi uchun: hamma mehmonlar (dasturxonga sig'maganlari ham), tilaklari bilan
+async function mehmonlar(){
+  const orq = ()=>go("#/");
+  screen(p("Yuklanmoqda..."), end(back(orq)));
+  let t;
+  try{
+    const r = await profil();
+    if(!r.id) return go("#/");
+    t = await api(`/api/tables/${r.id}`, null, r.key);
+  }catch(e){ return failed(e, mehmonlar, orq) }
+  if(location.hash!=="#/mehmonlar") return;
+  const tilaklar = t.guests.filter(g=>g.hasWish).length;
+  screen(h1("Mehmonlarim"), p(`${t.guests.length} ta mehmon, ${tilaklar} ta tilak`),
+    tilaklar && !t.unlocked ? p("Tilaklar 1-yanvar 00:00 da ochiladi 🔒") : null,
+    t.guests.map((g,i)=> el("div",{className:"row toliq"}, el("span",null,`${i+1}.`), yuz(g),
+      el("b",null, g.name, g.hasWish ? el("small",null, g.wish ? `💌 ${g.wish}` : "💌 Tilak yozgan 🔒") : null),
+      el("span",null,`${DISH(g.score)[0]} ${g.score}/10`))),
+    end(back(orq)));
 }
 
 // dasturxon faqat Telegramda: brauzerdan kirganga ilovaga o'tish tugmasi
@@ -425,6 +447,7 @@ function result(id, owner, r, n){
 }
 
 function route(){
+  if(location.hash==="#/mehmonlar" && TG) return mehmonlar();
   const m = location.hash.match(/^#\/t\/([\w-]{8})(?:\/o\/([\w-]+))?$/);
   if(m){
     const key = m[2] || store.get("own:"+m[1]);
