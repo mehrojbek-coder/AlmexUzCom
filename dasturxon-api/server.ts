@@ -11,6 +11,7 @@ try { db.exec("ALTER TABLE tables ADD COLUMN qs TEXT"); } catch {}
 // tg: dasturxon egasining Telegram ID raqami (Mini App'da ochilgan bo'lsa)
 try { db.exec("ALTER TABLE tables ADD COLUMN tg INTEGER"); } catch {}
 db.exec("CREATE INDEX IF NOT EXISTS tables_tg ON tables(tg)");
+db.exec("CREATE INDEX IF NOT EXISTS guests_device ON guests(device)");
 // photo: mehmonning Telegram profil rasmi havolasi
 try { db.exec("ALTER TABLE guests ADD COLUMN photo TEXT"); } catch {}
 const FIRST_TEN = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -58,14 +59,28 @@ const validAnswers = (a: unknown): a is number[] =>
 const validQs = (q: unknown): q is number[] =>
   Array.isArray(q) && q.length === QUESTIONS && new Set(q).size === QUESTIONS && q.every((x) => Number.isInteger(x) && x >= 0 && x < 1000);
 
+// akkauntning dasturxoni (bir nechta eskisi bo'lsa, mehmoni ko'pi)
+const myTable = (uid: number) => db.query(`SELECT id,key FROM tables WHERE tg=?
+  ORDER BY (SELECT COUNT(*) FROM guests WHERE table_id=tables.id) DESC, created DESC LIMIT 1`).get(uid) as { id: string; key: string } | null;
+
+function profile(uid: number) {
+  const mine = myTable(uid);
+  const played = db.query("SELECT t.id, t.name, g.score FROM guests g JOIN tables t ON t.id=g.table_id WHERE g.device=? ORDER BY g.created DESC LIMIT 20").all("tg:" + uid);
+  if (!mine) return { played };
+  const g = db.query("SELECT name,score,photo,wish IS NOT NULL AS w FROM guests WHERE table_id=? ORDER BY score DESC, created ASC").all(mine.id) as any[];
+  const stats = { guests: g.length, wishes: g.filter((x) => x.w).length,
+    avg: g.length ? Math.round((g.reduce((s, x) => s + x.score, 0) / g.length) * 10) / 10 : 0,
+    best: g.length ? { name: g[0].name, score: g[0].score, photo: g[0].photo } : null };
+  return { ...mine, stats, played };
+}
+
 async function handle(req: Request, ip: string): Promise<[number, unknown]> {
   const url = new URL(req.url);
   if (url.pathname === "/health") return [200, { ok: true }];
   const user = tgUser(req.headers.get("x-tg")), uid = user?.id ?? null;
   if (url.pathname === "/api/me") {
     if (!uid) return [401, { error: "Telegram tasdiqlanmadi" }];
-    const mine = db.query("SELECT id,key FROM tables WHERE tg=? ORDER BY created DESC LIMIT 1").get(uid) as any;
-    return [200, mine || {}];
+    return [200, profile(uid)];
   }
   const m = url.pathname.match(/^\/api\/tables(?:\/([\w-]{8}))?(?:\/(play|wish))?$/);
   if (!m) return [404, { error: "Topilmadi" }];
@@ -83,6 +98,8 @@ async function handle(req: Request, ip: string): Promise<[number, unknown]> {
     if (!validAnswers(body.answers)) return [400, { error: "Javoblarni to'ldiring" }];
     const qs = body.qs === undefined ? FIRST_TEN : body.qs;
     if (!validQs(qs)) return [400, { error: "Savollar noto'g'ri, sahifani yangilang" }];
+    const bor = myTable(user.id);   // bir akkauntda bitta dasturxon
+    if (bor) return [200, bor];
     if (limited("new:" + ip, 100)) return [429, { error: "Juda ko'p urinish, keyinroq" }];
     const newId = rand(6), key = rand(18);
     db.query("INSERT INTO tables(id,key,name,answers,created,qs,tg) VALUES(?,?,?,?,?,?,?)")

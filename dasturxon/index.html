@@ -47,6 +47,12 @@ button.tag{animation:suz-ism var(--t,3s) ease-in-out var(--d,0s) infinite altern
 @media (prefers-reduced-motion:reduce){.dish img,button.tag,.natija{animation:none}}
 .row{display:flex;gap:10px;align-items:center;background:#1a2747;border-radius:14px;padding:12px 14px}
 .row b{flex:1;min-width:0;overflow-wrap:anywhere}
+button.row{text-align:left;font-weight:400;color:inherit}
+.men{display:flex;flex-direction:column;align-items:center;gap:8px}
+.men .yuz{width:88px;height:88px;font-size:36px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat div{background:#1a2747;border-radius:14px;padding:12px 4px;text-align:center}
+.stat b{display:block;font-size:24px;color:#f5c451}.stat span{font-size:12px;color:#b8c4e6}
 .big{font-size:84px;text-align:center}
 .natija{width:70%;margin:0 auto;display:block}
 .bar{height:8px;border-radius:4px;background:#233258}.bar i{display:block;height:8px;border-radius:4px;background:#f5c451}
@@ -107,21 +113,38 @@ async function api(path, body, key){
   return data;
 }
 
-let found = false;  // akkauntdagi dasturxon bir marta so'raladi
-function home(){
-  // Telegram akkauntiga biriktirilgan dasturxon (boshqa telefonda ham topiladi)
-  if(TG && !found){ found = true; api("/api/me").then(r=>{
-    if(!r.id) return;
-    store.set("own:"+r.id, r.key); store.set("mine", `#/t/${r.id}/o/${r.key}`);
-    if(!location.hash || location.hash==="#/" || location.hash.startsWith("#tgWebApp")) home();
-  }).catch(()=>{ found = false }) }
-  const mine = store.get("mine");
-  screen(h1("Taniysanmi o'zi?"), p("Yil tugayapti. Seni kim qanchalik biladi?"),
-    el("div",{className:"big"},"🍽️"),
-    p("Dasturxon och, havolani tashla. Do'stlaring qanchalik bilsa, shunchalik to'kin bo'ladi. Tilaklar 1-yanvar 00:00 da ochiladi."),
-    end(btn("Dasturxon ochaman", ()=>go("#/new"), "gold"),
-      mine ? btn("Mening dasturxonim", ()=>go(mine)) : null,
-      back(()=> TG ? TG.close() : location.href="/")));
+// akkaunt profili: o'z dasturxoni, statistika va borgan dasturxonlari
+async function profil(){
+  const r = await api("/api/me");
+  if(r.id){ store.set("own:"+r.id, r.key); store.set("mine", `#/t/${r.id}/o/${r.key}`) }
+  return r;
+}
+const orqaga = () => TG ? TG.close() : location.href="/";
+const kirish = () => p("Dasturxon och, havolani tashla. Do'stlaring qanchalik bilsa, shunchalik to'kin bo'ladi. Tilaklar 1-yanvar 00:00 da ochiladi.");
+
+async function home(){
+  if(!TG){
+    const mine = store.get("mine");
+    return screen(h1("Taniysanmi o'zi?"), el("div",{className:"big"},"🍽️"), kirish(),
+      end(btn("Telegramda ochish", ()=>{ location.href = APP }, "gold"), mine ? btn("Mening dasturxonim", ()=>go(mine)) : null, back(orqaga)));
+  }
+  screen(p("Yuklanmoqda..."), end(back(orqaga)));
+  let r;
+  try{ r = await profil() }catch(e){ return failed(e, home, orqaga) }
+  if(location.hash==="#/new" || location.hash.startsWith("#/t/")) return;  // kutish paytida boshqa sahifaga o'tilgan
+  const borgan = r.played.length ? [p("Siz borgan dasturxonlar"), r.played.map(t =>
+    el("button",{type:"button",className:"row",onclick:()=>go(`#/t/${t.id}`)}, el("b",null,`${t.name} dasturxoni`), el("span",null,`${DISH(t.score)[0]} ${t.score}/10`)))] : null;
+  const men = el("div",{className:"men"}, yuz({name:MEN, photo:TG.initDataUnsafe?.user?.photo_url}), el("h1",null,MEN));
+  if(!r.id) return screen(men, kirish(), borgan,
+    end(btn("Dasturxon ochaman", ()=>go("#/new"), "gold"), back(orqaga)));
+  const son = (n, t) => el("div",null, el("b",null,String(n)), el("span",null,t));
+  const eng = r.stats.best;
+  screen(men,
+    el("div",{className:"stat"}, son(r.stats.guests,"mehmon"), son(r.stats.wishes,"tilak"), son(r.stats.avg,"o'rtacha ball")),
+    eng ? el("div",{className:"row"}, yuz(eng), el("b",null,`Sizni eng yaxshi taniydi: ${eng.name}`), el("span",null,`${eng.score}/10`))
+        : p("Hali hech kim kelmadi. Dasturxonni do'stlaringizga ulashing."),
+    btn("Mening dasturxonim", ()=>go(`#/t/${r.id}/o/${r.key}`), "gold"),
+    borgan, end(back(orqaga)));
 }
 
 // dasturxon faqat Telegramda: brauzerdan kirganga ilovaga o'tish tugmasi
@@ -147,8 +170,12 @@ function failed(e, retry, onBack){
   screen(h1("Bo'lmadi"), el("p",{className:"err"},e.message), end(retry ? btn("Qayta urinish", retry, "gold") : null, back(onBack)));
 }
 
-function create(){
+async function create(){
   if(!TG) return faqatTelegram();
+  screen(p("Yuklanmoqda..."), end(back(()=>go("#/"))));
+  let men;
+  try{ men = await profil() }catch(e){ return failed(e, create, ()=>go("#/")) }
+  if(men.id) return go(`#/t/${men.id}/o/${men.key}`);  // dasturxoni bor: yangisi ochilmaydi
   const qs = pickQuestions();
   quiz(qs, q=>q[1], async function send(answers){
     screen(p("Dasturxon tayyorlanyapti..."), end(back(()=>go("#/"))));
