@@ -11,6 +11,8 @@ try { db.exec("ALTER TABLE tables ADD COLUMN qs TEXT"); } catch {}
 // tg: dasturxon egasining Telegram ID raqami (Mini App'da ochilgan bo'lsa)
 try { db.exec("ALTER TABLE tables ADD COLUMN tg INTEGER"); } catch {}
 db.exec("CREATE INDEX IF NOT EXISTS tables_tg ON tables(tg)");
+// photo: mehmonning Telegram profil rasmi havolasi
+try { db.exec("ALTER TABLE guests ADD COLUMN photo TEXT"); } catch {}
 const FIRST_TEN = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 // 2027-01-01 00:00 Toshkent vaqti
@@ -22,7 +24,8 @@ const QUESTIONS = 10, MAX_GUESTS = 300;
 const BOT_IDS = [8153256406, 8530090189]; // AlmexBlackBot, AlmexMafiaBot
 const TG_KEY = createPublicKey({ format: "jwk", key: { kty: "OKP", crv: "Ed25519",
   x: Buffer.from(Bun.env.TG_PUBKEY || "e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d", "hex").toString("base64url") } });
-function tgUser(initData: string | null): number | null {
+type TgUser = { id: number; name: string; photo: string | null };
+function tgUser(initData: string | null): TgUser | null {
   if (!initData || initData.length > 4096) return null;
   try {
     const f = new URLSearchParams(initData);
@@ -31,8 +34,10 @@ function tgUser(initData: string | null): number | null {
     if (Date.now() / 1000 - Number(f.get("auth_date")) > 86400) return null;
     const rest = [...f.keys()].sort().map((k) => `${k}=${f.get(k)}`).join("\n");
     if (!BOT_IDS.some((b) => verify(null, Buffer.from(`${b}:WebAppData\n${rest}`), TG_KEY, sign))) return null;
-    const id = JSON.parse(f.get("user") || "{}").id;
-    return Number.isSafeInteger(id) ? id : null;
+    const u = JSON.parse(f.get("user") || "{}");
+    if (!Number.isSafeInteger(u.id)) return null;
+    const photo = typeof u.photo_url === "string" && u.photo_url.startsWith("https://") && u.photo_url.length <= 400 ? u.photo_url : null;
+    return { id: u.id, name: clean(u.first_name, 24) || "Mehmon", photo };
   } catch { return null; }
 }
 
@@ -56,7 +61,7 @@ const validQs = (q: unknown): q is number[] =>
 async function handle(req: Request, ip: string): Promise<[number, unknown]> {
   const url = new URL(req.url);
   if (url.pathname === "/health") return [200, { ok: true }];
-  const uid = tgUser(req.headers.get("x-tg"));
+  const user = tgUser(req.headers.get("x-tg")), uid = user?.id ?? null;
   if (url.pathname === "/api/me") {
     if (!uid) return [401, { error: "Telegram tasdiqlanmadi" }];
     const mine = db.query("SELECT id,key FROM tables WHERE tg=? ORDER BY created DESC LIMIT 1").get(uid) as any;
@@ -73,8 +78,9 @@ async function handle(req: Request, ip: string): Promise<[number, unknown]> {
 
   if (!id) {
     if (req.method !== "POST") return [405, { error: "Ruxsat yo'q" }];
-    const name = clean(body.name, 24);
-    if (!name || !validAnswers(body.answers)) return [400, { error: "Ism va javoblarni to'ldiring" }];
+    if (!user) return [401, { error: "Dasturxon Telegram orqali ochiladi. Ilovani yopib, qayta oching" }];
+    const name = user.name;
+    if (!validAnswers(body.answers)) return [400, { error: "Javoblarni to'ldiring" }];
     const qs = body.qs === undefined ? FIRST_TEN : body.qs;
     if (!validQs(qs)) return [400, { error: "Savollar noto'g'ri, sahifani yangilang" }];
     if (limited("new:" + ip, 100)) return [429, { error: "Juda ko'p urinish, keyinroq" }];
@@ -93,17 +99,20 @@ async function handle(req: Request, ip: string): Promise<[number, unknown]> {
     if (byKey && uid && !table.tg) db.query("UPDATE tables SET tg=? WHERE id=? AND tg IS NULL").run(uid, id);
     const isOwner = byKey || (!!uid && uid === table.tg);
     const unlocked = Date.now() >= OPENS_AT;
-    const guests = (db.query("SELECT name,score,wish FROM guests WHERE table_id=? ORDER BY score DESC, created ASC").all(id) as any[])
-      .map((g) => ({ name: g.name, score: g.score, hasWish: !!g.wish, wish: isOwner && unlocked ? g.wish : null }));
+    const guests = (db.query("SELECT name,score,wish,photo FROM guests WHERE table_id=? ORDER BY score DESC, created ASC").all(id) as any[])
+      .map((g) => ({ name: g.name, photo: g.photo, score: g.score, hasWish: !!g.wish, wish: isOwner && unlocked ? g.wish : null }));
     const qs = table.qs ? JSON.parse(table.qs) : FIRST_TEN;
-    return [200, { name: table.name, qs, isOwner, key: isOwner ? table.key : undefined, unlocked, opensAt: OPENS_AT, guests }];
+    const played = !!uid && !!db.query("SELECT 1 FROM guests WHERE table_id=? AND device=?").get(id, "tg:" + uid);
+    return [200, { name: table.name, played, qs, isOwner, key: isOwner ? table.key : undefined, unlocked, opensAt: OPENS_AT, guests }];
   }
   if (req.method !== "POST") return [405, { error: "Ruxsat yo'q" }];
 
   if (action === "play") {
-    // Telegram'da bir akkaunt bir marta o'ynaydi (qaysi telefondan bo'lsa ham)
-    const name = clean(body.name, 24), device = uid ? "tg:" + uid : clean(body.device, 64).replace(/^tg:/, "");
-    if (!name || device.length < (uid ? 4 : 8) || !validAnswers(body.answers)) return [400, { error: "Ism va javoblarni to'ldiring" }];
+    // faqat Telegram: ism va rasm imzolangan ma'lumotdan olinadi, bir akkaunt bir marta o'ynaydi
+    if (!user) return [401, { error: "O'yin Telegram orqali. Ilovani yopib, qayta oching" }];
+    if (uid === table.tg) return [409, { error: "Bu o'z dasturxoningiz" }];
+    const name = user.name, device = "tg:" + user.id;
+    if (!validAnswers(body.answers)) return [400, { error: "Javoblarni to'ldiring" }];
     if (limited("play:" + ip, 300)) return [429, { error: "Juda ko'p urinish, keyinroq" }];
     if (db.query("SELECT 1 FROM guests WHERE table_id=? AND device=?").get(id, device))
       return [409, { error: "Siz bu dasturxonda o'ynab bo'lgansiz" }];
@@ -112,7 +121,7 @@ async function handle(req: Request, ip: string): Promise<[number, unknown]> {
     const right = JSON.parse(table.answers) as number[];
     const score = body.answers.filter((a: number, i: number) => a === right[i]).length;
     const token = rand(18);
-    db.query("INSERT INTO guests VALUES(?,?,?,?,?,NULL,?)").run(token, id, device, name, score, Date.now());
+    db.query("INSERT INTO guests(token,table_id,device,name,score,created,photo) VALUES(?,?,?,?,?,?,?)").run(token, id, device, name, score, Date.now(), user.photo);
     return [200, { score, token }];
   }
 

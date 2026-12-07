@@ -32,8 +32,10 @@ textarea{padding:14px 18px;min-height:110px;resize:vertical}
 .cloth img{display:block;width:100%;pointer-events:none;filter:drop-shadow(0 4px 3px #28160a80)}
 .item{position:absolute;transform:translate(-50%,-100%)}
 button.dish{background:none;padding:0;min-height:0;border-radius:0;display:block}
-button.tag{position:absolute;transform:translate(-50%,-55%);z-index:2000;width:max-content;max-width:90px;min-height:0;padding:1px 8px;border-radius:10px;background:#fffffff0;color:#1b1b28;font-size:11px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-button.tag.chef{background:#ffd046;max-width:120px}
+button.tag{position:absolute;transform:translate(-50%,-55%);z-index:2000;width:max-content;max-width:100px;min-height:0;padding:1px 8px 1px 1px;border-radius:14px;background:#fffffff0;color:#1b1b28;font-size:11px;font-weight:700;display:flex;align-items:center;gap:4px}
+.tag span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cloth .tag img.yuz,.yuz{width:24px;height:24px;flex:none;border-radius:50%;object-fit:cover;filter:none;display:inline-flex;align-items:center;justify-content:center;background:#233258;color:#fff;font-style:normal;font-size:12px}
+button.tag.chef{background:#ffd046;max-width:130px}
 .cloth p{position:absolute;left:50%;top:70%;transform:translateX(-50%);width:max-content;max-width:90%;padding:6px 14px;border-radius:14px;background:#101a33d9;font-size:14px}
 /* mehmonning taomi va ismi BIRGA qimirlaydi (bir xil vaqt va masofa): qaysi taom kimniki ekani ko'rinib turadi. Ismsiz bezaklar joyida turadi */
 .dish img{animation:suz-taom var(--t,3s) ease-in-out var(--d,0s) infinite alternate}
@@ -56,6 +58,8 @@ button.tag{animation:suz-ism var(--t,3s) ease-in-out var(--d,0s) infinite altern
 <script src="savollar.js?v=1"></script>
 <script>
 const API = "https://api.almexuz.com/dasturxon";
+// to'g'ridan-to'g'ri Mini App havolasi (BotFather /newapp, qisqa nomi: dasturxon)
+const APP = "https://t.me/AlmexMafiaBot/dasturxon";
 // har dasturxonga 10 ta tasodifiy savol: 3 kundalik, 4 hazil, oxirida 3 yurakdan
 function pickQuestions(){
   const take = (type,n) => SAVOLLAR.map((q,i)=>[q[0],i,Math.random()]).filter(x=>x[0]===type).sort((a,b)=>a[2]-b[2]).slice(0,n).map(x=>x[1]);
@@ -72,14 +76,12 @@ if(TG){ TG.ready(); TG.expand(); try{ TG.setHeaderColor("#101a33"); TG.setBackgr
   if(TG.isVersionAtLeast?.("8.0") && /^(ios|android)/.test(TG.platform)){ try{ TG.requestFullscreen(); TG.disableVerticalSwipes() }catch{} }
 }
 const openTg = url => TG ? TG.openTelegramLink(url) : open(url, "_blank");
+const MEN = (TG?.initDataUnsafe?.user?.first_name||"").trim().slice(0,24) || "Mehmon";
 const mem = {};
 const store = {
   get(k){ try{ return localStorage.getItem(k) ?? mem[k] }catch{ return mem[k] } },
   set(k,v){ mem[k]=v; try{ localStorage.setItem(k,v) }catch{} }
 };
-let device = store.get("device");
-if(!device){ device = Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join(""); store.set("device",device) }
-
 // matnlar faqat textContent orqali qo'yiladi (XSS bo'lmasin)
 function el(tag, props, ...kids){
   const e = Object.assign(document.createElement(tag), props||{});
@@ -122,11 +124,12 @@ function home(){
       back(()=> TG ? TG.close() : location.href="/")));
 }
 
-function askName(title, onNext, onBack, value=(TG?.initDataUnsafe?.user?.first_name||"").trim().slice(0,24)){
-  const inp = el("input",{maxLength:24, placeholder:"Ismingiz", value, autocomplete:"off"});
-  const next = () => { const v = inp.value.trim(); if(v) onNext(v); else inp.focus() };
-  inp.onkeydown = e => { if(e.key==="Enter") next() };
-  screen(h1(title), inp, end(btn("Davom etish", next, "gold"), back(onBack)));
+// dasturxon faqat Telegramda: brauzerdan kirganga ilovaga o'tish tugmasi
+function faqatTelegram(id){
+  screen(h1("Dasturxon Telegramda"), el("div",{className:"big"},"🍽️"),
+    p("Ismingiz va rasmingiz Telegramdan olinadi, hech narsa yozish shart emas."),
+    end(btn("Telegramda ochish", ()=>{ location.href = APP + (id ? "?startapp="+id : "?startapp=new") }, "gold"),
+      back(()=> location.href="/")));
 }
 
 function quiz(qs, titleOf, onDone, onBack, answers=[], i=0){
@@ -145,16 +148,15 @@ function failed(e, retry, onBack){
 }
 
 function create(){
-  askName("Ismingiz nima?", name => {
-    const qs = pickQuestions();
-    quiz(qs, q=>q[1], async function send(answers){
-      screen(p("Dasturxon tayyorlanyapti..."), end(back(()=>go("#/"))));
-      try{
-        const {id,key} = await api("/api/tables", {name, answers, qs});
-        const link = `#/t/${id}/o/${key}`;
-        store.set("mine", link); store.set("own:"+id, key); go(link);
-      }catch(e){ failed(e, ()=>send(answers), ()=>go("#/")) }
-    }, create);
+  if(!TG) return faqatTelegram();
+  const qs = pickQuestions();
+  quiz(qs, q=>q[1], async function send(answers){
+    screen(p("Dasturxon tayyorlanyapti..."), end(back(()=>go("#/"))));
+    try{
+      const {id,key} = await api("/api/tables", {name:MEN, answers, qs});
+      const link = `#/t/${id}/o/${key}`;
+      store.set("mine", link); store.set("own:"+id, key); go(link);
+    }catch(e){ failed(e, ()=>send(answers), ()=>go("#/")) }
   }, ()=>go("#/"));
 }
 
@@ -176,17 +178,28 @@ function cloth(guests, onPick){
     guests.slice(0,JOY.length).map((g,i)=>{
       const [x,y,w] = JOY[i], n = TAOM_RASM(g.score);
       const taom = joyla(el("button",{type:"button",className:"item dish",onclick:()=>onPick(g)}, rasm(n)), [x,y,n==="tort"?w*.85:w]);
-      const ism = el("button",{type:"button",className:"tag"+(g===chef?" chef":""),onclick:()=>onPick(g)}, (g.hasWish?"💌 ":"")+g.name);
+      const ism = el("button",{type:"button",className:"tag"+(g===chef?" chef":""),onclick:()=>onPick(g)}, yuz(g), el("span",null,(g.hasWish?"💌 ":"")+g.name));
       Object.assign(ism.style,{left:x/10.86+"%",top:y/14.48+"%"});
       jonli(taom, ism);
       return [taom, ism];
     }));
 }
 
+// profil rasmi; yopiq yoki ochilmasa ismning birinchi harfi
+function yuz(g){
+  const harf = el("i",{className:"yuz"}, [...g.name][0].toUpperCase());
+  if(g.photo?.startsWith("https://")){
+    const img = el("img",{className:"yuz",alt:"",referrerPolicy:"no-referrer",src:g.photo});
+    img.onerror = () => img.replaceWith(harf);
+    return img;
+  }
+  return harf;
+}
+
 function topList(guests){
   const chef = guests.find(g=>g.score===10);
   return guests.length ? [p("Eng yaxshi taniganlar"), guests.slice(0,50).map((g,i)=>
-    el("div",{className:"row"}, el("span",null,`${i+1}.`), el("b",null, g.name + (g===chef?" — Oshpaz 👨‍🍳":"")), el("span",null,`${DISH(g.score)[0]} ${g.score}/10`)))] : null;
+    el("div",{className:"row"}, el("span",null,`${i+1}.`), yuz(g), el("b",null, g.name + (g===chef?" — Oshpaz 👨‍🍳":"")), el("span",null,`${DISH(g.score)[0]} ${g.score}/10`)))] : null;
 }
 
 // Mini App'da: bot rasm + tugmali xabar tayyorlaydi. Bo'lmasa oddiy havola yuboriladi.
@@ -206,18 +219,13 @@ async function share(url, text, id){
   if(!TG && navigator.share){ try{ await navigator.share({text, url}); return }catch(e){ if(e.name==="AbortError") return } }
   openTg(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, "_blank");
 }
-async function copy(b, url){
-  try{ await navigator.clipboard.writeText(url); b.textContent="Nusxa olindi" }catch{ prompt("Havolani nusxalang", url) }
-}
-
 async function table(id, key){
   const retry = ()=>table(id,key);
   screen(p("Yuklanmoqda..."), end(back(()=>go("#/"))));
   let t;
   try{ t = await api(`/api/tables/${id}`, null, key) }catch(e){ return failed(e, retry, ()=>go("#/")) }
   if(t.isOwner && t.key){ key = t.key; store.set("own:"+id, key); store.set("mine", `#/t/${id}/o/${key}`) }
-  const base = location.origin + location.pathname;
-  const publicUrl = `${base}?v=2#/t/${id}`;  // v: Telegram eski preview keshini ishlatmasin
+  const publicUrl = `${APP}?startapp=${id}`;
   const note = el("p",null,"");
   const pick = g => {
     note.textContent = !g.hasWish ? `${g.name}: ${g.score}/10, tilak yozmagan`
@@ -228,13 +236,12 @@ async function table(id, key){
   const wishes = t.guests.filter(g=>g.hasWish).length;
   const common = [h1(t.isOwner ? "Sizning dasturxoningiz" : `${t.name} dasturxoni`),
     p(`${t.guests.length} ta mehmon, ${wishes} ta tilak`), cloth(t.guests, pick), note];
+  if(!TG && !t.isOwner) return faqatTelegram(id);
   if(t.isOwner){
-    const save = btn("Shaxsiy havolamni saqlash", ()=>copy(save, `${publicUrl}/o/${key}`));
     screen(common, btn("Do'stlarga ulashish", ()=>share(publicUrl, "🎄 Yangi yil dasturxonimga marhamat!\nMeni qanchalik taniysan? 10 ta savol, 1 daqiqa 🍽", id), "gold"),
-      save, p("Shaxsiy havola faqat sizga: tilaklarni o'qish uchun kerak bo'ladi. Uni hech kimga bermang."),
       topList(t.guests), end(btn("Yangilash", retry), back(()=>go("#/"))));
   } else {
-    const played = store.get("played:"+id);
+    const played = t.played || store.get("played:"+id);
     screen(common,
       played ? p("Siz bu dasturxonda o'ynab bo'lgansiz")
              : btn(`${t.name}ni taniyman!`, ()=>play(id, t.name, t.qs), "gold"),
@@ -245,15 +252,14 @@ async function table(id, key){
 
 function play(id, owner, qs){
   const home_ = ()=>table(id);
-  askName("O'zingizning ismingiz?", name => quiz(qs,
-    q => q[2].replaceAll("{n}", () => owner),
+  quiz(qs, q => q[2].replaceAll("{n}", () => owner),
     async function send(answers){
       screen(p("Hisoblanyapti..."), end(back(home_)));
       try{
-        const r = await api(`/api/tables/${id}/play`, {name, device, answers});
+        const r = await api(`/api/tables/${id}/play`, {answers});
         store.set("played:"+id, "1"); result(id, owner, r);
       }catch(e){ failed(e, ()=>send(answers), home_) }
-    }, ()=>play(id, owner, qs)), home_);
+    }, home_);
 }
 
 function result(id, owner, r){
@@ -286,6 +292,10 @@ addEventListener("hashchange", route);
 // bot tugmasi ?t=ID bilan ochadi (Telegram # qismini o'zi ishlatadi)
 const qt = new URLSearchParams(location.search).get("t");
 if(/^[\w-]{8}$/.test(qt||"")) history.replaceState(null, "", location.pathname + "#/t/" + qt);
+// ulashilgan tugma (t.me/bot/dasturxon?startapp=...) bilan ochilgan
+const sp = TG?.initDataUnsafe?.start_param || "";
+if(sp==="new") history.replaceState(null, "", location.pathname + "#/new");
+else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 </script>
 </body>
