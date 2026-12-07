@@ -272,6 +272,9 @@ function route(){
   else home();
 }
 addEventListener("hashchange", route);
+// bot tugmasi ?t=ID bilan ochadi (Telegram # qismini o'zi ishlatadi)
+const qt = new URLSearchParams(location.search).get("t");
+if(/^[\w-]{8}$/.test(qt||"")) history.replaceState(null, "", location.pathname + "#/t/" + qt);
 route();
 </script>
 </body>

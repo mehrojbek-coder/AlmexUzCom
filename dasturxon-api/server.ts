@@ -101,8 +101,9 @@ async function handle(req: Request, ip: string): Promise<[number, unknown]> {
   if (req.method !== "POST") return [405, { error: "Ruxsat yo'q" }];
 
   if (action === "play") {
-    const name = clean(body.name, 24), device = clean(body.device, 64);
-    if (!name || device.length < 8 || !validAnswers(body.answers)) return [400, { error: "Ism va javoblarni to'ldiring" }];
+    // Telegram'da bir akkaunt bir marta o'ynaydi (qaysi telefondan bo'lsa ham)
+    const name = clean(body.name, 24), device = uid ? "tg:" + uid : clean(body.device, 64).replace(/^tg:/, "");
+    if (!name || device.length < (uid ? 4 : 8) || !validAnswers(body.answers)) return [400, { error: "Ism va javoblarni to'ldiring" }];
     if (limited("play:" + ip, 300)) return [429, { error: "Juda ko'p urinish, keyinroq" }];
     if (db.query("SELECT 1 FROM guests WHERE table_id=? AND device=?").get(id, device))
       return [409, { error: "Siz bu dasturxonda o'ynab bo'lgansiz" }];
