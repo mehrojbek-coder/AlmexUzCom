@@ -21,7 +21,7 @@
 body{background:var(--tun) radial-gradient(120% 60% at 50% -10%,#22377c 0,transparent 70%) no-repeat;color:var(--sut);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 /* to'liq ekranda surilgan matn soat va Telegram tugmalari ostida ko'rinmasin */
 body::before{content:"";position:fixed;inset:0 0 auto;height:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));background:linear-gradient(var(--tun) 82%,#0b123000);z-index:4000;pointer-events:none}
-main{--tepa:calc(24px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));max-width:430px;min-height:100dvh;margin:0 auto;padding:var(--tepa) 20px calc(18px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+main{--tepa:calc(42px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));max-width:430px;min-height:100dvh;margin:0 auto;padding:var(--tepa) 20px calc(18px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
 h1{font:600 30px/1.18 Lora,Georgia,serif;text-align:center;text-wrap:balance;letter-spacing:-.005em}
 h2{font:600 19px/1.3 Lora,Georgia,serif;color:var(--chiroq2);margin-top:8px}
 p{color:var(--xira);text-align:center;text-wrap:pretty}
@@ -92,6 +92,8 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 .namuna{font-size:13px;margin-top:-2px}
 .salom{display:flex;align-items:center;gap:12px;justify-content:center}
 .salom .yuz{width:48px;height:48px;font-size:20px;box-shadow:0 0 0 2px var(--chiroq)}
+/* fon musiqasi tugmasi */
+#ovoz{position:fixed;top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 4px);right:8px;z-index:4001;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:#0b1230cc;box-shadow:inset 0 0 0 1px #f1c36a77;font-size:15px;line-height:34px;display:block}
 </style>
 </head>
 <body>
@@ -397,6 +399,23 @@ const sp = TG?.initDataUnsafe?.start_param || "";
 if(sp==="new") history.replaceState(null, "", location.pathname + "#/new");
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
+</script>
+<button id="ovoz" type="button" aria-label="Musiqa"></button>
+<script>
+// fon musiqasi: telefonlar ovozni faqat bosishdan keyin qo'yadi; o'chirilsa eslab qolinadi
+(()=>{
+  const tugma = document.getElementById("ovoz"), kuy = new Audio("musiqa.mp3");
+  kuy.loop = true; kuy.preload = "none"; kuy.volume = .6;
+  let yoq = true; try{ yoq = localStorage.getItem("ovoz") !== "0" }catch{}
+  const chiz = () => tugma.textContent = yoq ? "🔊" : "🔇";
+  const chal = () => { if(yoq && !document.hidden) kuy.play().catch(()=>{}) };
+  tugma.onclick = () => { yoq = !yoq; try{ localStorage.setItem("ovoz", yoq?"1":"0") }catch{} chiz(); yoq ? chal() : kuy.pause() };
+  document.addEventListener("click", e => { if(e.target !== tugma) chal() }, true);
+  document.addEventListener("visibilitychange", () => document.hidden ? kuy.pause() : kuy.currentTime && chal());
+  window.Telegram?.WebApp?.onEvent?.("deactivated", () => kuy.pause());
+  window.Telegram?.WebApp?.onEvent?.("activated", () => kuy.currentTime && chal());
+  chiz(); chal();
+})();
 </script>
 </body>
 </html>
