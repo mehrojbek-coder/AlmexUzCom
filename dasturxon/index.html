@@ -6,7 +6,7 @@
 <title>Taniysanmi o'zi? — Yangi yil dasturxoni</title>
 <meta property="og:title" content="Taniysanmi o'zi?">
 <meta property="og:description" content="10 ta savolga javob bering va yangi yil dasturxonimga taom qo'shing 🎄">
-<meta property="og:image" content="https://almexuz.com/dasturxon/ulashish.jpg">
+<meta property="og:image" content="https://almexuz.com/dasturxon/ulashish.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,6 +19,8 @@
 :root{--tun:#0b1230;--kobalt:#1c2f6e;--chiroq:#f1c36a;--chiroq2:#fbe3ab;--sut:#f7efdf;--xira:#aab4da;--chiziq:#f1c36a38}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--tun) radial-gradient(120% 60% at 50% -10%,#22377c 0,transparent 70%) no-repeat;color:var(--sut);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+/* to'liq ekranda surilgan matn soat va Telegram tugmalari ostida ko'rinmasin */
+body::before{content:"";position:fixed;inset:0 0 auto;height:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));background:linear-gradient(var(--tun) 82%,#0b123000);z-index:4000;pointer-events:none}
 main{--tepa:calc(24px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));max-width:430px;min-height:100dvh;margin:0 auto;padding:var(--tepa) 20px calc(18px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
 h1{font:600 30px/1.18 Lora,Georgia,serif;text-align:center;text-wrap:balance;letter-spacing:-.005em}
 h2{font:600 19px/1.3 Lora,Georgia,serif;color:var(--chiroq2);margin-top:8px}
