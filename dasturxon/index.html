@@ -47,9 +47,9 @@ textarea{background:var(--sut);color:#1b2146;padding:16px 20px;min-height:120px;
 .bar::before{content:"";position:absolute;left:0;right:0;top:-14px;height:24px;border-bottom:1px solid #ffffff30;border-radius:0 0 50% 50%}
 .bar i{width:11px;height:15px;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;background:#ffffff1f;position:relative;top:9px}
 .bar i.on{background:var(--chiroq2);box-shadow:0 0 12px 3px #f1c36aaa}
-.cloth{position:relative;aspect-ratio:3/4;flex:none;margin:0 -10px;border-radius:24px;overflow:hidden;background:#3a2a1c url(img/fon.webp?v=1) center/cover;box-shadow:0 0 0 1px #f1c36a66,0 0 0 5px var(--tun),0 0 0 6px #f1c36a33,0 24px 48px -18px #000c}
+.cloth{position:relative;aspect-ratio:3/4;flex:none;margin:0 -10px;border-radius:24px;overflow:hidden;background:#3a2a1c url(img/t/fon.webp) center/cover;box-shadow:0 0 0 1px #f1c36a66,0 0 0 5px var(--tun),0 0 0 6px #f1c36a33,0 24px 48px -18px #000c}
 .cloth img{display:block;width:100%;pointer-events:none;filter:drop-shadow(0 4px 3px #28160a80)}
-.item{position:absolute;transform:translate(-50%,-100%)}
+.item{position:absolute;transform:translate(-50%,-50%)}
 button.dish{background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;display:block}
 button.tag{position:absolute;transform:translate(-50%,-55%);z-index:2000;width:max-content;max-width:104px;min-height:0;padding:2px 9px 2px 2px;border-radius:16px;background:var(--sut);box-shadow:0 3px 10px #0007;color:#1b2146;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px}
 button.tag.chef{background:linear-gradient(180deg,#fce6ae,#eebd5f);max-width:134px}
@@ -227,26 +227,26 @@ async function create(){
   }, ()=>go("#/"));
 }
 
-// rasm o'lchami 1086x1448: [markaz x, pastki y, kenglik]
-const JOY = [[546,935,210],[340,1068,213],[750,1068,213],[253,835,153],[841,835,153],[423,745,130],[673,745,130],[351,668,137],[747,668,137]];
+// tepadan ko'rinish, rasm o'lchami 1086x1448: [markaz x, markaz y, kenglik]
+const JOY = [[543,700,225],[273,1010,220],[813,1010,220],[273,390,220],[813,390,220],[543,1010,220],[543,390,220],[273,700,220],[813,700,220]];
 // har bir mehmon bilan 3 tadan qo'shiladigan noz-ne'matlar
-const NOZ = [["a3",547,835,150],["b9",203,935,175],["b11",890,935,175],["a31",545,1068,209],["c4",718,935,175],["b5",374,935,175],["a35",135,1068,209],["a25",954,1068,209],["b6",400,835,150],["a33",694,835,150],["a7",299,745,127],["b18",798,745,70],["a4",607,612,117],["c9",615,668,123],["a21",483,668,135],["c8",492,612,117],["a13",721,612,74],["c18",378,612,111]];
+const NOZ = [["salat",408,545,140],["somsa",678,855,150],["meva",408,855,150],["manti",678,545,140],["quruqmeva",145,855,125],["paxlava",941,545,125],["dolma",408,1200,150],["shashlik",678,1200,150],["holva",180,225,140],["norin",906,225,140],["tuzlama",145,545,125],["anor",941,855,125],["gosht",180,1200,140],["yongoq",906,1200,140],["magiz",408,220,130],["piyola",678,220,105],["piyola",543,1210,105]];
 const TAOM_RASM = score => score===10 ? "osh" : score>=7 ? "tort" : score>=4 ? "mandarin" : "non";
 function cloth(guests, onPick){
   const joyla = (e,[x,y,w]) => (Object.assign(e.style,{left:x/10.86+"%",top:y/14.48+"%",width:w/10.86+"%",zIndex:y}), e);
-  const rasm = n => el("img",{src:`img/${n}.webp?v=1`,alt:""});
+  const rasm = n => el("img",{src:`img/t/${n}.webp`,alt:""});
   let soni = 0;  // har bir mehmon o'z maromida qimirlasin
   const jonli = (...ee) => { soni++; ee.forEach(e => { e.style.setProperty("--t",(2+soni*7%11/10)+"s"); e.style.setProperty("--d",-(soni*13%29/9)+"s") }) };
   const chef = guests.find(g=>g.score===10);
   return el("div",{className:"cloth"},
-    joyla(el("div",{className:"item"}, rasm("choy")), guests.length ? [545,745,150] : [545,820,200]),
-    NOZ.slice(0, guests.length*3).map(([n,x,y,w]) => joyla(el("div",{className:"item"}, rasm("d/"+n)), [x,y,w])),
+    joyla(el("div",{className:"item"}, rasm("choy")), guests.length ? [543,215,175] : [543,700,330]),
+    NOZ.slice(0, guests.length*3).map(([n,x,y,w]) => joyla(el("div",{className:"item"}, rasm(n)), [x,y,w])),
     guests.length ? null : p("Dasturxon hali bo'm-bo'sh"),
     guests.slice(0,JOY.length).map((g,i)=>{
       const [x,y,w] = JOY[i], n = TAOM_RASM(g.score);
-      const taom = joyla(el("button",{type:"button",className:"item dish",onclick:()=>onPick(g)}, rasm(n)), [x,y,n==="tort"?w*.85:w]);
+      const taom = joyla(el("button",{type:"button",className:"item dish",onclick:()=>onPick(g)}, rasm(n)), [x,y,w]);
       const ism = el("button",{type:"button",className:"tag"+(g===chef?" chef":""),onclick:()=>onPick(g)}, yuz(g), el("span",null,(g.hasWish?"💌 ":"")+g.name));
-      Object.assign(ism.style,{left:x/10.86+"%",top:y/14.48+"%"});
+      Object.assign(ism.style,{left:x/10.86+"%",top:(y+w*.42)/14.48+"%"});
       jonli(taom, ism);
       return [taom, ism];
     }));
@@ -274,16 +274,16 @@ function namoyish(guests, izoh){
   const bezak = [...c.querySelectorAll(".item:not(.dish)")].slice(1);
   const taom = [...c.querySelectorAll(".dish")], ism = [...c.querySelectorAll(".tag")];
   const tinch = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const tush = (e, boshi, ms) => { e.classList.add("bor"); e.animate?.([{opacity:0, transform:boshi},{opacity:1, transform:"translate(-50%,-100%)"}], {duration:ms, easing:"cubic-bezier(.2,1.35,.45,1)"}) };
+  const tush = (e, boshi, ms) => { e.classList.add("bor"); e.animate?.([{opacity:0, transform:boshi},{opacity:1, transform:"translate(-50%,-50%)"}], {duration:ms, easing:"cubic-bezier(.2,1.35,.45,1)"}) };
   const ayt = t => { xabar.textContent = t; xabar.classList.add("bor"); xabar.animate?.([{opacity:0, scale:".8"},{opacity:1, scale:"1"}], {duration:280}) };
   let n = 0;
   function qadam(){
     if(!quti.isConnected) return;
     if(tinch){ [...bezak, ...taom, ...ism].forEach(e=>e.classList.add("bor")); return }
     if(n < taom.length){
-      tush(taom[n], "translate(-50%,-320%) scale(1.5)", 620);
+      tush(taom[n], "translate(-50%,-220%) scale(1.5)", 620);
       ism[n].classList.add("bor"); ism[n].animate?.([{opacity:0},{opacity:0, offset:.6},{opacity:1}], {duration:700});
-      bezak.slice(n*3, n*3+3).forEach((e,i) => setTimeout(()=>tush(e, "translate(-50%,-100%) scale(.2)", 420), 160+i*110));
+      bezak.slice(n*3, n*3+3).forEach((e,i) => setTimeout(()=>tush(e, "translate(-50%,-50%) scale(.2)", 420), 160+i*110));
       const g = guests[n];
       ayt(g.score===10 ? `${g.name} osh olib keldi: 10/10` : `${g.name} ${DISH(g.score)[1]} olib keldi ${DISH(g.score)[0]}`);
       n++; return setTimeout(qadam, 850);
@@ -372,7 +372,7 @@ function result(id, owner, r){
     try{ await api(`/api/tables/${id}/wish`, {token:r.token, wish}); text.remove(); send.remove(); msg.textContent="Tilagingiz dasturxonga qo'yildi 🔒" }
     catch(e){ msg.textContent=e.message; send.disabled=false }
   });
-  screen(el("div",{className:"taxt"}, el("img",{src:`img/${TAOM_RASM(r.score)}.webp?v=1`,alt:dish,className:"natija"})), h1(`${r.score}/10 — ${dish} olib keldingiz`), p(line), text, msg, send,
+  screen(el("div",{className:"taxt"}, el("img",{src:`img/t/${TAOM_RASM(r.score)}.webp`,alt:dish,className:"natija"})), h1(`${r.score}/10 — ${dish} olib keldingiz`), p(line), text, msg, send,
     end(btn("O'z dasturxoningni och", ()=>go("#/new"), "gold"),
       btn("Dasturxonni ko'rish", ()=>go(`#/t/${id}`)),
       btn("Telegramda Mafia o'ynash", ()=>openTg("https://t.me/AlmexBlackBot")),
