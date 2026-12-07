@@ -28,13 +28,17 @@ button:disabled{opacity:.5}
 input,textarea{background:#f1f4ff;color:#101a33}
 textarea{padding:14px 18px;min-height:110px;resize:vertical}
 .end{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:12px}
-.cloth{background:#8e2f3c;border:6px double #f5c451;border-radius:20px;padding:14px;min-height:190px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-content:center}
-.cloth p{grid-column:1/-1;color:#ffe9e9}
-.dish{background:#fff4;border-radius:12px;min-height:72px;padding:6px 2px;font-size:30px;color:#fff;display:flex;flex-direction:column;align-items:center}
-.dish small{font-size:11px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cloth{position:relative;aspect-ratio:3/4;flex:none;border-radius:20px;overflow:hidden;background:#3a2a1c url(img/fon.webp?v=1) center/cover}
+.cloth img{display:block;width:100%;pointer-events:none;filter:drop-shadow(0 4px 3px #28160a80)}
+.item{position:absolute;transform:translate(-50%,-100%)}
+button.dish{background:none;padding:0;min-height:0;border-radius:0;display:block}
+button.tag{position:absolute;transform:translate(-50%,-55%);z-index:2000;width:max-content;max-width:90px;min-height:0;padding:1px 8px;border-radius:10px;background:#fffffff0;color:#1b1b28;font-size:11px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+button.tag.chef{background:#ffd046;max-width:120px}
+.cloth p{position:absolute;left:50%;top:70%;transform:translateX(-50%);width:max-content;max-width:90%;padding:6px 14px;border-radius:14px;background:#101a33d9;font-size:14px}
 .row{display:flex;gap:10px;align-items:center;background:#1a2747;border-radius:14px;padding:12px 14px}
 .row b{flex:1;min-width:0;overflow-wrap:anywhere}
 .big{font-size:84px;text-align:center}
+.natija{width:70%;margin:0 auto;display:block}
 .bar{height:8px;border-radius:4px;background:#233258}.bar i{display:block;height:8px;border-radius:4px;background:#f5c451}
 .err{color:#ffb4ab}
 </style>
@@ -139,15 +143,28 @@ function create(){
   }, ()=>go("#/"));
 }
 
+// rasm o'lchami 1086x1448: [markaz x, pastki y, kenglik]
+const JOY = [[545,1070,290],[260,1040,220],[830,1040,220],[300,900,180],[790,900,180],[345,775,155],[745,775,155],[410,665,125],[680,665,125]];
+const TAOM_RASM = score => score===10 ? "osh" : score>=7 ? "tort" : score>=4 ? "mandarin" : "non";
 function cloth(guests, onPick){
-  return el("div",{className:"cloth"}, guests.length ? guests.map(g=>
-    el("button",{type:"button",className:"dish",onclick:()=>onPick(g)}, DISH(g.score)[0] + (g.hasWish?"💌":""), el("small",null,g.name))
-  ) : p("Dasturxon hali bo'm-bo'sh"));
+  const joyla = (e,[x,y,w]) => (Object.assign(e.style,{left:x/10.86+"%",top:y/14.48+"%",width:w/10.86+"%",zIndex:y}), e);
+  const rasm = n => el("img",{src:`img/${n}.webp?v=1`,alt:""});
+  const chef = guests.find(g=>g.score===10);
+  return el("div",{className:"cloth"},
+    joyla(el("div",{className:"item"}, rasm("choy")), [545,830,200]),
+    guests.length ? joyla(el("div",{className:"item"}, rasm("meva")), [545,670,140]) : p("Dasturxon hali bo'm-bo'sh"),
+    guests.slice(0,JOY.length).map((g,i)=>{
+      const [x,y,w] = JOY[i], n = TAOM_RASM(g.score);
+      const taom = joyla(el("button",{type:"button",className:"item dish",onclick:()=>onPick(g)}, rasm(n)), [x,y,n==="tort"?w*.85:w]);
+      const ism = el("button",{type:"button",className:"tag"+(g===chef?" chef":""),onclick:()=>onPick(g)}, (g.hasWish?"💌 ":"")+g.name);
+      Object.assign(ism.style,{left:x/10.86+"%",top:y/14.48+"%"});
+      return [taom, ism];
+    }));
 }
 
 function topList(guests){
   const chef = guests.find(g=>g.score===10);
-  return guests.length ? [p("Eng yaxshi taniganlar"), guests.slice(0,10).map((g,i)=>
+  return guests.length ? [p("Eng yaxshi taniganlar"), guests.slice(0,50).map((g,i)=>
     el("div",{className:"row"}, el("span",null,`${i+1}.`), el("b",null, g.name + (g===chef?" — Oshpaz 👨‍🍳":"")), el("span",null,`${DISH(g.score)[0]} ${g.score}/10`)))] : null;
 }
 
@@ -214,7 +231,7 @@ function result(id, owner, r){
     try{ await api(`/api/tables/${id}/wish`, {token:r.token, wish}); text.remove(); send.remove(); msg.textContent="Tilagingiz dasturxonga qo'yildi 🔒" }
     catch(e){ msg.textContent=e.message; send.disabled=false }
   });
-  screen(el("div",{className:"big"},icon), h1(`${r.score}/10 — ${dish} olib keldingiz`), p(line), text, msg, send,
+  screen(el("img",{src:`img/${TAOM_RASM(r.score)}.webp?v=1`,alt:dish,className:"natija"}), h1(`${r.score}/10 — ${dish} olib keldingiz`), p(line), text, msg, send,
     end(btn("O'z dasturxoningni och", ()=>go("#/new"), "gold"),
       btn("Dasturxonni ko'rish", ()=>go(`#/t/${id}`)),
       btn("Telegramda Mafia o'ynash", ()=>openTg("https://t.me/AlmexBlackBot")),
