@@ -92,6 +92,8 @@ button.fonk span{font-size:13px;font-weight:400;color:var(--chiroq2)}
 button.fonk.tanlangan{box-shadow:inset 0 0 0 2px var(--chiroq)}
 .fonkatta{display:block;align-self:center;max-width:100%;max-height:calc(100dvh - var(--tepa) - 260px);border-radius:20px}
 .cloth.bezak.katta{aspect-ratio:941/1672;width:min(100% + 20px, max(300px, (100dvh - var(--tepa) - 100px) * 941 / 1672))}
+.hazil{font-size:17px;line-height:1.45;padding:14px 18px;border-radius:18px;background:#ffffff14;color:var(--sut);text-align:center}
+button.almash{background:none;box-shadow:none;color:var(--chiroq2);font-size:15px}
 .row.ozim{border-radius:12px;background:#ffffff14;box-shadow:inset 0 0 0 1px var(--chiroq2);padding-inline:10px}
 .karta{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,var(--kobalt),#142257);box-shadow:inset 0 0 0 1px var(--chiziq);text-align:left}
 .karta>.yuz{width:60px;height:60px;font-size:24px;box-shadow:0 0 0 2px var(--chiroq)}
@@ -150,6 +152,41 @@ function pickQuestions(){
 const DISH = s => s===10 ? ["🍛","osh","Sen do'st emas, oiladansan"] : s>=7 ? ["🎂","tort","Yaxshi taniysan"]
   : s>=4 ? ["🍊","mandarin","Salomlashib turasizlar shekilli"] : ["🍞","non","Quruq kelmaganing ham katta gap"];
 
+// o'ynab bo'lgan odamga hazil gap: balliga qarab tasodifiy bittasi. {n} = dasturxon egasi
+const HAZIL = [
+  [10, ["Siz {n}ni undan ham yaxshi bilasiz. Parolini ham aytib bering 😄",
+        "10/10! {n} bilan bitta uyda yashaysizmi yoki kamera o'rnatganmisiz?",
+        "Bunaqa bilish uchun do'st emas, qaynona bo'lish kerak 😂",
+        "{n}ning onasi ham bunchalik topolmasdi",
+        "Tabriklaymiz, siz rasman {n}ning shaxsiy kotibisiz 🗂",
+        "{n}, ehtiyot bo'ling: bu odam siz haqingizda hamma narsani biladi 👀"]],
+  [8,  ["Deyarli hammasini bildingiz. Qolganini {n} sizdan ataylab yashirgan 🤫",
+        "Zo'r! Yana ozgina kuzatsangiz, {n} politsiyaga borib qoladi",
+        "Yaqin do'st ekansiz. Qarzini ham shunaqa eslab qolasizmi? 😄",
+        "{n} sizga ko'p gapirgan, siz esa chindan eshitgansiz. Kamdan-kam hodisa!",
+        "Ikkita xato. Aybni {n}ga ag'daring: javobini o'zgartirgan 😅"]],
+  [6,  ["Yomon emas! {n}ni bilasiz, lekin uyqusirab eshitganlaringiz ham bor 😴",
+        "Yarmidan ko'pi to'g'ri. Qolganida omad dam olishga chiqib ketdi",
+        "{n} gapirayotganda telefonga qarab o'tirgan joylaringiz sezilyapti 📱",
+        "O'rtacha do'st: to'yiga borasiz, lekin sanasini so'rab olasiz 😄",
+        "Yaxshi harakat! Keyingi choyxonada {n}ni diqqatliroq eshiting"]],
+  [4,  ["{n}ni taniysiz, faqat uzoqdan. Juda uzoqdan 🔭",
+        "Yarmini taxmin qildingiz, yarmini ham taxmin qildingiz 😅",
+        "Siz bilan {n}ning do'stligi: \"Qalesan?\" — \"Yaxshi\"",
+        "Hali kech emas: bir choynak choy va ikki soat gap yetadi 🫖",
+        "{n} buni ko'rsa, tug'ilgan kuniga chaqirishni qayta o'ylab ko'radi"]],
+  [2,  ["Rostini ayting, {n} kimligini hozir eslashga urinyapsizmi? 🤔",
+        "Siz {n}ni emas, boshqa odamni nazarda tutgan bo'lsangiz kerak 😂",
+        "Bu natijani {n}ga ko'rsatmang. Kech, u allaqachon ko'rdi",
+        "Tavakkal ham san'at, faqat bugun ilhom kelmadi",
+        "{n} bilan qayta tanishishni tavsiya qilamiz: \"Assalomu alaykum, men...\" 🤝"]],
+  [0,  ["Tabriklaymiz, siz {n} haqida mutlaqo bexabarsiz. Bu ham iste'dod 🏆",
+        "Ko'zingizni yumib bossangiz ham bundan yaxshi chiqardi 🙈",
+        "{n}: \"Bu odam kim o'zi?\" 😳",
+        "Siz do'st emas, tasodifan kirib qolgan mehmonsiz. Baribir xush kelibsiz!",
+        "Xavotir olmang, non ham dasturxonning ko'rki 🍞"]],
+];
+const hazil = (ball, n) => { const g = HAZIL.find(([min]) => ball >= min)[1]; return g[Math.floor(Math.random()*g.length)].replaceAll("{n}", () => n) };
 const app = document.getElementById("app");
 // Telegram Mini App ichida ochilganmi
 const TG = window.Telegram?.WebApp?.initData ? window.Telegram.WebApp : null;
@@ -376,7 +413,7 @@ async function qayta(){
       screen(p("Dasturxon qayta taxlanyapti..."), end(back(orq)));
       try{ await api("/api/reset", {answers, qs}); go(`#/t/${r.id}/o/${r.key}`) }
       catch(e){ failed(e, ()=>send(answers), orq) }
-    }, qayta);
+    }, qayta, [], 0, true);
   };
   screen(h1("Qayta taxlaysizmi?"),
     p(`Dasturxoningizdagi ${r.stats.guests} ta mehmon va ${r.stats.wishes} ta tilak o'chib ketadi. Qaytarib bo'lmaydi.`),
@@ -392,15 +429,23 @@ function faqatTelegram(id){
       back(()=> location.href="/")));
 }
 
-function quiz(qs, titleOf, onDone, onBack, answers=[], i=0){
+// almash: dasturxon egasi yoqmagan savolni o'sha turdagi boshqasiga almashtira oladi (korilgan = qaytib chiqmasin)
+function quiz(qs, titleOf, onDone, onBack, answers=[], i=0, almash=false, korilgan=new Set(qs)){
   if(i<0) return onBack();
+  const keyingi = k => quiz(qs,titleOf,onDone,onBack,answers,k,almash,korilgan);
   const q = SAVOLLAR[qs[i]];
   if(!q) return failed(new Error("Sahifa eskirgan, qaytadan oching"), ()=>location.reload(), onBack);
   screen(p(`Savol ${i+1} / ${qs.length}`),
     el("div",{className:"bar"}, qs.map((_,n)=>el("i",{className:n<=i?"on":""}))),
     h1(titleOf(q)),
-    q[3].map((t,n)=> btn(t, ()=>{ answers[i]=n; i+1<qs.length ? quiz(qs,titleOf,onDone,onBack,answers,i+1) : onDone(answers) }, "opt")),
-    end(back(()=>quiz(qs,titleOf,onDone,onBack,answers,i-1))));
+    q[3].map((t,n)=> btn(t, ()=>{ answers[i]=n; i+1<qs.length ? keyingi(i+1) : onDone(answers) }, "opt")),
+    almash ? btn("🔄 Boshqa savol", ()=>{
+      const bor = () => SAVOLLAR.map((x,k)=>k).filter(k => SAVOLLAR[k][0]===q[0] && !korilgan.has(k));
+      if(!bor().length){ korilgan.clear(); qs.forEach(k=>korilgan.add(k)) }   // hammasi ko'rilgan: boshidan
+      const b = bor(), yangi = b[Math.floor(Math.random()*b.length)];
+      qs[i] = yangi; korilgan.add(yangi); delete answers[i]; keyingi(i);
+    }, "almash") : null,
+    end(back(()=>keyingi(i-1))));
 }
 
 function failed(e, retry, onBack){
@@ -421,7 +466,7 @@ async function create(){
       const link = `#/t/${id}/o/${key}`;
       store.set("mine", link); store.set("own:"+id, key); go(link);
     }catch(e){ failed(e, ()=>send(answers), ()=>go("#/")) }
-  }, ()=>go("#/"));
+  }, ()=>go("#/"), [], 0, true);
 }
 
 // tepadan ko'rinish, rasm o'lchami 1086x1448: [markaz x, markaz y, kenglik]
@@ -624,7 +669,7 @@ function play(id, owner, qs){
 }
 
 function result(id, owner, r, n){
-  const line = DISH(r.score)[2], dish = NOM[n];
+  const line = hazil(r.score, owner), dish = NOM[n];
   const text = el("textarea",{maxLength:300, placeholder:`${owner}ga yangi yil tilagingiz`});
   const msg = el("p",null,"1-yanvar 00:00 gacha yopiq turadi");
   const send = btn("Tilakni qoldirish", async ()=>{
@@ -643,7 +688,7 @@ function result(id, owner, r, n){
       if(f){ rasm.src = RASM(f); rasm.alt = NOM[f]; sarlavha.textContent = `10/10 — ${NOM[f]} olib keldingiz`; tanla.remove() }
     });
   }, "gold") : null;
-  screen(el("div",{className:"taxt"}, rasm), sarlavha, p(line), tanla, text, msg, send,
+  screen(el("div",{className:"taxt"}, rasm), sarlavha, el("p",{className:"hazil"},line), tanla, text, msg, send,
     end(btn("O'z dasturxoningni och", ()=>go("#/new"), "gold"),
       btn("Dasturxonni ko'rish", ()=>go(`#/t/${id}`)),
       btn("Telegramda Mafia o'ynash", ()=>openTg("https://t.me/AlmexBlackBot")),
