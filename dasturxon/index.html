@@ -282,10 +282,41 @@ async function reyting(ochiq){
     el("div",{className:"stat"}, son(r.jami.tables,"dasturxon"), son(r.jami.players,"o'ynagan"), son(r.jami.wishes,"tilak")),
     me ? p(me.place ? `Siz ${me.place}-o'rindasiz, ${me.guests} ta mehmon` : "Birinchi mehmoningiz kelganda reytingga tushasiz") : null,
     me ? btn(me.open ? "Ismimni TOPdan yashirish" : "Ismimni TOPda ko'rsatish", ()=>reyting(!me.open), me.open?"":"gold") : null,
-    r.top.length ? r.top.map((t,i)=> el("div",{className:"row"+(t.me?" ozim":"")}, el("i",{className:"orin"}, ["🥇","🥈","🥉"][i] || String(i+1)),
-        yuz({name:t.name||"?", photo:t.photo}), el("b",null, t.name || (t.me ? "Siz (yashirin)" : "Yashirin dasturxon")), el("span",null,`${t.guests} mehmon`)))
+    // ochiq (yoki o'z) dasturxon bosilsa profili ochiladi
+    r.top.length ? r.top.map((t,i)=> el(t.id?"button":"div",{className:"row"+(t.me?" ozim":""), ...(t.id ? {type:"button", onclick:()=>go(`#/top/${t.id}`)} : {})}, el("i",{className:"orin"}, ["🥇","🥈","🥉"][i] || String(i+1)),
+        yuz({name:t.name||"?", photo:t.photo}), el("b",null, t.name || (t.me ? "Siz (yashirin)" : "Yashirin dasturxon")),
+        el("span",null,`${t.guests} mehmon${t.likes ? `  ❤️ ${t.likes}` : ""}`)))
       : p("Hali reyting bo'sh. Birinchi bo'ling!"),
     end(me ? null : btn("O'z dasturxonimni ochaman", ()=>go("#/new"), "gold"), back(orq)));
+}
+
+// TOPdagi odamning profili: dasturxoni va layk
+async function topProfil(id){
+  const orq = ()=>go("#/top");
+  screen(p("Yuklanmoqda..."), end(back(orq)));
+  let t;
+  try{ t = await api(`/api/tables/${id}`) }catch(e){ return failed(e, ()=>topProfil(id), orq) }
+  if(location.hash!==`#/top/${id}`) return;
+  if(!t.open && !t.isOwner) return go("#/top");
+  const son = (n, s) => el("div",null, n, el("span",null,s));
+  const soni = el("b",null,String(t.likes)), xato = p("");
+  let bosilgan = t.liked;
+  const layk = btn("", async ()=>{
+    layk.disabled = true;
+    try{
+      const r = await api(`/api/tables/${id}/like`, {like:!bosilgan});
+      bosilgan = r.liked; soni.textContent = r.likes; xato.textContent = ""; chiz();
+    }catch(e){ xato.textContent = e.message }
+    layk.disabled = false;
+  });
+  const chiz = ()=>{ layk.textContent = bosilgan ? "❤️ Layk bosdingiz" : "🤍 Layk bosish"; layk.className = bosilgan ? "" : "gold" };
+  chiz();
+  const orta = t.guests.length ? Math.round(t.guests.reduce((s,g)=>s+g.score,0) / t.guests.length * 10) / 10 : 0;
+  screen(el("div",{className:"karta"}, yuz({name:t.name, photo:t.photo}), el("div",null, el("b",null,t.name))),
+    el("div",{className:"stat"}, son(el("b",null,String(t.guests.length)),"mehmon"), son(soni,"layk"), son(el("b",null,String(orta)),"o'rtacha ball")),
+    t.isOwner ? p("Bu sizning profilingiz") : layk, xato,
+    cloth(t.guests, ()=>{}, true),
+    end(back(orq)));
 }
 
 // dasturxon faqat Telegramda: brauzerdan kirganga ilovaga o'tish tugmasi
@@ -586,6 +617,7 @@ function route(){
     table(m[1], key);
   } else if(location.hash==="#/new") create();
   else if(location.hash==="#/top") reyting();
+  else if(/^#\/top\/[\w-]{8}$/.test(location.hash)) topProfil(location.hash.slice(6));
   else home();
 }
 addEventListener("hashchange", route);
