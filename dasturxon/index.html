@@ -235,15 +235,12 @@ const JOY = [[543,700,225],[273,1010,220],[813,1010,220],[273,390,220],[813,390,
 // har bir mehmon bilan 3 tadan qo'shiladigan noz-ne'matlar uchun joylar
 const NOZ = [[408,545,140],[678,855,150],[408,855,150],[678,545,140],[145,855,125],[941,545,125],[408,1200,150],[678,1200,150],[180,225,140],[906,225,140],[145,545,125],[941,855,125],[180,1200,140],[906,1200,140],[408,220,130],[678,220,120],[543,1205,125]];
 // bitta dasturxonda hech narsa takrorlanmaydi: ball turni belgilaydi, taom shu turdan bo'shi olinadi
-const NOM = {osh:"osh",shashlik:"shashlik",manti:"manti",dolma:"do'lma",norin:"norin",shurva:"sho'rva",lagmon:"lag'mon",chebureki:"cheburek",somsa:"somsa",
-  tort:"tort",paxlava:"paxlava",holva:"holva",chakchak:"chak-chak",pechenye:"pechenye",yongoq:"yong'oq",
-  mandarin:"mandarin",meva:"meva",anor:"anor",xurmo:"xurmo",tarvuz:"tarvuz",quruqmeva:"quruq meva",magiz:"mayiz va magiz",
-  non:"non",tuzlama:"tuzlama",salat:"achchiq-chuchuk",baqlajon:"baqlajon rulet",olivye:"olivye",gosht:"kolbasa va pishloq",piyola:"bir piyola choy"};
-const GURUH = {osh:["osh","shashlik","manti","dolma","norin","shurva","lagmon","chebureki","somsa"],
-  tort:["tort","paxlava","holva","chakchak","pechenye","yongoq"],
-  mandarin:["mandarin","meva","anor","xurmo","tarvuz","quruqmeva","magiz"],
-  non:["non","tuzlama","salat","baqlajon","olivye","gosht"]};
-const BEZAK = ["salat","somsa","meva","manti","quruqmeva","paxlava","dolma","shashlik","holva","norin","tuzlama","baqlajon","gosht","lagmon","chakchak","piyola","olivye","anor","shurva","pechenye","xurmo","magiz","tarvuz","chebureki","yongoq"];
+const NOM = {osh:"osh",shashlik:"shashlik",manti:"manti",dolma:"do'lma",norin:"norin",shurva:"sho'rva",lagmon:"lag'mon",kotlet:"kotlet",chebureki:"cheburek",somsa:"somsa",tort:"tort",asaltort:"asalli tort",shokotort:"shokoladli tort",paxlava:"paxlava",chizkeyk:"chizkeyk",chakchak:"chak-chak",tiramisu:"tiramisu",ekler:"ekler",holva:"holva",rulet:"murabboli rulet",kunafa:"kunafa",pechenye:"pechenye",profitrol:"profitrol",konfet:"shokoladli konfet",gilostort:"gilosli tort",zefir:"zefir",basbusa:"basbusa",kokosli:"kokosli shirinlik",uyacha:"pistali uyacha",yongoq:"yong'oqli shirinlik",mandarin:"mandarin",olma:"olma",uzum:"uzum",anor:"anor",banan:"banan",tarvuz:"tarvuz",qovun:"qovun",qulupnay:"qulupnay",xurmo:"xurmo",nok:"nok",orik:"o'rik",gilos:"gilos",ananas:"ananas",anjir:"anjir",kivi:"kivi",olxori:"olxo'ri",chernika:"chernika",finik:"finik",lichi:"lichi",non:"non",patir:"patir",obinon:"obi non",kulcha:"kulcha",qatlama:"qatlama",boorsoq:"bo'g'irsoq",yoglinon:"yog'li non",gulnon:"gulnon",salat:"achchiq-chuchuk",olivye:"olivye",tuzlama:"tuzlama",baqlajon:"baqlajon rulet",gosht:"kolbasa va pishloq",meva:"mevalar",quruqmeva:"quruq meva",magiz:"magiz",piyola:"bir piyola choy"};
+const GURUH = {osh:["osh","shashlik","manti","dolma","norin","shurva","lagmon","kotlet","chebureki","somsa"],
+  tort:["tort","asaltort","shokotort","paxlava","chizkeyk","chakchak","tiramisu","ekler","holva","rulet","kunafa","pechenye","profitrol","konfet","gilostort","zefir","basbusa","kokosli","uyacha","yongoq"],
+  mandarin:["mandarin","olma","uzum","anor","banan","tarvuz","qovun","qulupnay","xurmo","nok","orik","gilos","ananas","anjir","kivi","olxori","chernika","finik","lichi"],
+  non:["non","patir","obinon","kulcha","qatlama","boorsoq","yoglinon","gulnon"]};
+const BEZAK = ["salat","somsa","uzum","manti","quruqmeva","paxlava","dolma","olma","holva","norin","tuzlama","baqlajon","gosht","anor","chakchak","piyola","olivye","banan","shashlik","patir","qulupnay","shurva","pechenye","meva","magiz","qovun","lagmon","nok","ekler"];
 // dasturxonda ko'rinadigan mehmonlarga taom: kelish tartibida beriladi
 function taomlar(guests){
   const band = new Set(), kim = new Map();
