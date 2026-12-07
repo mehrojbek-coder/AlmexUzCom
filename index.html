@@ -99,6 +99,60 @@
   section{ border-top:0; padding-top:22px; min-height:70vh; }
   .orqaga{ display:inline-flex; align-items:center; min-height:42px; padding:0 18px; margin-bottom:20px; border-radius:999px; background:var(--card); border:1px solid var(--line); font-weight:700; font-size:15px; }
   @media (min-width:640px){ .dx{ display:grid; grid-template-columns:1.1fr 1fr; align-items:center; } .dx img{ height:100%; object-fit:cover; } .dx h2{ font-size:23px; } .panel{ grid-template-columns:repeat(6,1fr); } .panel a{ font-size:12px; } }
+  /* bosh ekran (body.uy): hammasi bitta ekranga sig'sin. Bo'limlarga (PRO, Botlar...) tegmaydi */
+  body.uy{ min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
+  body.uy header .w{ height:48px; }
+  body.uy .garland{ flex:none; height:22px; }
+  body.uy main{ flex:1; display:flex; flex-direction:column; }
+  body.uy main>.w{ width:100%; flex:1; display:flex; flex-direction:column; padding-bottom:4px; }
+  body.uy #bosh{ flex:1; display:flex; flex-direction:column; gap:8px; }
+  body.uy .dx{ flex:1 0 auto; display:flex; flex-direction:column; margin:0; }
+  body.uy .dx img{ flex:1 1 0; width:100%; height:0; min-height:max(104px,17dvh); object-fit:contain; background:#0b0a08; }
+  body.uy .dx div{ flex:none; padding:6px; }
+  body.uy .dx h2, body.uy .dx p{ display:none; }
+  body.uy .dx .btn{ min-height:40px; }
+  body.uy .dxstat, body.uy .panel{ margin:0; gap:6px; }
+  body.uy .dxstat a{ padding:3px 2px; line-height:1.3; }
+  body.uy .dxstat b{ font-size:17px; }
+  body.uy .dxstat span{ display:block; font-size:11px; }
+  body.uy .panel a{ padding:4px 2px; font-size:12px; line-height:1.3; }
+  body.uy .panel b{ font-size:19px; }
+  body.uy .hero{ padding:0; text-align:center; display:flex; flex-direction:column; gap:6px; }
+  body.uy .ny{ align-self:center; margin:0; padding:3px 12px; font-size:12px; }
+  body.uy h1{ font-size:20px; line-height:1.2; }
+  body.uy .lead, body.uy .btns, body.uy .stats2, body.uy .bs small{ display:none; }
+  body.uy .botstats{ margin:0; gap:6px; }
+  body.uy .bs{ padding:6px 4px; line-height:1.3; }
+  body.uy .bs em{ font-size:13px; }
+  body.uy .bs b{ font-size:19px; }
+  body.uy .bs span, body.uy .bs i{ font-size:11px; margin-top:0; }
+  body.uy footer{ flex:none; margin:0; padding:6px 0 calc(6px + env(safe-area-inset-bottom)); font-size:12px; }
+  body.uy footer br, body.uy footer::before{ display:none; }
+  body.uy footer a{ margin:0 4px; }
+  /* past ekran (iPhone SE kabi) */
+  @media (max-height:600px) and (max-width:899px){ body.uy h1, body.uy .bs i{ display:none; } body.uy .garland{ display:none; } }
+  /* kompyuter va planshet (yotiq): ikki ustun */
+  @media (min-width:900px){
+    body.uy header .w, body.uy main>.w{ max-width:1120px; }
+    body.uy main>.w{ justify-content:center; }
+    body.uy #bosh{ flex:none; display:grid; grid-template-columns:1.15fr 1fr; column-gap:24px; row-gap:10px; align-items:center; padding:10px 0; }
+    body.uy .dx{ grid-column:1; grid-row:1; align-self:stretch; }
+    body.uy .dx img{ min-height:min(300px,40dvh); }
+    body.uy .dx div{ padding:10px 14px 14px; }
+    body.uy .dx h2{ display:block; font-size:22px; }
+    body.uy .dx p{ display:block; margin-bottom:8px; }
+    body.uy .dxstat{ grid-column:1; grid-row:2; align-self:start; }
+    body.uy .dxstat a{ padding:8px 4px; }
+    body.uy .dxstat b{ font-size:22px; }
+    body.uy .hero{ grid-column:2; grid-row:1; gap:12px; }
+    body.uy h1{ font-size:clamp(28px,4.4vh,44px); line-height:1.1; }
+    body.uy .lead{ display:block; margin:0; font-size:15px; }
+    body.uy .stats2{ display:grid; grid-template-columns:1fr 1fr; margin:0; }
+    body.uy .stats2 div{ padding:6px 4px; line-height:1.3; }
+    body.uy .bs{ padding:10px 6px; }
+    body.uy .bs b{ font-size:24px; }
+    body.uy .panel{ grid-column:2; grid-row:2; grid-template-columns:repeat(3,1fr); align-self:stretch; }
+  }
 </style>
 <link rel="stylesheet" href="winter.css">
 </head>
@@ -244,6 +298,7 @@
     var id=location.hash.slice(1), bor=false;
     document.querySelectorAll("main section").forEach(function(s){ var on=s.id===id; s.hidden=!on; if(on) bor=true; });
     document.getElementById("bosh").hidden=bor;
+    document.body.classList.toggle("uy",!bor);
     window.scrollTo({top:0,behavior:"instant"});
   }
   window.addEventListener("hashchange",korsat); korsat();
