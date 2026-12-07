@@ -140,6 +140,8 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 const API = "https://api.almexuz.com/dasturxon";
 // to'g'ridan-to'g'ri Mini App havolasi (BotFather /newapp, qisqa nomi: dasturxon)
 const APP = "https://t.me/AlmexMafiaBot/dasturxon";
+// brauzerdan: botga START, bot videoni yuboradi, tugmasidan kiriladi
+const BOTGA = id => "https://t.me/AlmexMafiaBot?start=dx" + (id ? "_" + id : "");
 // har dasturxonga 10 ta tasodifiy savol: 3 kundalik, 4 hazil, oxirida 3 yurakdan
 function pickQuestions(){
   const take = (type,n) => SAVOLLAR.map((q,i)=>[q[0],i,Math.random()]).filter(x=>x[0]===type).sort((a,b)=>a[2]-b[2]).slice(0,n).map(x=>x[1]);
@@ -229,7 +231,7 @@ async function home(){
   if(!TG){
     const mine = store.get("mine");
     return screen(h1("Seni kim yaxshi taniydi?"), namoyish(NAMUNA, "Namuna dasturxon. Sizniki do'stlaringiz bilan to'ladi."),
-      end(btn("Telegramda ochish", ()=>{ location.href = APP }, "gold"), mine ? btn("Mening dasturxonim", ()=>go(mine)) : null, back(orqaga)));
+      end(btn("Telegramda ochish", ()=>{ location.href = BOTGA() }, "gold"), mine ? btn("Mening dasturxonim", ()=>go(mine)) : null, back(orqaga)));
   }
   screen(p("Yuklanmoqda..."), end(back(orqaga)));
   let r;
@@ -386,7 +388,7 @@ async function qayta(){
 function faqatTelegram(id){
   screen(hero(), h1("Dasturxon Telegramda"),
     p("Ismingiz va rasmingiz Telegramdan olinadi, hech narsa yozish shart emas."),
-    end(btn("Telegramda ochish", ()=>{ location.href = APP + (id ? "?startapp="+id : "?startapp=new") }, "gold"),
+    end(btn("Telegramda ochish", ()=>{ location.href = BOTGA(id) }, "gold"),
       back(()=> location.href="/")));
 }
 
