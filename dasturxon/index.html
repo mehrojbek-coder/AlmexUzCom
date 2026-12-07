@@ -144,15 +144,18 @@ function create(){
 }
 
 // rasm o'lchami 1086x1448: [markaz x, pastki y, kenglik]
-const JOY = [[545,1070,290],[260,1040,220],[830,1040,220],[300,900,180],[790,900,180],[345,775,155],[745,775,155],[410,665,125],[680,665,125]];
+const JOY = [[546,935,210],[340,1068,213],[750,1068,213],[253,835,153],[841,835,153],[423,745,130],[673,745,130],[351,668,137],[747,668,137]];
+// har bir mehmon bilan 3 tadan qo'shiladigan noz-ne'matlar
+const NOZ = [["a3",547,835,150],["b9",203,935,175],["b11",890,935,175],["a31",545,1068,209],["c4",718,935,175],["b5",374,935,175],["a35",135,1068,209],["a25",954,1068,209],["b6",400,835,150],["a33",694,835,150],["a7",299,745,127],["b18",798,745,70],["a4",607,612,117],["c9",615,668,123],["a21",483,668,135],["c8",492,612,117],["a13",721,612,74],["c18",378,612,111]];
 const TAOM_RASM = score => score===10 ? "osh" : score>=7 ? "tort" : score>=4 ? "mandarin" : "non";
 function cloth(guests, onPick){
   const joyla = (e,[x,y,w]) => (Object.assign(e.style,{left:x/10.86+"%",top:y/14.48+"%",width:w/10.86+"%",zIndex:y}), e);
   const rasm = n => el("img",{src:`img/${n}.webp?v=1`,alt:""});
   const chef = guests.find(g=>g.score===10);
   return el("div",{className:"cloth"},
-    joyla(el("div",{className:"item"}, rasm("choy")), [545,830,200]),
-    guests.length ? joyla(el("div",{className:"item"}, rasm("meva")), [545,670,140]) : p("Dasturxon hali bo'm-bo'sh"),
+    joyla(el("div",{className:"item"}, rasm("choy")), guests.length ? [545,745,150] : [545,820,200]),
+    NOZ.slice(0, guests.length*3).map(([n,x,y,w]) => joyla(el("div",{className:"item"}, rasm("d/"+n)), [x,y,w])),
+    guests.length ? null : p("Dasturxon hali bo'm-bo'sh"),
     guests.slice(0,JOY.length).map((g,i)=>{
       const [x,y,w] = JOY[i], n = TAOM_RASM(g.score);
       const taom = joyla(el("button",{type:"button",className:"item dish",onclick:()=>onPick(g)}, rasm(n)), [x,y,n==="tort"?w*.85:w]);
