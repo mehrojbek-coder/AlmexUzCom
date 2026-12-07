@@ -12,7 +12,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#101a33;color:#f1f4ff;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:430px;min-height:100dvh;margin:0 auto;padding:24px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+main{max-width:430px;min-height:100dvh;margin:0 auto;padding:calc(24px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
 h1{font-size:28px;line-height:1.2;text-align:center}
 p{color:#b8c4e6;text-align:center}
 button,input,textarea{font:inherit;width:100%;border:0;border-radius:14px;min-height:52px;padding:0 18px}
@@ -51,7 +51,10 @@ const DISH = s => s===10 ? ["🍛","osh","Sen do'st emas, oiladansan"] : s>=7 ? 
 const app = document.getElementById("app");
 // Telegram Mini App ichida ochilganmi
 const TG = window.Telegram?.WebApp?.initData ? window.Telegram.WebApp : null;
-if(TG){ TG.ready(); TG.expand(); try{ TG.setHeaderColor("#101a33"); TG.setBackgroundColor("#101a33") }catch{} }
+if(TG){ TG.ready(); TG.expand(); try{ TG.setHeaderColor("#101a33"); TG.setBackgroundColor("#101a33") }catch{}
+  // telefonda to'liq ekran (Telegram 8.0+)
+  if(TG.isVersionAtLeast?.("8.0") && /^(ios|android)/.test(TG.platform)){ try{ TG.requestFullscreen(); TG.disableVerticalSwipes() }catch{} }
+}
 const openTg = url => TG ? TG.openTelegramLink(url) : open(url, "_blank");
 const mem = {};
 const store = {
