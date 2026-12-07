@@ -79,6 +79,17 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 .row.eng small{display:block;color:var(--xira);font-weight:400;font-size:13px}
 .row.eng>span{color:var(--chiroq2);font:600 20px Lora,Georgia,serif}
 .err{color:#ffb4ab}
+/* kirish namoyishi: dasturxon ko'z oldida to'lib boradi */
+.namoyish{display:flex;flex-direction:column;gap:12px;flex:none}
+.namoyish .cloth{margin:0 auto;width:min(100% + 20px - 12px,46dvh)}
+.namoyish .item,.namoyish .tag,.namoyish .xabar{opacity:0}
+.namoyish .item.bor,.namoyish .tag.bor{opacity:1}
+.namoyish .item:first-child{opacity:1}
+.xabar{position:absolute;left:50%;top:5%;z-index:3000;translate:-50% 0;width:max-content;max-width:92%;padding:9px 16px;border-radius:99px;background:#0b1230e6;box-shadow:inset 0 0 0 1px #f1c36a88,0 8px 22px #0008;font-size:14px;font-weight:600;white-space:nowrap}
+.xabar.bor{opacity:1}
+.namuna{font-size:13px;margin-top:-2px}
+.salom{display:flex;align-items:center;gap:12px;justify-content:center}
+.salom .yuz{width:48px;height:48px;font-size:20px;box-shadow:0 0 0 2px var(--chiroq)}
 </style>
 </head>
 <body>
@@ -148,7 +159,7 @@ const kirish = () => p("Dasturxon och, havolani tashla. Do'stlaring qanchalik bi
 async function home(){
   if(!TG){
     const mine = store.get("mine");
-    return screen(hero(), h1("Taniysanmi o'zi?"), kirish(),
+    return screen(h1("Seni kim yaxshi taniydi?"), namoyish(NAMUNA, "Namuna dasturxon. Sizniki do'stlaringiz bilan to'ladi."),
       end(btn("Telegramda ochish", ()=>{ location.href = APP }, "gold"), mine ? btn("Mening dasturxonim", ()=>go(mine)) : null, back(orqaga)));
   }
   screen(p("Yuklanmoqda..."), end(back(orqaga)));
@@ -157,16 +168,20 @@ async function home(){
   if(location.hash==="#/new" || location.hash.startsWith("#/t/")) return;  // kutish paytida boshqa sahifaga o'tilgan
   const borgan = r.played.length ? [h2("Siz borgan dasturxonlar"), r.played.map(t =>
     el("button",{type:"button",className:"row",onclick:()=>go(`#/t/${t.id}`)}, yuz({name:t.name}), el("b",null,`${t.name} dasturxoni`), el("span",null,`${DISH(t.score)[0]} ${t.score}/10`)))] : null;
-  const men = el("div",{className:"men"}, yuz({name:MEN, photo:TG.initDataUnsafe?.user?.photo_url}), el("h1",null,MEN));
-  if(!r.id) return screen(hero(), h1("Taniysanmi o'zi?"), kirish(), borgan,
-    end(btn("Dasturxon ochaman", ()=>go("#/new"), "gold"), back(orqaga)));
+  const men = el("div",{className:"salom"}, yuz({name:MEN, photo:TG.initDataUnsafe?.user?.photo_url}), el("h1",null,MEN));
+  if(!r.id) return screen(h1("Seni kim yaxshi taniydi?"), namoyish(NAMUNA, "Namuna dasturxon. Sizniki do'stlaringiz bilan to'ladi."),
+    btn("O'z dasturxonimni ochaman", ()=>go("#/new"), "gold"), kirish(), borgan, end(back(orqaga)));
   const son = (n, t) => el("div",null, el("b",null,String(n)), el("span",null,t));
   const eng = r.stats.best;
+  let mehmon = [];
+  if(r.stats.guests){ try{ mehmon = (await api(`/api/tables/${r.id}`, null, r.key)).guests }catch{} }
+  if(location.hash==="#/new" || location.hash.startsWith("#/t/")) return;
   screen(men,
+    mehmon.length ? namoyish(mehmon.slice(0,9)) : namoyish(NAMUNA, "Namuna: mehmonlar kelganda sizniki shunday to'ladi."),
+    btn("Mening dasturxonim", ()=>go(`#/t/${r.id}/o/${r.key}`), "gold"),
     el("div",{className:"stat"}, son(r.stats.guests,"mehmon"), son(r.stats.wishes,"tilak"), son(r.stats.avg,"o'rtacha ball")),
     eng ? el("div",{className:"row eng"}, yuz(eng), el("b",null, el("small",null,"Sizni eng yaxshi taniydi"), eng.name), el("span",null,`${eng.score}/10`))
         : p("Hali hech kim kelmadi. Dasturxonni do'stlaringizga ulashing."),
-    btn("Mening dasturxonim", ()=>go(`#/t/${r.id}/o/${r.key}`), "gold"),
     borgan, end(back(orqaga)));
 }
 
@@ -244,6 +259,39 @@ function yuz(g){
     return img;
   }
   return harf;
+}
+
+const NAMUNA = [["Nilufar",10,1],["Jasur",8,0],["Madina",5,1],["Sardor",9,0],["Kamola",6,0],["Bekzod",2,1],["Zilola",7,0],["Otabek",4,0],["Diyor",3,1]]
+  .map(([name,score,w]) => ({name, score, hasWish:!!w}));
+
+// mehmonlar birin-ketin keladi: taom tepadan tushadi, ism chiqadi, noz-ne'matlar ko'payadi
+function namoyish(guests, izoh){
+  const c = cloth(guests, ()=>{}), xabar = el("div",{className:"xabar"});
+  c.append(xabar);
+  const quti = el("div",{className:"namoyish"}, c, izoh ? el("p",{className:"namuna"},izoh) : null);
+  const bezak = [...c.querySelectorAll(".item:not(.dish)")].slice(1);
+  const taom = [...c.querySelectorAll(".dish")], ism = [...c.querySelectorAll(".tag")];
+  const tinch = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tush = (e, boshi, ms) => { e.classList.add("bor"); e.animate?.([{opacity:0, transform:boshi},{opacity:1, transform:"translate(-50%,-100%)"}], {duration:ms, easing:"cubic-bezier(.2,1.35,.45,1)"}) };
+  const ayt = t => { xabar.textContent = t; xabar.classList.add("bor"); xabar.animate?.([{opacity:0, scale:".8"},{opacity:1, scale:"1"}], {duration:280}) };
+  let n = 0;
+  function qadam(){
+    if(!quti.isConnected) return;
+    if(tinch){ [...bezak, ...taom, ...ism].forEach(e=>e.classList.add("bor")); return }
+    if(n < taom.length){
+      tush(taom[n], "translate(-50%,-320%) scale(1.5)", 620);
+      ism[n].classList.add("bor"); ism[n].animate?.([{opacity:0},{opacity:0, offset:.6},{opacity:1}], {duration:700});
+      bezak.slice(n*3, n*3+3).forEach((e,i) => setTimeout(()=>tush(e, "translate(-50%,-100%) scale(.2)", 420), 160+i*110));
+      const g = guests[n];
+      ayt(g.score===10 ? `${g.name} osh olib keldi: 10/10` : `${g.name} ${DISH(g.score)[1]} olib keldi ${DISH(g.score)[0]}`);
+      n++; return setTimeout(qadam, 850);
+    }
+    const t = guests.filter(g=>g.hasWish).length;
+    if(t) ayt(`💌 ${t} ta tilak 1-yanvar kechasi ochiladi`);
+    setTimeout(()=>{ if(!quti.isConnected) return; [...bezak, ...taom, ...ism, xabar].forEach(e=>e.classList.remove("bor")); n = 0; setTimeout(qadam, 500) }, 4200);
+  }
+  setTimeout(qadam, 600);
+  return quti;
 }
 
 function topList(guests){
