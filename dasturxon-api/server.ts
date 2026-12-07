@@ -14,6 +14,11 @@ db.exec("CREATE INDEX IF NOT EXISTS tables_tg ON tables(tg)");
 db.exec("CREATE INDEX IF NOT EXISTS guests_device ON guests(device)");
 // photo: mehmonning Telegram profil rasmi havolasi
 try { db.exec("ALTER TABLE guests ADD COLUMN photo TEXT"); } catch {}
+// TOP-30: ega rozi bo'lsagina (ochiq=1) ismi va rasmi ko'rinadi
+try { db.exec("ALTER TABLE tables ADD COLUMN ochiq INTEGER NOT NULL DEFAULT 0"); } catch {}
+try { db.exec("ALTER TABLE tables ADD COLUMN photo TEXT"); } catch {}
+// taom: 10/10 topgan mehmon o'zi tanlagan tansiq taom (rasm fayli nomi)
+try { db.exec("ALTER TABLE guests ADD COLUMN taom TEXT"); } catch {}
 const FIRST_TEN = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 // 2027-01-01 00:00 Toshkent vaqti
@@ -74,6 +79,20 @@ function profile(uid: number) {
   return { ...mine, stats, played };
 }
 
+// umumiy sonlar va eng ko'p mehmon yig'gan 30 dasturxon (teng bo'lsa oldin yig'gani yuqorida)
+function reyting(uid: number | null) {
+  const jami = db.query(`SELECT (SELECT COUNT(*) FROM tables) tables, COUNT(DISTINCT device) players, COUNT(wish) wishes FROM guests`).get();
+  const hammasi = db.query(`SELECT t.name, t.photo, t.ochiq, t.tg, COUNT(*) n FROM guests g JOIN tables t ON t.id=g.table_id
+    GROUP BY t.id ORDER BY n DESC, MAX(g.created) ASC`).all() as any[];
+  const top = hammasi.slice(0, 30).map((t) => ({ guests: t.n, me: !!uid && t.tg === uid,
+    name: t.ochiq ? t.name : null, photo: t.ochiq ? t.photo : null }));
+  const mine = uid ? myTable(uid) : null;
+  if (!mine) return { jami, top };
+  const i = hammasi.findIndex((t) => t.tg === uid);
+  const { ochiq } = db.query("SELECT ochiq FROM tables WHERE id=?").get(mine.id) as any;
+  return { jami, top, me: { place: i < 0 ? null : i + 1, guests: i < 0 ? 0 : hammasi[i].n, open: !!ochiq } };
+}
+
 async function handle(req: Request, ip: string): Promise<[number, unknown]> {
   const url = new URL(req.url);
   if (url.pathname === "/health") return [200, { ok: true }];
@@ -82,7 +101,16 @@ async function handle(req: Request, ip: string): Promise<[number, unknown]> {
     if (!uid) return [401, { error: "Telegram tasdiqlanmadi" }];
     return [200, profile(uid)];
   }
-  const m = url.pathname.match(/^\/api\/tables(?:\/([\w-]{8}))?(?:\/(play|wish))?$/);
+  if (url.pathname === "/api/top") {
+    if (req.method === "POST") {
+      if (!user) return [401, { error: "Telegram tasdiqlanmadi" }];
+      let b: any;
+      try { b = await req.json(); } catch { return [400, { error: "Noto'g'ri so'rov" }]; }
+      db.query("UPDATE tables SET ochiq=?, name=?, photo=? WHERE tg=?").run(b?.open === true ? 1 : 0, user.name, user.photo, user.id);
+    }
+    return [200, reyting(uid)];
+  }
+  const m = url.pathname.match(/^\/api\/tables(?:\/([\w-]{8}))?(?:\/(play|wish|taom))?$/);
   if (!m) return [404, { error: "Topilmadi" }];
   const [, id, action] = m;
   let body: any = {};
@@ -116,8 +144,8 @@ async function handle(req: Request, ip: string): Promise<[number, unknown]> {
     if (byKey && uid && !table.tg) db.query("UPDATE tables SET tg=? WHERE id=? AND tg IS NULL").run(uid, id);
     const isOwner = byKey || (!!uid && uid === table.tg);
     const unlocked = Date.now() >= OPENS_AT;
-    const guests = (db.query("SELECT name,score,wish,photo,created FROM guests WHERE table_id=? ORDER BY score DESC, created ASC").all(id) as any[])
-      .map((g) => ({ at: g.created, name: g.name, photo: g.photo, score: g.score, hasWish: !!g.wish, wish: isOwner && unlocked ? g.wish : null }));
+    const guests = (db.query("SELECT name,score,wish,photo,created,taom FROM guests WHERE table_id=? ORDER BY score DESC, created ASC").all(id) as any[])
+      .map((g) => ({ at: g.created, taom: g.taom, name: g.name, photo: g.photo, score: g.score, hasWish: !!g.wish, wish: isOwner && unlocked ? g.wish : null }));
     const qs = table.qs ? JSON.parse(table.qs) : FIRST_TEN;
     const played = !!uid && !!db.query("SELECT 1 FROM guests WHERE table_id=? AND device=?").get(id, "tg:" + uid);
     return [200, { name: table.name, played, qs, isOwner, key: isOwner ? table.key : undefined, unlocked, opensAt: OPENS_AT, guests }];
@@ -139,7 +167,17 @@ async function handle(req: Request, ip: string): Promise<[number, unknown]> {
     const score = body.answers.filter((a: number, i: number) => a === right[i]).length;
     const token = rand(18), at = Date.now();
     db.query("INSERT INTO guests(token,table_id,device,name,score,created,photo) VALUES(?,?,?,?,?,?,?)").run(token, id, device, name, score, at, user.photo);
-    return [200, { score, token, at }];
+    return [200, { score, token, at, tanlov: score === QUESTIONS }];
+  }
+
+  if (action === "taom") {
+    // faqat 10/10, bir marta; shu dasturxonda boshqa odam olgan taom berilmaydi
+    const taom = typeof body.taom === "string" && /^[a-z0-9_]{2,40}$/.test(body.taom) ? body.taom : null;
+    if (!taom) return [400, { error: "Taom tanlanmadi" }];
+    if (db.query("SELECT 1 FROM guests WHERE table_id=? AND taom=?").get(id, taom))
+      return [409, { error: "Bu taomni boshqa mehmon olib bo'lgan" }];
+    const t = db.query("UPDATE guests SET taom=? WHERE token=? AND table_id=? AND score=? AND taom IS NULL").run(taom, clean(body.token, 64), id, QUESTIONS);
+    return t.changes ? [200, { ok: true }] : [409, { error: "Taom allaqachon tanlangan" }];
   }
 
   const wish = clean(body.wish, 300);
