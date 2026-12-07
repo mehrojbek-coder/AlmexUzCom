@@ -95,6 +95,25 @@ button.fonk.tanlangan{box-shadow:inset 0 0 0 2px var(--chiroq)}
 .hazil{font-size:17px;line-height:1.45;padding:14px 18px;border-radius:18px;background:#ffffff14;color:var(--sut);text-align:center}
 button.almash{background:none;box-shadow:none;color:var(--chiroq2);font-size:15px}
 .kichik{font-size:12px;color:var(--xira);text-align:center}
+.sanoq{flex:none;text-align:center}.sanoq p{margin:0 0 6px;font-size:13px;color:var(--xira)}
+.sanoq>div{display:flex;justify-content:center;gap:8px}
+.sanoq>div>div{width:68px;padding:8px 0;border-radius:14px;background:#ffffff10;box-shadow:inset 0 0 0 1px var(--chiziq)}
+.sanoq b{display:block;font:600 24px/1.15 Lora,Georgia,serif;color:var(--chiroq2);font-variant-numeric:tabular-nums lining-nums}.sanoq span{font-size:11px;color:var(--xira)}
+.kimdan{display:flex;gap:10px;align-items:center;justify-content:center;font-size:18px}
+button.konvert{position:relative;flex:none;width:min(320px,86vw);aspect-ratio:9/5;height:auto;margin:185px auto 12px;padding:0;background:none;box-shadow:none;overflow:visible;opacity:1;filter:drop-shadow(0 14px 18px #0006)}
+.konvert img{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block;pointer-events:none;transition:opacity .45s ease}
+.konvert .orqa{z-index:1;opacity:0}
+.konvert .yopiq{z-index:4}
+.konvert .old{z-index:3;opacity:0}
+.konvert .xat{position:absolute;left:7%;right:7%;bottom:8%;height:62%;overflow-y:auto;padding:14px;border-radius:12px;background:var(--sut);color:#1b2146;z-index:2;opacity:0;box-shadow:0 0 30px #ffd97966;transition:opacity .2s ease .35s,transform .9s cubic-bezier(.2,.9,.3,1.1) .55s,height .9s ease .55s,z-index 0s .95s;display:flex}
+.konvert .xat p{margin:auto;font:500 17px/1.45 Lora,Georgia,serif;color:#1b2146;overflow-wrap:anywhere;white-space:pre-line}
+.konvert.ochiq .orqa,.konvert.ochiq .old{opacity:1}
+.konvert.ochiq .yopiq{opacity:0}
+.konvert.ochiq .xat{opacity:1;transform:translateY(-52%);height:128%;z-index:5}
+.zarra{position:absolute;left:50%;top:30%;width:7px;height:7px;border-radius:50%;background:#ffd979;box-shadow:0 0 10px 3px #ffc94d99;opacity:0;z-index:6;pointer-events:none}
+.konvert.ochiq .zarra{animation:zarra 1.5s ease-out var(--d) forwards}
+@keyframes zarra{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}
+@media (prefers-reduced-motion:reduce){.konvert .xat,.konvert img{transition:none}.konvert.ochiq .zarra{animation:none}}
 .row.ozim{border-radius:12px;background:#ffffff14;box-shadow:inset 0 0 0 1px var(--chiroq2);padding-inline:10px}
 .karta{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,var(--kobalt),#142257);box-shadow:inset 0 0 0 1px var(--chiziq);text-align:left}
 .karta>.yuz{width:60px;height:60px;font-size:24px;box-shadow:0 0 0 2px var(--chiroq)}
@@ -238,7 +257,7 @@ async function profil(){
 const orqaga = () => TG ? TG.close() : location.href="/";
 const kirish = () => p("Dasturxon och, havolani tashla. Do'stlaring qanchalik bilsa, shunchalik to'kin bo'ladi. Tilaklar 1-yanvar 00:00 da ochiladi.");
 
-const boshqaSahifa = () => /^#\/(new|demo|top|mehmonlar|profil|fon|qayta|t\/)/.test(location.hash);
+const boshqaSahifa = () => /^#\/(new|demo|top|mehmonlar|marosim|profil|fon|qayta|t\/)/.test(location.hash);
 // server TOP ni qo'llamaguncha tugma ko'rinmaydi
 const topTugma = () => {
   const b = btn("🏆 TOP-30 va statistika", ()=>go("#/top"));
@@ -291,6 +310,7 @@ async function home(){
   screen(men, profilTugma,
     mehmon.length ? namoyish(mehmon.slice(0,9)) : namoyish(NAMUNA, "Namuna: mehmonlar kelganda sizniki shunday to'ladi."),
     btn("Mening dasturxonim", ()=>go(`#/t/${r.id}/o/${r.key}`), "gold"),
+    Date.now() < OCHILISH ? sanoq() : btn("🎁 Tilaklarni ochish", ()=>go("#/marosim"), "gold"),
     r.stats.guests ? btn(`Hamma mehmonlarim (${r.stats.guests})`, ()=>go("#/mehmonlar")) : null,
     // server qo'llamaguncha bu ikki tugma ko'rinmaydi
     r.fon!==undefined ? btn("🎨 Dasturxon tanlash", ()=>go("#/fon")) : null,
@@ -322,7 +342,7 @@ async function mening(){
       el("div",{className:"stat"}, son(s.guests,"mehmon"), son(s.likes,"layk"), son(s.views,"ko'rgan")),
       el("div",{className:"stat"}, son(s.wishes,"tilak"), son(s.avg,"o'rtacha ball"), son(s.tens,"10/10 topgan")),
       p(s.place ? `TOP reytingda ${s.place}-o'rindasiz. Dasturxoningiz jami ${s.opens} marta ochilgan.` : `Dasturxoningiz jami ${s.opens} marta ochilgan.`),
-      s.guests ? btn(`Mehmonlar va tilaklar (${s.guests})`, ()=>go("#/mehmonlar")) : null,
+      s.guests || s.wishes ? btn(`Mehmonlar va tilaklar (${s.guests})`, ()=>go("#/mehmonlar")) : null,
       odamlar("Kimlar ko'rgan", s.viewers, "Hali hech kim ko'rmadi. Dasturxonni ulashing."),
       odamlar("Layk bosganlar", s.likers, "Hali layk yo'q. TOPda ismingizni ko'rsatsangiz, layk bosishadi."),
     ] : [p("Hali dasturxoningiz yo'q."), btn("O'z dasturxonimni ochaman", ()=>go("#/new"), "gold")],
@@ -342,12 +362,14 @@ async function mehmonlar(){
     t = await api(`/api/tables/${r.id}`, null, r.key);
   }catch(e){ return failed(e, mehmonlar, orq) }
   if(location.hash!=="#/mehmonlar") return;
-  const tilaklar = t.guests.filter(g=>g.hasWish).length;
+  const tilaklar = t.guests.filter(g=>g.hasWish).length, eski = t.arxiv || [];
   screen(h1("Mehmonlarim"), p(`${t.guests.length} ta mehmon, ${tilaklar} ta tilak`),
     tilaklar && !t.unlocked ? p("Tilaklar 1-yanvar 00:00 da ochiladi 🔒") : null,
     t.guests.map((g,i)=> el("div",{className:"row toliq"}, el("span",null,`${i+1}.`), yuz(g),
       el("b",null, g.name, g.hasWish ? el("small",null, g.wish ? `💌 ${g.wish}` : "💌 Tilak yozgan 🔒") : null),
       el("span",null,`${DISH(g.score)[0]} ${g.score}/10`))),
+    eski.length ? [h2("Oldingi dasturxondan tilaklar"), eski.map(g => el("div",{className:"row toliq"}, yuz(g),
+      el("b",null, g.name, el("small",null, g.wish ? `💌 ${g.wish}` : "💌 1-yanvarda ochiladi 🔒"))))] : null,
     end(back(orq)));
 }
 
@@ -450,9 +472,110 @@ async function qayta(){
     }, qayta, [], 0, true);
   };
   screen(h1("Qayta taxlaysizmi?"),
-    p(`Dasturxoningizdagi ${r.stats.guests} ta mehmon va ${r.stats.wishes} ta tilak o'chib ketadi. Qaytarib bo'lmaydi.`),
+    p(`Dasturxoningizdagi ${r.stats.guests} ta mehmon o'chib ketadi. Qaytarib bo'lmaydi.`),
+    r.stats.wishes ? p(`${r.stats.wishes} ta tilak o'chmaydi: arxivda saqlanadi va 1-yanvarda ochiladi.`) : null,
     p("10 ta yangi savolga javob berasiz. Havolangiz o'zgarmaydi."),
     end(btn("Ha, noldan boshlayman", boshla, "gold"), back(orq)));
+}
+
+// tilaklar ochilishigacha jonli sanoq (qulfni server ushlab turadi, bu faqat ko'rsatkich)
+const OCHILISH = Date.parse("2027-01-01T00:00:00+05:00");
+function sanoq(){
+  const katak = t => { const b = el("b",null,""); return [b, el("div",null, b, el("span",null,t))] };
+  const qism = ["kun","soat","daqiqa","soniya"].map(katak);
+  const quti = el("div",{className:"sanoq"}, el("p",null,"Tilaklar ochilishiga"), el("div",null, qism.map(x=>x[1])));
+  let ulangan = false;
+  const yur = () => {
+    if(quti.isConnected) ulangan = true; else if(ulangan) return clearInterval(vaqti);
+    const s = Math.max(0, Math.floor((OCHILISH - Date.now())/1000));
+    [Math.floor(s/86400), Math.floor(s/3600)%24, Math.floor(s/60)%60, s%60].forEach((n,i) => qism[i][0].textContent = String(n).padStart(i?2:1,"0"));
+    quti.hidden = !s;
+  };
+  const vaqti = setInterval(yur, 1000); yur();
+  return quti;
+}
+
+// ekrandagi dasturxonni aynan shu ko'rinishda rasmga chizadi
+async function dasturxonRasm(c, egasi){
+  const yukla = src => new Promise((ok, xato) => { const i = new Image(); i.onload = ()=>ok(i); i.onerror = xato; i.src = src });
+  const quti = c.getBoundingClientRect(), W = 1080, k = W/quti.width, H = Math.round(quti.height*k), TEPA = 170, PAST = 150;
+  const tuval = el("canvas",{width:W, height:H+TEPA+PAST}), x = tuval.getContext("2d");
+  x.fillStyle = "#0b1230"; x.fillRect(0,0,W,tuval.height);
+  x.drawImage(await yukla(getComputedStyle(c).backgroundImage.slice(5,-2)), 0, TEPA, W, H);
+  const joy = e => { const r = e.getBoundingClientRect(); return [(r.left-quti.left)*k, (r.top-quti.top)*k + TEPA, r.width*k, r.height*k] };
+  for(const e of [...c.querySelectorAll(".item")].sort((a,b)=>(+a.style.zIndex||0)-(+b.style.zIndex||0))){
+    const img = e.querySelector("img"); if(!img) continue;
+    await img.decode().catch(()=>{});
+    const [px,py,w] = joy(e), bo = w * img.naturalHeight / img.naturalWidth;
+    x.save(); x.shadowColor = e.classList.contains("zor") ? "#ffd979" : "#0008"; x.shadowBlur = e.classList.contains("zor") ? 45 : 14;
+    x.drawImage(img, px, py, w, bo); x.restore();
+    if(e.classList.contains("zor")){ x.font = `${w*.2}px serif`; x.textAlign = "center"; x.fillText("👑", px+w/2, py+w*.06) }
+  }
+  x.textBaseline = "middle";
+  for(const e of c.querySelectorAll(".tag")){
+    const [px,py,w,h] = joy(e), ism = e.querySelector("span").textContent;
+    x.fillStyle = "#f8f0df"; x.beginPath(); x.roundRect ? x.roundRect(px,py,w,h,h/2) : x.rect(px,py,w,h); x.fill();
+    x.fillStyle = "#1b2146"; x.textAlign = "center"; x.font = `600 ${h*.58}px sans-serif`; x.fillText(ism, px+w/2, py+h/2, w-h*.4);
+  }
+  x.textAlign = "center"; x.fillStyle = "#f8f0df"; x.font = "600 66px Lora, Georgia, serif"; x.fillText(`${egasi}ning dasturxoni`, W/2, TEPA/2, W-60);
+  x.fillStyle = "#fce6ae"; x.font = "600 46px sans-serif"; x.fillText("Meni qanchalik taniysan? 🎄", W/2, TEPA+H+PAST/2, W-60);
+  return tuval.toDataURL("image/jpeg", .8).split(",")[1];
+}
+function rasmTugma(id, egasi, note){
+  const b = btn("📸 Rasm qilib olish", async ()=>{
+    b.disabled = true; note.textContent = "Rasm tayyorlanyapti..."; yozishRuxsati();
+    try{
+      const image = await dasturxonRasm(app.querySelector(".cloth.katta"), egasi);
+      let holat = 0;
+      for(const bot of ["", "/black"]){  // qaysi bot ochganini imzo hal qiladi
+        const r = await fetch(`https://api.almexuz.com${bot}/api/dx_rasm`, {method:"POST",
+          headers:{"content-type":"application/json"}, body:JSON.stringify({init_data:TG.initData, id, image}), signal:AbortSignal.timeout?.(20000)}).catch(()=>null);
+        holat = r?.status || holat;
+        if(r?.ok){
+          const {bot:nom} = await r.json();
+          note.replaceChildren("Rasm botga yuborildi ✅ Uni guruh yoki storyga ulashing. ",
+            btn("Botga o'tish", ()=>TG.openTelegramLink(`https://t.me/${nom}`)));
+          b.disabled = false; return;
+        }
+        if(r && r.status!==401) break;
+      }
+      note.textContent = holat===409 ? "Avval botga START bosing, keyin qayta urining" : holat===429 ? "Biroz kutib, qayta urining" : "Rasm yuborilmadi, qayta urining";
+    }catch{ note.textContent = "Rasm tayyorlanmadi, qayta urining" }
+    b.disabled = false;
+  });
+  return b;
+}
+
+// 1-yanvar marosimi: tilaklar konvertdan bittalab chiqadi
+async function marosim(){
+  const orq = ()=>go("#/");
+  screen(p("Yuklanmoqda..."), end(back(orq)));
+  let t;
+  try{
+    const r = await profil();
+    if(!r.id) return go("#/");
+    t = await api(`/api/tables/${r.id}`, null, r.key);
+  }catch(e){ return failed(e, marosim, orq) }
+  if(location.hash!=="#/marosim") return;
+  if(!t.unlocked) return screen(h1("Tilaklar hali yopiq 🔒"), sanoq(), end(back(orq)));
+  const hamma = [...t.guests, ...(t.arxiv||[])].filter(g=>g.wish);
+  const rasmcha = (cls, nom) => el("img",{className:cls, src:`img/konvert-${nom}.webp`, alt:""});
+  ["yopiq","ochiq","old"].forEach(n => rasmcha("", n));   // oldindan yuklab turiladi
+  const och = i => {
+    if(location.hash!=="#/marosim") return;
+    const g = hamma[i];
+    if(!g) return screen(h1(hamma.length ? "Hamma tilaklar ochildi 🎉" : "Bu yil tilak yozilmadi"), p("Yangi yil muborak!"),
+      end(hamma.length ? btn("Ro'yxatda o'qish", ()=>go("#/mehmonlar"), "gold") : null, hamma.length ? btn("Boshidan ko'rish", ()=>och(0)) : null, back(orq)));
+    const zarra = Array.from({length:26}, (_,k) => { const z = el("i",{className:"zarra"}); z.style.setProperty("--x", (Math.cos(k*2.4)*(70+k*5))+"px"); z.style.setProperty("--y", (Math.sin(k*2.4)*(60+k*6)-60)+"px"); z.style.setProperty("--d", (k%7)*.04+"s"); return z });
+    const xat = el("div",{className:"xat"}, el("p",null,g.wish));
+    const konvert = el("button",{type:"button",className:"konvert",onclick:()=>{
+      konvert.classList.add("ochiq"); konvert.disabled = true; amal.hidden = false; yozuv.textContent = "";
+    }}, rasmcha("orqa","ochiq"), xat, rasmcha("old","old"), rasmcha("yopiq","yopiq"), zarra);
+    const yozuv = el("p",null,"Ochish uchun konvertni bosing");
+    const amal = btn(i+1<hamma.length ? "Keyingi tilak" : "Tugatish", ()=>och(i+1), "gold"); amal.hidden = true;
+    screen(p(`${i+1} / ${hamma.length}`), el("div",{className:"kimdan"}, yuz(g), el("b",null,`${g.name}dan`)), konvert, yozuv, end(amal, back(orq)));
+  };
+  och(0);
 }
 
 // dasturxon faqat Telegramda: brauzerdan kirganga ilovaga o'tish tugmasi
@@ -679,7 +802,8 @@ async function table(id, key){
     p(`${t.guests.length} ta mehmon, ${wishes} ta tilak`), cloth(t.guests, pick, true, t.fon), note];
   if(!TG && !t.isOwner) return faqatTelegram(id);
   if(t.isOwner){
-    screen(common, btn("Do'stlarga ulashish", ()=>share(publicUrl, "🎄 Yangi yil dasturxonimga marhamat!\nMeni qanchalik taniysan? 10 ta savol, 1 daqiqa 🍽", id), "gold"),
+    screen(common, t.unlocked ? btn("🎁 Tilaklarni ochish", ()=>go("#/marosim"), "gold") : sanoq(),
+      TG && t.guests.length ? rasmTugma(id, t.name, note) : null, btn("Do'stlarga ulashish", ()=>share(publicUrl, "🎄 Yangi yil dasturxonimga marhamat!\nMeni qanchalik taniysan? 10 ta savol, 1 daqiqa 🍽", id), "gold"),
       topList(t.guests), end(btn("Yangilash", retry), back(()=>go("#/"))));
   } else {
     const played = t.played;   // faqat server biladi: qayta taxlansa yana o'ynaladi
@@ -732,7 +856,6 @@ function result(id, owner, r, n){
   screen(el("div",{className:"taxt"}, rasm), sarlavha, el("p",{className:"hazil"},line), tanla, text, msg, send,
     end(btn("O'z dasturxoningni och", ()=>go("#/new"), "gold"),
       btn("Dasturxonni ko'rish", ()=>go(`#/t/${id}`)),
-      btn("Telegramda Mafia o'ynash", ()=>openTg("https://t.me/AlmexBlackBot")),
       back(()=>table(id))));
 }
 
@@ -779,6 +902,7 @@ function route(){
   if(location.hash==="#/mehmonlar" && TG) return mehmonlar();
   if(location.hash==="#/fon" && TG) return fonTanlash();
   if(location.hash==="#/profil" && TG) return mening();
+  if(location.hash==="#/marosim" && TG) return marosim();
   if(location.hash==="#/qayta" && TG) return qayta();
   const m = location.hash.match(/^#\/t\/([\w-]{8})(?:\/o\/([\w-]+))?$/);
   if(m){
@@ -794,8 +918,8 @@ addEventListener("hashchange", route);
 // bot tugmasi ?t=ID bilan ochadi (Telegram # qismini o'zi ishlatadi)
 const qt = new URLSearchParams(location.search).get("t");
 if(/^[\w-]{8}$/.test(qt||"")) history.replaceState(null, "", location.pathname + "#/t/" + qt);
-// 1-yanvar xabaridagi tugma: tilaklar ro'yxati
-else if(new URLSearchParams(location.search).get("m")) history.replaceState(null, "", location.pathname + "#/mehmonlar");
+// 1-yanvar xabaridagi tugma: tilaklarni ochish marosimi
+else if(new URLSearchParams(location.search).get("m")) history.replaceState(null, "", location.pathname + "#/marosim");
 // ulashilgan tugma (t.me/bot/dasturxon?startapp=...) bilan ochilgan
 const sp = TG?.initDataUnsafe?.start_param || "";
 if(sp==="new") history.replaceState(null, "", location.pathname + "#/new");
