@@ -309,7 +309,7 @@ const kirish = () => p("Dasturxon och, havolani tashla. Do'stlaring qanchalik bi
 const boshqaSahifa = () => /^#\/(new|demo|top|mehmonlar|marosim|profil|fon|qayta|t\/)/.test(location.hash);
 // server TOP ni qo'llamaguncha tugma ko'rinmaydi
 const topTugma = () => {
-  const b = btn("🏆 TOP-30 va statistika", ()=>go("#/top"));
+  const b = btn("🏆 Barcha dasturxonlar", ()=>go("#/top"));
   b.hidden = true; api("/api/top").then(()=>{ b.hidden = false }).catch(()=>{});
   return b;
 };
@@ -390,10 +390,10 @@ async function mening(){
     s ? [
       el("div",{className:"stat"}, son(s.guests,"mehmon"), son(s.likes,"layk"), son(s.views,"ko'rgan")),
       el("div",{className:"stat"}, son(s.wishes,"tilak"), son(s.avg,"o'rtacha ball"), son(s.tens,"10/10 topgan")),
-      p(s.place ? `TOP reytingda ${s.place}-o'rindasiz. Dasturxoningiz jami ${s.opens} marta ochilgan.` : `Dasturxoningiz jami ${s.opens} marta ochilgan.`),
+      p(s.place ? `Ro'yxatda ${s.place}-o'rindasiz. Dasturxoningiz jami ${s.opens} marta ochilgan.` : `Dasturxoningiz jami ${s.opens} marta ochilgan.`),
       s.guests || s.wishes ? btn(`Mehmonlar va tilaklar (${s.guests})`, ()=>go("#/mehmonlar")) : null,
       odamlar("Kimlar ko'rgan", s.viewers, "Hali hech kim ko'rmadi. Dasturxonni ulashing."),
-      odamlar("Layk bosganlar", s.likers, "Hali layk yo'q. TOPda ismingizni ko'rsatsangiz, layk bosishadi."),
+      odamlar("Layk bosganlar", s.likers, "Hali layk yo'q. Ro'yxatda ismingizni ko'rsatsangiz, layk bosishadi."),
     ] : [p("Hali dasturxoningiz yo'q."), btn("O'z dasturxonimni ochaman", ()=>go("#/new"), "gold")],
     r.played.length ? [h2("Siz borgan dasturxonlar"), r.played.map(t =>
       el("button",{type:"button",className:"row",onclick:()=>go(`#/t/${t.id}`)}, yuz({name:t.name}), el("b",null,`${t.name} dasturxoni`), el("span",null,`${DISH(t.score)[0]} ${t.score}/10`)))] : null,
@@ -422,7 +422,7 @@ async function mehmonlar(){
     end(back(orq)));
 }
 
-// umumiy statistika va TOP-30
+// umumiy statistika va hamma dasturxonlar
 async function reyting(ochiq){
   const orq = ()=>go("#/");
   screen(p("Yuklanmoqda..."), end(back(orq)));
@@ -431,16 +431,34 @@ async function reyting(ochiq){
   if(location.hash!=="#/top") return;
   const son = (n, t) => el("div",null, el("b",null,String(n)), el("span",null,t));
   const me = r.me;
-  screen(h1("TOP-30"), p("Eng ko'p mehmon yig'gan dasturxonlar"),
+  // ochiq (yoki o'z) dasturxon bosilsa profili ochiladi
+  const qator = (t,i) => el(t.id?"button":"div",{className:"row"+(t.me?" ozim":""), ...(t.id ? {type:"button", onclick:()=>go(`#/top/${t.id}`)} : {})}, el("i",{className:"orin"}, ["🥇","🥈","🥉"][i] || String(i+1)),
+    yuz({name:t.name||"?", photo:t.photo}), el("b",null, t.name || (t.me ? "Siz (yashirin)" : "Yashirin dasturxon")),
+    el("span",null,`${t.guests} mehmon${t.likes ? `  ❤️ ${t.likes}` : ""}`));
+  // qolganlari pastga tushganda 50 tadan qo'shiladi
+  let soni = r.top.length, band = false;
+  const davomi = r.yana ? btn("Yana ko'rsatish", ()=>yukla()) : null;
+  async function yukla(){
+    if(band || !davomi.isConnected) return;
+    band = true;
+    try{
+      const k = await api(`/api/top?from=${soni}`);
+      if(davomi.isConnected){
+        davomi.before(...k.top.map((t,i)=>qator(t, soni+i))); soni += k.top.length;
+        if(!k.yana || !k.top.length) davomi.remove();
+      }
+    }catch{ band = false; return }
+    band = false;
+    if(davomi.isConnected && davomi.getBoundingClientRect().top < innerHeight + 300) yukla();
+  }
+  screen(h1("Dasturxonlar"), p("Eng ko'p mehmon yig'ganlar yuqorida"),
     el("div",{className:"stat"}, son(r.jami.tables,"dasturxon"), son(r.jami.players,"o'ynagan"), son(r.jami.wishes,"tilak")),
-    me ? p(me.place ? `Siz ${me.place}-o'rindasiz, ${me.guests} ta mehmon` : "Birinchi mehmoningiz kelganda reytingga tushasiz") : null,
-    me ? btn(me.open ? "Ismimni TOPdan yashirish" : "Ismimni TOPda ko'rsatish", ()=>reyting(!me.open), me.open?"":"gold") : null,
-    // ochiq (yoki o'z) dasturxon bosilsa profili ochiladi
-    r.top.length ? r.top.map((t,i)=> el(t.id?"button":"div",{className:"row"+(t.me?" ozim":""), ...(t.id ? {type:"button", onclick:()=>go(`#/top/${t.id}`)} : {})}, el("i",{className:"orin"}, ["🥇","🥈","🥉"][i] || String(i+1)),
-        yuz({name:t.name||"?", photo:t.photo}), el("b",null, t.name || (t.me ? "Siz (yashirin)" : "Yashirin dasturxon")),
-        el("span",null,`${t.guests} mehmon${t.likes ? `  ❤️ ${t.likes}` : ""}`)))
-      : p("Hali reyting bo'sh. Birinchi bo'ling!"),
+    me ? p(me.place ? `Siz ${me.place}-o'rindasiz, ${me.guests} ta mehmon` : "Dasturxon ochsangiz, ro'yxatga tushasiz") : null,
+    me ? btn(me.open ? "Ismimni ro'yxatdan yashirish" : "Ismimni ro'yxatda ko'rsatish", ()=>reyting(!me.open), me.open?"":"gold") : null,
+    r.top.length ? r.top.map(qator) : p("Hali ro'yxat bo'sh. Birinchi bo'ling!"),
+    davomi,
     end(me ? null : btn("O'z dasturxonimni ochaman", ()=>go("#/new"), "gold"), back(orq)));
+  if(davomi && window.IntersectionObserver) new IntersectionObserver(e => { if(e[0].isIntersecting) yukla() }, {rootMargin:"300px"}).observe(davomi);
 }
 
 // TOPdagi odamning profili: dasturxoni va layk
