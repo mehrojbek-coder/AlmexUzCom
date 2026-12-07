@@ -258,7 +258,7 @@ function cloth(guests, onPick){
   const joyla = (e,[x,y,w]) => (Object.assign(e.style,{left:x/10.86+"%",top:y/14.48+"%",width:w/10.86+"%",zIndex:y}), e);
   const rasm = n => el("img",{src:`img/t/${n}.webp`,alt:""});
   let soni = 0;  // har bir mehmon o'z maromida qimirlasin
-  const jonli = (...ee) => { soni++; ee.forEach(e => { e.style.setProperty("--t",(2+soni*7%11/10)+"s"); e.style.setProperty("--d",-(soni*13%29/9)+"s") }) };
+  const jonli = (...ee) => { soni++; ee.forEach(e => { e.style.setProperty("--t",(3.6+soni*7%11/8)+"s"); e.style.setProperty("--d",-(soni*13%29/9)+"s") }) };
   const chef = guests.find(g=>g.score===10);
   const kim = taomlar(guests), band = new Set(kim.values());
   const bezak = BEZAK.filter(n=>!band.has(n)).slice(0, Math.min(guests.length*3, NOZ.length));
@@ -300,22 +300,22 @@ function namoyish(guests, izoh){
   const taom = [...c.querySelectorAll(".dish")], ism = [...c.querySelectorAll(".tag")];
   const tinch = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const tush = (e, boshi, ms) => { e.classList.add("bor"); e.animate?.([{opacity:0, transform:boshi},{opacity:1, transform:"translate(-50%,-50%)"}], {duration:ms, easing:"cubic-bezier(.2,1.35,.45,1)"}) };
-  const ayt = t => { xabar.textContent = t; xabar.classList.add("bor"); xabar.animate?.([{opacity:0, scale:".8"},{opacity:1, scale:"1"}], {duration:280}) };
+  const ayt = t => { xabar.textContent = t; xabar.classList.add("bor"); xabar.animate?.([{opacity:0, scale:".8"},{opacity:1, scale:"1"}], {duration:600}) };
   let n = 0;
   function qadam(){
     if(!quti.isConnected) return;
     if(tinch){ [...bezak, ...taom, ...ism].forEach(e=>e.classList.add("bor")); return }
     if(n < taom.length){
-      tush(taom[n], "translate(-50%,-220%) scale(1.5)", 620);
-      ism[n].classList.add("bor"); ism[n].animate?.([{opacity:0},{opacity:0, offset:.6},{opacity:1}], {duration:700});
-      bezak.slice(n*3, n*3+3).forEach((e,i) => setTimeout(()=>tush(e, "translate(-50%,-50%) scale(.2)", 420), 160+i*110));
+      tush(taom[n], "translate(-50%,-220%) scale(1.5)", 1300);
+      ism[n].classList.add("bor"); ism[n].animate?.([{opacity:0},{opacity:0, offset:.6},{opacity:1}], {duration:1500});
+      bezak.slice(n*3, n*3+3).forEach((e,i) => setTimeout(()=>tush(e, "translate(-50%,-50%) scale(.2)", 900), 500+i*300));
       const g = guests[n];
       ayt(`${g.name} ${NOM[kim.get(g)]} olib keldi${g.score===10 ? ": 10/10" : " "+DISH(g.score)[0]}`);
-      n++; return setTimeout(qadam, 850);
+      n++; return setTimeout(qadam, 2000);
     }
     const t = guests.filter(g=>g.hasWish).length;
     if(t) ayt(`💌 ${t} ta tilak 1-yanvar kechasi ochiladi`);
-    setTimeout(()=>{ if(!quti.isConnected) return; [...bezak, ...taom, ...ism, xabar].forEach(e=>e.classList.remove("bor")); n = 0; setTimeout(qadam, 500) }, 4200);
+    setTimeout(()=>{ if(!quti.isConnected) return; [...bezak, ...taom, ...ism, xabar].forEach(e=>e.classList.remove("bor")); n = 0; setTimeout(qadam, 900) }, 6000);
   }
   setTimeout(qadam, 600);
   return quti;
@@ -434,7 +434,7 @@ route();
 <script>
 // fon musiqasi: telefonlar ovozni faqat bosishdan keyin qo'yadi; o'chirilsa eslab qolinadi
 (()=>{
-  const tugma = document.getElementById("ovoz"), kuy = new Audio("fon-kuy.mp3");
+  const tugma = document.getElementById("ovoz"), kuy = new Audio("fon-kuy2.mp3");
   kuy.loop = true; kuy.preload = "none";   // ovoz balandligi faylning o'zida past (iPhone volume ni tinglamaydi)
   let yoq = true; try{ yoq = localStorage.getItem("ovoz") !== "0" }catch{}
   const chiz = () => tugma.textContent = yoq ? "🔊" : "🔇";
