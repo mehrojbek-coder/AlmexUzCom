@@ -116,8 +116,8 @@ async function handle(req: Request, ip: string): Promise<[number, unknown]> {
     if (byKey && uid && !table.tg) db.query("UPDATE tables SET tg=? WHERE id=? AND tg IS NULL").run(uid, id);
     const isOwner = byKey || (!!uid && uid === table.tg);
     const unlocked = Date.now() >= OPENS_AT;
-    const guests = (db.query("SELECT name,score,wish,photo FROM guests WHERE table_id=? ORDER BY score DESC, created ASC").all(id) as any[])
-      .map((g) => ({ name: g.name, photo: g.photo, score: g.score, hasWish: !!g.wish, wish: isOwner && unlocked ? g.wish : null }));
+    const guests = (db.query("SELECT name,score,wish,photo,created FROM guests WHERE table_id=? ORDER BY score DESC, created ASC").all(id) as any[])
+      .map((g) => ({ at: g.created, name: g.name, photo: g.photo, score: g.score, hasWish: !!g.wish, wish: isOwner && unlocked ? g.wish : null }));
     const qs = table.qs ? JSON.parse(table.qs) : FIRST_TEN;
     const played = !!uid && !!db.query("SELECT 1 FROM guests WHERE table_id=? AND device=?").get(id, "tg:" + uid);
     return [200, { name: table.name, played, qs, isOwner, key: isOwner ? table.key : undefined, unlocked, opensAt: OPENS_AT, guests }];
@@ -137,9 +137,9 @@ async function handle(req: Request, ip: string): Promise<[number, unknown]> {
     if (n >= MAX_GUESTS) return [409, { error: "Dasturxon to'lib ketdi" }];
     const right = JSON.parse(table.answers) as number[];
     const score = body.answers.filter((a: number, i: number) => a === right[i]).length;
-    const token = rand(18);
-    db.query("INSERT INTO guests(token,table_id,device,name,score,created,photo) VALUES(?,?,?,?,?,?,?)").run(token, id, device, name, score, Date.now(), user.photo);
-    return [200, { score, token }];
+    const token = rand(18), at = Date.now();
+    db.query("INSERT INTO guests(token,table_id,device,name,score,created,photo) VALUES(?,?,?,?,?,?,?)").run(token, id, device, name, score, at, user.photo);
+    return [200, { score, token, at }];
   }
 
   const wish = clean(body.wish, 300);
