@@ -80,6 +80,15 @@ button.tag{animation:suz-ism var(--t,3s) ease-in-out var(--d,0s) infinite altern
 @keyframes suz{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-7%) rotate(2deg)}}
 @keyframes suz-taom{from{transform:translateY(0)}to{transform:translateY(-9px)}}
 @keyframes suz-ism{from{transform:translate(-50%,0)}to{transform:translate(-50%,-9px)}}
+.row .orin{flex:none;width:26px;text-align:center;font-style:normal;font-weight:700;color:var(--chiroq2)}
+.row.ozim{border-radius:12px;background:#ffffff14;box-shadow:inset 0 0 0 1px var(--chiroq2);padding-inline:10px}
+.karta{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,var(--kobalt),#142257);box-shadow:inset 0 0 0 1px var(--chiziq);text-align:left}
+.karta>.yuz{width:60px;height:60px;font-size:24px;box-shadow:0 0 0 2px var(--chiroq)}
+.karta>div{flex:1;min-width:0}
+.karta b{display:block;font:600 21px/1.25 Lora,Georgia,serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.holat{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.holat span{padding:3px 10px;border-radius:999px;background:#0006;font-size:13px;font-weight:700;white-space:nowrap}
+.holat span.pro{background:linear-gradient(180deg,#fce6ae,#eebd5f);color:#3a2705}
 @media (prefers-reduced-motion:reduce){.dish img,button.tag,.natija,.dish.zor::before{animation:none}}
 /* profil */
 .men{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:8px}
@@ -107,8 +116,6 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 .xabar{position:absolute;left:50%;top:5%;z-index:3000;translate:-50% 0;width:max-content;max-width:92%;padding:9px 16px;border-radius:99px;background:#0b1230e6;box-shadow:inset 0 0 0 1px #f1c36a88,0 8px 22px #0008;font-size:14px;font-weight:600;white-space:nowrap}
 .xabar.bor{opacity:1}
 .namuna{font-size:13px;margin-top:-2px}
-.salom{display:flex;align-items:center;gap:12px;justify-content:center}
-.salom .yuz{width:48px;height:48px;font-size:20px;box-shadow:0 0 0 2px var(--chiroq)}
 /* fon musiqasi tugmasi */
 #ovoz{position:fixed;top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 4px);right:8px;z-index:4001;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:#0b1230cc;box-shadow:inset 0 0 0 1px #f1c36a77;font-size:15px;line-height:34px;display:block}
 </style>
@@ -179,6 +186,33 @@ async function profil(){
 const orqaga = () => TG ? TG.close() : location.href="/";
 const kirish = () => p("Dasturxon och, havolani tashla. Do'stlaring qanchalik bilsa, shunchalik to'kin bo'ladi. Tilaklar 1-yanvar 00:00 da ochiladi.");
 
+const boshqaSahifa = () => /^#\/(new|top|mehmonlar|t\/)/.test(location.hash);
+// server TOP ni qo'llamaguncha tugma ko'rinmaydi
+const topTugma = () => {
+  const b = btn("🏆 TOP-30 va statistika", ()=>go("#/top"));
+  b.hidden = true; api("/api/top").then(()=>{ b.hidden = false }).catch(()=>{});
+  return b;
+};
+// profil kartasi: Telegram rasmi va ismi darrov, olmos va PRO botdan kelganda qo'shiladi
+let kartam;
+async function kartaMalumot(){
+  for(const bot of ["", "/black"]){  // qaysi bot ochganini imzo hal qiladi
+    try{
+      const r = await fetch(`https://api.almexuz.com${bot}/api/me_card`, {method:"POST",
+        headers:{"content-type":"application/json"}, body:JSON.stringify({init_data:TG.initData}), signal:AbortSignal.timeout?.(6000)});
+      if(r.ok) return await r.json();
+    }catch{}
+  }
+}
+function profilKarta(){
+  const holat = el("div",{className:"holat"});
+  (kartam ||= kartaMalumot()).then(d => {
+    if(!d) return;
+    holat.append(el("span",null,`💎 ${d.diamond.toLocaleString("ru-RU")} olmos`),
+      el("span",{className:d.pro?"pro":""}, !d.pro ? "PRO yo'q" : d.days===null ? "👑 PRO cheksiz" : d.days ? `👑 PRO: ${d.days} kun` : "👑 PRO: bugun tugaydi"));
+  });
+  return el("div",{className:"karta"}, yuz({name:MEN, photo:TG.initDataUnsafe?.user?.photo_url}), el("div",null, el("b",null,MEN), holat));
+}
 async function home(){
   if(!TG){
     const mine = store.get("mine");
@@ -188,21 +222,22 @@ async function home(){
   screen(p("Yuklanmoqda..."), end(back(orqaga)));
   let r;
   try{ r = await profil() }catch(e){ return failed(e, home, orqaga) }
-  if(location.hash==="#/new" || location.hash.startsWith("#/t/")) return;  // kutish paytida boshqa sahifaga o'tilgan
+  if(boshqaSahifa()) return;  // kutish paytida boshqa sahifaga o'tilgan
   const borgan = r.played.length ? [h2("Siz borgan dasturxonlar"), r.played.map(t =>
     el("button",{type:"button",className:"row",onclick:()=>go(`#/t/${t.id}`)}, yuz({name:t.name}), el("b",null,`${t.name} dasturxoni`), el("span",null,`${DISH(t.score)[0]} ${t.score}/10`)))] : null;
-  const men = el("div",{className:"salom"}, yuz({name:MEN, photo:TG.initDataUnsafe?.user?.photo_url}), el("h1",null,MEN));
-  if(!r.id) return screen(h1("Seni kim yaxshi taniydi?"), namoyish(NAMUNA, "Namuna dasturxon. Sizniki do'stlaringiz bilan to'ladi."),
-    btn("O'z dasturxonimni ochaman", ()=>go("#/new"), "gold"), kirish(), borgan, end(back(orqaga)));
+  const men = profilKarta();
+  if(!r.id) return screen(men, h1("Seni kim yaxshi taniydi?"), namoyish(NAMUNA, "Namuna dasturxon. Sizniki do'stlaringiz bilan to'ladi."),
+    btn("O'z dasturxonimni ochaman", ()=>go("#/new"), "gold"), topTugma(), kirish(), borgan, end(back(orqaga)));
   const son = (n, t) => el("div",null, el("b",null,String(n)), el("span",null,t));
   const eng = r.stats.best;
   let mehmon = [];
   if(r.stats.guests){ try{ mehmon = (await api(`/api/tables/${r.id}`, null, r.key)).guests }catch{} }
-  if(location.hash==="#/new" || location.hash.startsWith("#/t/")) return;
+  if(boshqaSahifa()) return;
   screen(men,
     mehmon.length ? namoyish(mehmon.slice(0,9)) : namoyish(NAMUNA, "Namuna: mehmonlar kelganda sizniki shunday to'ladi."),
     btn("Mening dasturxonim", ()=>go(`#/t/${r.id}/o/${r.key}`), "gold"),
     r.stats.guests ? btn(`Hamma mehmonlarim (${r.stats.guests})`, ()=>go("#/mehmonlar")) : null,
+    topTugma(),
     el("div",{className:"stat"}, son(r.stats.guests,"mehmon"), son(r.stats.wishes,"tilak"), son(r.stats.avg,"o'rtacha ball")),
     eng ? el("div",{className:"row eng"}, yuz(eng), el("b",null, el("small",null,"Sizni eng yaxshi taniydi"), eng.name), el("span",null,`${eng.score}/10`))
         : p("Hali hech kim kelmadi. Dasturxonni do'stlaringizga ulashing."),
@@ -227,6 +262,25 @@ async function mehmonlar(){
       el("b",null, g.name, g.hasWish ? el("small",null, g.wish ? `💌 ${g.wish}` : "💌 Tilak yozgan 🔒") : null),
       el("span",null,`${DISH(g.score)[0]} ${g.score}/10`))),
     end(back(orq)));
+}
+
+// umumiy statistika va TOP-30
+async function reyting(ochiq){
+  const orq = ()=>go("#/");
+  screen(p("Yuklanmoqda..."), end(back(orq)));
+  let r;
+  try{ r = await api("/api/top", ochiq===undefined ? null : {open:ochiq}) }catch(e){ return failed(e, ()=>reyting(ochiq), orq) }
+  if(location.hash!=="#/top") return;
+  const son = (n, t) => el("div",null, el("b",null,String(n)), el("span",null,t));
+  const me = r.me;
+  screen(h1("TOP-30"), p("Eng ko'p mehmon yig'gan dasturxonlar"),
+    el("div",{className:"stat"}, son(r.jami.tables,"dasturxon"), son(r.jami.players,"o'ynagan"), son(r.jami.wishes,"tilak")),
+    me ? p(me.place ? `Siz ${me.place}-o'rindasiz, ${me.guests} ta mehmon` : "Birinchi mehmoningiz kelganda reytingga tushasiz") : null,
+    me ? btn(me.open ? "Ismimni TOPdan yashirish" : "Ismimni TOPda ko'rsatish", ()=>reyting(!me.open), me.open?"":"gold") : null,
+    r.top.length ? r.top.map((t,i)=> el("div",{className:"row"+(t.me?" ozim":"")}, el("i",{className:"orin"}, ["🥇","🥈","🥉"][i] || String(i+1)),
+        yuz({name:t.name||"?", photo:t.photo}), el("b",null, t.name || (t.me ? "Siz (yashirin)" : "Yashirin dasturxon")), el("span",null,`${t.guests} mehmon`)))
+      : p("Hali reyting bo'sh. Birinchi bo'ling!"),
+    end(me ? null : btn("O'z dasturxonimni ochaman", ()=>go("#/new"), "gold"), back(orq)));
 }
 
 // dasturxon faqat Telegramda: brauzerdan kirganga ilovaga o'tish tugmasi
@@ -496,6 +550,7 @@ function route(){
     if(m[2]){ store.set("own:"+m[1], m[2]); store.set("mine", location.hash) }
     table(m[1], key);
   } else if(location.hash==="#/new") create();
+  else if(location.hash==="#/top") reyting();
   else home();
 }
 addEventListener("hashchange", route);
