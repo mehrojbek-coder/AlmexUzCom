@@ -81,77 +81,99 @@
   footer{ border-top:1px solid var(--line); padding:20px 0 34px; color:var(--mu); font-size:14px; text-align:center; }
   footer a{ margin:0 8px; text-decoration:underline; text-underline-offset:3px; }
   @media (min-width:640px){ .stats{ grid-template-columns:repeat(4,1fr); } .btns{ grid-template-columns:1fr 1fr; } .teams{ grid-template-columns:repeat(3,1fr); } .cmds{ grid-template-columns:repeat(4,1fr); } .hero{ padding:72px 0 48px; } }
-  /* asosiy panel: vaqtincha urg'u dasturxonda */
-  .dx{ display:block; margin-top:34px; border-radius:20px; overflow:hidden; background:var(--card); border:2px solid var(--gold); }
-  .dx img{ display:block; width:100%; height:auto; }
-  .dx div{ padding:16px; }
-  .dx h2{ margin-bottom:4px; }
-  .dx p{ color:var(--mu); font-size:15px; margin-bottom:14px; }
-  .dx .btn{ width:100%; background:#f5b942 !important; border-color:#f5b942 !important; color:#241900 !important; }
-  .dxstat{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; text-align:center; }
-  .dxstat[hidden]{ display:none; }
-  .dxstat a{ background:var(--card); border:1px solid #f5b94255; border-radius:14px; padding:12px 4px; }
-  .dxstat b{ display:block; font-size:24px; line-height:1.2; color:#f5b942; font-variant-numeric:tabular-nums; }
-  .dxstat span{ font-size:12px; color:var(--mu); }
-  .panel{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
-  .panel a{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 4px; text-align:center; font-weight:700; font-size:14px; }
-  .panel b{ display:block; font-size:24px; line-height:1.3; }
-  section{ border-top:0; padding-top:22px; min-height:70vh; }
-  .orqaga{ display:inline-flex; align-items:center; min-height:42px; padding:0 18px; margin-bottom:20px; border-radius:999px; background:var(--card); border:1px solid var(--line); font-weight:700; font-size:15px; }
-  @media (min-width:640px){ .dx{ display:grid; grid-template-columns:1.1fr 1fr; align-items:center; } .dx img{ height:100%; object-fit:cover; } .dx h2{ font-size:23px; } .panel{ grid-template-columns:repeat(6,1fr); } .panel a{ font-size:12px; } }
-  /* bosh ekran (body.uy): hammasi bitta ekranga sig'sin. Bo'limlarga (PRO, Botlar...) tegmaydi */
-  body.uy{ min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
-  body.uy header .w{ height:48px; }
-  body.uy .garland{ flex:none; height:22px; }
+  /* ---------- bosh ekran (body.uy): bitta ekranli, ilova uslubida. Bo'limlarga tegmaydi ---------- */
+  @font-face{ font-family:Lora; src:url(dasturxon/font/lora.woff2) format("woff2"); font-weight:400 700; font-display:swap; }
+  body.uy{ --ink:#090c18; --oltin:#f4c46a; --xira:#a3adc8; background:var(--ink); min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
+  body.uy .garland{ display:none; }
+  body.uy #snow{ opacity:.35; }
+  body.uy header{ background:var(--ink); border:0; box-shadow:none; }
+  body.uy header .w{ height:54px; padding:0 16px; }
+  body.uy .logo{ letter-spacing:.32em; font-size:15px; }
+  body.uy .logo i, body.uy .logo::after{ display:none; content:none; }
+  body.uy header nav>a:first-child{ display:none; }
+  body.uy header .btn.red{ min-height:36px; box-shadow:0 6px 20px #ff3b4a55; }
   body.uy main{ flex:1; display:flex; flex-direction:column; }
-  body.uy main>.w{ width:100%; flex:1; display:flex; flex-direction:column; padding-bottom:4px; }
-  body.uy #bosh{ flex:1; display:flex; flex-direction:column; gap:8px; }
-  body.uy .dx{ flex:1 0 auto; display:flex; flex-direction:column; margin:0; }
-  body.uy .dx img{ flex:1 1 0; width:100%; height:0; min-height:max(104px,17dvh); object-fit:contain; background:#0b0a08; }
-  body.uy .dx div{ flex:none; padding:6px; }
-  body.uy .dx h2, body.uy .dx p{ display:none; }
-  body.uy .dx .btn{ min-height:40px; }
-  body.uy .dxstat, body.uy .panel{ margin:0; gap:6px; }
-  body.uy .dxstat a{ padding:3px 2px; line-height:1.3; }
-  body.uy .dxstat b{ font-size:17px; }
-  body.uy .dxstat span{ display:block; font-size:11px; }
-  body.uy .panel a{ padding:4px 2px; font-size:12px; line-height:1.3; }
-  body.uy .panel b{ font-size:19px; }
-  body.uy .hero{ padding:0; text-align:center; display:flex; flex-direction:column; gap:6px; }
-  body.uy .ny{ align-self:center; margin:0; padding:3px 12px; font-size:12px; }
-  body.uy h1{ font-size:20px; line-height:1.2; }
-  body.uy .lead, body.uy .btns, body.uy .stats2, body.uy .bs small{ display:none; }
-  body.uy .botstats{ margin:0; gap:6px; }
-  body.uy .bs{ padding:6px 4px; line-height:1.3; }
-  body.uy .bs em{ font-size:13px; }
-  body.uy .bs b{ font-size:19px; }
-  body.uy .bs span, body.uy .bs i{ font-size:11px; margin-top:0; }
-  body.uy footer{ flex:none; margin:0; padding:6px 0 calc(6px + env(safe-area-inset-bottom)); font-size:12px; }
+  body.uy main>.w{ width:100%; max-width:560px; flex:1; display:flex; flex-direction:column; padding:0 12px; }
+  body.uy #bosh{ flex:1; display:flex; flex-direction:column; gap:10px; }
+  #bosh[hidden]{ display:none !important; }
+
+  .dx{ position:relative; flex:1 0 auto; display:flex; flex-direction:column; justify-content:flex-end; min-height:250px; border-radius:26px; overflow:hidden; isolation:isolate; box-shadow:0 24px 60px -28px #f4c46a66; }
+  .dx::after{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,#090c1800 42%,#090c1899 61%,#090c18e6 73%,#090c18 79.5%); }
+  .dx::before{ content:""; position:absolute; inset:0; z-index:3; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 0 1px #f4c46a55; }
+  .dx img{ position:absolute; left:0; top:0; z-index:-2; width:100%; height:80%; object-fit:cover; object-position:50% 82%; }
+  .dx .hero{ padding:0 16px 14px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:7px; }
+  .dx .ny{ position:absolute; top:10px; left:50%; translate:-50% 0; margin:0; padding:4px 12px; font-size:12px; font-weight:500; color:#fff; background:#090c1899; border:1px solid #ffffff26; box-shadow:none; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
+  .dx h2{ margin:0; font:700 clamp(32px,10vw,44px)/1.05 Lora,Georgia,serif; letter-spacing:-.01em; color:#fff; text-shadow:0 4px 24px #000a; }
+  .dx h2::after{ content:none; }
+  .dx p{ margin:0; font-size:14px; color:#dfe4f3; }
+  .cta{ display:flex; align-items:center; justify-content:center; align-self:stretch; min-height:50px; margin-top:4px; border-radius:16px; font-weight:800; font-size:16px; color:#2a1c02; background:linear-gradient(180deg,#ffe1a0,#f0b54c); box-shadow:0 10px 30px -8px #f4c46aaa, inset 0 1px 0 #fff9; }
+  .cta:active{ box-shadow:inset 0 0 0 99px #0000001a; }
+  .cta::after{ content:""; position:absolute; inset:0; z-index:1; }
+  .dxstat a{ position:relative; z-index:2; }
+  .dxstat{ align-self:stretch; display:grid; grid-template-columns:repeat(3,1fr); text-align:center; }
+  .dxstat[hidden]{ display:none; }
+  .dxstat a{ display:flex; justify-content:center; align-items:baseline; gap:5px; min-height:24px; }
+  .dxstat a+a{ border-left:1px solid #ffffff22; }
+  .dxstat b{ font-size:15px; color:var(--oltin,#f4c46a); font-variant-numeric:tabular-nums; }
+  .dxstat span{ font-size:12px; color:#a3adc8; }
+
+  .mafia{ text-align:center; display:flex; flex-direction:column; gap:8px; }
+  body.uy h1{ font:700 19px/1.2 Lora,Georgia,serif; letter-spacing:0; text-shadow:none; }
+  body.uy .lead, body.uy .fakt{ display:none; }
+  body.uy .botstats{ margin:0; gap:8px; text-align:left; }
+  body.uy .bs{ position:relative; padding:9px 12px; line-height:1.3; border-radius:18px; border:1px solid #ffffff17; background:#121830; box-shadow:none; }
+  body.uy .bs.qizil{ background:radial-gradient(120% 130% at 0 0,#e5394a45,#121830 62%); border-color:#e5394a4d; }
+  body.uy .bs.oltin{ background:radial-gradient(120% 130% at 0 0,#f4c46a33,#121830 62%); border-color:#f4c46a40; }
+  body.uy .bs::after{ content:""; position:absolute; right:12px; top:14px; width:7px; height:7px; border:solid #ffffff77; border-width:2px 2px 0 0; rotate:45deg; }
+  body.uy .bs em{ font-size:12.5px; color:#c9d1e8; font-weight:600; }
+  body.uy .bs b{ font-size:22px; font-variant-numeric:tabular-nums; }
+  body.uy .bs span, body.uy .bs i{ font-size:10.5px; margin:0; color:var(--xira); }
+
+  .panel{ display:grid; grid-template-columns:repeat(6,1fr); padding:6px 2px; border-radius:20px; background:#121830; box-shadow:inset 0 0 0 1px #ffffff14; }
+  .panel a{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:4px 0; border-radius:12px; font-size:10.5px; font-weight:600; color:#c9d1e8; }
+  .panel svg{ width:22px; height:22px; fill:none; stroke:#f4c46a; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .panel a:hover{ background:#ffffff10; }
+  body.uy a:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+
+  body.uy footer{ flex:none; margin:0; padding:7px 0 calc(7px + env(safe-area-inset-bottom)); border:0; font-size:11px; opacity:.75; }
   body.uy footer br, body.uy footer::before{ display:none; }
   body.uy footer a{ margin:0 4px; }
+  body.uy footer a[href$="Bot"]{ display:none; }
+
   /* past ekran (iPhone SE kabi) */
-  @media (max-height:600px) and (max-width:899px){ body.uy h1, body.uy .bs i{ display:none; } body.uy .garland{ display:none; } }
-  /* kompyuter va planshet (yotiq): ikki ustun */
+  @media (max-height:640px) and (max-width:899px){
+    body.uy header .w{ height:46px; }
+    body.uy #bosh{ gap:7px; }
+    .dx{ min-height:210px; }
+    .dx p, body.uy h1, body.uy .bs i{ display:none; }
+    .dx .hero{ gap:5px; padding-bottom:10px; }
+    .cta{ min-height:44px; margin-top:0; }
+  }
+  /* kompyuter va planshet (yotiq): chapda dasturxon, o'ngda mafia */
   @media (min-width:900px){
-    body.uy header .w, body.uy main>.w{ max-width:1120px; }
+    body.uy header .w, body.uy main>.w{ max-width:1160px; padding:0 24px; }
+    body.uy header .w{ height:68px; }
+    body.uy header nav>a:first-child{ display:inline; }
     body.uy main>.w{ justify-content:center; }
-    body.uy #bosh{ flex:none; display:grid; grid-template-columns:1.15fr 1fr; column-gap:24px; row-gap:10px; align-items:center; padding:10px 0; }
-    body.uy .dx{ grid-column:1; grid-row:1; align-self:stretch; }
-    body.uy .dx img{ min-height:min(300px,40dvh); }
-    body.uy .dx div{ padding:10px 14px 14px; }
-    body.uy .dx h2{ display:block; font-size:22px; }
-    body.uy .dx p{ display:block; margin-bottom:8px; }
-    body.uy .dxstat{ grid-column:1; grid-row:2; align-self:start; }
-    body.uy .dxstat a{ padding:8px 4px; }
-    body.uy .dxstat b{ font-size:22px; }
-    body.uy .hero{ grid-column:2; grid-row:1; gap:12px; }
-    body.uy h1{ font-size:clamp(28px,4.4vh,44px); line-height:1.1; }
-    body.uy .lead{ display:block; margin:0; font-size:15px; }
-    body.uy .stats2{ display:grid; grid-template-columns:1fr 1fr; margin:0; }
-    body.uy .stats2 div{ padding:6px 4px; line-height:1.3; }
-    body.uy .bs{ padding:10px 6px; }
-    body.uy .bs b{ font-size:24px; }
-    body.uy .panel{ grid-column:2; grid-row:2; grid-template-columns:repeat(3,1fr); align-self:stretch; }
+    body.uy #bosh{ flex:none; display:grid; grid-template-columns:1.05fr 1fr; grid-template-rows:1fr auto; column-gap:40px; row-gap:18px; height:min(660px, calc(100dvh - 118px)); min-height:480px; }
+    .dx{ grid-column:1; grid-row:1 / 3; min-height:0; }
+    .dx .hero{ padding:0 32px 26px; gap:10px; }
+    .dx h2{ font-size:clamp(40px,7vh,60px); }
+    .dx p{ font-size:16px; }
+    .cta{ align-self:center; width:min(100%,340px); }
+    .dxstat{ align-self:center; width:min(100%,380px); }
+    .mafia{ grid-column:2; grid-row:1; justify-content:center; text-align:left; gap:16px; }
+    body.uy h1{ font-size:clamp(34px,6vh,54px); line-height:1.08; }
+    body.uy .lead{ display:block; margin:0; font-size:16px; color:var(--xira); max-width:44ch; }
+    body.uy .bs{ padding:16px 18px; }
+    body.uy .bs em{ font-size:14px; }
+    body.uy .bs b{ font-size:30px; }
+    body.uy .bs span, body.uy .bs i{ font-size:12px; }
+    body.uy .fakt{ display:flex; gap:28px; color:var(--xira); font-size:14px; }
+    body.uy .fakt b{ font:700 22px Lora,Georgia,serif; color:#f4c46a; margin-right:4px; }
+    .panel{ grid-column:2; grid-row:2; padding:10px 6px; }
+    .panel a{ font-size:12.5px; gap:6px; padding:8px 0; }
+    .panel svg{ width:26px; height:26px; }
   }
 </style>
 <link rel="stylesheet" href="winter.css">
@@ -167,53 +189,46 @@
 <div class="w">
 
   <div id="bosh">
-  <a class="dx" href="dasturxon/">
-    <img src="dasturxon/ulashish.jpg" width="1200" height="641" alt="Yangi yil dasturxoni">
-    <div>
-      <h2>🎄 Yangi yil dasturxoni</h2>
-      <p>Do'stlaringiz sizni qanchalik biladi? Dasturxon oching va havolani tashlang.</p>
-      <span class="btn">🍽 Dasturxon ochish</span>
+  <div class="dx">
+    <img src="dasturxon/img/hero.webp" width="860" height="934" alt="Yangi yil dasturxoni" fetchpriority="high">
+    <div class="hero">
+      <h2>Yil dasturxoni</h2>
+      <p>Do'stlaringiz sizni qanchalik taniydi?</p>
+      <a class="cta" href="dasturxon/">Dasturxon ochish</a>
+      <div class="dxstat" id="dxstat" aria-label="Dasturxon statistikasi" hidden>
+        <a href="dasturxon/#/top"><b data-k="tables"></b><span>dasturxon</span></a>
+        <a href="dasturxon/#/top"><b data-k="players"></b><span>o'ynagan</span></a>
+        <a href="dasturxon/#/top"><b data-k="wishes"></b><span>tilak</span></a>
+      </div>
     </div>
-  </a>
-  <div class="dxstat" id="dxstat" aria-label="Dasturxon statistikasi" hidden>
-    <a href="dasturxon/#/top"><b data-k="tables"></b><span>dasturxon</span></a>
-    <a href="dasturxon/#/top"><b data-k="players"></b><span>o'ynagan</span></a>
-    <a href="dasturxon/#/top"><b data-k="wishes"></b><span>tilak</span></a>
   </div>
-  <nav class="panel" aria-label="Bo'limlar">
-    <a href="roles.html"><b>🎭</b>Rollar</a>
-    <a href="#boshlash"><b>▶️</b>Boshlash</a>
-    <a href="#rejimlar"><b>🏆</b>O'yin turlari</a>
-    <a href="#pro"><b>👑</b>PRO</a>
-    <a href="#buyruqlar"><b>⌨️</b>Buyruqlar</a>
-    <a href="#botlar"><b>🤖</b>Botlar</a>
-  </nav>
 
-  <div class="hero">
+  <div class="mafia">
     <h1>Telegramdagi <em>mafia</em> o'yini</h1>
     <p class="lead">Guruhingizga botni qo'shing va do'stlaringiz bilan o'ynang. Rollar har kimga shaxsiy xabarda keladi.</p>
-    <div class="btns">
-      <a class="btn red" href="https://t.me/AlmexMafiaBot">Almex Mafia</a>
-      <a class="btn" href="https://t.me/AlmexBlackBot">Almex Black</a>
-    </div>
     <div class="botstats">
-      <a class="bs" href="https://t.me/AlmexMafiaBot" id="bs-mafia">
-        <em>Almex Mafia</em><small>@AlmexMafiaBot</small>
+      <a class="bs qizil" href="https://t.me/AlmexMafiaBot" id="bs-mafia">
+        <em>Almex Mafia</em>
         <b data-k="active">33 700+</b><span data-k="label">oylik faol foydalanuvchi</span>
-        <i><u data-k="groups">—</u> guruh · <u data-k="games">—</u> o'yin</i>
+        <i><u data-k="groups">—</u> guruh, <u data-k="games">—</u> o'yin</i>
       </a>
-      <a class="bs" href="https://t.me/AlmexBlackBot" id="bs-black">
-        <em>Almex Black</em><small>@AlmexBlackBot</small>
+      <a class="bs oltin" href="https://t.me/AlmexBlackBot" id="bs-black">
+        <em>Almex Black</em>
         <b data-k="active">44 100+</b><span data-k="label">oylik faol foydalanuvchi</span>
-        <i><u data-k="groups">—</u> guruh · <u data-k="games">—</u> o'yin</i>
+        <i><u data-k="groups">—</u> guruh, <u data-k="games">—</u> o'yin</i>
       </a>
     </div>
-    <div class="stats stats2">
-      <div><b>41</b><span>rol</span></div>
-      <div><b>8</b><span>til</span></div>
-    </div>
+    <p class="fakt"><span><b>41</b> rol</span><span><b>8</b> til</span><span><b>4–40</b> o'yinchi</span></p>
   </div>
 
+  <nav class="panel" aria-label="Bo'limlar">
+    <a href="roles.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3 1.4 6 1.4 9 0v7a4.5 4.5 0 0 1-9 0z"/><path d="M12 9c3 1.4 6 1.4 9 0v6a4.5 4.5 0 0 1-8.4 2.2"/><path d="M6 10h.01M9 10h.01"/></svg>Rollar</a>
+    <a href="#boshlash"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>Boshlash</a>
+    <a href="#rejimlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8M10 17h4"/></svg>Turlar</a>
+    <a href="#pro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>PRO</a>
+    <a href="#buyruqlar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg>Buyruqlar</a>
+    <a href="#botlar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 4v4M9 13h.01M15 13h.01"/><circle cx="12" cy="3.5" r="1"/></svg>Botlar</a>
+  </nav>
   </div>
 
   <section id="boshlash" hidden>
