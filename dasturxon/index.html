@@ -683,7 +683,7 @@ async function topProfil(id){
   screen(el("div",{className:"ios-bosh ios"}, yuz({name:t.name, photo:t.photo}), unvon(t), el("b",null,t.name)),
     t.isOwner ? p(T("Bu sizning profilingiz")) : el("div",{className:"ios-amal ios"}, layk,
       amal("🎁", T("Sovg'a"), () => sovgaTanlash(id, t.name)),
-      t.username ? amal("👤", T("Profil"), () => openTg(`https://t.me/${t.username}`)) : null),
+      t.username && (t.toifa || t.padshax) ? amal("👤", T("Profil"), () => openTg(`https://t.me/${t.username}`)) : null),
     t.isOwner ? null : btn(T("🎮 Birga Mafia o'ynash"), async () => {
       if(!TG) return location.href = BOTGA();
       try{ await api(`/api/tables/${id}/mafia`, {}) }catch(e){ xato.textContent = e.message; return }
