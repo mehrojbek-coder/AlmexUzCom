@@ -369,7 +369,7 @@ const h1 = t => el("h1",{className: /\p{Extended_Pictographic}/u.test(t) ? "" : 
 const hero = () => [el("div",{className:"hero"}), el("div",{className:"adras"})];
 const btn = (t,fn,cls="") => el("button",{type:"button",className:cls,onclick:fn},t);
 const back = fn => btn(T("Orqaga"), fn, "back");
-// "Barcha dasturxonlar" har bir oynada tepada turadi (ro'yxatning o'zida va savol paytida emas: javoblar yo'qolmasin)
+// "Barcha dasturxonlar" har bir oynada tepada turadi (ro'yxatning o'zida ham; faqat savol paytida emas: javoblar yo'qolmasin)
 const hammaTugma = el("button",{type:"button", id:"hamma", onclick:()=>go("#/top")}, T("🏆 Barcha dasturxonlar"));
 // til tanlash (savolga javob yoki tilak yozish paytida yashirinadi: sahifa qayta yuklanadi)
 const tilTugma = el("button",{type:"button", id:"til", ariaLabel:"Til / Язык / Language", onclick:()=>{
@@ -382,7 +382,7 @@ const tilTugma = el("button",{type:"button", id:"til", ariaLabel:"Til / Язык
 }}, "🌐 " + TIL.toUpperCase());
 function screen(...kids){
   app.replaceChildren(...kids.flat(Infinity).filter(Boolean)); scrollTo(0,0);
-  hammaTugma.hidden = location.hash==="#/top" || !!app.querySelector(".opt");
+  hammaTugma.hidden = !!app.querySelector(".opt");
   tilTugma.hidden = !!app.querySelector(".opt, textarea, .tanlov");
 }
 // harakat odamning qilgan ishiga javoban; "kamroq harakat" sozlamasida hammasi o'chadi
