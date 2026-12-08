@@ -179,7 +179,7 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 #ovoz{position:fixed;top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 4px);right:8px;z-index:4001;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:#0b1230cc;box-shadow:inset 0 0 0 1px #f1c36a77;font-size:15px;line-height:34px;display:block}
 .sovgalar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .ios{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif}
-.egasi{display:inline-block;flex:none;padding:2px 10px;border-radius:99px;font:700 11px/1.6 system-ui,sans-serif;font-style:normal;white-space:nowrap;color:#4a3200;background:linear-gradient(135deg,#ffe9a8,#f0bd4c);box-shadow:0 3px 10px -3px #f6cd6b99}
+.egasi{display:inline-block;flex:none;padding:2px 10px;border-radius:99px;font:700 11px/1.6 system-ui,sans-serif;font-style:normal;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:top;color:#4a3200;background:linear-gradient(135deg,#ffe9a8,#f0bd4c);box-shadow:0 3px 10px -3px #f6cd6b99}
 .row b .egasi{display:table;margin-top:3px}
 .ios-bosh{display:flex;flex-direction:column;align-items:center;gap:8px}
 .ios-bosh>.yuz{width:104px;height:104px;font-size:44px;box-shadow:0 12px 30px -10px #000a}
@@ -446,15 +446,20 @@ async function kartaMalumot(){
     }catch{}
   }
 }
-const egasi = () => el("i",{className:"egasi"}, "👑 Padshax Owner");
+const egasi = nom => el("i",{className:"egasi"}, "👑 " + nom);
+// ism yonidagi toifa: sayt egasiga "Padshax Owner", boshqalarga Almex'dagi toifasi
+const unvon = x => x.padshax ? egasi("Padshax Owner") : x.toifa ? egasi(x.toifa) : null;
 function profilKarta(){
   const holat = el("div",{className:"holat"});
+  const padshax = TG.initDataUnsafe?.user?.id === 7045637579;
+  const joy = el("span",null, padshax ? unvon({padshax}) : null);
   (kartam ||= kartaMalumot()).then(d => {
     if(!d) return;
+    if(!padshax && d.toifa) joy.append(egasi(d.toifa));
     holat.append(el("span",null,`💎 ${d.diamond.toLocaleString("ru-RU")} olmos`),
       el("span",{className:d.pro?"pro":""}, !d.pro ? "PRO yo'q" : d.days===null ? "👑 PRO cheksiz" : d.days ? `👑 PRO: ${d.days} kun` : "👑 PRO: bugun tugaydi"));
   });
-  return el("div",{className:"karta"}, yuz({name:MEN, photo:TG.initDataUnsafe?.user?.photo_url}), el("div",null, TG.initDataUnsafe?.user?.id === 7045637579 ? egasi() : null, el("b",null,MEN), holat));
+  return el("div",{className:"karta"}, yuz({name:MEN, photo:TG.initDataUnsafe?.user?.photo_url}), el("div",null, joy, el("b",null,MEN), holat));
 }
 function qor(){ return null }   // qor endi hamma ekranda: qorYog() bir marta qo'yadi
 function qorYog(){
@@ -578,11 +583,11 @@ async function reyting(ochiq){
   const me = r.me;
   // ochiq (yoki o'z) dasturxon bosilsa profili ochiladi
   const qator = (t,i) => el(t.id?"button":"div",{className:"row"+(t.me?" ozim":""), ...(t.id ? {type:"button", onclick:()=>go(`#/top/${t.id}`)} : {})}, el("i",{className:"orin"}, ["🥇","🥈","🥉"][i] || String(i+1)),
-    yuz({name:t.name||"?", photo:t.photo}), el("b",null, t.name || (t.me ? "Siz (yashirin)" : "Yashirin dasturxon"), t.padshax ? egasi() : null),
+    yuz({name:t.name||"?", photo:t.photo}), el("b",null, t.name || (t.me ? "Siz (yashirin)" : "Yashirin dasturxon"), unvon(t)),
     el("span",null,`${t.guests} mehmon${t.likes ? `  ❤️ ${t.likes}` : ""}`));
   const supa = r.top.length < 3 ? null : el("div",{className:"supa"}, r.top.slice(0,3).map((t,i) => {
     const e = el(t.id?"button":"div", t.id ? {type:"button", onclick:()=>go(`#/top/${t.id}`)} : null,
-      el("div",{className:"toj"}, yuz({name:t.name||"?", photo:t.photo})), el("b",null, t.name || (t.me ? "Siz (yashirin)" : "Yashirin")), t.padshax ? egasi() : null,
+      el("div",{className:"toj"}, yuz({name:t.name||"?", photo:t.photo})), el("b",null, t.name || (t.me ? "Siz (yashirin)" : "Yashirin")), unvon(t),
       el("small",null,`${t.guests} mehmon${t.likes ? `  ❤️ ${t.likes}` : ""}`), el("span",{className:"pog"}, String(i+1)));
     e.style.setProperty("--rang", ["#f6cd6b","#cfd8ee","#e0a06c"][i]);
     return e;
@@ -638,7 +643,7 @@ async function topProfil(id){
   const amal = (belgi, nom, fn) => btn([el("i",null,belgi), nom], () => TG ? fn() : (location.href = BOTGA()), "amal");
   if(!TG){ layk.onclick = ()=>{ location.href = BOTGA() } }
   const orta = t.guests.length ? Math.round(t.guests.reduce((s,g)=>s+g.score,0) / t.guests.length * 10) / 10 : 0;
-  screen(el("div",{className:"ios-bosh ios"}, yuz({name:t.name, photo:t.photo}), t.padshax ? egasi() : null, el("b",null,t.name)),
+  screen(el("div",{className:"ios-bosh ios"}, yuz({name:t.name, photo:t.photo}), unvon(t), el("b",null,t.name)),
     t.isOwner ? p("Bu sizning profilingiz") : el("div",{className:"ios-amal ios"}, layk,
       amal("🎁", "Sovg'a", () => sovgaTanlash(id, t.name))),
     t.isOwner ? null : btn("🎮 Birga Mafia o'ynash", async () => {
@@ -1235,7 +1240,7 @@ function sovgaKimlar(d, s){
   const parda = el("div",{className:"parda"});
   const yop = () => { parda.remove(); animSupur() };
   const qator = k => el("div",{className:"saxiy", ...(k.id ? {role:"button", tabIndex:0, onclick:()=>{ yop(); go(`#/top/${k.id}`) }, style:"cursor:pointer"} : {})},
-    yuz(k), el("div",null, el("b",null,k.name), k.padshax ? egasi() : null), el("em",null, el("strong",null,"×"+k.sovga[s[0]])));
+    yuz(k), el("div",null, el("b",null,k.name), unvon(k)), el("em",null, el("strong",null,"×"+k.sovga[s[0]])));
   const varaq = el("div",{className:"varaq ios"}, el("em"), rasm, el("h3",null,`${s[2]}: ${d.tur[s[0]]} ta`),
     el("div",{className:"berganlar"}, berganlar.map(qator), qolgan > 0 ? el("p",null,`va yana ${qolgan} ta`) : null),
     btn("Orqaga", yop, "ikkinchi"));
