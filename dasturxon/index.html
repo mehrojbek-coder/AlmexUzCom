@@ -181,17 +181,18 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 </head>
 <body>
 <main id="app"></main>
-<script src="savollar.js?v=2"></script>
+<script src="savollar.js?v=3"></script>
 <script src="taomlar.js?v=2"></script>
 <script>
 const API = "https://api.almexuz.com/dasturxon";
 // to'g'ridan-to'g'ri Mini App havolasi (BotFather /newapp, qisqa nomi: dasturxon)
 // brauzerdan: botga START, bot videoni yuboradi, tugmasidan kiriladi
 const BOTGA = id => "https://t.me/AlmexMafiaBot?start=dx" + (id ? "_" + id : "");
-// har dasturxonga 10 ta tasodifiy savol: 3 kundalik, 4 hazil, oxirida 3 yurakdan
+// har dasturxonga 10 ta tasodifiy savol: 4 aniq fakt, 6 kulgili odat (eskilari faqat oldin ochilgan dasturxonlarda)
+const YANGI = 128;
 function pickQuestions(){
-  const take = (type,n) => SAVOLLAR.map((q,i)=>[q[0],i,Math.random()]).filter(x=>x[0]===type).sort((a,b)=>a[2]-b[2]).slice(0,n).map(x=>x[1]);
-  return [...take("K",3), ...take("H",4), ...take("Y",3)];
+  const take = (type,n) => SAVOLLAR.map((q,i)=>[q[0],i,Math.random()]).filter(x=>x[1]>=YANGI && x[0]===type).sort((a,b)=>a[2]-b[2]).slice(0,n).map(x=>x[1]);
+  return [...take("F",4), ...take("N",6)];
 }
 const DISH = s => s===10 ? ["🍛","osh","Sen do'st emas, oiladansan"] : s>=7 ? ["🎂","tort","Yaxshi taniysan"]
   : s>=4 ? ["🍊","mandarin","Salomlashib turasizlar shekilli"] : ["🍞","non","Quruq kelmaganing ham katta gap"];
@@ -705,7 +706,7 @@ function quiz(qs, titleOf, onDone, onBack, answers=[], i=0, almash=false, korilg
       setTimeout(()=>{ if(b.isConnected) i+1<qs.length ? keyingi(i+1) : onDone(answers) }, TINCH ? 0 : 220);
     }, "opt"); return b }),
     almash ? btn("🔄 Boshqa savol", ()=>{
-      const bor = () => SAVOLLAR.map((x,k)=>k).filter(k => SAVOLLAR[k][0]===q[0] && !korilgan.has(k));
+      const bor = () => SAVOLLAR.map((x,k)=>k).filter(k => k>=YANGI && SAVOLLAR[k][0]===q[0] && !korilgan.has(k));
       if(!bor().length){ korilgan.clear(); qs.forEach(k=>korilgan.add(k)) }   // hammasi ko'rilgan: boshidan
       const b = bor(), yangi = b[Math.floor(Math.random()*b.length)];
       qs[i] = yangi; korilgan.add(yangi); delete answers[i]; keyingi(i);
