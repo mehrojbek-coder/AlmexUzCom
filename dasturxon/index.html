@@ -1172,7 +1172,6 @@ const lottieOl = () => lottieYuk || (lottieYuk = new Promise((ok, xato) => docum
 // animatsiya kelguncha (yoki kelmasa) emoji turadi
 function sovgaRasm([kod, emoji], cls=""){
   const quti = el("div",{className:"sovga "+cls}, el("i",null,emoji));
-  if(kod==="qor" || kod==="archa") return quti;   // bularning Telegram animatsiyasi yo'q
   const malumot = animKesh[kod] || (animKesh[kod] = fetch(`https://api.almexuz.com/api/gift_anim/${kod}`)
     .then(r => r.ok ? r.text() : Promise.reject()));
   Promise.all([malumot, lottieOl()]).then(([json]) => {
