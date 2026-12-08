@@ -373,7 +373,7 @@ async function home(){
     const qadamlar = el("div",{className:"qadamlar"}, [["🍽","Dasturxoningni och"],["📨","Do'stlaringga tashla"],["🏆","Kim yaxshi taniydi, bil"]]
       .map(([e,t]) => el("div",null, el("b",null,e), t)));
     return screen(qor(), h1("Seni kim yaxshi taniydi?"), dx, qadamlar, sanoq(),
-      end(btn("Telegramda ochish", ()=>{ location.href = BOTGA() }, "gold"), mine ? btn("Mening dasturxonim", ()=>go(mine)) : null, back(orqaga)));
+      end(btn("Telegramda ochish", ()=>{ location.href = BOTGA() }, "gold"), mine ? btn("Mening dasturxonim", ()=>go(mine)) : null, topTugma(), back(orqaga)));
   }
   screen(p("Yuklanmoqda..."), end(back(orqaga)));
   let r;
@@ -523,8 +523,8 @@ async function topProfil(id){
   const orta = t.guests.length ? Math.round(t.guests.reduce((s,g)=>s+g.score,0) / t.guests.length * 10) / 10 : 0;
   screen(el("div",{className:"karta"}, yuz({name:t.name, photo:t.photo}), el("div",null, el("b",null,t.name))),
     el("div",{className:"stat"}, son(el("b",null,String(t.guests.length)),"mehmon"), son(soni,"layk"), son(el("b",null,String(orta)),"o'rtacha ball")),
-    t.isOwner ? p("Bu sizning profilingiz") : layk, xato,
-    t.isOwner ? null : el("p",{className:"kichik"},"Egasi profiliga kim kirganini ko'radi"),
+    t.isOwner ? p("Bu sizning profilingiz") : TG ? layk : btn("🤍 Layk uchun Telegramda ochish", ()=>{ location.href = BOTGA() }, "gold"), xato,
+    t.isOwner || !TG ? null : el("p",{className:"kichik"},"Egasi profiliga kim kirganini ko'radi"),
     qondir(cloth(t.guests, ()=>{}, true, t.fon)),
     end(back(orq)));
 }
