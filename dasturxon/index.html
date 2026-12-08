@@ -178,7 +178,7 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 .xabar.bor{opacity:1}
 .namuna{font-size:13px;margin-top:-2px}
 /* fon musiqasi tugmasi */
-#hamma{position:fixed;top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 4px);left:8px;z-index:4001;width:auto;height:34px;min-height:0;margin:0;padding:0 13px;border-radius:99px;background:#0b1230e6;color:#f8f0df;box-shadow:inset 0 0 0 1px #f1c36a77;font-size:13px;line-height:34px}
+#hamma{position:fixed;top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 4px);left:8px;z-index:6001;width:auto;height:34px;min-height:0;margin:0;padding:0 13px;border-radius:99px;background:#0b1230e6;color:#f8f0df;box-shadow:inset 0 0 0 1px #f1c36a77;font-size:13px;line-height:34px}
 #hamma[hidden]{display:none}
 #til{position:fixed;top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 4px);right:48px;z-index:4001;width:auto;height:34px;min-height:0;margin:0;padding:0 10px;border-radius:99px;background:#0b1230cc;box-shadow:inset 0 0 0 1px #f1c36a77;font-size:12px;line-height:34px}
 #til[hidden]{display:none}
@@ -369,8 +369,13 @@ const h1 = t => el("h1",{className: /\p{Extended_Pictographic}/u.test(t) ? "" : 
 const hero = () => [el("div",{className:"hero"}), el("div",{className:"adras"})];
 const btn = (t,fn,cls="") => el("button",{type:"button",className:cls,onclick:fn},t);
 const back = fn => btn(T("Orqaga"), fn, "back");
-// "Barcha dasturxonlar" har bir oynada tepada turadi (ro'yxatning o'zida ham; faqat savol paytida emas: javoblar yo'qolmasin)
-const hammaTugma = el("button",{type:"button", id:"hamma", onclick:()=>go("#/top")}, T("🏆 Barcha dasturxonlar"));
+// "Barcha dasturxonlar" hamma oynada tepada turadi. Savol yoki tilak paytida bosilsa oyna saqlab qolinadi:
+// ro'yxatdan "Orqaga" bosilganda odam o'sha joyiga qaytadi (javoblari va yozgani o'chmaydi)
+let chala = null;
+const hammaTugma = el("button",{type:"button", id:"hamma", onclick:()=>{
+  if(app.querySelector(".opt, textarea, .tanlov")) chala = {hash:location.hash, oyna:[...app.children].filter(e => !e.matches(".parda"))};
+  go("#/top");
+}}, T("🏆 Barcha dasturxonlar"));
 // til tanlash (savolga javob yoki tilak yozish paytida yashirinadi: sahifa qayta yuklanadi)
 const tilTugma = el("button",{type:"button", id:"til", ariaLabel:"Til / Язык / Language", onclick:()=>{
   const parda = el("div",{className:"parda"}), yop = () => parda.remove();
@@ -382,7 +387,6 @@ const tilTugma = el("button",{type:"button", id:"til", ariaLabel:"Til / Язык
 }}, "🌐 " + TIL.toUpperCase());
 function screen(...kids){
   app.replaceChildren(...kids.flat(Infinity).filter(Boolean)); scrollTo(0,0);
-  hammaTugma.hidden = !!app.querySelector(".opt");
   tilTugma.hidden = !!app.querySelector(".opt, textarea, .tanlov");
 }
 // harakat odamning qilgan ishiga javoban; "kamroq harakat" sozlamasida hammasi o'chadi
@@ -1173,7 +1177,8 @@ function result(id, owner, r, n){
   qimir(taxt, [{opacity:0, translate:"0 -120px", scale:"1.35"},{opacity:1, translate:"0 0", scale:"1"}], {duration:800, easing:"cubic-bezier(.2,1.35,.45,1)"});
   const asl = sarlavha.textContent; let k = 0;
   const sana = () => {
-    if(!sarlavha.isConnected || (k && sarlavha.textContent !== T`${k-1}/10 — ${dish} olib keldingiz`)) return;   // taom almashtirilgan
+    if(k && sarlavha.textContent !== T`${k-1}/10 — ${dish} olib keldingiz`) return;   // taom almashtirilgan
+    if(!sarlavha.isConnected){ sarlavha.textContent = asl; return }
     if(k >= r.score){ sarlavha.textContent = asl; if(r.score >= 7) chaqnash(taxt, r.score===10 ? "👑" : "✨", r.score===10 ? 20 : 14); return }
     sarlavha.textContent = T`${k++}/10 — ${dish} olib keldingiz`; setTimeout(sana, 90);
   };
@@ -1355,6 +1360,11 @@ let qaytish = "#/", topdan = "#/";   // topdan: "Barcha dasturxonlar"ga qaysi oy
 const ortga = () => go(qaytish);
 function route(){
   animTozala();
+  if(chala && location.hash===chala.hash){
+    const {oyna} = chala; chala = null; screen(oyna);
+    app.querySelectorAll(".opt").forEach(b => { b.disabled = false; b.classList.remove("tanlandi") });
+    return;
+  }
   if(!/^#\/top/.test(location.hash)) topdan = location.hash || "#/";
   if(!/^#\/(mehmonlar|fon|qayta|marosim)$/.test(location.hash)) qaytish = location.hash || "#/";
   const d = location.hash.match(/^#\/demo(?:\/(\d+))?$/);
