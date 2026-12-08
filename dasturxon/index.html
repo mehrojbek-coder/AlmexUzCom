@@ -192,7 +192,7 @@ const BOTGA = id => "https://t.me/AlmexMafiaBot?start=dx" + (id ? "_" + id : "")
 const YANGI = 128;
 function pickQuestions(){
   const take = (type,n) => SAVOLLAR.map((q,i)=>[q[0],i,Math.random()]).filter(x=>x[1]>=YANGI && x[0]===type).sort((a,b)=>a[2]-b[2]).slice(0,n).map(x=>x[1]);
-  return [...take("F",4), ...take("N",6)];
+  return [...take("F",4), ...take("N",6)].map(i=>[Math.random(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);   // tartibi aralash
 }
 const DISH = s => s===10 ? ["🍛","osh","Sen do'st emas, oiladansan"] : s>=7 ? ["🎂","tort","Yaxshi taniysan"]
   : s>=4 ? ["🍊","mandarin","Salomlashib turasizlar shekilli"] : ["🍞","non","Quruq kelmaganing ham katta gap"];
