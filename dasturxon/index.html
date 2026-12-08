@@ -188,21 +188,31 @@ button.amal i{font-style:normal;font-size:26px;line-height:1.2}
 button.amal.yoniq{background:#ff375f33;color:#ff8fa3}
 .ios-guruh{background:#ffffff0f;border-radius:22px;padding:14px}
 .ios-guruh>strong{display:block;font-size:15px;font-weight:600;margin-bottom:10px}
-.kelgan{display:flex;gap:12px;overflow-x:auto}
-.kelgan div{flex:none;display:flex;flex-direction:column;align-items:center;width:58px;font-size:11px;color:var(--xira)}
-.kelgan i{font-style:normal;font-size:34px}.kelgan span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vitrina-bosh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.vitrina-bosh strong{font-size:18px;font-weight:700}.vitrina-bosh span{color:#7fd4ff;font-weight:650}
+.vitrina{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.vitrina>div{position:relative;padding:6px;border-radius:18px;background:#ffffff12}
+.vitrina>div.qimmat,.sovgalar button.qimmat{background:radial-gradient(circle at 50% 35%,#ffd36a55,#ffb02e14 70%);box-shadow:inset 0 0 0 1px #ffd36a66}
+.vitrina .sovga{font-size:36px}
+.vitrina b{position:absolute;right:-3px;bottom:-4px;padding:1px 7px;border-radius:12px;background:#0a84ff;color:#fff;font-size:12px}
+.saxiy{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:.5px solid #ffffff1f;text-align:left}
+.saxiy .orin{width:22px;text-align:center;font-size:17px;color:var(--xira)}
+.saxiy>.yuz{flex:none;width:42px;height:42px;font-size:18px}
+.saxiy>div{flex:1;min-width:0}.saxiy>div b{display:block;font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.saxiy>div p{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:18px;line-height:1.4;text-align:left}
+.saxiy em{flex:none;font-style:normal;text-align:right;font-size:12px;color:var(--xira)}.saxiy em strong{display:block;font-size:15px;color:#7fd4ff}
+.balans{align-self:flex-start;padding:5px 14px;border-radius:20px;background:#ffffff14;font-size:14px;font-weight:600}
 .ios-nav{display:flex;margin:-6px 0 -4px -6px}
 .ios-nav button{width:auto;min-height:36px;padding:0 6px;background:none;box-shadow:none;color:#64b5ff;font-size:17px;font-weight:400}
 .ios-sarlavha{font-size:30px;font-weight:750;letter-spacing:-.025em;line-height:1.15}
-.segment{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:11px;background:#ffffff14}
-.segment button{min-height:34px;padding:0 6px;border-radius:9px;background:none;box-shadow:none;font-size:14px;font-weight:500}
-.segment button.tanlangan{background:#ffffff33;font-weight:650;box-shadow:0 3px 8px #0004}
 .sovgalar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .sovgalar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px 10px;width:100%;min-width:0;border-radius:24px;background:linear-gradient(180deg,#ffffff1c,#ffffff0d);box-shadow:inset 0 .5px 0 #ffffff30;font-size:13px;font-weight:500;line-height:1.25}
 .sovgalar .narx{margin-top:2px;padding:3px 10px;border-radius:20px;background:#0a84ff;color:#fff;font-size:12px;font-weight:650}
-.sovgalar .narx.tekin{background:#30d15826;color:#4be06f}
 .sovga{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center;font-size:48px;line-height:1}
 .sovga canvas{position:absolute;inset:0}
+.sovga i{font-style:normal;animation:suzish 2.6s ease-in-out infinite alternate;filter:drop-shadow(0 8px 10px #0007)}
+@keyframes suzish{from{transform:translateY(3px) scale(.97)}to{transform:translateY(-4px) scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.sovga i{animation:none}}
 .sovga.katta{width:min(62%,220px);margin:0 auto;font-size:110px}
 .parda{position:fixed;inset:0;z-index:5000;display:flex;align-items:flex-end;justify-content:center;background:#0008;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .varaq{width:100%;max-width:430px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:8px 20px calc(14px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px));border-radius:30px 30px 0 0;background:#1c2447f2;box-shadow:0 -10px 40px #0008}
@@ -568,7 +578,7 @@ async function topProfil(id){
       })),
     xato,
     el("div",{className:"stat"}, son(el("b",null,String(t.guests.length)),"mehmon"), son(soni,"layk"), son(el("b",null,String(orta)),"o'rtacha ball")),
-    sovgaQator(t.sovgalar),
+    sovgaVitrina(t.sovgalar),
     t.isOwner || !TG ? null : el("p",{className:"kichik"},"Egasi profiliga kim kirganini ko'radi"),
     qondir(cloth(t.guests, ()=>{}, true, t.fon)),
     end(back(orq)));
@@ -960,7 +970,7 @@ async function table(id, key){
     p(`${t.guests.length} ta mehmon, ${wishes} ta tilak`), qondir(cloth(t.guests, pick, true, t.fon)), note];
   if(!TG && !t.isOwner) return faqatTelegram(id);
   if(t.isOwner){
-    screen(common, t.unlocked ? btn("🎁 Tilaklarni ochish", ()=>go("#/marosim"), "gold") : sanoq(),
+    screen(common, sovgaVitrina(t.sovgalar), t.unlocked ? btn("🎁 Tilaklarni ochish", ()=>go("#/marosim"), "gold") : sanoq(),
       TG && t.guests.length ? rasmTugma(id, t.name, note) : null, btn("Do'stlarga ulashish", ()=>share(publicUrl, "❄️ Yil tugayapti...\nYonimda bo'lganlarni dasturxonimga chorlayapman.\n\nMeni qanchalik bilasan? Ketishdan oldin tilak qoldir, uni 1-yanvarda ochaman 💌", id), "gold"),
       topList(t.guests), end(btn("Yangilash", retry), back(()=>go("#/"))));
   } else {
@@ -1090,22 +1100,20 @@ function demo(n){
     end(back(()=>go("#/"))));
 }
 // ---------- sovg'alar: tekinlari emoji, pulliklari Telegramning o'z animatsiyasi bilan ----------
-const TEKIN = [["qor","❄️","Qor parchasi"],["mandarin","🍊","Mandarin"],["archa","🎄","Archa"],["choy","☕️","Issiq choy"],
-  ["konfet","🍬","Shirinlik"],["yulduz","⭐️","Yulduzcha"]];
-// narxlar market botdagi narxlar; yakuniy narx to'lov oynasida chiqadi
-const PULLIK = [["teddy","🧸","Ayiqcha","4 000"],["heart","💝","Yurak","4 000"],["gift","🎁","Sovg'a qutisi","6 000"],["rose","🌹","Atirgul","6 000"],
-  ["cake","🎂","Tort","9 000"],["flowers","💐","Guldasta","9 000"],["rocket","🚀","Raketa","9 000"],["champagne","🍾","Shampan","9 000"],
-  ["trophy","🏆","Kubok","20 000"],["ring","💍","Uzuk","20 000"],["diamond","💎","Olmos","20 000"]];
-const sovgaTop = kod => TEKIN.concat(PULLIK).find(s => s[0]===kod);
+// olmosga olinadigan sovg'alar: [kalit, belgi, nom, olmos]. Haqiqiy Telegram sovg'asi emas, profilda turadi
+const SOVGA = [["qor","❄️","Qor parchasi",5],["archa","🎄","Archa",5],["teddy","🧸","Ayiqcha",7],["heart","💝","Yurak",7],
+  ["gift","🎁","Sovg'a qutisi",10],["rose","🌹","Atirgul",10],["cake","🎂","Tort",12],["flowers","💐","Guldasta",15],
+  ["champagne","🍾","Shampan",15],["rocket","🚀","Raketa",20],["trophy","🏆","Kubok",25],["ring","💍","Uzuk",30],["diamond","💎","Olmos",30]];
+const sovgaTop = kod => SOVGA.find(s => s[0]===kod);
 const animKesh = {};
 let anim = [], lottieYuk = null;
 const animTozala = () => { anim.forEach(a => a.destroy()); anim = [] };
 const lottieOl = () => lottieYuk || (lottieYuk = new Promise((ok, xato) => document.head.append(
   el("script",{src:"lottie.min.js", onload:ok, onerror:()=>{ lottieYuk = null; xato() }}))));
 // animatsiya kelguncha (yoki kelmasa) emoji turadi
-function sovgaRasm([kod, emoji, , narx], cls=""){
-  const quti = el("div",{className:"sovga "+cls}, emoji);
-  if(!narx) return quti;
+function sovgaRasm([kod, emoji], cls=""){
+  const quti = el("div",{className:"sovga "+cls}, el("i",null,emoji));
+  if(kod==="qor" || kod==="archa") return quti;   // bularning Telegram animatsiyasi yo'q
   const malumot = animKesh[kod] || (animKesh[kod] = fetch(`https://api.almexuz.com/api/gift_anim/${kod}`)
     .then(r => r.ok ? r.text() : Promise.reject()));
   Promise.all([malumot, lottieOl()]).then(([json]) => {
@@ -1115,48 +1123,55 @@ function sovgaRasm([kod, emoji, , narx], cls=""){
   }).catch(() => { delete animKesh[kod] });
   return quti;
 }
-// profil sahifasida: kim nima qoldirgan
-const sovgaQator = list => !list || !list.length ? null : el("div",{className:"ios-guruh"}, el("strong",null,"Sovg'alar"),
-  el("div",{className:"kelgan"}, list.map(g => { const s = sovgaTop(g.gift); return s ? el("div",null, el("i",null,s[1]), el("span",null,g.name)) : null })));
+// profil sahifasida: qanaqa sovg'alar bor va kim nechta bergan
+function sovgaVitrina(d){
+  if(!d || !d.soni) return null;
+  const turlar = Object.entries(d.tur).map(([k,n]) => [sovgaTop(k), n]).filter(x => x[0]).sort((a,b) => b[0][3]-a[0][3]);
+  const katak = el("div",{className:"vitrina"}, turlar.map(([s,n]) => el("div",{className: s[3]>=20 ? "qimmat" : ""}, sovgaRasm(s), el("b",null,"×"+n))));
+  const qator = (k, i) => el("div",{className:"saxiy"}, el("span",{className:"orin"}, ["🥇","🥈","🥉"][i] || String(i+1)), yuz(k),
+    el("div",null, el("b",null,k.name), el("p",null, Object.entries(k.sovga).map(([kod,n]) => sovgaTop(kod) ? el("span",null, sovgaTop(kod)[1] + (n>1 ? "×"+n : "")) : null))),
+    el("em",null, el("strong",null, String(k.olmos)+" 💎"), `${k.soni} ta`));
+  return el("div",{className:"ios-guruh ios"},
+    el("div",{className:"vitrina-bosh"}, el("strong",null,`Sovg'alar: ${d.soni} ta`), el("span",null,`${d.olmos} 💎`)),
+    katak, d.kimlar.map(qator));
+}
 const iosNav = fn => el("div",{className:"ios-nav"}, btn("‹ Orqaga", fn));
-function sovgaTanlash(id, ism, pullikmi=false){
+function sovgaTanlash(id, ism){
   animTozala();
-  const royxat = pullikmi ? PULLIK : TEKIN;
-  const segment = (nom, qaysi) => btn(nom, () => { if(qaysi!==pullikmi) sovgaTanlash(id, ism, qaysi) }, qaysi===pullikmi ? "tanlangan" : "");
-  const tor = el("div",{className:"sovgalar"}, royxat.map(s => btn("", () => sovgaVaraq(id, ism, s))));
+  const balans = el("div",{className:"balans"},"…");
+  const tor = el("div",{className:"sovgalar"}, SOVGA.map(s => btn("", () => sovgaVaraq(id, ism, s, balans), s[3]>=20 ? "qimmat" : "")));
   screen(el("div",{className:"ios", style:"display:contents"}, iosNav(() => topProfil(id)),
-    el("div",{className:"ios-sarlavha"}, `${ism}ga sovg'a`),
-    el("div",{className:"segment"}, segment("Tekin", false), segment("Telegram sovg'alari", true)), tor));
-  [...tor.children].forEach((b,i) => {
-    const s = royxat[i];
-    b.append(sovgaRasm(s), el("span",null,s[2]), el("span",{className: s[3] ? "narx" : "narx tekin"}, s[3] ? s[3]+" so'm" : "Tekin"));
-  });
+    el("div",{className:"ios-sarlavha"}, `${ism}ga sovg'a`), balans, tor));
+  [...tor.children].forEach((b,i) => { const s = SOVGA[i]; b.append(sovgaRasm(s), el("span",null,s[2]), el("span",{className:"narx"}, s[3]+" 💎")) });
+  api(`/api/tables/${id}/sovga`, {}).then(r => { balans.textContent = `Sizda ${r.diamond.toLocaleString("ru-RU")} 💎` })
+    .catch(e => { balans.textContent = e.message });
 }
 // iOS uslubidagi pastdan chiqadigan oyna
-function sovgaVaraq(id, ism, s){
+function sovgaVaraq(id, ism, s, balans){
   const varaq = el("div",{className:"varaq ios"});
   const parda = el("div",{className:"parda"}, varaq);
   const yop = () => parda.remove();
   parda.onclick = e => { if(e.target===parda) yop() };
   const ichi = (...kids) => varaq.replaceChildren(el("em"), ...kids);
-  const xato = el("p",null,"");
-  const yubor = btn(s[3] ? `To'lash: ${s[3]} so'm` : "Sovg'ani yuborish", async () => {
+  const xato = el("p",null,""), rasm = el("div",{style:"width:100%"});
+  // bitta oyna = bitta xarid: qayta bosilsa ham olmos ikki marta yechilmaydi
+  const bir = Date.now().toString(36) + Math.random().toString(36).slice(2,10);
+  const yubor = btn(`Yuborish: ${s[3]} 💎`, async () => {
     yubor.disabled = true; xato.textContent = "";
     try{
-      const r = await api(`/api/tables/${id}/sovga`, {gift:s[0]});
-      const tayyor = btn("Orqaga", () => { yop(); topProfil(id) }, "ikkinchi");
-      if(r.url){
-        // to'lov market botda; sayt shu oynada qoladi
-        ichi(rasm, el("h3",null,"To'lov kutilmoqda"), el("p",null,"To'lovni market botda yakunlang. Sovg'a yetib borgach, profilda ko'rinadi."),
-          btn("To'lov oynasini ochish", () => openTg(r.url), "asosiy"), tayyor);
-        return openTg(r.url);
+      const r = await api(`/api/tables/${id}/sovga`, {gift:s[0], bir});
+      balans.textContent = `Sizda ${r.diamond.toLocaleString("ru-RU")} 💎`;
+      if(r.poor){
+        ichi(rasm, el("h3",null,"Olmos yetarli emas"), el("p",null,`Sizda ${r.diamond} 💎, kerak ${s[3]} 💎. Olmos Almex botida olinadi.`),
+          btn("Botni ochish", () => openTg("https://t.me/AlmexMafiaBot"), "asosiy"), btn("Orqaga", yop, "ikkinchi"));
+        return;
       }
       chaqnash(yubor, s[1], 20);
-      ichi(rasm, el("h3",null,"Sovg'a yetib bordi"), el("p",null,`${ism}ga xabar boradi`), tayyor);
+      ichi(rasm, el("h3",null,"Sovg'a yetib bordi"), el("p",null,`${ism} profilida ismingiz bilan turadi`),
+        btn("Profilda ko'rish", () => { yop(); topProfil(id) }, "asosiy"), btn("Orqaga", yop, "ikkinchi"));
     }catch(e){ xato.textContent = e.message; yubor.disabled = false }
   }, "asosiy");
-  const rasm = el("div",{style:"width:100%"});
-  ichi(rasm, el("h3",null,s[2]), el("p",null, s[3] ? "Haqiqiy Telegram sovg'asi" : `${ism} profilida ko'rinadi`), xato, yubor, btn("Orqaga", yop, "ikkinchi"));
+  ichi(rasm, el("h3",null,s[2]), el("p",null,`${ism} profilida ismingiz bilan turadi`), xato, yubor, btn("Orqaga", yop, "ikkinchi"));
   app.append(parda);   // ekran almashsa oyna ham o'chadi
   rasm.append(sovgaRasm(s, "katta"));
   qimir(varaq, [{translate:"0 100%"},{translate:"0 0"}], {duration:320, easing:"cubic-bezier(.2,.9,.3,1)"});
