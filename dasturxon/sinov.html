@@ -184,7 +184,10 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 .ios-bosh{display:flex;flex-direction:column;align-items:center;gap:8px}
 .ios-bosh>.yuz{width:104px;height:104px;font-size:44px;box-shadow:0 12px 30px -10px #000a}
 .ios-bosh b{font-size:26px;font-weight:700;letter-spacing:-.02em;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.ios-amal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ios-amal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+button.mafia{flex:none;width:100%;min-height:60px;border-radius:18px;font-size:18px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ff453a,#b3123f);box-shadow:0 10px 26px -8px #ff375fcc,inset 0 0 0 1px #ffffff40;animation:chorla 1.8s ease-in-out infinite}
+@keyframes chorla{50%{scale:1.03}}
+@media (prefers-reduced-motion:reduce){button.mafia{animation:none}}
 button.amal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:72px;padding:8px 4px;border-radius:18px;background:#ffffff14;box-shadow:none;font-size:13px;font-weight:600}
 button.amal i{font-style:normal;font-size:26px;line-height:1.2}
 button.amal.yoniq{background:#ff375f33;color:#ff8fa3}
@@ -636,11 +639,12 @@ async function topProfil(id){
   const orta = t.guests.length ? Math.round(t.guests.reduce((s,g)=>s+g.score,0) / t.guests.length * 10) / 10 : 0;
   screen(el("div",{className:"ios-bosh ios"}, yuz({name:t.name, photo:t.photo}), t.padshax ? egasi() : null, el("b",null,t.name)),
     t.isOwner ? p("Bu sizning profilingiz") : el("div",{className:"ios-amal ios"}, layk,
-      amal("🎁", "Sovg'a", () => sovgaTanlash(id, t.name)),
-      amal("🎮", "Mafia", async () => {
-        try{ await api(`/api/tables/${id}/mafia`, {}) }catch(e){ xato.textContent = e.message; return }
-        openTg("https://t.me/AlmexMafiaBot?start=mafiadx"); setTimeout(()=>TG.close(), 300);
-      })),
+      amal("🎁", "Sovg'a", () => sovgaTanlash(id, t.name))),
+    t.isOwner ? null : btn("🎮 Birga Mafia o'ynash", async () => {
+      if(!TG) return location.href = BOTGA();
+      try{ await api(`/api/tables/${id}/mafia`, {}) }catch(e){ xato.textContent = e.message; return }
+      openTg("https://t.me/AlmexMafiaBot?start=mafiadx"); setTimeout(()=>TG.close(), 300);
+    }, "mafia"),
     xato,
     el("div",{className:"stat"}, son(el("b",null,String(t.guests.length)),"mehmon"), son(soni,"layk"), son(el("b",null,String(orta)),"o'rtacha ball")),
     sovgaVitrina(t.sovgalar),
@@ -1194,7 +1198,7 @@ function sovgaVitrina(d){
   const turlar = Object.entries(d.tur).map(([k,n]) => [sovgaTop(k), n]).filter(x => x[0]).sort((a,b) => b[0][3]-a[0][3]);
   const katak = el("div",{className:"vitrina"}, turlar.map(([s,n]) => el("div",{className: s[3]>=20 ? "qimmat" : ""}, sovgaRasm(s), el("b",null,"×"+n))));
   const qator = (k, i) => el("div",{className:"saxiy", ...(k.id ? {role:"button", tabIndex:0, onclick:()=>go(`#/top/${k.id}`), style:"cursor:pointer"} : {})}, el("span",{className:"orin"}, k.olmos ? ["🥇","🥈","🥉"][i] || String(i+1) : "👑"), yuz(k),
-    el("div",null, el("b",null,k.name), el("p",null, Object.entries(k.sovga).map(([kod,n]) => sovgaTop(kod) ? el("span",null, sovgaTop(kod)[1] + (n>1 ? "×"+n : "")) : null))),
+    el("div",null, el("b",null,k.name), k.padshax ? egasi() : null, el("p",null, Object.entries(k.sovga).map(([kod,n]) => sovgaTop(kod) ? el("span",null, sovgaTop(kod)[1] + (n>1 ? "×"+n : "")) : null))),
     el("em",null, k.olmos ? el("strong",null, String(k.olmos)+" 💎") : null, `${k.soni} ta`));
   return el("div",{className:"ios-guruh ios"},
     el("div",{className:"vitrina-bosh"}, el("strong",null,`Sovg'alar: ${d.soni} ta`), d.olmos ? el("span",null,`${d.olmos} 💎`) : null),
@@ -1249,8 +1253,8 @@ function sovgaVaraq(id, ism, s, balans){
       const r = await api(`/api/tables/${id}/sovga`, {gift:s[0], bir});
       balans.textContent = `Sizda ${r.diamond.toLocaleString("ru-RU")} 💎`;
       if(r.poor){
-        ichi(rasm, el("h3",null,"Olmos yetarli emas"), el("p",null,`Sizda ${r.diamond} 💎, kerak ${s[3]} 💎. Olmos Almex botida olinadi.`),
-          btn("Botni ochish", () => openTg("https://t.me/AlmexMafiaBot"), "asosiy"), btn("Orqaga", yop, "ikkinchi"));
+        ichi(rasm, el("h3",null,"Olmos yetarli emas"), el("p",null,`Sizda ${r.diamond} 💎, kerak ${s[3]} 💎. Botda olmos olib, qaytib sovg'ani yuboring.`),
+          btn("💎 Olmos olish", () => { openTg("https://t.me/AlmexMafiaBot?start=olmos"); setTimeout(()=>TG.close(), 300) }, "asosiy"), btn("Orqaga", yop, "ikkinchi"));
         return;
       }
       chaqnash(yubor, s[1], 20);
