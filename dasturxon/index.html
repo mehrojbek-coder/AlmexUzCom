@@ -937,7 +937,7 @@ function cloth(guests, onPick, katta, fon){
   const c = el("div",{className:katta ? "cloth katta" + (guests.length<=6 ? " kam" : "") + (fon ? " bezak" : "") : "cloth"},
     katta && guests.length ? null : joyla(el("div",{className:"item"}, rasm("choy")), guests.length ? [543,215,175] : [543, fon ? 1000 : katta ? 891 : 700, 330]),
     bezak.map((n,i) => joyla(el("div",{className:"item"}, rasm(n)), noz[i])),
-    guests.length ? null : p("Dasturxon hali bo'm-bo'sh"),
+    guests.length ? null : p("Hali mehmon kelmagan"),
     guests.slice(0,joy.length).map((g,i)=>{
       const zor = g.score===10, [x,y,w0] = joy[i], n = kim.get(g);
       const w = zor ? Math.round(w0 * (katta ? 1.1 : 1.15)) : w0;   // 10/10 taomi kattaroq va yog'duli
@@ -1196,9 +1196,10 @@ async function animOl(kod){
 // kichik rasmlar birdan o'ynamaydi (ekran qotadi): navbat bilan bittadan jonlanadi
 let galdagi = 0;
 setInterval(() => {
-  const kichik = anim.filter(a => !a.jonli);
+  // qor parchasi o'z animatsiyasida deyarli yo'qolib ketadi: kichik katakda bo'sh ko'rinmasin, qimirlamay turadi
+  const kichik = anim.filter(a => !a.jonli && a.kod !== "qor");
   if(kichik.length && !TINCH && !document.hidden) kichik[galdagi++ % kichik.length].goToAndPlay(0, true);
-}, 1500);
+}, 4000);   // har biri (3 s) oxirigacha o'ynab, to'liq holida to'xtaydi
 // animatsiya kelguncha (yoki kelmasa) emoji turadi; jonli = katta ko'rinish, to'xtovsiz o'ynaydi
 function sovgaRasm([kod, emoji], cls="", jonli = cls==="katta"){
   const quti = el("div",{className:"sovga "+cls}, el("i",null,emoji));
@@ -1207,7 +1208,7 @@ function sovgaRasm([kod, emoji], cls="", jonli = cls==="katta"){
     if(!quti.isConnected) return;
     quti.textContent = "";
     const a = lottie.loadAnimation({container:quti, renderer:"canvas", loop:jonli && !TINCH, autoplay:jonli && !TINCH, animationData:JSON.parse(json)});
-    a.jonli = jonli; anim.push(a);
+    a.jonli = jonli; a.kod = kod; anim.push(a);
   }).catch(() => { delete animKesh[kod] });
   return quti;
 }
