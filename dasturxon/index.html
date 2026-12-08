@@ -1027,6 +1027,11 @@ async function table(id, key){
   let t;
   try{ t = await api(`/api/tables/${id}`, null, key) }catch(e){ return failed(e, retry, ()=>go("#/")) }
   if(t.isOwner && t.key){ key = t.key; store.set("own:"+id, key); store.set("mine", `#/t/${id}/o/${key}`) }
+  // o'z dasturxoni deb boshqasi (eski yoki qurilmada kaliti qolgani) ochilsa, akkauntning asosiy dasturxoniga o'tiladi
+  if(TG && t.isOwner){
+    const r = await api("/api/me").catch(()=>null);
+    if(r?.id && r.id !== id) return go(`#/t/${r.id}/o/${r.key}`);
+  }
   const publicUrl = BOTGA(id);   // avval bot ochiladi: START bosgan odam a'zo bo'ladi
   const note = el("p",null,"");
   const pick = g => {
@@ -1044,12 +1049,6 @@ async function table(id, key){
       TG && t.guests.length ? rasmTugma(id, t.name, note) : null, btn("Do'stlarga ulashish", ()=>share(publicUrl, "❄️ Yil tugayapti...\nYonimda bo'lganlarni dasturxonimga chorlayapman.\n\nMeni qanchalik bilasan? Ketishdan oldin tilak qoldir, uni 1-yanvarda ochaman 💌", id), "gold"),
       topList(t.guests), end(btn("Yangilash", retry), back(()=>go("#/"))));
     sovgaOchilishi(id, t.sovgalar);
-    // VAQTINCHA tekshiruv (faqat egasining akkauntlarida): qaysi akkaunt qaysi dasturxonni ochyapti
-    const uid = TG?.initDataUnsafe?.user?.id;
-    if([7045637579, 8123768337].includes(uid)) api("/api/me").then(r => {
-      const q = el("p",{className:"kichik"}, `Tekshiruv: akkaunt …${String(uid).slice(-4)}, ochilgan ${id}, asosiysi ${r.id || "yo'q"} (${r.stats?.guests ?? 0} mehmon)`);
-      app.querySelector(".cloth")?.before(q);
-    }).catch(()=>{});
   } else {
     const played = t.played;   // faqat server biladi: qayta taxlansa yana o'ynaladi
     screen(common,
