@@ -178,14 +178,40 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 /* fon musiqasi tugmasi */
 #ovoz{position:fixed;top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 4px);right:8px;z-index:4001;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:#0b1230cc;box-shadow:inset 0 0 0 1px #f1c36a77;font-size:15px;line-height:34px;display:block}
 .sovgalar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.kelgan{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.kelgan div{display:flex;flex-direction:column;align-items:center;width:62px;font-size:11px;color:var(--xira)}
-.kelgan i{font-style:normal;font-size:30px}.kelgan span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.sovgalar small{color:var(--chiroq);font-size:12px}
-.sovgalar button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;width:100%;min-width:0;background:#ffffff0f;border:1px solid var(--chiziq);border-radius:18px;color:var(--sut);font:inherit;font-size:13px;box-shadow:none}
-.sovga{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center;font-size:44px}
+.ios{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif}
+.ios-bosh{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ios-bosh>.yuz{width:104px;height:104px;font-size:44px;box-shadow:0 12px 30px -10px #000a}
+.ios-bosh b{font-size:26px;font-weight:700;letter-spacing:-.02em;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ios-amal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button.amal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:72px;padding:8px 4px;border-radius:18px;background:#ffffff14;box-shadow:none;font-size:13px;font-weight:600}
+button.amal i{font-style:normal;font-size:26px;line-height:1.2}
+button.amal.yoniq{background:#ff375f33;color:#ff8fa3}
+.ios-guruh{background:#ffffff0f;border-radius:22px;padding:14px}
+.ios-guruh>strong{display:block;font-size:15px;font-weight:600;margin-bottom:10px}
+.kelgan{display:flex;gap:12px;overflow-x:auto}
+.kelgan div{flex:none;display:flex;flex-direction:column;align-items:center;width:58px;font-size:11px;color:var(--xira)}
+.kelgan i{font-style:normal;font-size:34px}.kelgan span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ios-nav{display:flex;margin:-6px 0 -4px -6px}
+.ios-nav button{width:auto;min-height:36px;padding:0 6px;background:none;box-shadow:none;color:#64b5ff;font-size:17px;font-weight:400}
+.ios-sarlavha{font-size:30px;font-weight:750;letter-spacing:-.025em;line-height:1.15}
+.segment{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:11px;background:#ffffff14}
+.segment button{min-height:34px;padding:0 6px;border-radius:9px;background:none;box-shadow:none;font-size:14px;font-weight:500}
+.segment button.tanlangan{background:#ffffff33;font-weight:650;box-shadow:0 3px 8px #0004}
+.sovgalar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sovgalar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px 10px;width:100%;min-width:0;border-radius:24px;background:linear-gradient(180deg,#ffffff1c,#ffffff0d);box-shadow:inset 0 .5px 0 #ffffff30;font-size:13px;font-weight:500;line-height:1.25}
+.sovgalar .narx{margin-top:2px;padding:3px 10px;border-radius:20px;background:#0a84ff;color:#fff;font-size:12px;font-weight:650}
+.sovgalar .narx.tekin{background:#30d15826;color:#4be06f}
+.sovga{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center;font-size:48px;line-height:1}
 .sovga canvas{position:absolute;inset:0}
-.sovga.katta{width:min(100%,300px);margin:0 auto;font-size:120px}
+.sovga.katta{width:min(62%,220px);margin:0 auto;font-size:110px}
+.parda{position:fixed;inset:0;z-index:5000;display:flex;align-items:flex-end;justify-content:center;background:#0008;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.varaq{width:100%;max-width:430px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:8px 20px calc(14px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px));border-radius:30px 30px 0 0;background:#1c2447f2;box-shadow:0 -10px 40px #0008}
+.varaq>em{width:38px;height:5px;border-radius:3px;background:#ffffff40}
+.varaq h3{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.varaq p{color:var(--xira);font-size:15px}
+.varaq button{border-radius:14px;min-height:50px;box-shadow:none;font-size:17px;font-weight:600}
+.varaq button.asosiy{background:#0a84ff;color:#fff}
+.varaq button.ikkinchi{background:none;color:#64b5ff;font-weight:400;min-height:40px}
 </style>
 </head>
 <body>
@@ -528,20 +554,22 @@ async function topProfil(id){
     }catch(e){ xato.textContent = e.message }
     layk.disabled = false;
   });
-  const chiz = ()=>{ layk.textContent = bosilgan ? "❤️ Layk bosdingiz" : "🤍 Layk bosish"; layk.className = bosilgan ? "" : "gold" };
+  const chiz = ()=>{ layk.replaceChildren(el("i",null, bosilgan ? "❤️" : "🤍"), "Layk"); layk.className = "amal" + (bosilgan ? " yoniq" : "") };
   chiz();
+  const amal = (belgi, nom, fn) => btn([el("i",null,belgi), nom], () => TG ? fn() : (location.href = BOTGA()), "amal");
+  if(!TG){ layk.onclick = ()=>{ location.href = BOTGA() } }
   const orta = t.guests.length ? Math.round(t.guests.reduce((s,g)=>s+g.score,0) / t.guests.length * 10) / 10 : 0;
-  screen(el("div",{className:"karta"}, yuz({name:t.name, photo:t.photo}), el("div",null, el("b",null,t.name))),
+  screen(el("div",{className:"ios-bosh ios"}, yuz({name:t.name, photo:t.photo}), el("b",null,t.name)),
+    t.isOwner ? p("Bu sizning profilingiz") : el("div",{className:"ios-amal ios"}, layk,
+      amal("🎁", "Sovg'a", () => sovgaTanlash(id, t.name)),
+      amal("🎮", "Mafia", async () => {
+        try{ await api(`/api/tables/${id}/mafia`, {}) }catch(e){ xato.textContent = e.message; return }
+        openTg("https://t.me/AlmexMafiaBot?start=mafiadx"); setTimeout(()=>TG.close(), 300);
+      })),
+    xato,
     el("div",{className:"stat"}, son(el("b",null,String(t.guests.length)),"mehmon"), son(soni,"layk"), son(el("b",null,String(orta)),"o'rtacha ball")),
-    t.isOwner ? p("Bu sizning profilingiz") : TG ? layk : btn("🤍 Layk uchun Telegramda ochish", ()=>{ location.href = BOTGA() }, "gold"), xato,
-    t.isOwner ? null : btn("🎁 Sovg'a qoldirish", () => TG ? sovgaTanlash(id, t.name) : (location.href = BOTGA()), "gold"),
-    t.isOwner ? null : btn("🎮 Birga Mafia o'ynash", async () => {
-      if(!TG){ location.href = BOTGA(); return }
-      try{ await api(`/api/tables/${id}/mafia`, {}) }catch(e){ xato.textContent = e.message; return }
-      openTg("https://t.me/AlmexMafiaBot?start=mafiadx"); setTimeout(()=>TG.close(), 300);
-    }),
-    t.isOwner || !TG ? null : el("p",{className:"kichik"},"Egasi profiliga kim kirganini ko'radi"),
     sovgaQator(t.sovgalar),
+    t.isOwner || !TG ? null : el("p",{className:"kichik"},"Egasi profiliga kim kirganini ko'radi"),
     qondir(cloth(t.guests, ()=>{}, true, t.fon)),
     end(back(orq)));
 }
@@ -1088,41 +1116,50 @@ function sovgaRasm([kod, emoji, , narx], cls=""){
   return quti;
 }
 // profil sahifasida: kim nima qoldirgan
-const sovgaQator = list => !list || !list.length ? null : el("div",{className:"kelgan"},
-  list.map(g => { const s = sovgaTop(g.gift); return s ? el("div",null, el("i",null,s[1]), el("span",null,g.name)) : null }));
-function sovgaTanlash(id, ism){
+const sovgaQator = list => !list || !list.length ? null : el("div",{className:"ios-guruh"}, el("strong",null,"Sovg'alar"),
+  el("div",{className:"kelgan"}, list.map(g => { const s = sovgaTop(g.gift); return s ? el("div",null, el("i",null,s[1]), el("span",null,g.name)) : null })));
+const iosNav = fn => el("div",{className:"ios-nav"}, btn("‹ Orqaga", fn));
+function sovgaTanlash(id, ism, pullikmi=false){
   animTozala();
-  const tor = royxat => {
-    const t = el("div",{className:"sovgalar"}, royxat.map(s => btn("", () => sovgaKatta(id, ism, s))));
-    return t;
-  };
-  const tekin = tor(TEKIN), pullik = tor(PULLIK);
-  screen(h1(`${ism}ga sovg'a`), h2("Tekin"), tekin, h2("Haqiqiy Telegram sovg'alari"), pullik,
-    end(back(() => topProfil(id))));
-  [[tekin, TEKIN], [pullik, PULLIK]].forEach(([t, royxat]) => [...t.children].forEach((b,i) => {
+  const royxat = pullikmi ? PULLIK : TEKIN;
+  const segment = (nom, qaysi) => btn(nom, () => { if(qaysi!==pullikmi) sovgaTanlash(id, ism, qaysi) }, qaysi===pullikmi ? "tanlangan" : "");
+  const tor = el("div",{className:"sovgalar"}, royxat.map(s => btn("", () => sovgaVaraq(id, ism, s))));
+  screen(el("div",{className:"ios", style:"display:contents"}, iosNav(() => topProfil(id)),
+    el("div",{className:"ios-sarlavha"}, `${ism}ga sovg'a`),
+    el("div",{className:"segment"}, segment("Tekin", false), segment("Telegram sovg'alari", true)), tor));
+  [...tor.children].forEach((b,i) => {
     const s = royxat[i];
-    b.append(sovgaRasm(s), el("span",null,s[2]));
-    if(s[3]) b.append(el("small",null,s[3]+" so'm"));
-  }));
+    b.append(sovgaRasm(s), el("span",null,s[2]), el("span",{className: s[3] ? "narx" : "narx tekin"}, s[3] ? s[3]+" so'm" : "Tekin"));
+  });
 }
-function sovgaKatta(id, ism, s){
-  animTozala();
-  const orq = () => sovgaTanlash(id, ism), xato = p("");
-  const yubor = btn(s[3] ? `To'lash: ${s[3]} so'm` : "Sovg'ani qoldirish", async () => {
+// iOS uslubidagi pastdan chiqadigan oyna
+function sovgaVaraq(id, ism, s){
+  const varaq = el("div",{className:"varaq ios"});
+  const parda = el("div",{className:"parda"}, varaq);
+  const yop = () => parda.remove();
+  parda.onclick = e => { if(e.target===parda) yop() };
+  const ichi = (...kids) => varaq.replaceChildren(el("em"), ...kids);
+  const xato = el("p",null,"");
+  const yubor = btn(s[3] ? `To'lash: ${s[3]} so'm` : "Sovg'ani yuborish", async () => {
     yubor.disabled = true; xato.textContent = "";
     try{
       const r = await api(`/api/tables/${id}/sovga`, {gift:s[0]});
+      const tayyor = btn("Orqaga", () => { yop(); topProfil(id) }, "ikkinchi");
       if(r.url){
-        // to'lov market botda; sayt shu ekranda qoladi
-        screen(sovgaRasm(s, "katta"), p("To'lovni market botda yakunlang. Sovg'a yetib borgach, profilda ko'rinadi."),
-          btn("To'lov oynasini qayta ochish", () => openTg(r.url), "gold"), end(back(() => topProfil(id))));
+        // to'lov market botda; sayt shu oynada qoladi
+        ichi(rasm, el("h3",null,"To'lov kutilmoqda"), el("p",null,"To'lovni market botda yakunlang. Sovg'a yetib borgach, profilda ko'rinadi."),
+          btn("To'lov oynasini ochish", () => openTg(r.url), "asosiy"), tayyor);
         return openTg(r.url);
       }
       chaqnash(yubor, s[1], 20);
-      screen(sovgaRasm(s, "katta"), h1("Sovg'a yetib bordi"), p(`${ism}ga xabar boradi`), end(back(() => topProfil(id))));
+      ichi(rasm, el("h3",null,"Sovg'a yetib bordi"), el("p",null,`${ism}ga xabar boradi`), tayyor);
     }catch(e){ xato.textContent = e.message; yubor.disabled = false }
-  }, "gold");
-  screen(h1(s[2]), sovgaRasm(s, "katta"), yubor, xato, end(back(orq)));
+  }, "asosiy");
+  const rasm = el("div",{style:"width:100%"});
+  ichi(rasm, el("h3",null,s[2]), el("p",null, s[3] ? "Haqiqiy Telegram sovg'asi" : `${ism} profilida ko'rinadi`), xato, yubor, btn("Orqaga", yop, "ikkinchi"));
+  app.append(parda);   // ekran almashsa oyna ham o'chadi
+  rasm.append(sovgaRasm(s, "katta"));
+  qimir(varaq, [{translate:"0 100%"},{translate:"0 0"}], {duration:320, easing:"cubic-bezier(.2,.9,.3,1)"});
 }
 
 function route(){
