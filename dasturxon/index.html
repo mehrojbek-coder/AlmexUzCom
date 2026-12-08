@@ -155,6 +155,18 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 .namoyish .item,.namoyish .tag,.namoyish .xabar{opacity:0}
 .namoyish .item.bor,.namoyish .tag.bor{opacity:1}
 .namoyish .item:first-child{opacity:1}
+/* brauzerdagi kirish sahifasi: yengil qor va uch qadam */
+.qor{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+.qor i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:qor linear infinite}
+@keyframes qor{to{transform:translate(24px,105vh)}}
+@media (prefers-reduced-motion:reduce){.qor{display:none}}
+.namoyish.kirish .cloth{width:min(100% + 8px, 46dvh, max(220px, (100dvh - var(--tepa) - 370px) * .75))}
+.namoyish.kirish button.tag{font-size:8.5px;max-width:72px;padding:1px 5px 1px 1px;gap:3px;margin-top:3px}
+.namoyish.kirish .tag img.yuz,.namoyish.kirish .tag .yuz{width:13px;height:13px;font-size:7.5px}
+.namoyish.kirish button.tag::before{border-width:0 4px 6px}
+.qadamlar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none;width:100%;max-width:488px;margin:0 auto}
+.qadamlar div{padding:10px 6px;border-radius:14px;text-align:center;font-size:12px;line-height:1.3;background:#ffffff10;box-shadow:inset 0 0 0 1px var(--chiziq)}
+.qadamlar b{display:block;font-size:22px;margin-bottom:4px}
 .xabar{position:absolute;left:50%;top:5%;z-index:3000;translate:-50% 0;width:max-content;max-width:92%;padding:9px 16px;border-radius:99px;background:#0b1230e6;box-shadow:inset 0 0 0 1px #f1c36a88,0 8px 22px #0008;font-size:14px;font-weight:600;white-space:nowrap}
 .xabar.bor{opacity:1}
 .namuna{font-size:13px;margin-top:-2px}
@@ -332,10 +344,20 @@ function profilKarta(){
   });
   return el("div",{className:"karta"}, yuz({name:MEN, photo:TG.initDataUnsafe?.user?.photo_url}), el("div",null, el("b",null,MEN), holat));
 }
+function qor(){
+  return el("div",{className:"qor", ariaHidden:"true"}, Array.from({length:28}, () => {
+    const q = el("i"), d = 2 + Math.random()*4;
+    q.style.cssText = `left:${Math.random()*100}%;width:${d}px;height:${d}px;opacity:${.25+Math.random()*.5};animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s`;
+    return q;
+  }));
+}
 async function home(){
   if(!TG){
     const mine = store.get("mine");
-    return screen(h1("Seni kim yaxshi taniydi?"), namoyish(NAMUNA, "Namuna dasturxon. Sizniki do'stlaringiz bilan to'ladi."),
+    const dx = namoyish(NAMUNA, null, 5); dx.classList.add("kirish");
+    const qadamlar = el("div",{className:"qadamlar"}, [["🍽","Dasturxoningni och"],["📨","Do'stlaringga tashla"],["🏆","Kim yaxshi taniydi, bil"]]
+      .map(([e,t]) => el("div",null, el("b",null,e), t)));
+    return screen(qor(), h1("Seni kim yaxshi taniydi?"), dx, qadamlar, sanoq(),
       end(btn("Telegramda ochish", ()=>{ location.href = BOTGA() }, "gold"), mine ? btn("Mening dasturxonim", ()=>go(mine)) : null, back(orqaga)));
   }
   screen(p("Yuklanmoqda..."), end(back(orqaga)));
@@ -804,7 +826,7 @@ const NAMUNA = [["Nilufar",10,1],["Jasur",8,0],["Madina",5,1],["Sardor",9,0],["K
   .map(([name,score,w]) => ({name, score, hasWish:!!w}));
 
 // mehmonlar birin-ketin keladi: taom tepadan tushadi, ism chiqadi, noz-ne'matlar ko'payadi
-function namoyish(guests, izoh){
+function namoyish(guests, izoh, oldin=0){   // oldin: boshidanoq dasturxonda turgan mehmonlar soni
   const kim = taomlar(guests, JOY.length);
   const c = cloth(guests, ()=>{}), xabar = el("div",{className:"xabar"});
   c.append(xabar);
@@ -814,7 +836,8 @@ function namoyish(guests, izoh){
   const tinch = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const tush = (e, boshi, ms) => { e.classList.add("bor"); e.animate?.([{opacity:0, transform:boshi},{opacity:1, transform:"translate(-50%,-50%)"}], {duration:ms, easing:"cubic-bezier(.2,1.35,.45,1)"}) };
   const ayt = t => { xabar.textContent = t; xabar.classList.add("bor"); xabar.animate?.([{opacity:0, scale:".8"},{opacity:1, scale:"1"}], {duration:600}) };
-  let n = 0;
+  [...taom.slice(0,oldin), ...ism.slice(0,oldin), ...bezak.slice(0,oldin*3)].forEach(e=>e.classList.add("bor"));
+  let n = oldin;
   function qadam(){
     if(!quti.isConnected) return;
     if(tinch){ [...bezak, ...taom, ...ism].forEach(e=>e.classList.add("bor")); return }
@@ -828,7 +851,7 @@ function namoyish(guests, izoh){
     }
     const t = guests.filter(g=>g.hasWish).length;
     if(t) ayt(`💌 ${t} ta tilak 1-yanvar kechasi ochiladi`);
-    setTimeout(()=>{ if(!quti.isConnected) return; [...bezak, ...taom, ...ism, xabar].forEach(e=>e.classList.remove("bor")); n = 0; setTimeout(qadam, 900) }, 6000);
+    setTimeout(()=>{ if(!quti.isConnected) return; [...bezak.slice(oldin*3), ...taom.slice(oldin), ...ism.slice(oldin), xabar].forEach(e=>e.classList.remove("bor")); n = oldin; setTimeout(qadam, 900) }, 6000);
   }
   setTimeout(qadam, 600);
   return quti;
@@ -948,6 +971,7 @@ function result(id, owner, r, n){
   const taxt = el("div",{className:"taxt"}, rasm);
   screen(taxt, sarlavha, el("p",{className:"hazil"},line), tanla, text, msg, send,
     end(btn("O'z dasturxoningni och", ()=>go("#/new"), "gold"),
+      btn("🎮 Mafia'ni birinchi marta o'ynash", ()=>{ openTg("https://t.me/AlmexMafiaBot?start=mafiadx"); if(TG) setTimeout(()=>TG.close(), 300) }),
       btn("Dasturxonni ko'rish", ()=>go(`#/t/${id}`)),
       back(()=>table(id))));
   if(TINCH) return;
