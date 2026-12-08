@@ -178,6 +178,10 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 /* fon musiqasi tugmasi */
 #ovoz{position:fixed;top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 4px);right:8px;z-index:4001;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:#0b1230cc;box-shadow:inset 0 0 0 1px #f1c36a77;font-size:15px;line-height:34px;display:block}
 .sovgalar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kelgan{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.kelgan div{display:flex;flex-direction:column;align-items:center;width:62px;font-size:11px;color:var(--xira)}
+.kelgan i{font-style:normal;font-size:30px}.kelgan span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sovgalar small{color:var(--chiroq);font-size:12px}
 .sovgalar button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;width:100%;min-width:0;background:#ffffff0f;border:1px solid var(--chiziq);border-radius:18px;color:var(--sut);font:inherit;font-size:13px;box-shadow:none}
 .sovga{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center;font-size:44px}
 .sovga canvas{position:absolute;inset:0}
@@ -530,7 +534,14 @@ async function topProfil(id){
   screen(el("div",{className:"karta"}, yuz({name:t.name, photo:t.photo}), el("div",null, el("b",null,t.name))),
     el("div",{className:"stat"}, son(el("b",null,String(t.guests.length)),"mehmon"), son(soni,"layk"), son(el("b",null,String(orta)),"o'rtacha ball")),
     t.isOwner ? p("Bu sizning profilingiz") : TG ? layk : btn("🤍 Layk uchun Telegramda ochish", ()=>{ location.href = BOTGA() }, "gold"), xato,
+    t.isOwner ? null : btn("🎁 Sovg'a qoldirish", () => TG ? sovgaTanlash(id, t.name) : (location.href = BOTGA()), "gold"),
+    t.isOwner ? null : btn("🎮 Birga Mafia o'ynash", async () => {
+      if(!TG){ location.href = BOTGA(); return }
+      try{ await api(`/api/tables/${id}/mafia`, {}) }catch(e){ xato.textContent = e.message; return }
+      openTg("https://t.me/AlmexMafiaBot?start=mafiadx"); setTimeout(()=>TG.close(), 300);
+    }),
     t.isOwner || !TG ? null : el("p",{className:"kichik"},"Egasi profiliga kim kirganini ko'radi"),
+    sovgaQator(t.sovgalar),
     qondir(cloth(t.guests, ()=>{}, true, t.fon)),
     end(back(orq)));
 }
@@ -1050,18 +1061,23 @@ function demo(n){
       el("i",{className:"orin"}, ["🥇","🥈","🥉"][i] || String(i+1)), yuz({name:x.name}), el("b",null,x.name), el("span",null,`${x.guests.length} mehmon`))),
     end(back(()=>go("#/"))));
 }
-// ---------- sovg'alar: Telegramning o'z animatsiyalari (bot API orqali) ----------
-const SOVGALAR = [["ayiq","🧸","Ayiqcha"],["yurak","💝","Yurak"],["quti","🎁","Sovg'a qutisi"],["atirgul","🌹","Atirgul"],
-  ["tort","🎂","Tort"],["guldasta","💐","Guldasta"],["raketa","🚀","Raketa"],["shampan","🍾","Shampan"],
-  ["kubok","🏆","Kubok"],["uzuk","💍","Uzuk"],["olmos","💎","Olmos"]];
+// ---------- sovg'alar: tekinlari emoji, pulliklari Telegramning o'z animatsiyasi bilan ----------
+const TEKIN = [["qor","❄️","Qor parchasi"],["mandarin","🍊","Mandarin"],["archa","🎄","Archa"],["choy","☕️","Issiq choy"],
+  ["konfet","🍬","Shirinlik"],["yulduz","⭐️","Yulduzcha"]];
+// narxlar market botdagi narxlar; yakuniy narx to'lov oynasida chiqadi
+const PULLIK = [["teddy","🧸","Ayiqcha","4 000"],["heart","💝","Yurak","4 000"],["gift","🎁","Sovg'a qutisi","6 000"],["rose","🌹","Atirgul","6 000"],
+  ["cake","🎂","Tort","9 000"],["flowers","💐","Guldasta","9 000"],["rocket","🚀","Raketa","9 000"],["champagne","🍾","Shampan","9 000"],
+  ["trophy","🏆","Kubok","20 000"],["ring","💍","Uzuk","20 000"],["diamond","💎","Olmos","20 000"]];
+const sovgaTop = kod => TEKIN.concat(PULLIK).find(s => s[0]===kod);
 const animKesh = {};
 let anim = [], lottieYuk = null;
 const animTozala = () => { anim.forEach(a => a.destroy()); anim = [] };
 const lottieOl = () => lottieYuk || (lottieYuk = new Promise((ok, xato) => document.head.append(
   el("script",{src:"lottie.min.js", onload:ok, onerror:()=>{ lottieYuk = null; xato() }}))));
 // animatsiya kelguncha (yoki kelmasa) emoji turadi
-function sovgaRasm([kod, emoji], cls=""){
+function sovgaRasm([kod, emoji, , narx], cls=""){
   const quti = el("div",{className:"sovga "+cls}, emoji);
+  if(!narx) return quti;
   const malumot = animKesh[kod] || (animKesh[kod] = fetch(`https://api.almexuz.com/api/gift_anim/${kod}`)
     .then(r => r.ok ? r.text() : Promise.reject()));
   Promise.all([malumot, lottieOl()]).then(([json]) => {
@@ -1071,21 +1087,46 @@ function sovgaRasm([kod, emoji], cls=""){
   }).catch(() => { delete animKesh[kod] });
   return quti;
 }
-function sovgalar(){
+// profil sahifasida: kim nima qoldirgan
+const sovgaQator = list => !list || !list.length ? null : el("div",{className:"kelgan"},
+  list.map(g => { const s = sovgaTop(g.gift); return s ? el("div",null, el("i",null,s[1]), el("span",null,g.name)) : null }));
+function sovgaTanlash(id, ism){
   animTozala();
-  screen(h1("Yaqinlaringizga sovg'a ulashing"),
-    el("div",{className:"sovgalar"}, SOVGALAR.map(s => btn([], () => sovgaKatta(s)))),
-    end(back(() => go("#/"))));
-  app.querySelectorAll(".sovgalar button").forEach((b,i) => b.replaceChildren(sovgaRasm(SOVGALAR[i]), SOVGALAR[i][2]));
+  const tor = royxat => {
+    const t = el("div",{className:"sovgalar"}, royxat.map(s => btn("", () => sovgaKatta(id, ism, s))));
+    return t;
+  };
+  const tekin = tor(TEKIN), pullik = tor(PULLIK);
+  screen(h1(`${ism}ga sovg'a`), h2("Tekin"), tekin, h2("Haqiqiy Telegram sovg'alari"), pullik,
+    end(back(() => topProfil(id))));
+  [[tekin, TEKIN], [pullik, PULLIK]].forEach(([t, royxat]) => [...t.children].forEach((b,i) => {
+    const s = royxat[i];
+    b.append(sovgaRasm(s), el("span",null,s[2]));
+    if(s[3]) b.append(el("small",null,s[3]+" so'm"));
+  }));
 }
-function sovgaKatta(s){
+function sovgaKatta(id, ism, s){
   animTozala();
-  screen(h1(s[2]), sovgaRasm(s, "katta"), end(back(sovgalar)));
+  const orq = () => sovgaTanlash(id, ism), xato = p("");
+  const yubor = btn(s[3] ? `To'lash: ${s[3]} so'm` : "Sovg'ani qoldirish", async () => {
+    yubor.disabled = true; xato.textContent = "";
+    try{
+      const r = await api(`/api/tables/${id}/sovga`, {gift:s[0]});
+      if(r.url){
+        // to'lov market botda; sayt shu ekranda qoladi
+        screen(sovgaRasm(s, "katta"), p("To'lovni market botda yakunlang. Sovg'a yetib borgach, profilda ko'rinadi."),
+          btn("To'lov oynasini qayta ochish", () => openTg(r.url), "gold"), end(back(() => topProfil(id))));
+        return openTg(r.url);
+      }
+      chaqnash(yubor, s[1], 20);
+      screen(sovgaRasm(s, "katta"), h1("Sovg'a yetib bordi"), p(`${ism}ga xabar boradi`), end(back(() => topProfil(id))));
+    }catch(e){ xato.textContent = e.message; yubor.disabled = false }
+  }, "gold");
+  screen(h1(s[2]), sovgaRasm(s, "katta"), yubor, xato, end(back(orq)));
 }
 
 function route(){
   animTozala();
-  if(location.hash==="#/sovga") return sovgalar();
   const d = location.hash.match(/^#\/demo(?:\/(\d+))?$/);
   if(d) return demo(d[1]);
   if(location.hash==="#/mehmonlar" && TG) return mehmonlar();
