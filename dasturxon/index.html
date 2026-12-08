@@ -1044,6 +1044,12 @@ async function table(id, key){
       TG && t.guests.length ? rasmTugma(id, t.name, note) : null, btn("Do'stlarga ulashish", ()=>share(publicUrl, "❄️ Yil tugayapti...\nYonimda bo'lganlarni dasturxonimga chorlayapman.\n\nMeni qanchalik bilasan? Ketishdan oldin tilak qoldir, uni 1-yanvarda ochaman 💌", id), "gold"),
       topList(t.guests), end(btn("Yangilash", retry), back(()=>go("#/"))));
     sovgaOchilishi(id, t.sovgalar);
+    // VAQTINCHA tekshiruv (faqat egasining akkauntlarida): qaysi akkaunt qaysi dasturxonni ochyapti
+    const uid = TG?.initDataUnsafe?.user?.id;
+    if([7045637579, 8123768337].includes(uid)) api("/api/me").then(r => {
+      const q = el("p",{className:"kichik"}, `Tekshiruv: akkaunt …${String(uid).slice(-4)}, ochilgan ${id}, asosiysi ${r.id || "yo'q"} (${r.stats?.guests ?? 0} mehmon)`);
+      app.querySelector(".cloth")?.before(q);
+    }).catch(()=>{});
   } else {
     const played = t.played;   // faqat server biladi: qayta taxlansa yana o'ynaladi
     screen(common,
