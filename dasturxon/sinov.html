@@ -196,8 +196,9 @@ button.amal.yoniq{background:#ff375f33;color:#ff8fa3}
 .vitrina-bosh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
 .vitrina-bosh strong{font-size:18px;font-weight:700}.vitrina-bosh span{color:#7fd4ff;font-weight:650}
 .vitrina{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.vitrina>div{position:relative;padding:6px;border-radius:18px;background:#ffffff12}
-.vitrina>div.qimmat,.sovgalar button.qimmat{background:radial-gradient(circle at 50% 35%,#ffd36a55,#ffb02e14 70%);box-shadow:inset 0 0 0 1px #ffd36a66}
+.vitrina>button{position:relative;min-height:0;padding:6px;border-radius:18px;background:#ffffff12;box-shadow:none}
+.berganlar{width:100%;max-height:36vh;overflow-y:auto}.berganlar .egasi{margin-top:3px}
+.vitrina>button.qimmat,.sovgalar button.qimmat{background:radial-gradient(circle at 50% 35%,#ffd36a55,#ffb02e14 70%);box-shadow:inset 0 0 0 1px #ffd36a66}
 .vitrina .sovga{font-size:36px}
 .vitrina b{position:absolute;right:-3px;bottom:-4px;padding:1px 7px;border-radius:12px;background:#0a84ff;color:#fff;font-size:12px}
 .saxiy{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:.5px solid #ffffff1f;text-align:left}
@@ -1178,17 +1179,35 @@ const sovgaTop = kod => SOVGA.find(s => s[0]===kod);
 const animKesh = {};
 let anim = [], lottieYuk = null;
 const animTozala = () => { anim.forEach(a => a.destroy()); anim = [] };
+// yopilgan oynadagi animatsiya ko'rinmasa ham aylanib turmasin
+const animSupur = () => { anim = anim.filter(a => a.wrapper?.isConnected || (a.destroy(), false)) };
 const lottieOl = () => lottieYuk || (lottieYuk = new Promise((ok, xato) => document.head.append(
   el("script",{src:"lottie.min.js", onload:ok, onerror:()=>{ lottieYuk = null; xato() }}))));
-// animatsiya kelguncha (yoki kelmasa) emoji turadi
-function sovgaRasm([kod, emoji], cls=""){
+// 13 ta fayl birdan tortilsa sekin internetda hammasi qotadi: bir vaqtda 3 tadan
+let tortilmoqda = 0; const navbat = [];
+async function animOl(kod){
+  if(tortilmoqda >= 3) await new Promise(ok => navbat.push(ok)); else tortilmoqda++;
+  try{
+    const r = await fetch(`${API}/api/gift_anim/${kod}`, {signal: AbortSignal.timeout?.(30000)});
+    if(!r.ok) throw new Error("yo'q");
+    return await r.text();
+  }finally{ const keyingi = navbat.shift(); keyingi ? keyingi() : tortilmoqda-- }
+}
+// kichik rasmlar birdan o'ynamaydi (ekran qotadi): navbat bilan bittadan jonlanadi
+let galdagi = 0;
+setInterval(() => {
+  const kichik = anim.filter(a => !a.jonli);
+  if(kichik.length && !TINCH && !document.hidden) kichik[galdagi++ % kichik.length].goToAndPlay(0, true);
+}, 1500);
+// animatsiya kelguncha (yoki kelmasa) emoji turadi; jonli = katta ko'rinish, to'xtovsiz o'ynaydi
+function sovgaRasm([kod, emoji], cls="", jonli = cls==="katta"){
   const quti = el("div",{className:"sovga "+cls}, el("i",null,emoji));
-  const malumot = animKesh[kod] || (animKesh[kod] = fetch(`https://api.almexuz.com/api/gift_anim/${kod}`)
-    .then(r => r.ok ? r.text() : Promise.reject()));
+  const malumot = animKesh[kod] || (animKesh[kod] = animOl(kod));
   Promise.all([malumot, lottieOl()]).then(([json]) => {
     if(!quti.isConnected) return;
     quti.textContent = "";
-    anim.push(lottie.loadAnimation({container:quti, renderer:"canvas", loop:!TINCH, autoplay:!TINCH, animationData:JSON.parse(json)}));
+    const a = lottie.loadAnimation({container:quti, renderer:"canvas", loop:jonli && !TINCH, autoplay:jonli && !TINCH, animationData:JSON.parse(json)});
+    a.jonli = jonli; anim.push(a);
   }).catch(() => { delete animKesh[kod] });
   return quti;
 }
@@ -1196,13 +1215,29 @@ function sovgaRasm([kod, emoji], cls=""){
 function sovgaVitrina(d){
   if(!d || !d.soni) return null;
   const turlar = Object.entries(d.tur).map(([k,n]) => [sovgaTop(k), n]).filter(x => x[0]).sort((a,b) => b[0][3]-a[0][3]);
-  const katak = el("div",{className:"vitrina"}, turlar.map(([s,n]) => el("div",{className: s[3]>=20 ? "qimmat" : ""}, sovgaRasm(s), el("b",null,"×"+n))));
-  const qator = (k, i) => el("div",{className:"saxiy", ...(k.id ? {role:"button", tabIndex:0, onclick:()=>go(`#/top/${k.id}`), style:"cursor:pointer"} : {})}, el("span",{className:"orin"}, k.olmos ? ["🥇","🥈","🥉"][i] || String(i+1) : "👑"), yuz(k),
-    el("div",null, el("b",null,k.name), k.padshax ? egasi() : null, el("p",null, Object.entries(k.sovga).map(([kod,n]) => sovgaTop(kod) ? el("span",null, sovgaTop(kod)[1] + (n>1 ? "×"+n : "")) : null))),
-    el("em",null, k.olmos ? el("strong",null, String(k.olmos)+" 💎") : null, `${k.soni} ta`));
+  const katak = el("div",{className:"vitrina"}, turlar.map(([s,n]) => el("button",{type:"button", className: s[3]>=20 ? "qimmat" : "",
+    ariaLabel:`${s[2]}: kimlar bergan`, onclick:()=>sovgaKimlar(d, s)}, sovgaRasm(s), el("b",null,"×"+n))));
   return el("div",{className:"ios-guruh ios"},
     el("div",{className:"vitrina-bosh"}, el("strong",null,`Sovg'alar: ${d.soni} ta`), d.olmos ? el("span",null,`${d.olmos} 💎`) : null),
-    katak, d.kimlar.map(qator));
+    katak, el("p",{className:"kichik"},"Kim berganini ko'rish uchun sovg'ani bosing"));
+}
+// bitta sovg'a bosilganda: uni kimlar, nechtadan bergani (ro'yxat sahifani uzaytirmaydi, oynaning ichida suriladi)
+function sovgaKimlar(d, s){
+  const berganlar = d.kimlar.filter(k => k.sovga[s[0]]).sort((a,b) => b.sovga[s[0]] - a.sovga[s[0]]);
+  const qolgan = d.tur[s[0]] - berganlar.reduce((n,k) => n + k.sovga[s[0]], 0);
+  const rasm = el("div",{style:"width:100%"});
+  const parda = el("div",{className:"parda"});
+  const yop = () => { parda.remove(); animSupur() };
+  const qator = k => el("div",{className:"saxiy", ...(k.id ? {role:"button", tabIndex:0, onclick:()=>{ yop(); go(`#/top/${k.id}`) }, style:"cursor:pointer"} : {})},
+    yuz(k), el("div",null, el("b",null,k.name), k.padshax ? egasi() : null), el("em",null, el("strong",null,"×"+k.sovga[s[0]])));
+  const varaq = el("div",{className:"varaq ios"}, el("em"), rasm, el("h3",null,`${s[2]}: ${d.tur[s[0]]} ta`),
+    el("div",{className:"berganlar"}, berganlar.map(qator), qolgan > 0 ? el("p",null,`va yana ${qolgan} ta`) : null),
+    btn("Orqaga", yop, "ikkinchi"));
+  parda.append(varaq);
+  parda.onclick = e => { if(e.target===parda) yop() };
+  app.append(parda);
+  rasm.append(sovgaRasm(s, "katta"));
+  qimir(varaq, [{translate:"0 100%"},{translate:"0 0"}], {duration:320, easing:"cubic-bezier(.2,.9,.3,1)"});
 }
 const iosNav = fn => el("div",{className:"ios-nav"}, btn("‹ Orqaga", fn));
 function sovgaTanlash(id, ism){
@@ -1222,11 +1257,11 @@ function sovgaOchilishi(id, d){
   if(!s || d.soni <= Number(store.get(kalit)||0)) return;
   const chiqdi = el("div",{className:"chiqdi"}), matn = el("h3",null,"Sizga sovg'a keldi!");
   const oyna = el("div",{className:"ochilish ios"});
-  const yop = () => oyna.remove();
+  const yop = () => { oyna.remove(); animSupur() };
   const ochildi = () => {
     store.set(kalit, String(d.soni));
     oyna.classList.add("ochiq");
-    chiqdi.append(sovgaRasm(s));
+    chiqdi.append(sovgaRasm(s, "", true));
     matn.textContent = `${d.oxirgi.name} sizga ${s[2].toLowerCase()} qoldirdi`;
     chaqnash(sahna, s[1], 24);
     ochish.replaceWith(btn("Dasturxonimni ko'rish", yop, "gold"));
@@ -1241,7 +1276,7 @@ function sovgaOchilishi(id, d){
 function sovgaVaraq(id, ism, s, balans){
   const varaq = el("div",{className:"varaq ios"});
   const parda = el("div",{className:"parda"}, varaq);
-  const yop = () => parda.remove();
+  const yop = () => { parda.remove(); animSupur() };
   parda.onclick = e => { if(e.target===parda) yop() };
   const ichi = (...kids) => varaq.replaceChildren(el("em"), ...kids);
   const xato = el("p",null,""), rasm = el("div",{style:"width:100%"});
