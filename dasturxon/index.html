@@ -624,11 +624,12 @@ async function topProfil(id){
   const orq = ()=>go("#/top");
   screen(p("Yuklanmoqda..."), end(back(orq)));
   let t;
+  const meniki = TG ? api("/api/me").catch(()=>null) : null;
   try{ t = await api(`/api/tables/${id}`) }catch(e){ return failed(e, ()=>topProfil(id), orq) }
   if(location.hash!==`#/top/${id}`) return;
   // o'z profilining eski nusxasi ochilsa, asosiysiga o'tiladi
   if(TG && t.isOwner){
-    const r = await api("/api/me").catch(()=>null);
+    const r = await meniki;
     if(r?.id && r.id !== id) return go(`#/top/${r.id}`);
   }
   if(!t.open && !t.isOwner) return go("#/top");
@@ -968,7 +969,7 @@ function cloth(guests, onPick, katta, fon){
 function yuz(g){
   const harf = el("i",{className:"yuz"}, [...g.name][0].toUpperCase());
   if(g.photo?.startsWith("https://")){
-    const img = el("img",{className:"yuz",alt:"",referrerPolicy:"no-referrer",src:g.photo});
+    const img = el("img",{className:"yuz",alt:"",loading:"lazy",decoding:"async",referrerPolicy:"no-referrer",src:g.photo});
     img.onerror = () => img.replaceWith(harf);
     return img;
   }
@@ -1037,11 +1038,12 @@ async function table(id, key){
   const retry = ()=>table(id,key);
   screen(p("Yuklanmoqda..."), end(back(()=>go("#/"))));
   let t;
+  const meniki = TG ? api("/api/me").catch(()=>null) : null;
   try{ t = await api(`/api/tables/${id}`, null, key) }catch(e){ return failed(e, retry, ()=>go("#/")) }
   if(t.isOwner && t.key){ key = t.key; store.set("own:"+id, key); store.set("mine", `#/t/${id}/o/${key}`) }
   // o'z dasturxoni deb boshqasi (eski yoki qurilmada kaliti qolgani) ochilsa, akkauntning asosiy dasturxoniga o'tiladi
   if(TG && t.isOwner){
-    const r = await api("/api/me").catch(()=>null);
+    const r = await meniki;
     if(r?.id && r.id !== id) return go(`#/t/${r.id}/o/${r.key}`);
   }
   const publicUrl = BOTGA(id);   // avval bot ochiladi: START bosgan odam a'zo bo'ladi
