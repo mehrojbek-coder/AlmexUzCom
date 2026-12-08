@@ -1172,9 +1172,10 @@ function result(id, owner, r, n){
     const hozir = [...app.children];
     oila(()=>screen(hozir), joy==="#/new" ? null : ()=>go(joy));
   };
-  screen(taxt, sarlavha, el("p",{className:"hazil"},line), tanla, text, msg, send,
+  screen(taxt, sarlavha, el("p",{className:"hazil"},line), tanla,
+    btn(T("🎮 Mafia'ni birinchi marta o'ynash"), ()=>{ openTg("https://t.me/AlmexMafiaBot?start=mafiadx"); if(TG) setTimeout(()=>TG.close(), 300) }, "mafia"),
+    text, msg, send,
     end(btn(T("O'z dasturxoningni och"), ()=>chiqish("#/new"), "gold"),
-      btn(T("🎮 Mafia'ni birinchi marta o'ynash"), ()=>{ openTg("https://t.me/AlmexMafiaBot?start=mafiadx"); if(TG) setTimeout(()=>TG.close(), 300) }),
       btn(T("Dasturxonni ko'rish"), ()=>chiqish(`#/t/${id}`)),
       back(()=>table(id))));
   if(TINCH) return;
