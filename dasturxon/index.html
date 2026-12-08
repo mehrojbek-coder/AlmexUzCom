@@ -532,13 +532,16 @@ async function mening(){
   const orq = ()=>go("#/");
   screen(p("Yuklanmoqda..."), end(back(orq)));
   let r;
+  const dasturxonim = profil().then(x => x.id ? api(`/api/tables/${x.id}`, null, x.key) : null).catch(()=>null);
   try{ r = await api("/api/stats") }catch(e){ return failed(e, mening, orq) }
+  const sovgalarim = (await dasturxonim)?.sovgalar;
   if(location.hash!=="#/profil") return;
   const s = r.stats, son = (n, t) => el("div",null, el("b",null,String(n)), el("span",null,t));
   const odamlar = (sarlavha, royxat, bosh) => [h2(sarlavha), royxat.length
     ? royxat.map(o => el("div",{className:"row"}, yuz(o), el("b",null,o.name), el("span",null,vaqt(o.at))))
     : p(bosh)];
   screen(profilKarta(),
+    sovgalarim ? sovgaVitrina(sovgalarim) : null,
     s ? [
       el("div",{className:"stat"}, son(s.guests,"mehmon"), son(s.likes,"layk"), son(s.views,"ko'rgan")),
       el("div",{className:"stat"}, son(s.wishes,"tilak"), son(s.avg,"o'rtacha ball"), son(s.tens,"10/10 topgan")),
@@ -661,8 +664,8 @@ async function topProfil(id){
       openTg("https://t.me/AlmexMafiaBot?start=mafiadx"); setTimeout(()=>TG.close(), 300);
     }, "mafia"),
     xato,
-    el("div",{className:"stat"}, son(el("b",null,String(t.guests.length)),"mehmon"), son(soni,"layk"), son(el("b",null,String(orta)),"o'rtacha ball")),
     sovgaVitrina(t.sovgalar),
+    el("div",{className:"stat"}, son(el("b",null,String(t.guests.length)),"mehmon"), son(soni,"layk"), son(el("b",null,String(orta)),"o'rtacha ball")),
     t.isOwner || !TG ? null : el("p",{className:"kichik"},"Egasi profiliga kim kirganini ko'radi"),
     qondir(cloth(t.guests, ()=>{}, true, t.fon)),
     end(back(orq)));
@@ -1060,13 +1063,12 @@ async function table(id, key){
     p(`${t.guests.length} ta mehmon, ${wishes} ta tilak`), qondir(cloth(t.guests, pick, true, t.fon)), note];
   if(!TG && !t.isOwner) return faqatTelegram(id);
   if(t.isOwner){
-    screen(common,
+    screen(common.slice(0,2), sovgaVitrina(t.sovgalar), common.slice(2),   // sovg'alar tepada ko'rinib tursin
       t.unlocked ? btn("🎁 Tilaklarni ochish", ()=>go("#/marosim"), "gold") : null,
       btn("Do'stlarga ulashish", ()=>share(publicUrl, "❄️ Yil tugayapti...\nYonimda bo'lganlarni dasturxonimga chorlayapman.\n\nMeni qanchalik bilasan? Ketishdan oldin tilak qoldir, uni 1-yanvarda ochaman 💌", id), "gold"),
       TG && t.guests.length ? rasmTugma(id, t.name, note) : null,
       topList(t.guests),
       TG && t.guests.length ? btn(`Hamma mehmonlarim va tilaklar (${t.guests.length})`, ()=>go("#/mehmonlar")) : null,
-      sovgaVitrina(t.sovgalar),
       TG ? btn("🎨 Dasturxon tanlash", ()=>go("#/fon")) : null,
       TG ? btn("🔄 Qayta dasturxon taxlash", ()=>go("#/qayta")) : null,
       end(btn("Yangilash", retry, "back"), back(()=>go("#/"))));
