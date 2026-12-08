@@ -1128,11 +1128,11 @@ function sovgaVitrina(d){
   if(!d || !d.soni) return null;
   const turlar = Object.entries(d.tur).map(([k,n]) => [sovgaTop(k), n]).filter(x => x[0]).sort((a,b) => b[0][3]-a[0][3]);
   const katak = el("div",{className:"vitrina"}, turlar.map(([s,n]) => el("div",{className: s[3]>=20 ? "qimmat" : ""}, sovgaRasm(s), el("b",null,"×"+n))));
-  const qator = (k, i) => el("div",{className:"saxiy"}, el("span",{className:"orin"}, ["🥇","🥈","🥉"][i] || String(i+1)), yuz(k),
+  const qator = (k, i) => el("div",{className:"saxiy"}, el("span",{className:"orin"}, k.olmos ? ["🥇","🥈","🥉"][i] || String(i+1) : "👑"), yuz(k),
     el("div",null, el("b",null,k.name), el("p",null, Object.entries(k.sovga).map(([kod,n]) => sovgaTop(kod) ? el("span",null, sovgaTop(kod)[1] + (n>1 ? "×"+n : "")) : null))),
-    el("em",null, el("strong",null, String(k.olmos)+" 💎"), `${k.soni} ta`));
+    el("em",null, k.olmos ? el("strong",null, String(k.olmos)+" 💎") : null, `${k.soni} ta`));
   return el("div",{className:"ios-guruh ios"},
-    el("div",{className:"vitrina-bosh"}, el("strong",null,`Sovg'alar: ${d.soni} ta`), el("span",null,`${d.olmos} 💎`)),
+    el("div",{className:"vitrina-bosh"}, el("strong",null,`Sovg'alar: ${d.soni} ta`), d.olmos ? el("span",null,`${d.olmos} 💎`) : null),
     katak, d.kimlar.map(qator));
 }
 const iosNav = fn => el("div",{className:"ios-nav"}, btn("‹ Orqaga", fn));
