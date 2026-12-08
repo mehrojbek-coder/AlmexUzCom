@@ -177,6 +177,11 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 .namuna{font-size:13px;margin-top:-2px}
 /* fon musiqasi tugmasi */
 #ovoz{position:fixed;top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 4px);right:8px;z-index:4001;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:#0b1230cc;box-shadow:inset 0 0 0 1px #f1c36a77;font-size:15px;line-height:34px;display:block}
+.sovgalar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sovgalar button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;width:100%;min-width:0;background:#ffffff0f;border:1px solid var(--chiziq);border-radius:18px;color:var(--sut);font:inherit;font-size:13px;box-shadow:none}
+.sovga{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center;font-size:44px}
+.sovga canvas{position:absolute;inset:0}
+.sovga.katta{width:min(100%,300px);margin:0 auto;font-size:120px}
 </style>
 </head>
 <body>
@@ -1045,7 +1050,42 @@ function demo(n){
       el("i",{className:"orin"}, ["🥇","🥈","🥉"][i] || String(i+1)), yuz({name:x.name}), el("b",null,x.name), el("span",null,`${x.guests.length} mehmon`))),
     end(back(()=>go("#/"))));
 }
+// ---------- sovg'alar: Telegramning o'z animatsiyalari (bot API orqali) ----------
+const SOVGALAR = [["ayiq","🧸","Ayiqcha"],["yurak","💝","Yurak"],["quti","🎁","Sovg'a qutisi"],["atirgul","🌹","Atirgul"],
+  ["tort","🎂","Tort"],["guldasta","💐","Guldasta"],["raketa","🚀","Raketa"],["shampan","🍾","Shampan"],
+  ["kubok","🏆","Kubok"],["uzuk","💍","Uzuk"],["olmos","💎","Olmos"]];
+const animKesh = {};
+let anim = [], lottieYuk = null;
+const animTozala = () => { anim.forEach(a => a.destroy()); anim = [] };
+const lottieOl = () => lottieYuk || (lottieYuk = new Promise((ok, xato) => document.head.append(
+  el("script",{src:"lottie.min.js", onload:ok, onerror:()=>{ lottieYuk = null; xato() }}))));
+// animatsiya kelguncha (yoki kelmasa) emoji turadi
+function sovgaRasm([kod, emoji], cls=""){
+  const quti = el("div",{className:"sovga "+cls}, emoji);
+  const malumot = animKesh[kod] || (animKesh[kod] = fetch(`https://api.almexuz.com/api/gift_anim/${kod}`)
+    .then(r => r.ok ? r.text() : Promise.reject()));
+  Promise.all([malumot, lottieOl()]).then(([json]) => {
+    if(!quti.isConnected) return;
+    quti.textContent = "";
+    anim.push(lottie.loadAnimation({container:quti, renderer:"canvas", loop:!TINCH, autoplay:!TINCH, animationData:JSON.parse(json)}));
+  }).catch(() => { delete animKesh[kod] });
+  return quti;
+}
+function sovgalar(){
+  animTozala();
+  screen(h1("Yaqinlaringizga sovg'a ulashing"),
+    el("div",{className:"sovgalar"}, SOVGALAR.map(s => btn([], () => sovgaKatta(s)))),
+    end(back(() => go("#/"))));
+  app.querySelectorAll(".sovgalar button").forEach((b,i) => b.replaceChildren(sovgaRasm(SOVGALAR[i]), SOVGALAR[i][2]));
+}
+function sovgaKatta(s){
+  animTozala();
+  screen(h1(s[2]), sovgaRasm(s, "katta"), end(back(sovgalar)));
+}
+
 function route(){
+  animTozala();
+  if(location.hash==="#/sovga") return sovgalar();
   const d = location.hash.match(/^#\/demo(?:\/(\d+))?$/);
   if(d) return demo(d[1]);
   if(location.hash==="#/mehmonlar" && TG) return mehmonlar();
