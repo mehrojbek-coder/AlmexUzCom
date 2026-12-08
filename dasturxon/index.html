@@ -185,7 +185,7 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 .ios-bosh{display:flex;flex-direction:column;align-items:center;gap:8px}
 .ios-bosh>.yuz{width:104px;height:104px;font-size:44px;box-shadow:0 12px 30px -10px #000a}
 .ios-bosh b{font-size:26px;font-weight:700;letter-spacing:-.02em;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.ios-amal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ios-amal{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
 button.mafia{flex:none;width:100%;min-height:60px;border-radius:18px;font-size:18px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ff453a,#b3123f);box-shadow:0 10px 26px -8px #ff375fcc,inset 0 0 0 1px #ffffff40;animation:chorla 1.8s ease-in-out infinite}
 @keyframes chorla{50%{scale:1.03}}
 @media (prefers-reduced-motion:reduce){button.mafia{animation:none}}
@@ -651,7 +651,8 @@ async function topProfil(id){
   const orta = t.guests.length ? Math.round(t.guests.reduce((s,g)=>s+g.score,0) / t.guests.length * 10) / 10 : 0;
   screen(el("div",{className:"ios-bosh ios"}, yuz({name:t.name, photo:t.photo}), unvon(t), el("b",null,t.name)),
     t.isOwner ? p("Bu sizning profilingiz") : el("div",{className:"ios-amal ios"}, layk,
-      amal("🎁", "Sovg'a", () => sovgaTanlash(id, t.name))),
+      amal("🎁", "Sovg'a", () => sovgaTanlash(id, t.name)),
+      t.username ? amal("👤", "Profil", () => openTg(`https://t.me/${t.username}`)) : null),
     t.isOwner ? null : btn("🎮 Birga Mafia o'ynash", async () => {
       if(!TG) return location.href = BOTGA();
       try{ await api(`/api/tables/${id}/mafia`, {}) }catch(e){ xato.textContent = e.message; return }
