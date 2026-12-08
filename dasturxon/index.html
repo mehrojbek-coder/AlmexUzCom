@@ -222,6 +222,56 @@ button.amal.yoniq{background:#ff375f33;color:#ff8fa3}
 .varaq button{border-radius:14px;min-height:50px;box-shadow:none;font-size:17px;font-weight:600}
 .varaq button.asosiy{background:#0a84ff;color:#fff}
 .varaq button.ikkinchi{background:none;color:#64b5ff;font-weight:400;min-height:40px}
+/* ---------- bayram qatlami: faqat transform/opacity (arzon telefonda ham silliq) ---------- */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(circle at 12% 18%,#ffcf7326 0 3px,#ffcf7312 14px,transparent 30px),
+  radial-gradient(circle at 88% 12%,#ffcf7326 0 2px,#ffcf7310 12px,transparent 26px),
+  radial-gradient(circle at 94% 58%,#8fb4ff20 0 3px,#8fb4ff10 16px,transparent 34px),
+  radial-gradient(circle at 6% 72%,#ffcf731f 0 2px,#ffcf730d 14px,transparent 30px),
+  radial-gradient(90% 42% at 50% 0,#d4af3721,transparent 70%),
+  radial-gradient(120% 80% at 50% 110%,#2b1d5c55,transparent 60%)}
+.qor.doimiy{z-index:3500}
+h1.zar{background:linear-gradient(100deg,#f3d58e 20%,#fff8e6 40%,#f3d58e 55%,#fff3d4 80%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:zar 1.8s .25s ease-out both}
+@keyframes zar{from{background-position:100% 0}to{background-position:0 0}}
+button.gold{position:relative;overflow:hidden;background:linear-gradient(180deg,#fdeabb,#e8b554 60%,#d99f3e);box-shadow:inset 0 1px 0 #fffc,inset 0 -2px 0 #a8701f55,0 12px 28px -10px #f1c36aaa}
+button.gold::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(100deg,transparent,#ffffffb0,transparent);transform:translateX(-140%) skewX(-18deg);animation:yalt 4.5s 1s ease-in-out infinite;pointer-events:none}
+@keyframes yalt{0%{transform:translateX(-140%) skewX(-18deg)}28%,100%{transform:translateX(420%) skewX(-18deg)}}
+.stat{border:0;border-radius:22px;background:linear-gradient(180deg,#ffffff14,#ffffff08);box-shadow:inset 0 0 0 1px #c9a66b55,inset 0 0 0 4px #0b123000,0 14px 30px -18px #000}
+/* TOP uchligi: shohsupa */
+.supa{display:grid;grid-template-columns:1fr 1.18fr 1fr;align-items:end;gap:8px;padding-top:20px;flex:none}
+.supa>*{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;min-width:0;min-height:0;padding:0;border-radius:0;background:none;box-shadow:none;color:var(--sut);animation:kotaril .6s cubic-bezier(.2,1.25,.4,1) both}
+.supa>:nth-child(1){order:2;animation-delay:.3s}.supa>:nth-child(2){order:1;animation-delay:.15s}.supa>:nth-child(3){order:3}
+@keyframes kotaril{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.supa .toj{position:relative}.supa .toj>.yuz{width:62px;height:62px;font-size:24px;box-shadow:0 0 0 3px var(--rang),0 0 26px -2px var(--rang)}
+.supa>:nth-child(1) .toj>.yuz{width:84px;height:84px;font-size:34px}
+.supa>:nth-child(1) .toj::before{content:"👑";position:absolute;left:50%;bottom:calc(100% - 10px);translate:-50% 0;font-size:30px;z-index:1}
+.supa b{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}
+.supa small{font-size:11px;font-weight:500;color:var(--xira)}
+.supa .pog{width:100%;height:44px;display:grid;place-items:center;border-radius:14px 14px 4px 4px;font:700 22px Lora,Georgia,serif;color:var(--rang);background:linear-gradient(180deg,#ffffff1f,#ffffff05);box-shadow:inset 0 2px 0 var(--rang)}
+.supa>:nth-child(1) .pog{height:66px;font-size:30px}.supa>:nth-child(2) .pog{height:52px}
+/* sovg'a qutisi ochilishi */
+.ochilish{position:fixed;inset:0;z-index:6000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,#33478f,#070c20 72%)}
+.ochilish .sahna{position:relative;width:230px;height:230px;flex:none;display:grid;place-items:center}
+.nurlar{position:absolute;inset:-110px;border-radius:50%;background:repeating-conic-gradient(#ffd77a30 0 8deg,transparent 8deg 22deg);-webkit-mask:radial-gradient(circle,#000 12%,transparent 68%);mask:radial-gradient(circle,#000 12%,transparent 68%);opacity:0;animation:aylan 14s linear infinite;transition:opacity .5s}
+@keyframes aylan{to{transform:rotate(360deg)}}
+.quti{position:relative;width:150px;height:130px;animation:silk 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes silk{0%,55%,100%{transform:none}62%{transform:rotate(-6deg)}70%{transform:rotate(6deg)}78%{transform:rotate(-4deg)}86%{transform:rotate(3deg)}}
+.quti i{position:absolute;display:block}
+.quti .tana{inset:36px 8px 0;border-radius:6px 6px 16px 16px;background:linear-gradient(90deg,transparent 42%,#f6d27c 42% 58%,transparent 58%),linear-gradient(180deg,#c92b47,#8f1531);box-shadow:0 22px 34px -12px #000}
+.quti .qopqoq{left:0;right:0;top:20px;height:28px;border-radius:9px;background:linear-gradient(90deg,transparent 43%,#fbe3ab 43% 57%,transparent 57%),linear-gradient(180deg,#e03a58,#b01f3c);transition:transform .55s cubic-bezier(.3,.7,.3,1),opacity .55s}
+.quti .qopqoq::before,.quti .qopqoq::after{content:"";position:absolute;bottom:100%;width:34px;height:24px;border:7px solid #f6d27c;border-radius:50% 50% 8px 50%}
+.quti .qopqoq::before{right:50%}.quti .qopqoq::after{left:50%;transform:scaleX(-1)}
+.ochilish.ochiq .nurlar{opacity:1}
+.ochilish.ochiq .quti{animation:none}
+.ochilish.ochiq .qopqoq{transform:translate(70px,-150px) rotate(48deg);opacity:0}
+.ochilish .chiqdi{position:absolute;width:180px;opacity:0;transform:translateY(40px) scale(.2)}
+.ochilish.ochiq .chiqdi{opacity:1;transform:translateY(-20px) scale(1);transition:transform .7s .2s cubic-bezier(.2,1.5,.4,1),opacity .3s .2s}
+.ochilish.ochiq .quti .tana{opacity:0;transition:opacity .4s .25s}
+.ochilish .quti .tana{transition:opacity .2s}
+.ochilish .chiqdi .sovga{font-size:130px;width:180px}
+.ochilish h3{font:600 26px/1.25 Lora,Georgia,serif;color:#fff3df;text-wrap:balance}
+.ochilish button{max-width:330px}
+@media (prefers-reduced-motion:reduce){h1.zar,button.gold::after,.supa>*,.nurlar,.quti{animation:none}button.gold::after{display:none}}
 </style>
 </head>
 <body>
@@ -298,7 +348,7 @@ function el(tag, props, ...kids){
   e.append(...kids.flat(Infinity).filter(x => x!=null && x!==false));
   return e;
 }
-const h1 = t => el("h1",null,t), h2 = t => el("h2",null,t), p = t => el("p",null,t);
+const h1 = t => el("h1",{className: /\p{Extended_Pictographic}/u.test(t) ? "" : "zar"}, t), h2 = t => el("h2",null,t), p = t => el("p",null,t);
 const hero = () => [el("div",{className:"hero"}), el("div",{className:"adras"})];
 const btn = (t,fn,cls="") => el("button",{type:"button",className:cls,onclick:fn},t);
 const back = fn => btn("Orqaga", fn, "back");
@@ -395,8 +445,9 @@ function profilKarta(){
   });
   return el("div",{className:"karta"}, yuz({name:MEN, photo:TG.initDataUnsafe?.user?.photo_url}), el("div",null, el("b",null,MEN), holat));
 }
-function qor(){
-  return el("div",{className:"qor", ariaHidden:"true"}, Array.from({length:28}, () => {
+function qor(){ return null }   // qor endi hamma ekranda: qorYog() bir marta qo'yadi
+function qorYog(){
+  return el("div",{className:"qor doimiy", ariaHidden:"true"}, Array.from({length:28}, () => {
     const q = el("i"), d = 2 + Math.random()*4;
     q.style.cssText = `left:${Math.random()*100}%;width:${d}px;height:${d}px;opacity:${.25+Math.random()*.5};animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s`;
     return q;
@@ -518,6 +569,13 @@ async function reyting(ochiq){
   const qator = (t,i) => el(t.id?"button":"div",{className:"row"+(t.me?" ozim":""), ...(t.id ? {type:"button", onclick:()=>go(`#/top/${t.id}`)} : {})}, el("i",{className:"orin"}, ["🥇","🥈","🥉"][i] || String(i+1)),
     yuz({name:t.name||"?", photo:t.photo}), el("b",null, t.name || (t.me ? "Siz (yashirin)" : "Yashirin dasturxon")),
     el("span",null,`${t.guests} mehmon${t.likes ? `  ❤️ ${t.likes}` : ""}`));
+  const supa = r.top.length < 3 ? null : el("div",{className:"supa"}, r.top.slice(0,3).map((t,i) => {
+    const e = el(t.id?"button":"div", t.id ? {type:"button", onclick:()=>go(`#/top/${t.id}`)} : null,
+      el("div",{className:"toj"}, yuz({name:t.name||"?", photo:t.photo})), el("b",null, t.name || (t.me ? "Siz (yashirin)" : "Yashirin")),
+      el("small",null,`${t.guests} mehmon${t.likes ? `  ❤️ ${t.likes}` : ""}`), el("span",{className:"pog"}, String(i+1)));
+    e.style.setProperty("--rang", ["#f6cd6b","#cfd8ee","#e0a06c"][i]);
+    return e;
+  }));
   // qolganlari pastga tushganda 50 tadan qo'shiladi
   let soni = r.top.length, band = false;
   const davomi = r.yana ? btn("Yana ko'rsatish", ()=>yukla()) : null;
@@ -538,7 +596,7 @@ async function reyting(ochiq){
     el("div",{className:"stat"}, son(r.jami.tables,"dasturxon"), son(r.jami.players,"o'ynagan"), son(r.jami.wishes,"tilak")),
     me ? p(me.place ? `Siz ${me.place}-o'rindasiz, ${me.guests} ta mehmon` : "Dasturxon ochsangiz, ro'yxatga tushasiz") : null,
     me ? btn(me.open ? "Ismimni ro'yxatdan yashirish" : "Ismimni ro'yxatda ko'rsatish", ()=>reyting(!me.open), me.open?"":"gold") : null,
-    r.top.length ? r.top.map(qator) : p("Hali ro'yxat bo'sh. Birinchi bo'ling!"),
+    supa, r.top.length ? r.top.map(qator).slice(supa ? 3 : 0) : p("Hali ro'yxat bo'sh. Birinchi bo'ling!"),
     davomi,
     end(me ? null : btn("O'z dasturxonimni ochaman", ()=>go("#/new"), "gold"), back(orq)));
   if(davomi && window.IntersectionObserver) new IntersectionObserver(e => { if(e[0].isIntersecting) yukla() }, {rootMargin:"300px"}).observe(davomi);
@@ -973,6 +1031,7 @@ async function table(id, key){
     screen(common, sovgaVitrina(t.sovgalar), t.unlocked ? btn("🎁 Tilaklarni ochish", ()=>go("#/marosim"), "gold") : sanoq(),
       TG && t.guests.length ? rasmTugma(id, t.name, note) : null, btn("Do'stlarga ulashish", ()=>share(publicUrl, "❄️ Yil tugayapti...\nYonimda bo'lganlarni dasturxonimga chorlayapman.\n\nMeni qanchalik bilasan? Ketishdan oldin tilak qoldir, uni 1-yanvarda ochaman 💌", id), "gold"),
       topList(t.guests), end(btn("Yangilash", retry), back(()=>go("#/"))));
+    sovgaOchilishi(id, t.sovgalar);
   } else {
     const played = t.played;   // faqat server biladi: qayta taxlansa yana o'ynaladi
     screen(common,
@@ -1146,6 +1205,28 @@ function sovgaTanlash(id, ism){
   api(`/api/tables/${id}/sovga`, {}).then(r => { balans.textContent = `Sizda ${r.diamond.toLocaleString("ru-RU")} 💎` })
     .catch(e => { balans.textContent = e.message });
 }
+// egasi yangi sovg'ani birinchi marta ko'rganda: quti ochiladi
+function sovgaOchilishi(id, d){
+  const s = d?.oxirgi && sovgaTop(d.oxirgi.gift);
+  const kalit = "sovga_korgan:" + id;
+  if(!s || d.soni <= Number(store.get(kalit)||0)) return;
+  const chiqdi = el("div",{className:"chiqdi"}), matn = el("h3",null,"Sizga sovg'a keldi!");
+  const oyna = el("div",{className:"ochilish ios"});
+  const yop = () => oyna.remove();
+  const ochildi = () => {
+    store.set(kalit, String(d.soni));
+    oyna.classList.add("ochiq");
+    chiqdi.append(sovgaRasm(s));
+    matn.textContent = `${d.oxirgi.name} sizga ${s[2].toLowerCase()} qoldirdi`;
+    chaqnash(sahna, s[1], 24);
+    ochish.replaceWith(btn("Dasturxonimni ko'rish", yop, "gold"));
+  };
+  const sahna = el("div",{className:"sahna"}, el("div",{className:"nurlar"}),
+    el("div",{className:"quti", onclick:()=>{ if(!oyna.classList.contains("ochiq")) ochildi() }}, el("i",{className:"tana"}), el("i",{className:"qopqoq"})), chiqdi);
+  const ochish = btn("Ochish", ochildi, "gold");
+  oyna.append(sahna, matn, ochish, btn("Orqaga", yop, "back"));
+  app.append(oyna);   // ekran almashsa o'zi o'chadi
+}
 // iOS uslubidagi pastdan chiqadigan oyna
 function sovgaVaraq(id, ism, s, balans){
   const varaq = el("div",{className:"varaq ios"});
@@ -1196,6 +1277,7 @@ function route(){
   else if(/^#\/top\/[\w-]{8}$/.test(location.hash)) topProfil(location.hash.slice(6));
   else home();
 }
+document.body.append(qorYog());
 addEventListener("hashchange", route);
 // bot tugmasi ?t=ID bilan ochadi (Telegram # qismini o'zi ishlatadi)
 const qt = new URLSearchParams(location.search).get("t");
