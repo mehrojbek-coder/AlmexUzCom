@@ -625,6 +625,11 @@ async function topProfil(id){
   let t;
   try{ t = await api(`/api/tables/${id}`) }catch(e){ return failed(e, ()=>topProfil(id), orq) }
   if(location.hash!==`#/top/${id}`) return;
+  // o'z profilining eski nusxasi ochilsa, asosiysiga o'tiladi
+  if(TG && t.isOwner){
+    const r = await api("/api/me").catch(()=>null);
+    if(r?.id && r.id !== id) return go(`#/top/${r.id}`);
+  }
   if(!t.open && !t.isOwner) return go("#/top");
   const son = (n, s) => el("div",null, n, el("span",null,s));
   const soni = el("b",null,String(t.likes)), xato = p("");
