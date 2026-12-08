@@ -164,6 +164,11 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 .namoyish.kirish button.tag{font-size:8.5px;max-width:72px;padding:1px 5px 1px 1px;gap:3px;margin-top:3px}
 .namoyish.kirish .tag img.yuz,.namoyish.kirish .tag .yuz{width:13px;height:13px;font-size:7.5px}
 .namoyish.kirish button.tag::before{border-width:0 4px 6px}
+.hero.past{height:clamp(96px, 100dvh - 610px, 40dvh)}
+.oila{display:flex;flex-direction:column;gap:10px;flex:none}
+.oila div{display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:16px;background:#ffffff0f;border:1px solid #f1c36a33;text-align:left}
+.oila b{font-size:26px;flex:none}
+.oila span{font-size:15px;line-height:1.35}
 .qadamlar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none;width:100%;max-width:488px;margin:0 auto}
 .qadamlar div{padding:10px 6px;border-radius:14px;text-align:center;font-size:12px;line-height:1.3;background:#ffffff10;box-shadow:inset 0 0 0 1px var(--chiziq)}
 .qadamlar b{display:block;font-size:22px;margin-bottom:4px}
@@ -351,6 +356,16 @@ function qor(){
     return q;
   }));
 }
+// birinchi marta kelganga bir marta ko'rsatiladigan kutib olish ekrani
+function oila(orq, davom){
+  store.set("oila","1");
+  const qator = (e,t) => el("div",null, el("b",null,e), el("span",null,t));
+  const bosh = hero(); bosh[0].classList.add("past");
+  screen(qor(), bosh, h1("Almex oilasiga xush kelibsiz! 🎄"), p("Bu yerda hamma bir dasturxon atrofida."),
+    el("div",{className:"oila"}, qator("🍽","Dasturxon oching, do'stlaringizni chaqiring"),
+      qator("🎮","Birga Mafia o'ynang"), qator("💌","1-yanvarda sizga yozilgan tilaklar ochiladi")),
+    end(btn("Dasturxonimni ochaman", ()=>go("#/new"), "gold"), davom ? btn("Davom etish", davom) : null, back(orq)));
+}
 async function home(){
   if(!TG){
     const mine = store.get("mine");
@@ -366,6 +381,7 @@ async function home(){
   if(boshqaSahifa()) return;  // kutish paytida boshqa sahifaga o'tilgan
   const borgan = r.played.length ? [h2("Siz borgan dasturxonlar"), r.played.map(t =>
     el("button",{type:"button",className:"row",onclick:()=>go(`#/t/${t.id}`)}, yuz({name:t.name}), el("b",null,`${t.name} dasturxoni`), el("span",null,`${DISH(t.score)[0]} ${t.score}/10`)))] : null;
+  if(!r.id && !store.get("oila")) return oila(orqaga, home);
   const men = profilKarta();
   if(r.id) yozishRuxsati();
   // server qo'llasa, statistika va borganlar ro'yxati profil sahifasida
@@ -969,10 +985,16 @@ function result(id, owner, r, n){
     });
   }, "gold") : null;
   const taxt = el("div",{className:"taxt"}, rasm);
+  // natijadan birinchi marta chiqayotganda kutib olish ekrani (tilak yozishga xalaqit bermaydi)
+  const chiqish = joy => {
+    if(store.get("oila")) return go(joy);
+    const hozir = [...app.children];
+    oila(()=>screen(hozir), joy==="#/new" ? null : ()=>go(joy));
+  };
   screen(taxt, sarlavha, el("p",{className:"hazil"},line), tanla, text, msg, send,
-    end(btn("O'z dasturxoningni och", ()=>go("#/new"), "gold"),
+    end(btn("O'z dasturxoningni och", ()=>chiqish("#/new"), "gold"),
       btn("🎮 Mafia'ni birinchi marta o'ynash", ()=>{ openTg("https://t.me/AlmexMafiaBot?start=mafiadx"); if(TG) setTimeout(()=>TG.close(), 300) }),
-      btn("Dasturxonni ko'rish", ()=>go(`#/t/${id}`)),
+      btn("Dasturxonni ko'rish", ()=>chiqish(`#/t/${id}`)),
       back(()=>table(id))));
   if(TINCH) return;
   qimir(taxt, [{opacity:0, translate:"0 -120px", scale:"1.35"},{opacity:1, translate:"0 0", scale:"1"}], {duration:800, easing:"cubic-bezier(.2,1.35,.45,1)"});
