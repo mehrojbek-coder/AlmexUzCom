@@ -922,13 +922,13 @@ const NOZ = [[408,545,140],[678,855,150],[408,855,150],[678,545,140],[145,855,12
 // bitta dasturxonda hech narsa takrorlanmaydi: ball turni belgilaydi, taom shu turdan bo'shi olinadi
 // ekranga sig'adigan dasturxon (1086x1848): 27 tagacha taom, tartibli qatorlar.
 // 8, 9, 10 ball olganlar (6 tagacha) o'rtada, alohida va kattaroq; qolganlari ustun-qator bo'lib atrofda
-const KATTA_SONI = 27;
+const KATTA_SONI = 33;
 function qatorlarga(m, c){ const q = Math.ceil(m/c), b = Math.floor(m/q), k = m - b*q; return Array.from({length:q}, (_,i)=> b + (i<k ? 1 : 0)) }
 // mehmonlar ball bo'yicha kamayish tartibida; har biriga [markaz x, markaz y, kenglik], shu tartibda. .v = katta (o'rtadagi) taomlar soni
 function kattaJoy(g){
   const U = 826, X0 = 130, Y0 = 170, H = 1520, n = g.length;
   const v = Math.min(g.filter(x=>x.score>=8).length, 6), r = n - v;
-  const ust = r<=2 ? 1 : r<=4 ? 2 : r<=18 ? 3 : 4;
+  const ust = r<=2 ? 1 : r<=4 ? 2 : r<=15 ? 3 : 4;
   const vq = v ? (v<=3 ? [v] : v===4 ? [2,2] : v===5 ? [3,2] : [3,3]) : [];
   const oq = qatorlarga(r, ust), yuqori = Math.ceil(oq.length/2);
   const VAZN = 1.65, birlik = H / (oq.length + VAZN*vq.length);
