@@ -684,7 +684,11 @@ async function topProfil(id){
   if(!TG){ layk.onclick = ()=>{ location.href = BOTGA() } }
   const orta = t.guests.length ? Math.round(t.guests.reduce((s,g)=>s+g.score,0) / t.guests.length * 10) / 10 : 0;
   screen(el("div",{className:"ios-bosh ios"}, yuz({name:t.name, photo:t.photo}), unvon(t), el("b",null,t.name)),
-    t.isOwner ? p(T("Bu sizning profilingiz")) : el("div",{className:"ios-amal ios"}, layk,
+    t.isOwner ? [p(T("Bu sizning profilingiz")),
+      btn(T("Do'stlarga ulashish"), ()=>share(BOTGA(id), T("❄️ Yil tugayapti...\nYonimda bo'lganlarni dasturxonimga chorlayapman.\n\nMeni qanchalik bilasan? Ketishdan oldin tilak qoldir, uni 1-yanvarda ochaman 💌"), id), "gold"),
+      TG ? btn(T("🎨 Dasturxon tanlash"), ()=>go("#/fon")) : null,
+      TG && t.guests.length ? btn(T`Hamma mehmonlarim va tilaklar (${t.guests.length})`, ()=>go("#/mehmonlar")) : null,
+      TG ? btn(T("🔄 Qayta dasturxon taxlash"), ()=>go("#/qayta")) : null] : el("div",{className:"ios-amal ios"}, layk,
       amal("🎁", T("Sovg'a"), () => sovgaTanlash(id, t.name)),
       t.username && (t.toifa || t.padshax) ? amal("👤", T("Profil"), () => openTg(`https://t.me/${t.username}`)) : null),
     t.isOwner ? null : btn(T("🎮 Birga Mafia o'ynash"), async () => {
@@ -696,7 +700,8 @@ async function topProfil(id){
     sovgaVitrina(t.sovgalar),
     el("div",{className:"stat"}, son(el("b",null,String(t.guests.length)),T("mehmon")), son(soni,T("layk")), son(el("b",null,String(orta)),T("o'rtacha ball"))),
     t.isOwner || !TG ? null : el("p",{className:"kichik"},T("Egasi profiliga kim kirganini ko'radi")),
-    qondir(cloth(t.guests, ()=>{}, true, t.fon)),
+    qondir(Object.assign(cloth(t.guests, t.isOwner && TG ? ()=>go("#/fon") : ()=>{}, true, t.fon), t.isOwner && TG ? {onclick:()=>go("#/fon")} : {})),   // o'z dasturxoningni bossang bezagini tanlaysan
+    t.isOwner && TG ? el("p",{className:"kichik"},T("Dasturxonni bossangiz, bezagini tanlaysiz")) : null,
     end(back(orq)));
 }
 
