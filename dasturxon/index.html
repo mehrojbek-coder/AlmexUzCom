@@ -57,6 +57,7 @@ button.dish{background:none;box-shadow:none;padding:0;min-height:0;border-radius
 button.tag{position:absolute;transform:translate(-50%,0);margin-top:5px;z-index:2000;width:max-content;max-width:104px;min-height:0;padding:2px 9px 2px 2px;border-radius:16px;background:var(--sut);box-shadow:0 3px 10px #0007;color:#1b2146;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px}
 .cloth.katta button.tag{font-size:8.5px;max-width:78px;padding:1px 5px 1px 1px;gap:3px;margin-top:4px}
 .cloth.katta.zich button.tag{max-width:58px;font-size:8px}
+.cloth.katta.bezak button.tag{margin-top:-11px}
 .cloth.katta .tag img.yuz,.cloth.katta .tag .yuz{width:14px;height:14px;font-size:8px}
 .cloth.katta button.tag.chef{max-width:118px;font-size:11px;padding:2px 7px 2px 2px;gap:4px}.cloth.katta .tag.chef img.yuz,.cloth.katta .tag.chef .yuz{width:18px;height:18px;font-size:9px}
 .cloth.katta.kam button.tag{font-size:12px;max-width:120px;padding:2px 9px 2px 2px;gap:5px}
@@ -933,18 +934,20 @@ function asalari(m, c){
   for(let i=q-1; ortiq>0 && i>=0; i--) { const k = Math.min(ortiq, a[i]-1); a[i] -= k; ortiq -= k }
   return a;
 }
-function kattaJoy(g){
-  const U = 826, X0 = 130, Y0 = 170, H = 1520, n = g.length;
+function kattaJoy(g, f){
+  let U = 826, X0 = 130, Y0 = 170, H = 1520;
+  if(f){ const [L,R,T,B] = FONLAR[f].ichi; X0 = L/941*1086 + 8; U = (R-L)/941*1086 - 16; Y0 = T/1672*1930 + 8; H = (B-T)/1672*1930 - 16 }   // bezakli rasmning ichki maydoni
+  const n = g.length;
   const v = Math.min(g.filter(x=>x.score>=8).length, 6), r = n - v;
   const ust = r<=2 ? 1 : r<=4 ? 2 : r<=15 ? 3 : 5;
   const vq = v ? (v<=3 ? [v] : v===4 ? [2,2] : v===5 ? [3,2] : [3,3]) : [];
   const oq = ust>=5 ? asalari(r, ust) : qatorlarga(r, ust), yuqori = Math.ceil(oq.length/2);
-  const VAZN = 1.65, birlik = H / (oq.length + VAZN*vq.length);
+  const VAZN = f ? 1.45 : 1.65, birlik = H / (oq.length + VAZN*vq.length);
   // yuqoridan pastga: oddiy qatorlar, o'rtada katta qatorlar, yana oddiy qatorlar
   const tuzilma = [...oq.slice(0,yuqori).map(m=>({m,katta:false})), ...vq.map(m=>({m,katta:true})), ...oq.slice(yuqori).map(m=>({m,katta:false}))];
   let y = Y0;
   tuzilma.forEach(q => { const h = birlik*(q.katta ? VAZN : 1); q.y = y + h/2; q.h = h; y += h });
-  const oddiyEni = Math.round(ust>=5 ? Math.min(birlik - 46, U/ust - 6, 520) : Math.min(birlik - 44, U/ust - 30, 520));
+  const oddiyEni = Math.round(ust>=5 ? Math.min(birlik - (f ? 26 : 46), U/ust - 6, 520) : Math.min(birlik - 44, U/ust - 30, 520));
   const kattaEni = Math.round(Math.max(Math.min(birlik*VAZN - 56, U/Math.max(...vq, 1) - 30, 600), oddiyEni*1.3));
   // o'rtaga yaqin qatorlar avval to'ladi (katta ball o'rtaroqda), to'liqmas qator eng chetda
   const markaz = tuzilma.map((q,i)=>[Math.abs(q.y-(Y0+H/2)), i]).filter(([,i])=>!tuzilma[i].katta).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[1]);
@@ -966,6 +969,7 @@ const FONLAR = {
   saroy:{nom:T("Oltin saroy"), ichi:[130,812,222,1440]},
   ikat:{nom:T("Ikat va anor"), ichi:[135,805,232,1390]},
   dengiz:{nom:T("Dengiz marvaridi"), ichi:[100,842,208,1402]},
+  yulduz:{nom:T("Yulduzlar xaritasi"), ichi:[78,862,210,1456]},
 };
 const FON_NARX = 99;
 const fonRasm = f => FONLAR[f] ? `img/fon/${f}.webp` : "img/t/fon-ekran.webp";
@@ -998,7 +1002,7 @@ const RASM = n => `img/t/${n}.webp?v=2`;
 function cloth(guests, onPick, katta, fon){
   if(!katta || !FONLAR[fon]) fon = null;
   const soni15 = Math.min(guests.length, KATTA_SONI);
-  const asl = katta ? (soni15 ? kattaJoy(guests.slice(0,KATTA_SONI)) : []) : JOY, joy = fon ? asl.map(j=>fonJoy(j,fon)) : asl, noz = katta ? [] : NOZ, boyi = fon ? 1930 : katta ? 1848 : 1448;
+  const asl = katta ? (soni15 ? kattaJoy(guests.slice(0,KATTA_SONI), fon) : []) : JOY, joy = asl, noz = katta ? [] : NOZ, boyi = fon ? 1930 : katta ? 1848 : 1448;
   const joyla = (e,[x,y,w]) => (Object.assign(e.style,{left:x/10.86+"%",top:y/boyi*100+"%",width:w/10.86+"%",zIndex:y}), e);
   const rasm = n => el("img",{src: n==="choy" ? "img/t/choy.webp" : RASM(n),alt:""});
   let soni = 0;  // har bir mehmon o'z maromida qimirlasin
