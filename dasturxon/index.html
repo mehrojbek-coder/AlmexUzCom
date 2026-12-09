@@ -956,7 +956,12 @@ function asalari(m, c){
 }
 function kattaJoy(g, f){
   let U = 826, X0 = 130, Y0 = 170, H = 1520;
-  if(f){ const [L,R,T,B] = FONLAR[f].ichi; X0 = L/941*1086 + 8; U = (R-L)/941*1086 - 16; Y0 = T/1672*1930 + 8; H = (B-T)/1672*1930 - 16 }   // bezakli rasmning ichki maydoni
+  let kenglik = () => [X0, X0+U];
+  if(f){   // bezakli rasmning ichki maydoni; L2,R2 berilsa dasturxon pastga qarab kengayadi (trapesiya)
+    const [L,R,T,B,L2=L,R2=R] = FONLAR[f].ichi, k = 1086/941;
+    X0 = L*k + 8; U = (R-L)*k - 16; Y0 = T/1672*1930 + 8; H = (B-T)/1672*1930 - 16;
+    kenglik = y => { const t = Math.min(1, Math.max(0, (y-Y0)/H)); return [(L+(L2-L)*t)*k + 8, (R+(R2-R)*t)*k - 8] };
+  }
   const n = g.length;
   const v = Math.min(g.filter(x=>x.score>=8).length, 6), r = n - v;
   const ust = r<=2 ? 1 : r<=4 ? 2 : r<=15 ? 3 : 5;
@@ -966,17 +971,18 @@ function kattaJoy(g, f){
   // yuqoridan pastga: oddiy qatorlar, o'rtada katta qatorlar, yana oddiy qatorlar
   const tuzilma = [...oq.slice(0,yuqori).map(m=>({m,katta:false})), ...vq.map(m=>({m,katta:true})), ...oq.slice(yuqori).map(m=>({m,katta:false}))];
   let y = Y0;
-  tuzilma.forEach(q => { const h = birlik*(q.katta ? VAZN : 1); q.y = y + h/2; q.h = h; y += h });
-  const oddiyEni = Math.round(ust>=5 ? Math.min(birlik - (f ? 26 : 46), U/ust - 6, 520) : Math.min(birlik - 44, U/ust - 30, 520));
-  const kattaEni = Math.round(Math.max(Math.min(birlik*VAZN - 56, U/Math.max(...vq, 1) - 30, 600), oddiyEni*1.3));
+  tuzilma.forEach(q => { const h = birlik*(q.katta ? VAZN : 1); q.y = y + h/2; q.h = h; y += h; [q.l, q.r] = kenglik(q.y); q.U = q.r - q.l });
+  const Um = Math.min(...tuzilma.map(q=>q.U));   // eng tor qator: taom o'lchami hamma qatorda bir xil
+  const oddiyEni = Math.round(ust>=5 ? Math.min(birlik - (f ? 14 : 46), Um/ust - 4, 520) : Math.min(birlik - 44, Um/ust - 30, 520));
+  const kattaEni = Math.round(Math.max(Math.min(birlik*VAZN - 56, Um/Math.max(...vq, 1) - 30, 600), oddiyEni*1.3));
   // o'rtaga yaqin qatorlar avval to'ladi (katta ball o'rtaroqda), to'liqmas qator eng chetda
   const markaz = tuzilma.map((q,i)=>[Math.abs(q.y-(Y0+H/2)), i]).filter(([,i])=>!tuzilma[i].katta).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[1]);
   const toliq = markaz.filter(i=>tuzilma[i].m===ust), chala = markaz.filter(i=>tuzilma[i].m!==ust);
   const tartib = [...tuzilma.map((q,i)=>q.katta ? i : -1).filter(i=>i>=0), ...toliq, ...chala];
   const joy = []; let k = 0;
   for(const i of tartib){
-    const q = tuzilma[i], eni = q.katta ? kattaEni : oddiyEni, qadam = U / (q.katta ? Math.max(...vq) : ust);
-    for(let j=0;j<q.m;j++) joy[k++] = [Math.round(X0 + U/2 + (j-(q.m-1)/2)*qadam), Math.round(q.y - 8), eni, Math.round(qadam)];
+    const q = tuzilma[i], eni = q.katta ? kattaEni : oddiyEni, qadam = q.U / (q.katta ? Math.max(...vq) : ust);
+    for(let j=0;j<q.m;j++) joy[k++] = [Math.round((q.l+q.r)/2 + (j-(q.m-1)/2)*qadam), Math.round(q.y - 8), eni, Math.round(qadam)];
   }
   joy.v = v;
   return joy;
@@ -985,7 +991,7 @@ function kattaJoy(g, f){
 const FONLAR = {
   humo:{nom:T("Humo"), ichi:[150,791,392,1385]},
   sher:{nom:T("Sherlar"), ichi:[145,796,405,1395]},
-  muz:{nom:T("Muz ajdari"), ichi:[150,791,390,1345]},
+  muz:{nom:T("Muz ajdari"), ichi:[165,790,385,1375,95,865]},
   saroy:{nom:T("Oltin saroy"), ichi:[130,812,222,1440]},
   ikat:{nom:T("Ikat va anor"), ichi:[135,805,232,1390]},
   dengiz:{nom:T("Dengiz marvaridi"), ichi:[100,842,208,1402]},
@@ -1478,7 +1484,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261209g';
+const SAYT_VER = '20261209h';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
