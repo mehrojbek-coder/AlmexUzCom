@@ -1007,7 +1007,12 @@ function kattaJoy(g, f, oxirgi){
   const joy = []; let k = 0;
   for(const i of tartib){
     const q = tuzilma[i], eni = q.katta ? kattaEni : oddiyEni, qadam = q.U / (q.katta ? Math.max(...vq) : ust);
-    for(let j=0;j<q.m;j++) joy[k++] = [Math.round((q.l+q.r)/2 + (j-(q.m-1)/2)*qadam), Math.round(q.y - 8), eni, Math.round(qadam)];
+    for(let j=0;j<q.m;j++){
+      // jonli ko'rinish: taomlar bir xil emas (o'lcham va balandlik sal farq qiladi), lekin hech qaysi qo'shnisiga tegmaydi
+      const R = z => { const t = Math.sin((k+1)*12.9898 + z*78.233) * 43758.5453; return t - Math.floor(t) };
+      const e2 = Math.round(eni * (q.katta ? .94 + .06*R(1) : .82 + .18*R(1))), dy = Math.round((R(2) - .5) * 12);
+      joy[k++] = [Math.round((q.l+q.r)/2 + (j-(q.m-1)/2)*qadam), Math.round(q.y - 8 + dy), e2, Math.round(qadam)];
+    }
   }
   joy.v = v;
   return joy;
@@ -1509,7 +1514,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261209k';
+const SAYT_VER = '20261209l';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
