@@ -1453,6 +1453,19 @@ if(sp==="new") history.replaceState(null, "", location.pathname + "#/new");
 else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo");
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
+// Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
+const SAYT_VER = '20261209b';
+const yangiMi = async () => {
+  try{
+    const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
+    const m = t.match(/SAYT_VER = '([\w-]+)'/);
+    if(!m || m[1] === SAYT_VER) return;
+    const n = +(sessionStorage.getItem("yangila") || 0); if(n >= 2) return;   // aylanib qolmasin
+    sessionStorage.setItem("yangila", String(n+1)); location.reload();
+  }catch{}
+};
+setTimeout(yangiMi, 2500);
+document.addEventListener("visibilitychange", () => { if(!document.hidden) yangiMi() });
 </script>
 <button id="ovoz" type="button" aria-label="Musiqa"></button>
 <script>
