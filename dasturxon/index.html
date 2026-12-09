@@ -110,6 +110,7 @@ button.fonk.tanlangan{box-shadow:inset 0 0 0 2px var(--chiroq)}
 .cloth.bezak.katta{aspect-ratio:941/1672;width:min(100% + 20px, max(300px, (100dvh - var(--tepa) - 150px) * 941 / 1672))}
 .hazil{font-size:17px;line-height:1.45;padding:14px 18px;border-radius:18px;background:#ffffff14;color:var(--sut);text-align:center}
 button.almash{background:none;box-shadow:none;color:var(--chiroq2);font-size:15px}
+.sahifali{display:flex;flex-direction:column;align-items:center}.sahifa{display:flex;justify-content:center;width:100%;touch-action:pan-y}.sahnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px;font-size:15px}.sahnav button.sahbtn{width:48px;height:42px;min-height:0;padding:0;border-radius:99px;font-size:24px;line-height:1}
 .kichik{font-size:12px;color:var(--xira);text-align:center}
 .sanoq{flex:none;text-align:center}.sanoq p{margin:0 0 6px;font-size:13px;color:var(--xira)}
 .sanoq>div{display:flex;justify-content:center;gap:8px}
@@ -434,6 +435,26 @@ function chaqnash(manba, belgi, soni=14){
 const qondir = stol => { stol.querySelectorAll(".dish").forEach((d,i) =>
   qimir(d, [{opacity:0, translate:"0 -46px", scale:"1.25"},{opacity:1, translate:"0 0", scale:"1"}],
     {duration:520, delay:Math.min(i,14)*80, easing:"cubic-bezier(.2,1.3,.45,1)", fill:"backwards"})); return stol };
+// mehmon ko'p bo'lsa dasturxon joyida turadi, mehmonlar sahifa-sahifa almashadi (hozircha faqat Padshax Owner ko'radi)
+const SAHIFALI_ID = 7045637579;
+function stolKatta(guests, onPick, fon, props){
+  const stol = (g, oxirgi) => Object.assign(cloth(g, onPick, true, fon, oxirgi), props);
+  if(TG?.initDataUnsafe?.user?.id !== SAHIFALI_ID || guests.length <= KATTA_SONI) return qondir(stol(guests));
+  const sah = []; for(let b = 0; b < guests.length;){
+    const oxirgi = guests.length - b <= KATTA_SONI, n = oxirgi ? guests.length - b : kattaJoy(guests.slice(b, b+KATTA_SONI), fon).length;
+    sah.push([b, n, oxirgi]); b += n;
+  }
+  let i = 0;
+  const quti = el("div",{className:"sahifa"}), belgi = el("b"), nav = el("div",{className:"sahnav"});
+  const ochish = () => { const [b,n,o] = sah[i]; quti.replaceChildren(qondir(stol(guests.slice(b,b+n), o))); belgi.textContent = `${i+1} / ${sah.length}` };
+  const otish = d => { i = (i + d + sah.length) % sah.length; ochish() };
+  nav.append(btn("‹", ()=>otish(-1), "sahbtn"), belgi, btn("›", ()=>otish(1), "sahbtn"));
+  let x0 = null;
+  quti.addEventListener("touchstart", e => { x0 = e.touches[0].clientX }, {passive:true});
+  quti.addEventListener("touchend", e => { if(x0 != null && Math.abs(e.changedTouches[0].clientX - x0) > 50) otish(e.changedTouches[0].clientX < x0 ? 1 : -1); x0 = null });
+  ochish();
+  return el("div",{className:"sahifali"}, quti, nav);
+}
 // tilak xati konvertga kiradi, konvert muhrlanadi va uchib ketadi
 async function jonat(matn, joy){
   const rasm = (cls, nom) => el("img",{className:cls, src:`img/konvert-${nom}.webp`, alt:""});
@@ -715,7 +736,7 @@ async function topProfil(id){
     xato,
     sovgaVitrina(t.sovgalar),
     el("div",{className:"stat"}, son(el("b",null,String(t.guests.length)),T("mehmon")), son(soni,T("layk")), son(el("b",null,String(orta)),T("o'rtacha ball"))),
-    qondir(Object.assign(cloth(t.guests, t.isOwner && TG ? ()=>go("#/fon") : ()=>{}, true, t.fon), t.isOwner && TG ? {onclick:()=>go("#/fon")} : {})),   // o'z dasturxoningni bossang bezagini tanlaysan
+    stolKatta(t.guests, t.isOwner && TG ? ()=>go("#/fon") : ()=>{}, t.fon, t.isOwner && TG ? {onclick:()=>go("#/fon")} : {}),   // o'z dasturxoningni bossang bezagini tanlaysan
     t.isOwner && TG ? el("p",{className:"kichik"},T("Dasturxonni bossangiz, bezagini tanlaysiz")) : null,
     t.isOwner || !TG ? null : el("p",{className:"kichik"},T("Egasi profiliga kim kirganini ko'radi")),
     end(back(orq)));
@@ -956,7 +977,7 @@ function asalari(m, c){
   for(let i=q-1; ortiq>0 && i>=0; i--) { const k = Math.min(ortiq, a[i]-1); a[i] -= k; ortiq -= k }
   return a;
 }
-function kattaJoy(g, f){
+function kattaJoy(g, f, oxirgi){
   let U = 826, X0 = 130, Y0 = 170, H = 1520;
   let kenglik = () => [X0, X0+U];
   if(f){   // bezakli rasmning ichki maydoni; L2,R2 berilsa dasturxon pastga qarab kengayadi (trapesiya)
@@ -967,7 +988,7 @@ function kattaJoy(g, f){
   const v = Math.min(g.filter(x=>x.score>=8).length, 6);
   // oxirgi qator yarim bo'sh qolmasin: taomlar soni to'liq qatorlarga tushadigan eng yaqin songacha kamayadi (qolganlari ro'yxatda)
   let r = g.length - v, ust = r<=2 ? 1 : r<=4 ? 2 : r<=15 ? 3 : 5;
-  if(ust===5){ if(r>=23) r = 23; else if(r>=18) r = 18; else { r = 14; ust = 4 } }
+  if(ust===5 && !oxirgi){ if(r>=23) r = 23; else if(r>=18) r = 18; else { r = 14; ust = 4 } }
   const n = v + r;
   const vq = v ? (v<=3 ? [v] : v===4 ? [2,2] : v===5 ? [3,2] : [3,3]) : [];
   const oq = ust>=4 ? asalari(r, ust) : qatorlarga(r, ust), yuqori = Math.ceil(oq.length/2);
@@ -1045,10 +1066,10 @@ function taomlar(guests, joylar=KATTA_SONI){
 }
 const TAOM_RASM = score => score===10 ? "osh" : score>=7 ? "tort" : score>=4 ? "mandarin" : "non";
 const RASM = n => `img/t/${n}.webp?v=2`;
-function cloth(guests, onPick, katta, fon){
+function cloth(guests, onPick, katta, fon, oxirgi){
   if(!katta || !FONLAR[fon]) fon = null;
   const soni15 = Math.min(guests.length, KATTA_SONI);
-  const asl = katta ? (soni15 ? kattaJoy(guests.slice(0,KATTA_SONI), fon) : []) : JOY, joy = asl, noz = katta ? [] : NOZ, boyi = fon ? 1930 : katta ? 1848 : 1448;
+  const asl = katta ? (soni15 ? kattaJoy(guests.slice(0,KATTA_SONI), fon, oxirgi) : []) : JOY, joy = asl, noz = katta ? [] : NOZ, boyi = fon ? 1930 : katta ? 1848 : 1448;
   const joyla = (e,[x,y,w]) => (Object.assign(e.style,{left:x/10.86+"%",top:y/boyi*100+"%",width:w/10.86+"%",zIndex:y}), e);
   const rasm = n => el("img",{src: n==="choy" ? "img/t/choy.webp" : RASM(n),alt:""});
   let soni = 0;  // har bir mehmon o'z maromida qimirlasin
@@ -1165,7 +1186,7 @@ async function table(id, key){
   };
   const wishes = t.guests.filter(g=>g.hasWish).length;
   const common = [h1(t.isOwner ? T("Sizning dasturxoningiz") : T`${t.name} dasturxoni`),
-    p(T`${t.guests.length} ta mehmon, ${wishes} ta tilak`), qondir(cloth(t.guests, pick, true, t.fon)), note];
+    p(T`${t.guests.length} ta mehmon, ${wishes} ta tilak`), stolKatta(t.guests, pick, t.fon, {}), note];
   if(!TG && !t.isOwner) return faqatTelegram(id);
   if(t.isOwner){
     screen(common.slice(0,2), sovgaVitrina(t.sovgalar),
@@ -1488,7 +1509,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261209j';
+const SAYT_VER = '20261209k';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
