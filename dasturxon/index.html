@@ -945,12 +945,13 @@ const NOZ = [[408,545,140],[678,855,150],[408,855,150],[678,545,140],[145,855,12
 // bitta dasturxonda hech narsa takrorlanmaydi: ball turni belgilaydi, taom shu turdan bo'shi olinadi
 // ekranga sig'adigan dasturxon (1086x1848): 27 tagacha taom, tartibli qatorlar.
 // 8, 9, 10 ball olganlar (6 tagacha) o'rtada, alohida va kattaroq; qolganlari ustun-qator bo'lib atrofda
-const KATTA_SONI = 33;
+const KATTA_SONI = 29;
 function qatorlarga(m, c){ const q = Math.ceil(m/c), b = Math.floor(m/q), k = m - b*q; return Array.from({length:q}, (_,i)=> b + (i<k ? 1 : 0)) }
 // mehmonlar ball bo'yicha kamayish tartibida; har biriga [markaz x, markaz y, kenglik], shu tartibda. .v = katta (o'rtadagi) taomlar soni
 // asalari uyasi: 5,4,5,4... — qatorlar yarim qadamga siljigan, taomlar kattaroq sig'adi
 function asalari(m, c){
-  const q = Math.ceil(m/(c-.5)), a = Array.from({length:q}, (_,i)=> i%2 ? c-1 : c);
+  let q = 1; while(Math.ceil(q/2)*c + Math.floor(q/2)*(c-1) < m) q++;
+  const a = Array.from({length:q}, (_,i)=> i%2 ? c-1 : c);
   let ortiq = a.reduce((x,y)=>x+y,0) - m;
   for(let i=q-1; ortiq>0 && i>=0; i--) { const k = Math.min(ortiq, a[i]-1); a[i] -= k; ortiq -= k }
   return a;
@@ -963,18 +964,20 @@ function kattaJoy(g, f){
     X0 = L*k + 8; U = (R-L)*k - 16; Y0 = T/1672*1930 + 8; H = (B-T)/1672*1930 - 16;
     kenglik = y => { const t = Math.min(1, Math.max(0, (y-Y0)/H)); return [(L+(L2-L)*t)*k + 8, (R+(R2-R)*t)*k - 8] };
   }
-  const n = g.length;
-  const v = Math.min(g.filter(x=>x.score>=8).length, 6), r = n - v;
-  const ust = r<=2 ? 1 : r<=4 ? 2 : r<=15 ? 3 : 5;
+  const v = Math.min(g.filter(x=>x.score>=8).length, 6);
+  // oxirgi qator yarim bo'sh qolmasin: taomlar soni to'liq qatorlarga tushadigan eng yaqin songacha kamayadi (qolganlari ro'yxatda)
+  let r = g.length - v, ust = r<=2 ? 1 : r<=4 ? 2 : r<=15 ? 3 : 5;
+  if(ust===5){ if(r>=23) r = 23; else if(r>=18) r = 18; else { r = 14; ust = 4 } }
+  const n = v + r;
   const vq = v ? (v<=3 ? [v] : v===4 ? [2,2] : v===5 ? [3,2] : [3,3]) : [];
-  const oq = ust>=5 ? asalari(r, ust) : qatorlarga(r, ust), yuqori = Math.ceil(oq.length/2);
+  const oq = ust>=4 ? asalari(r, ust) : qatorlarga(r, ust), yuqori = Math.ceil(oq.length/2);
   const VAZN = f ? 1.45 : 1.65, birlik = H / (oq.length + VAZN*vq.length);
   // yuqoridan pastga: oddiy qatorlar, o'rtada katta qatorlar, yana oddiy qatorlar
   const tuzilma = [...oq.slice(0,yuqori).map(m=>({m,katta:false})), ...vq.map(m=>({m,katta:true})), ...oq.slice(yuqori).map(m=>({m,katta:false}))];
   let y = Y0;
   tuzilma.forEach(q => { const h = birlik*(q.katta ? VAZN : 1); q.y = y + h/2; q.h = h; y += h; [q.l, q.r] = kenglik(q.y); q.U = q.r - q.l });
   const Um = Math.min(...tuzilma.map(q=>q.U));   // eng tor qator: taom o'lchami hamma qatorda bir xil
-  const oddiyEni = Math.round(ust>=5 ? Math.min(birlik - (f ? 14 : 46), Um/ust - 4, 520) : Math.min(birlik - 44, Um/ust - 30, 520));
+  const oddiyEni = Math.round(ust>=4 ? Math.min(birlik - (f ? 14 : 46), Um/ust - 4, 520) : Math.min(birlik - 44, Um/ust - 30, 520));
   const kattaEni = Math.round(Math.max(Math.min(birlik*VAZN - 56, Um/Math.max(...vq, 1) - 30, 600), oddiyEni*1.3));
   // o'rtaga yaqin qatorlar avval to'ladi (katta ball o'rtaroqda), to'liqmas qator eng chetda
   const markaz = tuzilma.map((q,i)=>[Math.abs(q.y-(Y0+H/2)), i]).filter(([,i])=>!tuzilma[i].katta).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[1]);
@@ -1485,7 +1488,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261209i';
+const SAYT_VER = '20261209j';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
