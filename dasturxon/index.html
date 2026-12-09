@@ -56,6 +56,7 @@ textarea{background:var(--sut);color:#1b2146;padding:16px 20px;min-height:120px;
 button.dish{background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;display:block}
 button.tag{position:absolute;transform:translate(-50%,0);margin-top:5px;z-index:2000;width:max-content;max-width:104px;min-height:0;padding:2px 9px 2px 2px;border-radius:16px;background:var(--sut);box-shadow:0 3px 10px #0007;color:#1b2146;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px}
 .cloth.katta button.tag{font-size:8.5px;max-width:78px;padding:1px 5px 1px 1px;gap:3px;margin-top:4px}
+.cloth.katta.zich button.tag{max-width:58px;font-size:8px}
 .cloth.katta .tag img.yuz,.cloth.katta .tag .yuz{width:14px;height:14px;font-size:8px}
 .cloth.katta button.tag.chef{max-width:118px;font-size:11px;padding:2px 7px 2px 2px;gap:4px}.cloth.katta .tag.chef img.yuz,.cloth.katta .tag.chef .yuz{width:18px;height:18px;font-size:9px}
 .cloth.katta.kam button.tag{font-size:12px;max-width:120px;padding:2px 9px 2px 2px;gap:5px}
@@ -925,18 +926,25 @@ const NOZ = [[408,545,140],[678,855,150],[408,855,150],[678,545,140],[145,855,12
 const KATTA_SONI = 33;
 function qatorlarga(m, c){ const q = Math.ceil(m/c), b = Math.floor(m/q), k = m - b*q; return Array.from({length:q}, (_,i)=> b + (i<k ? 1 : 0)) }
 // mehmonlar ball bo'yicha kamayish tartibida; har biriga [markaz x, markaz y, kenglik], shu tartibda. .v = katta (o'rtadagi) taomlar soni
+// asalari uyasi: 5,4,5,4... — qatorlar yarim qadamga siljigan, taomlar kattaroq sig'adi
+function asalari(m, c){
+  const q = Math.ceil(m/(c-.5)), a = Array.from({length:q}, (_,i)=> i%2 ? c-1 : c);
+  let ortiq = a.reduce((x,y)=>x+y,0) - m;
+  for(let i=q-1; ortiq>0 && i>=0; i--) { const k = Math.min(ortiq, a[i]-1); a[i] -= k; ortiq -= k }
+  return a;
+}
 function kattaJoy(g){
   const U = 826, X0 = 130, Y0 = 170, H = 1520, n = g.length;
   const v = Math.min(g.filter(x=>x.score>=8).length, 6), r = n - v;
-  const ust = r<=2 ? 1 : r<=4 ? 2 : r<=15 ? 3 : 4;
+  const ust = r<=2 ? 1 : r<=4 ? 2 : r<=15 ? 3 : 5;
   const vq = v ? (v<=3 ? [v] : v===4 ? [2,2] : v===5 ? [3,2] : [3,3]) : [];
-  const oq = qatorlarga(r, ust), yuqori = Math.ceil(oq.length/2);
+  const oq = ust>=5 ? asalari(r, ust) : qatorlarga(r, ust), yuqori = Math.ceil(oq.length/2);
   const VAZN = 1.65, birlik = H / (oq.length + VAZN*vq.length);
   // yuqoridan pastga: oddiy qatorlar, o'rtada katta qatorlar, yana oddiy qatorlar
   const tuzilma = [...oq.slice(0,yuqori).map(m=>({m,katta:false})), ...vq.map(m=>({m,katta:true})), ...oq.slice(yuqori).map(m=>({m,katta:false}))];
   let y = Y0;
   tuzilma.forEach(q => { const h = birlik*(q.katta ? VAZN : 1); q.y = y + h/2; q.h = h; y += h });
-  const oddiyEni = Math.round(Math.min(birlik - 44, U/ust - 30, 520));
+  const oddiyEni = Math.round(ust>=5 ? Math.min(birlik - 46, U/ust - 6, 520) : Math.min(birlik - 44, U/ust - 30, 520));
   const kattaEni = Math.round(Math.max(Math.min(birlik*VAZN - 56, U/Math.max(...vq, 1) - 30, 600), oddiyEni*1.3));
   // o'rtaga yaqin qatorlar avval to'ladi (katta ball o'rtaroqda), to'liqmas qator eng chetda
   const markaz = tuzilma.map((q,i)=>[Math.abs(q.y-(Y0+H/2)), i]).filter(([,i])=>!tuzilma[i].katta).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[1]);
@@ -994,7 +1002,7 @@ function cloth(guests, onPick, katta, fon){
   const jonli = (...ee) => { soni++; ee.forEach(e => { e.style.setProperty("--t",(3.6+soni*7%11/8)+"s"); e.style.setProperty("--d",-(soni*13%29/9)+"s") }) };
   const kim = taomlar(guests, katta ? KATTA_SONI : joy.length), band = new Set([...kim.values()].map(f=>NOM[f]));
   const bezak = arala(BEZAK, urug(guests)).filter(f => !band.has(NOM[f]) && band.add(NOM[f])).slice(0, Math.min(guests.length*3, noz.length));
-  const c = el("div",{className:katta ? "cloth katta" + (guests.length<=6 ? " kam" : "") + (fon ? " bezak" : "") : "cloth"},
+  const c = el("div",{className:katta ? "cloth katta" + (guests.length<=6 ? " kam" : "") + (fon ? " bezak" : "") + (guests.length>21 ? " zich" : "") : "cloth"},
     katta && guests.length ? null : joyla(el("div",{className:"item"}, rasm("choy")), guests.length ? [543,215,175] : [543, fon ? 1000 : katta ? 891 : 700, 330]),
     bezak.map((n,i) => joyla(el("div",{className:"item"}, rasm(n)), noz[i])),
     guests.length ? null : p(T("Hali mehmon kelmagan")),
