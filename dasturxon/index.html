@@ -1105,6 +1105,11 @@ async function table(id, key){
     screen(common,
       played ? p(T("Siz bu dasturxonda o'ynab bo'lgansiz"))
              : btn(T`${t.name}ni taniyman!`, ()=>play(id, t.name, t.qs), "gold"),
+      TG ? btn(T("🎮 Birga Mafia o'ynash"), async () => {
+        try{ await api(`/api/tables/${id}/mafia`, {}) }catch(e){ note.textContent = e.message; return }
+        openTg("https://t.me/AlmexMafiaBot?start=mafiadx"); setTimeout(()=>TG.close(), 300);
+      }, "mafia") : null,
+      TG && t.open ? btn(T("👤 Profil va sovg'a"), ()=>go(`#/top/${id}`)) : null,
       topList(t.guests), el("p",{className:"kichik"},T("Dasturxon egasi kim kirganini ko'radi")),
       end(btn(T("O'z dasturxoningni och"), ()=>go("#/new"), played?"gold":""), back(()=>go("#/"))));
   }
