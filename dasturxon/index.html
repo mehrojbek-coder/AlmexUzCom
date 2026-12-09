@@ -992,10 +992,13 @@ function kattaJoy(g, f, oxirgi){
   const n = v + r;
   const vq = v ? (v<=3 ? [v] : v===4 ? [2,2] : v===5 ? [3,2] : [3,3]) : [];
   const oq = ust>=4 ? asalari(r, ust) : qatorlarga(r, ust), yuqori = Math.ceil(oq.length/2);
-  const VAZN = f ? 1.45 : 1.65, birlik = H / (oq.length + VAZN*vq.length);
+  const VAZN = f ? 1.45 : 1.65;
+  let birlik = H / (oq.length + VAZN*vq.length), Yb = Y0;
+  const kap = U / ust * 1.1;   // qatorlar orasi taom enidan juda katta bo'lmasin: kam mehmonda qatorlar o'rtaga yig'iladi
+  if(birlik > kap){ birlik = kap; Yb = Y0 + (H - birlik*(oq.length + VAZN*vq.length))/2 }
   // yuqoridan pastga: oddiy qatorlar, o'rtada katta qatorlar, yana oddiy qatorlar
   const tuzilma = [...oq.slice(0,yuqori).map(m=>({m,katta:false})), ...vq.map(m=>({m,katta:true})), ...oq.slice(yuqori).map(m=>({m,katta:false}))];
-  let y = Y0;
+  let y = Yb;
   tuzilma.forEach(q => { const h = birlik*(q.katta ? VAZN : 1); q.y = y + h/2; q.h = h; y += h; [q.l, q.r] = kenglik(q.y); q.U = q.r - q.l });
   const Um = Math.min(...tuzilma.map(q=>q.U));   // eng tor qator: taom o'lchami hamma qatorda bir xil
   const oddiyEni = Math.round(ust>=4 ? Math.min(birlik - (f ? 14 : 46), Um/ust - 4, 520) : Math.min(birlik - 44, Um/ust - 30, 520));
@@ -1514,7 +1517,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261209l';
+const SAYT_VER = '20261209m';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
