@@ -57,9 +57,10 @@ button.dish{background:none;box-shadow:none;padding:0;min-height:0;border-radius
 button.tag{position:absolute;transform:translate(-50%,0);margin-top:5px;z-index:2000;width:max-content;max-width:104px;min-height:0;padding:2px 9px 2px 2px;border-radius:16px;background:var(--sut);box-shadow:0 3px 10px #0007;color:#1b2146;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px}
 .cloth.katta button.tag{font-size:8.5px;max-width:78px;padding:1px 5px 1px 1px;gap:3px;margin-top:4px}
 .cloth.katta button.tag[style*="--p"]{width:min(calc(var(--p) * 100cqw / 1086 - 3px), 78px);max-width:none;justify-content:flex-start}
-.cloth.katta button.tag.chef[style*="--p"]{width:min(calc(var(--p) * 100cqw / 1086 - 3px), 112px)}
+.cloth.katta button.tag.chef[style*="--p"]{width:max-content;max-width:min(calc(var(--p) * 100cqw / 1086 - 3px), 112px)}
 .cloth.katta.kam button.tag[style*="--p"]{width:min(calc(var(--p) * 100cqw / 1086 - 3px), 132px)}
-.cloth.katta.kam button.tag.chef[style*="--p"]{width:min(calc(var(--p) * 100cqw / 1086 - 3px), 150px)}
+.cloth.katta.kam button.tag.chef[style*="--p"]{width:max-content;max-width:min(calc(var(--p) * 100cqw / 1086 - 3px), 150px)}
+.cloth.katta.zich button.tag .yuz{width:12px;height:12px;font-size:7px}.cloth.katta.zich button.tag{gap:2px}
 .cloth.katta button.tag span{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
 .cloth.katta button.tag em{font-style:normal;font-size:7px;flex:none;margin-right:-1px}
 .cloth.katta.zich button.tag{font-size:8px}.cloth.katta.zich button.tag em{display:none}
@@ -91,8 +92,9 @@ button.tag{animation:suz-ism var(--t,3s) ease-in-out var(--d,0s) infinite altern
 .natija{width:72%;margin:0 auto;display:block;filter:drop-shadow(0 18px 18px #000a);animation:suz 3s ease-in-out infinite alternate}
 .taxt{background:radial-gradient(closest-side,#f1c36a40,transparent);padding:8px 0}
 @keyframes suz{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-7%) rotate(2deg)}}
-@keyframes suz-taom{from{transform:translateY(0)}to{transform:translateY(-9px)}}
-@keyframes suz-ism{from{transform:translate(-50%,0)}to{transform:translate(-50%,-9px)}}
+@keyframes suz-taom{from{transform:translateY(0)}to{transform:translateY(calc(-1 * var(--h,9px)))}}
+.cloth.katta{--h:3px}.cloth.katta.zich{--h:0px}
+@keyframes suz-ism{from{transform:translate(-50%,0)}to{transform:translate(-50%,calc(-1 * var(--h,9px)))}}
 .row .orin{flex:none;width:26px;text-align:center;font-style:normal;font-weight:700;color:var(--chiroq2)}
 #guruh{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 10px);z-index:6001;height:48px;min-height:0;width:auto;margin:0;padding:0 16px;border-radius:99px;background:linear-gradient(135deg,#fce6ae,#eebd5f);color:#1b2146;font-size:14px;font-weight:700;line-height:48px;white-space:nowrap;box-shadow:0 0 0 1.5px #fff6,0 10px 26px -6px #000c;animation:guruh-nur 3.6s ease-in-out 1.5s infinite}
 @keyframes guruh-nur{0%,70%,100%{box-shadow:0 0 0 1.5px #fff6,0 10px 26px -6px #000c,0 0 0 0 #fce6ae00}85%{box-shadow:0 0 0 1.5px #fff6,0 10px 26px -6px #000c,0 0 0 9px #fce6ae55}}
@@ -712,9 +714,9 @@ async function topProfil(id){
     xato,
     sovgaVitrina(t.sovgalar),
     el("div",{className:"stat"}, son(el("b",null,String(t.guests.length)),T("mehmon")), son(soni,T("layk")), son(el("b",null,String(orta)),T("o'rtacha ball"))),
-    t.isOwner || !TG ? null : el("p",{className:"kichik"},T("Egasi profiliga kim kirganini ko'radi")),
     qondir(Object.assign(cloth(t.guests, t.isOwner && TG ? ()=>go("#/fon") : ()=>{}, true, t.fon), t.isOwner && TG ? {onclick:()=>go("#/fon")} : {})),   // o'z dasturxoningni bossang bezagini tanlaysan
     t.isOwner && TG ? el("p",{className:"kichik"},T("Dasturxonni bossangiz, bezagini tanlaysiz")) : null,
+    t.isOwner || !TG ? null : el("p",{className:"kichik"},T("Egasi profiliga kim kirganini ko'radi")),
     end(back(orq)));
 }
 
@@ -1476,7 +1478,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261209f';
+const SAYT_VER = '20261209g';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
