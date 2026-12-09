@@ -1131,13 +1131,14 @@ async function table(id, key){
     p(T`${t.guests.length} ta mehmon, ${wishes} ta tilak`), qondir(cloth(t.guests, pick, true, t.fon)), note];
   if(!TG && !t.isOwner) return faqatTelegram(id);
   if(t.isOwner){
-    screen(common.slice(0,2), sovgaVitrina(t.sovgalar), common.slice(2),   // sovg'alar tepada ko'rinib tursin
-      t.unlocked ? btn(T("🎁 Tilaklarni ochish"), ()=>go("#/marosim"), "gold") : null,
+    screen(common.slice(0,2), sovgaVitrina(t.sovgalar),
       btn(T("Do'stlarga ulashish"), ()=>share(publicUrl, T("❄️ Yil tugayapti...\nYonimda bo'lganlarni dasturxonimga chorlayapman.\n\nMeni qanchalik bilasan? Ketishdan oldin tilak qoldir, uni 1-yanvarda ochaman 💌"), id), "gold"),
+      TG ? btn(T("🎨 Dasturxon tanlash"), ()=>go("#/fon")) : null,   // ekranni ochishi bilan ko'rinsin
+      common.slice(2),   // sovg'alar tepada ko'rinib tursin
+      t.unlocked ? btn(T("🎁 Tilaklarni ochish"), ()=>go("#/marosim"), "gold") : null,
       TG && t.guests.length ? rasmTugma(id, t.name, note) : null,
       topList(t.guests),
       TG && t.guests.length ? btn(T`Hamma mehmonlarim va tilaklar (${t.guests.length})`, ()=>go("#/mehmonlar")) : null,
-      TG ? btn(T("🎨 Dasturxon tanlash"), ()=>go("#/fon")) : null,
       TG ? btn(T("🔄 Qayta dasturxon taxlash"), ()=>go("#/qayta")) : null,
       end(btn(T("Yangilash"), retry, "back"), back(()=>go("#/"))));
     sovgaOchilishi(id, t.sovgalar);
