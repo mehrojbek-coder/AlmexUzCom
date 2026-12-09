@@ -88,6 +88,7 @@ button.tag{animation:suz-ism var(--t,3s) ease-in-out var(--d,0s) infinite altern
 @keyframes suz-taom{from{transform:translateY(0)}to{transform:translateY(-9px)}}
 @keyframes suz-ism{from{transform:translate(-50%,0)}to{transform:translate(-50%,-9px)}}
 .row .orin{flex:none;width:26px;text-align:center;font-style:normal;font-weight:700;color:var(--chiroq2)}
+.guruh{display:flex;align-items:center;gap:12px;width:100%;margin:16px 0 8px;padding:12px 14px;border:1px solid #f3d27a55;border-radius:16px;background:linear-gradient(135deg,#1c2a63,#2a1f58);color:#f3e7c4;text-align:left;font:inherit;cursor:pointer;box-shadow:0 6px 18px #0005}.guruh i{font-style:normal;font-size:26px;flex:none}.guruh span{display:flex;flex-direction:column;gap:3px;font-size:12px;line-height:1.35;opacity:.92}.guruh b{font-size:14px;color:#fce6ae;opacity:1}.guruh em{font-style:normal;font-size:22px;color:#fce6ae;margin-left:auto}
 .fonlar{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:none}
 button.fonk{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;min-height:0;border-radius:18px}
 button.fonk img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:12px}
@@ -360,7 +361,8 @@ if(TG){ TG.ready(); TG.expand(); try{ TG.setHeaderColor("#0b1230"); TG.setBackgr
   if(TG.isVersionAtLeast?.("8.0") && /^(ios|android)/.test(TG.platform)){ try{ TG.requestFullscreen(); TG.disableVerticalSwipes() }catch{} }
 }
 const DX_GURUH = "https://t.me/+v6gochVedQ5hYzY6";
-const guruhTugma = () => btn(T("💬 Dasturxonchilar guruhi"), ()=>openTg(DX_GURUH));
+const guruhKarta = () => el("button",{type:"button", className:"guruh", onclick:()=>openTg(DX_GURUH)},
+  el("i",null,"💬"), el("span",null, el("b",null,T("Dasturxonchilar guruhi")), T("Dasturxoningizni bezating: g'oyalar, yangi fonlar va sovg'alar shu yerda")), el("em",null,"›"));
 const openTg = url => TG ? TG.openTelegramLink(url) : open(url, "_blank");
 const MEN = (TG?.initDataUnsafe?.user?.first_name||"").trim().slice(0,24) || "Mehmon";
 const mem = {};
@@ -395,7 +397,8 @@ const tilTugma = el("button",{type:"button", id:"til", ariaLabel:"Til / Язык
   app.append(parda);
 }}, "🌐 " + TIL.toUpperCase());
 function screen(...kids){
-  app.replaceChildren(...kids.flat(Infinity).filter(Boolean)); scrollTo(0,0);
+  const q = kids.flat(Infinity).filter(Boolean);
+  app.replaceChildren(...q, ...(q.length > 2 ? [guruhKarta()] : [])); scrollTo(0,0);   // guruhga chorlash har ekranda
   tilTugma.hidden = !!app.querySelector(".opt, textarea, .tanlov");
 }
 // harakat odamning qilgan ishiga javoban; "kamroq harakat" sozlamasida hammasi o'chadi
@@ -540,7 +543,7 @@ async function home(){
     men.querySelector("b").after(el("small",null,T("Mening profilim")));
   }
   if(!r.id) return screen(men, h1(T("Seni kim yaxshi taniydi?")), namoyish(NAMUNA, T("Namuna dasturxon. Sizniki do'stlaringiz bilan to'ladi.")),
-    btn(T("O'z dasturxonimni ochaman"), ()=>go("#/new"), "gold"), kirish(), borgan, TG ? guruhTugma() : null, end(back(orqaga)));
+    btn(T("O'z dasturxonimni ochaman"), ()=>go("#/new"), "gold"), kirish(), borgan, end(back(orqaga)));
   const son = (n, t) => el("div",null, el("b",null,String(n)), el("span",null,t));
   let mehmon = [];
   if(r.stats.guests){ try{ mehmon = (await api(`/api/tables/${r.id}`, null, r.key)).guests }catch{} }
@@ -551,7 +554,7 @@ async function home(){
     btn(T("Mening dasturxonim"), ()=>go(`#/t/${r.id}/o/${r.key}`), "gold"),
     Date.now() < OCHILISH ? sanoq() : btn(T("🎁 Tilaklarni ochish"), ()=>go("#/marosim"), "gold"),
     r.profil ? null : el("div",{className:"stat"}, son(r.stats.guests,T("mehmon")), son(r.stats.wishes,T("tilak")), son(r.stats.avg,T("o'rtacha ball"))),
-    r.profil ? null : borgan, TG ? guruhTugma() : null, end(back(orqaga)));
+    r.profil ? null : borgan, end(back(orqaga)));
 }
 
 const vaqt = ms => {
@@ -1153,7 +1156,6 @@ async function table(id, key){
       topList(t.guests),
       TG && t.guests.length ? btn(T`Hamma mehmonlarim va tilaklar (${t.guests.length})`, ()=>go("#/mehmonlar")) : null,
       TG ? btn(T("🔄 Qayta dasturxon taxlash"), ()=>go("#/qayta")) : null,
-      TG ? guruhTugma() : null,
       end(btn(T("Yangilash"), retry, "back"), back(()=>go("#/"))));
     sovgaOchilishi(id, t.sovgalar);
   } else {
@@ -1465,7 +1467,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261209c';
+const SAYT_VER = '20261209d';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
