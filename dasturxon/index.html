@@ -369,7 +369,7 @@ if(TG){ TG.ready(); TG.expand(); try{ TG.setHeaderColor("#0b1230"); TG.setBackgr
   try{ TG.enableClosingConfirmation() }catch{}   // yopishdan oldin Telegram so'raydi
   if(TG.isVersionAtLeast?.("8.0") && /^(ios|android)/.test(TG.platform)){ try{ TG.requestFullscreen(); TG.disableVerticalSwipes() }catch{} }
 }
-const DX_GURUH = "https://t.me/+v6gochVedQ5hYzY6";
+const DX_GURUH = "https://t.me/+-L13F9oiqVsxMjQy";
 const guruhTugma = el("button",{type:"button", id:"guruh", ariaLabel:"Dasturxonchilar guruhi", onclick:()=>openTg(DX_GURUH)}, T("💬 Guruh"));
 const openTg = url => TG ? TG.openTelegramLink(url) : open(url, "_blank");
 const MEN = (TG?.initDataUnsafe?.user?.first_name||"").trim().slice(0,24) || "Mehmon";
@@ -1476,7 +1476,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261209e';
+const SAYT_VER = '20261209f';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
