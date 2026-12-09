@@ -57,7 +57,7 @@ button.dish{background:none;box-shadow:none;padding:0;min-height:0;border-radius
 button.tag{position:absolute;transform:translate(-50%,0);margin-top:5px;z-index:2000;width:max-content;max-width:104px;min-height:0;padding:2px 9px 2px 2px;border-radius:16px;background:var(--sut);box-shadow:0 3px 10px #0007;color:#1b2146;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px}
 .cloth.katta button.tag{font-size:8.5px;max-width:78px;padding:1px 5px 1px 1px;gap:3px;margin-top:4px}
 .cloth.katta .tag img.yuz,.cloth.katta .tag .yuz{width:14px;height:14px;font-size:8px}
-.cloth.katta button.tag.chef{max-width:96px}
+.cloth.katta button.tag.chef{max-width:118px;font-size:11px;padding:2px 7px 2px 2px;gap:4px}.cloth.katta .tag.chef img.yuz,.cloth.katta .tag.chef .yuz{width:18px;height:18px;font-size:9px}
 .cloth.katta.kam button.tag{font-size:12px;max-width:120px;padding:2px 9px 2px 2px;gap:5px}
 .cloth.katta.kam .tag img.yuz,.cloth.katta.kam .tag .yuz{width:22px;height:22px;font-size:11px}
 .cloth.katta.kam button.tag.chef{max-width:140px}
@@ -72,7 +72,7 @@ button.tag.chef::before{border-bottom-color:#fce6ae}
 .cloth p{position:absolute;left:50%;top:70%;transform:translateX(-50%);width:max-content;max-width:90%;padding:7px 16px;border-radius:14px;background:#0b1230d9;color:var(--sut);font-size:14px}
 /* mehmonning taomi va ismi BIRGA qimirlaydi (bir xil vaqt va masofa): qaysi taom kimniki ekani ko'rinib turadi. Ismsiz bezaklar joyida turadi */
 /* 10/10: oltin yog'du va toj */
-.dish.zor::before{content:"";position:absolute;inset:-13%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#fff0b8 55%,#ffc94acc 74%,#ffb52e00);animation:porla 1.8s ease-in-out infinite alternate}
+.dish.zor::before,.dish.vip::before{content:"";position:absolute;inset:-13%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#fff0b8 55%,#ffc94acc 74%,#ffb52e00);animation:porla 1.8s ease-in-out infinite alternate}
 .dish.zor::after{content:"👑";position:absolute;left:50%;top:0;translate:-50% -62%;font-size:15px;line-height:1;filter:drop-shadow(0 2px 2px #0009);pointer-events:none}
 @keyframes porla{from{opacity:.65;scale:.96}to{opacity:1;scale:1.05}}
 .tanlov{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -920,10 +920,36 @@ const JOY = [[543,700,225],[273,1010,220],[813,1010,220],[273,390,220],[813,390,
 // har bir mehmon bilan 3 tadan qo'shiladigan noz-ne'matlar uchun joylar
 const NOZ = [[408,545,140],[678,855,150],[408,855,150],[678,545,140],[145,855,125],[941,545,125],[408,1200,150],[678,1200,150],[180,225,140],[906,225,140],[145,545,125],[941,855,125],[180,1200,140],[906,1200,140],[408,220,130],[678,220,120],[543,1205,125]];
 // bitta dasturxonda hech narsa takrorlanmaydi: ball turni belgilaydi, taom shu turdan bo'shi olinadi
-// ekranga sig'adigan dasturxon (1086x1848): 20 joy, o'rtadagisi eng baland ball egasiniki
-// asl dasturxonda faqat mehmonlarning taomi turadi: kam bo'lsa katta-katta, ko'paygan sari kichrayib, shaxmat tartibida
-const QATOR = [[1],[1,1],[1,2],[1,2,1],[2,1,2],[2,2,2],[2,3,2],[3,2,3],[2,3,2,2],[3,2,3,2],[2,3,2,2,2],[2,3,2,3,2],[3,2,3,2,3],[2,3,2,3,2,2],[2,3,2,3,2,3],[3,2,3,3,2,3],[3,3,3,2,3,3],[3,3,3,3,3,3],[3,2,3,3,2,3,3],[3,3,3,2,3,3,3]];
-const KATTA_SONI = QATOR.length;
+// ekranga sig'adigan dasturxon (1086x1848): 27 tagacha taom, tartibli qatorlar.
+// 8, 9, 10 ball olganlar (6 tagacha) o'rtada, alohida va kattaroq; qolganlari ustun-qator bo'lib atrofda
+const KATTA_SONI = 27;
+function qatorlarga(m, c){ const q = Math.ceil(m/c), b = Math.floor(m/q), k = m - b*q; return Array.from({length:q}, (_,i)=> b + (i<k ? 1 : 0)) }
+// mehmonlar ball bo'yicha kamayish tartibida; har biriga [markaz x, markaz y, kenglik], shu tartibda. .v = katta (o'rtadagi) taomlar soni
+function kattaJoy(g){
+  const U = 826, X0 = 130, Y0 = 170, H = 1520, n = g.length;
+  const v = Math.min(g.filter(x=>x.score>=8).length, 6), r = n - v;
+  const ust = r<=2 ? 1 : r<=4 ? 2 : r<=18 ? 3 : 4;
+  const vq = v ? (v<=3 ? [v] : v===4 ? [2,2] : v===5 ? [3,2] : [3,3]) : [];
+  const oq = qatorlarga(r, ust), yuqori = Math.ceil(oq.length/2);
+  const VAZN = 1.65, birlik = H / (oq.length + VAZN*vq.length);
+  // yuqoridan pastga: oddiy qatorlar, o'rtada katta qatorlar, yana oddiy qatorlar
+  const tuzilma = [...oq.slice(0,yuqori).map(m=>({m,katta:false})), ...vq.map(m=>({m,katta:true})), ...oq.slice(yuqori).map(m=>({m,katta:false}))];
+  let y = Y0;
+  tuzilma.forEach(q => { const h = birlik*(q.katta ? VAZN : 1); q.y = y + h/2; q.h = h; y += h });
+  const oddiyEni = Math.round(Math.min(birlik - 44, U/ust - 30, 520));
+  const kattaEni = Math.round(Math.max(Math.min(birlik*VAZN - 56, U/Math.max(...vq, 1) - 30, 600), oddiyEni*1.3));
+  // o'rtaga yaqin qatorlar avval to'ladi (katta ball o'rtaroqda), to'liqmas qator eng chetda
+  const markaz = tuzilma.map((q,i)=>[Math.abs(q.y-(Y0+H/2)), i]).filter(([,i])=>!tuzilma[i].katta).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[1]);
+  const toliq = markaz.filter(i=>tuzilma[i].m===ust), chala = markaz.filter(i=>tuzilma[i].m!==ust);
+  const tartib = [...tuzilma.map((q,i)=>q.katta ? i : -1).filter(i=>i>=0), ...toliq, ...chala];
+  const joy = []; let k = 0;
+  for(const i of tartib){
+    const q = tuzilma[i], eni = q.katta ? kattaEni : oddiyEni, qadam = U / (q.katta ? Math.max(...vq) : ust);
+    for(let j=0;j<q.m;j++) joy[k++] = [Math.round(X0 + U/2 + (j-(q.m-1)/2)*qadam), Math.round(q.y - 8), eni];
+  }
+  joy.v = v;
+  return joy;
+}
 // olmosga olinadigan dasturxonlar (rasm 941x1672): ichi = taom turadigan joy [chap, o'ng, tepa, past] rasm pikselida
 const FONLAR = {
   humo:{nom:T("Humo"), ichi:[150,791,392,1385]},
@@ -936,16 +962,6 @@ const fonRasm = f => FONLAR[f] ? `img/fon/${f}.webp` : "img/t/fon-ekran.webp";
 function fonJoy([x,y,w], f){
   const [L,R,T,B] = FONLAR[f].ichi;
   return [(L + (x-130)/826*(R-L))/941*1086, (T + (y-170)/1520*(B-T))/1672*1930, Math.round(w*.76)];
-}
-function kattaJoy(n){
-  const q = QATOR[n-1], boy = 1520/q.length;
-  const joy = q.flatMap((soni,r) => {
-    const eni = Math.min(boy - (q.length>3 ? 40 : 62), soni===3 ? 268 : soni===2 ? 400 : n<3 ? 560 : 430);
-    const surish = soni===3 ? 0 : (r%2 ? 1 : -1) * (soni===1 ? (n===1 ? 0 : 130) : 28);   // qatorlar bir chiziqda turmasin
-    const xlar = soni===3 ? [255,543,831] : soni===2 ? [340,746] : [543];
-    return xlar.map((x,i) => [x + surish, 170 + boy*(r+.5) - 22 + (soni===3 && i===1 ? -14 : soni===2 ? (i ? 14 : -14) : 0), Math.round(eni)]);
-  });
-  return joy.sort((a,b) => Math.hypot(a[0]-543,a[1]-930) - Math.hypot(b[0]-543,b[1]-930));   // eng ko'p topgan markazda
 }
 // dasturxonda ko'rinadigan mehmonlarga taom: kelish tartibida beriladi
 // har dasturxonda taomlar o'z tartibida aralashadi (urug' o'zgarmaguncha tartib ham o'zgarmaydi)
@@ -971,7 +987,7 @@ const RASM = n => `img/t/${n}.webp?v=2`;
 function cloth(guests, onPick, katta, fon){
   if(!katta || !FONLAR[fon]) fon = null;
   const soni15 = Math.min(guests.length, KATTA_SONI);
-  const asl = katta ? (soni15 ? kattaJoy(soni15) : []) : JOY, joy = fon ? asl.map(j=>fonJoy(j,fon)) : asl, noz = katta ? [] : NOZ, boyi = fon ? 1930 : katta ? 1848 : 1448;
+  const asl = katta ? (soni15 ? kattaJoy(guests.slice(0,KATTA_SONI)) : []) : JOY, joy = fon ? asl.map(j=>fonJoy(j,fon)) : asl, noz = katta ? [] : NOZ, boyi = fon ? 1930 : katta ? 1848 : 1448;
   const joyla = (e,[x,y,w]) => (Object.assign(e.style,{left:x/10.86+"%",top:y/boyi*100+"%",width:w/10.86+"%",zIndex:y}), e);
   const rasm = n => el("img",{src: n==="choy" ? "img/t/choy.webp" : RASM(n),alt:""});
   let soni = 0;  // har bir mehmon o'z maromida qimirlasin
@@ -983,11 +999,11 @@ function cloth(guests, onPick, katta, fon){
     bezak.map((n,i) => joyla(el("div",{className:"item"}, rasm(n)), noz[i])),
     guests.length ? null : p(T("Hali mehmon kelmagan")),
     guests.slice(0,joy.length).map((g,i)=>{
-      const zor = g.score===10, [x,y,w0] = joy[i], n = kim.get(g);
-      const w = zor ? Math.round(w0 * (katta ? 1.1 : 1.15)) : w0;   // 10/10 taomi kattaroq va yog'duli
-      const taom = joyla(el("button",{type:"button",className:"item dish"+(zor?" zor":""),onclick:()=>onPick(g)}, rasm(n)), [x,y,w]);
-      if(zor) taom.style.zIndex = 1900;
-      const ism = el("button",{type:"button",className:"tag"+(zor?" chef":""),onclick:()=>onPick(g)}, yuz(g), el("span",null,(g.hasWish?"💌 ":"")+g.name));
+      const zor = g.score===10, vip = katta ? i < asl.v : zor, [x,y,w0] = joy[i], n = kim.get(g);
+      const w = vip && !katta ? Math.round(w0 * 1.15) : w0;   // 10/10 taomi kattaroq va yog'duli
+      const taom = joyla(el("button",{type:"button",className:"item dish"+(zor?" zor":"")+(vip?" vip":""),onclick:()=>onPick(g)}, rasm(n)), [x,y,w]);
+      if(vip) taom.style.zIndex = 1900;
+      const ism = el("button",{type:"button",className:"tag"+(vip?" chef":""),onclick:()=>onPick(g)}, yuz(g), el("span",null,(g.hasWish?"💌 ":"")+g.name));
       Object.assign(ism.style,{left:x/10.86+"%",top:(y+w*.49)/boyi*100+"%"});
       jonli(taom, ism);
       return [taom, ism];
