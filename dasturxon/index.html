@@ -994,7 +994,7 @@ function kattaJoy(g, f, oxirgi){
   const oq = ust>=4 ? asalari(r, ust) : qatorlarga(r, ust), yuqori = Math.ceil(oq.length/2);
   const VAZN = f ? 1.45 : 1.65;
   let birlik = H / (oq.length + VAZN*vq.length), Yb = Y0;
-  const kap = U / ust * 1.1;   // qatorlar orasi taom enidan juda katta bo'lmasin: kam mehmonda qatorlar o'rtaga yig'iladi
+  const kap = U / ust * 1.5;   // qatorlar orasi taom enidan juda katta bo'lmasin: kam mehmonda qatorlar o'rtaga yig'iladi
   if(birlik > kap){ birlik = kap; Yb = Y0 + (H - birlik*(oq.length + VAZN*vq.length))/2 }
   // yuqoridan pastga: oddiy qatorlar, o'rtada katta qatorlar, yana oddiy qatorlar
   const tuzilma = [...oq.slice(0,yuqori).map(m=>({m,katta:false})), ...vq.map(m=>({m,katta:true})), ...oq.slice(yuqori).map(m=>({m,katta:false}))];
@@ -1527,7 +1527,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261210a';
+const SAYT_VER = '20261210b';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
