@@ -1045,6 +1045,16 @@ const FONLAR = {
   iris:{nom:T("Susan va glitsiniya"), ichi:[120,822,222,1402]},
   shaxmat:{nom:T("Shaxmat"), ichi:[130,814,232,1436]},
   asal:{nom:T("Asalarilar"), ichi:[112,830,235,1460]},
+  bugdoy:{nom:T("Bug'doy"), ichi:[142,798,239,1414]},
+  balet:{nom:T("Balet"), ichi:[133,804,260,1414]},
+  kulol:{nom:T("Kulolchilik"), ichi:[144,792,217,1402]},
+  kristal:{nom:T("Kristal"), ichi:[125,814,233,1389]},
+  misgar:{nom:T("Misgarlik"), ichi:[119,821,249,1370]},
+  sharlar:{nom:T("Havo sharlari"), ichi:[90,842,213,1377]},
+  lotos:{nom:T("Lotos"), ichi:[90,853,226,1370]},
+  sahro:{nom:T("Sahro"), ichi:[103,839,209,1400]},
+  kitob:{nom:T("Kitob"), ichi:[99,839,225,1402]},
+  limon:{nom:T("Limon"), ichi:[121,817,211,1450]},
 };
 const FON_NARX = 99;
 const fonRasm = f => FONLAR[f] ? `img/fon/${f}.webp` : "img/t/fon-ekran.webp";
@@ -1517,7 +1527,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261209m';
+const SAYT_VER = '20261210a';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
