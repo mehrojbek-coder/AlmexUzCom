@@ -306,6 +306,18 @@ button.gold::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;
 .ochilish h3{font:600 26px/1.25 Lora,Georgia,serif;color:#fff3df;text-wrap:balance}
 .ochilish button{max-width:330px}
 @media (prefers-reduced-motion:reduce){h1.zar,button.gold::after,.supa>*,.nurlar,.quti{animation:none}button.gold::after{display:none}}
+/* reklama (hozircha sinov: faqat REK_SINOV ID'lariga) */
+#rek{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 116px);z-index:6001;max-width:398px;width:auto;margin:0 auto;height:56px;min-height:0;padding:0 10px 0 12px;display:flex;align-items:center;gap:10px;text-align:left;border-radius:16px;background:#141f4df7;color:var(--sut);box-shadow:inset 0 0 0 1.5px #f1c36a,0 10px 26px -6px #000c;line-height:1.3}
+#rek i{font-style:normal;font-size:22px}
+#rek span{flex:1;min-width:0}
+#rek b,#rek small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rek b{font-size:14px}
+#rek small{font-size:11px;font-weight:500;color:var(--xira)}
+#rek em{font-style:normal;font-size:13px;font-weight:700;padding:7px 13px;border-radius:11px;background:linear-gradient(180deg,#fce6ae,#eebd5f);color:#3a2503}
+body:has(#guruh[hidden]) #rek{bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 66px)}
+body:has(textarea:focus) #rek{display:none}
+body.rek main{padding-bottom:calc(192px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+body.rek .varaq{padding-bottom:calc(186px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
@@ -1513,6 +1525,13 @@ function route(){
   else home();
 }
 document.body.append(qorYog(), hammaTugma, guruhTugma, tilTugma);
+// reklama: avval faqat sinov ID'lariga ko'rinadi
+const REK_SINOV = [7045637579, 1467733044];
+if(REK_SINOV.includes(TG?.initDataUnsafe?.user?.id)){
+  document.body.classList.add("rek");
+  document.body.append(el("button",{type:"button", id:"rek", onclick:()=>openTg("https://t.me/Kitobxonloyihasibot?start=r_lnwWdgdC")},
+    el("i",null,"🎁"), el("span",null, el("b",null,"Sovrinli kitobxonlik"), el("small",null,"Reklama · iPhone, Umra")), el("em",null,"Kirish")));
+}
 addEventListener("hashchange", route);
 // bot tugmasi ?t=ID bilan ochadi (Telegram # qismini o'zi ishlatadi)
 const qt = new URLSearchParams(location.search).get("t");
@@ -1526,7 +1545,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261210c';
+const SAYT_VER = '20261211a';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
