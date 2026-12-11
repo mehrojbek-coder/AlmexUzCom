@@ -1533,7 +1533,7 @@ const REK_SINOV = [7045637579, 1467733044];
 if(REK_SINOV.includes(TG?.initDataUnsafe?.user?.id)){
   document.body.classList.add("rek");
   document.body.append(el("button",{type:"button", id:"rek", onclick:()=>openTg("https://t.me/Kitobxonloyihasibot?start=r_lnwWdgdC")},
-    el("i",null,"🎁"), el("span",null, el("b",null,"Sovrinli kitobxonlik"), el("small",null,"Reklama · iPhone, Umra")), el("em",null,"Kirish")));
+    el("i",null,"🎁"), el("span",null, el("b",null,"Sovrinli kitobxonlik"), el("small",null,"Hamkor · iPhone, Umra")), el("em",null,"Kirish")));
 }
 addEventListener("hashchange", route);
 // bot tugmasi ?t=ID bilan ochadi (Telegram # qismini o'zi ishlatadi)
@@ -1548,7 +1548,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261211b';
+const SAYT_VER = '20261211c';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
