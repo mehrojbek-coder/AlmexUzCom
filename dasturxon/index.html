@@ -306,7 +306,7 @@ button.gold::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;
 .ochilish h3{font:600 26px/1.25 Lora,Georgia,serif;color:#fff3df;text-wrap:balance}
 .ochilish button{max-width:330px}
 @media (prefers-reduced-motion:reduce){h1.zar,button.gold::after,.supa>*,.nurlar,.quti{animation:none}button.gold::after{display:none}}
-/* reklama (hozircha sinov: faqat REK_SINOV ID'lariga) */
+/* reklama */
 #rek{position:fixed;left:28px;right:28px;bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 48px);z-index:6001;max-width:398px;width:auto;margin:0 auto;height:44px;min-height:0;padding:0 8px 0 10px;display:flex;align-items:center;gap:8px;text-align:left;border-radius:13px;background:#141f4df7;color:var(--sut);box-shadow:inset 0 0 0 1.5px #f1c36a,0 10px 26px -6px #000c;line-height:1.3}
 #rek i{font-style:normal;font-size:18px}
 #rek span{flex:1;min-width:0}
@@ -1580,9 +1580,9 @@ function route(){
   else home();
 }
 document.body.append(qorYog(), hammaTugma, guruhTugma, tilTugma);
-// reklama: avval faqat sinov ID'lariga ko'rinadi
-const REK_SINOV = [7045637579, 1467733044];
-if(REK_SINOV.includes(TG?.initDataUnsafe?.user?.id)){
+// reklama: hammaga ko'rinadi (o'chirish uchun false)
+const REK = true;
+if(REK){
   document.body.classList.add("rek");
   const hamkorBot = () => openTg("https://t.me/Kitobxonloyihasibot?start=r_lnwWdgdC");
   const oyna = el("div",{id:"kirish"});
@@ -1608,7 +1608,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261211j';
+const SAYT_VER = '20261211k';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
