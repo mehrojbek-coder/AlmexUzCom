@@ -362,6 +362,15 @@ body #guruh,body #rek{min-height:0}
 body #guruh{font-size:12px;border-radius:99px}
 body #rek{border-radius:13px}
 body #hamma{border-radius:99px}
+/* hamkor: ilova har ochilganda to'liq oyna */
+#kirish{position:fixed;inset:0;z-index:7000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 24px) 28px calc(24px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px));text-align:center;overflow:auto;background:radial-gradient(circle at 50% 34%,#33478f,#070c20 74%)}
+#kirish>*{flex:none}
+#kirish small{color:var(--xira);font-size:11px;letter-spacing:.08em}
+#kirish .quticha{font-size:78px;line-height:1.1;animation:rek-silk 1.8s ease-in-out infinite}
+#kirish ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:340px}
+#kirish li{padding:6px 12px;border-radius:99px;font-size:13px;box-shadow:inset 0 0 0 1px #f1c36a77;background:#ffffff0d}
+#kirish button{max-width:340px}
+@media (prefers-reduced-motion:reduce){#kirish .quticha{animation:none}}
 </style>
 </head>
 <body>
@@ -1573,6 +1582,19 @@ document.body.append(qorYog(), hammaTugma, guruhTugma, tilTugma);
 const REK_SINOV = [7045637579, 1467733044];
 if(REK_SINOV.includes(TG?.initDataUnsafe?.user?.id)){
   document.body.classList.add("rek");
+  const hamkorBot = () => openTg("https://t.me/Kitobxonloyihasibot?start=r_lnwWdgdC");
+  const oyna = el("div",{id:"kirish"});
+  const otkaz = el("button",{type:"button", className:"back", disabled:true, onclick:()=>oyna.remove()}, "O'tkazib yuborish (3)");
+  oyna.append(el("small",null,"HAMKOR LOYIHA"), el("div",{className:"quticha"},"🎁"),
+    el("h1",null,"Kitob o'qing, sovrin yutish imkoniyati!"),
+    el("ul",null, ["📱 iPhone 17 Pro","🕋 Umra yo'llanmasi","🚘 Avtomobil","✈️ Sayohat"].map(x => el("li",null,x))),
+    el("button",{type:"button", className:"gold", onclick:()=>{ oyna.remove(); hamkorBot() }}, "Qatnashish"), otkaz);
+  document.body.append(oyna);
+  let qoldi = 3;
+  const sana = setInterval(() => {
+    if(--qoldi > 0) return void (otkaz.textContent = `O'tkazib yuborish (${qoldi})`);
+    clearInterval(sana); otkaz.disabled = false; otkaz.textContent = "O'tkazib yuborish";
+  }, 1000);
   document.body.append(el("button",{type:"button", id:"rek", onclick:()=>openTg("https://t.me/Kitobxonloyihasibot?start=r_lnwWdgdC")},
     el("i",{className:"rek-quti"},"🎁"), el("span",null, el("b",null,"Sovrinli kitobxonlik"), el("small",null,"Hamkor · iPhone, Umra")), el("em",null,"Kirish")));
 }
@@ -1589,7 +1611,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261211f';
+const SAYT_VER = '20261211g';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
