@@ -96,7 +96,7 @@ button.tag{animation:suz-ism var(--t,3s) ease-in-out var(--d,0s) infinite altern
 .cloth.katta{--h:3px}.cloth.katta.zich{--h:0px}
 @keyframes suz-ism{from{transform:translate(-50%,0)}to{transform:translate(-50%,calc(-1 * var(--h,9px)))}}
 .row .orin{flex:none;width:26px;text-align:center;font-style:normal;font-weight:700;color:var(--chiroq2)}
-#guruh{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 10px);z-index:6001;height:42px;min-height:0;width:auto;max-width:398px;margin:0 auto;padding:0 14px;border-radius:99px;background:linear-gradient(135deg,#fce6ae,#eebd5f);color:#1b2146;font-size:14px;font-weight:700;line-height:42px;white-space:nowrap;overflow:hidden;box-shadow:0 0 0 1.5px #fff7,0 8px 22px -6px #000c,0 0 18px #f1c36a88}
+#guruh{position:fixed;left:28px;right:28px;bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 8px);z-index:6001;height:34px;min-height:0;width:auto;max-width:398px;margin:0 auto;padding:0 14px;border-radius:99px;background:linear-gradient(135deg,#fce6ae,#eebd5f);color:#1b2146;font-size:12px;font-weight:700;line-height:34px;white-space:nowrap;overflow:hidden;box-shadow:0 0 0 1.5px #fff7,0 8px 22px -6px #000c,0 0 18px #f1c36a88}
 #guruh::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:skewX(-20deg);animation:guruh-nur 2.8s ease-in-out infinite}
 @keyframes guruh-nur{0%{left:-40%}60%,100%{left:130%}}
 @media (prefers-reduced-motion:reduce){#guruh::after{animation:none}}
@@ -197,8 +197,8 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 /* fon musiqasi tugmasi */
 #hamma{position:fixed;left:8px;top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 4px);z-index:6001;width:max-content;max-width:calc(100% - 132px);overflow:hidden;text-overflow:ellipsis;height:34px;min-height:0;margin:0;padding:0 12px;border-radius:99px;background:#16214aee;color:#fbe3ab;box-shadow:inset 0 0 0 1.5px #f1c36a99,0 6px 16px -6px #000c;font-size:12px;line-height:34px;white-space:nowrap}
 /* pastdagi tugma matnni yopmasin; tilak yozayotganda (klaviatura ochiq) chetga turadi */
-body main{padding-bottom:calc(70px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
-body .varaq{padding-bottom:calc(70px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+body main{padding-bottom:calc(54px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+body .varaq{padding-bottom:calc(54px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
 body:has(textarea:focus) #hamma{display:none}
 #hamma[hidden]{display:none}
 #til{position:fixed;top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 4px);right:48px;z-index:4001;width:auto;height:34px;min-height:0;margin:0;padding:0 10px;border-radius:99px;background:#0b1230cc;box-shadow:inset 0 0 0 1px #f1c36a77;font-size:12px;line-height:34px}
@@ -307,27 +307,61 @@ button.gold::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;
 .ochilish button{max-width:330px}
 @media (prefers-reduced-motion:reduce){h1.zar,button.gold::after,.supa>*,.nurlar,.quti{animation:none}button.gold::after{display:none}}
 /* reklama (hozircha sinov: faqat REK_SINOV ID'lariga) */
-#rek{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 62px);z-index:6001;max-width:398px;width:auto;margin:0 auto;height:56px;min-height:0;padding:0 10px 0 12px;display:flex;align-items:center;gap:10px;text-align:left;border-radius:16px;background:#141f4df7;color:var(--sut);box-shadow:inset 0 0 0 1.5px #f1c36a,0 10px 26px -6px #000c;line-height:1.3}
-#rek i{font-style:normal;font-size:22px}
+#rek{position:fixed;left:28px;right:28px;bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 48px);z-index:6001;max-width:398px;width:auto;margin:0 auto;height:44px;min-height:0;padding:0 8px 0 10px;display:flex;align-items:center;gap:8px;text-align:left;border-radius:13px;background:#141f4df7;color:var(--sut);box-shadow:inset 0 0 0 1.5px #f1c36a,0 10px 26px -6px #000c;line-height:1.3}
+#rek i{font-style:normal;font-size:18px}
 #rek span{flex:1;min-width:0}
 #rek b,#rek small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#rek b{font-size:14px}
-#rek small{font-size:11px;font-weight:500;color:var(--xira)}
-#rek em{font-style:normal;font-size:13px;font-weight:700;padding:7px 13px;border-radius:11px;background:linear-gradient(180deg,#fce6ae,#eebd5f);color:#3a2503}
-body:has(#guruh[hidden]) #rek{bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 10px)}
+#rek b{font-size:12px}
+#rek small{font-size:10px;font-weight:500;color:var(--xira)}
+#rek em{font-style:normal;font-size:12px;font-weight:700;padding:4px 11px;border-radius:9px;background:linear-gradient(180deg,#fce6ae,#eebd5f);color:#3a2503}
+body:has(#guruh[hidden]) #rek{bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 8px)}
 body:has(textarea:focus) #rek{display:none}
 @keyframes rek-silk{0%,60%,100%{transform:none}66%{transform:rotate(-16deg) scale(1.15)}72%{transform:rotate(14deg) scale(1.15)}78%{transform:rotate(-10deg)}84%{transform:rotate(6deg)}}
 @keyframes rek-nur{0%{left:-40%}55%,100%{left:130%}}
 @keyframes rek-yon{0%,100%{box-shadow:inset 0 0 0 1.5px #f1c36a,0 0 6px 0 #f1c36a55}50%{box-shadow:inset 0 0 0 1.5px #fce6ae,0 0 18px 3px #f1c36aaa}}
 #rek{overflow:hidden;animation:rek-yon 1.8s ease-in-out infinite}
 #rek::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:28%;background:linear-gradient(100deg,transparent,#fff5,transparent);transform:skewX(-20deg);animation:rek-nur 2.6s ease-in-out infinite;pointer-events:none}
-#rek .rek-quti{display:inline-block;font-style:normal;font-size:24px;flex:none;animation:rek-silk 1.8s ease-in-out infinite}
+#rek .rek-quti{display:inline-block;font-style:normal;font-size:19px;flex:none;animation:rek-silk 1.8s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){#rek,#rek::after,#rek .rek-quti{animation:none}}
-body.rek main{padding-bottom:calc(132px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
-body.rek .varaq{padding-bottom:calc(132px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+body.rek main{padding-bottom:calc(104px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+body.rek .varaq{padding-bottom:calc(104px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
 /* sovg'a ochilish oynasi: pastdagi tugmalar uni yopmasin */
-body .ochilish{padding-bottom:calc(66px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
-body.rek .ochilish{padding-bottom:calc(128px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+body .ochilish{padding-bottom:calc(52px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+body.rek .ochilish{padding-bottom:calc(100px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+/* ixcham ko'rinish: matn va tugmalar ~15% kichik (input 16px qoladi, iPhone yaqinlashtirib yubormasin) */
+body{font-size:14px}
+body main{gap:11px}
+body h1{font-size:25px}
+body h2{font-size:17px}
+body h3{font-size:17px}
+body button{min-height:46px;border-radius:14px;font-size:14px}
+body button.back{min-height:38px}
+body button.opt{padding:11px 16px}
+body input,body textarea{font-size:16px}
+body input{min-height:46px}
+body button.mafia{min-height:50px;font-size:16px}
+body button.amal{min-height:60px;font-size:12px}
+body button.amal i{font-size:22px}
+body .stat{padding:11px 0;border-radius:18px}
+body .stat b{font-size:23px}
+body .stat span{font-size:12px}
+body .karta{padding:11px 13px;gap:11px;border-radius:17px}
+body .karta>.yuz{width:48px;height:48px;font-size:20px}
+body .karta b{font-size:18px}
+body .supa{padding-top:16px}
+body .supa .toj>.yuz{width:52px;height:52px;font-size:20px}
+body .supa>:nth-child(1) .toj>.yuz{width:68px;height:68px;font-size:28px}
+body .supa b{font-size:12px}
+body .supa .pog{height:34px;font-size:18px}
+body .supa>:nth-child(1) .pog{height:50px;font-size:24px}
+body .supa>:nth-child(2) .pog{height:40px}
+body #hamma,body #til,body #ovoz{top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 5px);min-height:0;height:30px;line-height:30px;font-size:11px;border-radius:99px}
+body #ovoz{width:30px;font-size:13px}
+body #til{right:44px}
+body #guruh,body #rek{min-height:0}
+body #guruh{font-size:12px;border-radius:99px}
+body #rek{border-radius:13px}
+body #hamma{border-radius:99px}
 </style>
 </head>
 <body>
@@ -1555,7 +1589,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261211d';
+const SAYT_VER = '20261211f';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
