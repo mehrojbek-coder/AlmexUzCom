@@ -1584,17 +1584,12 @@ if(REK_SINOV.includes(TG?.initDataUnsafe?.user?.id)){
   document.body.classList.add("rek");
   const hamkorBot = () => openTg("https://t.me/Kitobxonloyihasibot?start=r_lnwWdgdC");
   const oyna = el("div",{id:"kirish"});
-  const otkaz = el("button",{type:"button", className:"back", disabled:true, onclick:()=>oyna.remove()}, "O'tkazib yuborish (3)");
+  const otkaz = el("button",{type:"button", className:"back", onclick:()=>oyna.remove()}, "O'tkazib yuborish");
   oyna.append(el("small",null,"HAMKOR LOYIHA"), el("div",{className:"quticha"},"🎁"),
     el("h1",null,"Kitob o'qing, sovrin yutish imkoniyati!"),
     el("ul",null, ["📱 iPhone 17 Pro","🕋 Umra yo'llanmasi","🚘 Avtomobil","✈️ Sayohat"].map(x => el("li",null,x))),
     el("button",{type:"button", className:"gold", onclick:()=>{ oyna.remove(); hamkorBot() }}, "Qatnashish"), otkaz);
   document.body.append(oyna);
-  let qoldi = 3;
-  const sana = setInterval(() => {
-    if(--qoldi > 0) return void (otkaz.textContent = `O'tkazib yuborish (${qoldi})`);
-    clearInterval(sana); otkaz.disabled = false; otkaz.textContent = "O'tkazib yuborish";
-  }, 1000);
   document.body.append(el("button",{type:"button", id:"rek", onclick:()=>openTg("https://t.me/Kitobxonloyihasibot?start=r_lnwWdgdC")},
     el("i",{className:"rek-quti"},"🎁"), el("span",null, el("b",null,"Sovrinli kitobxonlik"), el("small",null,"Hamkor yutuqlari: iPhone, Umra")), el("em",null,"Kirish")));
 }
@@ -1611,7 +1606,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261211h';
+const SAYT_VER = '20261211i';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
