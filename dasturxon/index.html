@@ -307,14 +307,14 @@ button.gold::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;
 .ochilish button{max-width:330px}
 @media (prefers-reduced-motion:reduce){h1.zar,button.gold::after,.supa>*,.nurlar,.quti{animation:none}button.gold::after{display:none}}
 /* reklama */
-#rek{position:fixed;left:28px;right:28px;bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 48px);z-index:6001;max-width:398px;width:auto;margin:0 auto;height:56px;min-height:0;padding:0 10px 0 12px;display:flex;align-items:center;gap:8px;text-align:left;border-radius:13px;background:#141f4df7;color:var(--sut);box-shadow:inset 0 0 0 1.5px #f1c36a,0 10px 26px -6px #000c;line-height:1.3}
+#rek{position:fixed;left:28px;right:28px;bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 116px);z-index:6001;max-width:398px;width:auto;margin:0 auto;height:56px;min-height:0;padding:0 10px 0 12px;display:flex;align-items:center;gap:8px;text-align:left;border-radius:13px;background:#141f4df7;color:var(--sut);box-shadow:inset 0 0 0 1.5px #f1c36a,0 10px 26px -6px #000c;line-height:1.3}
 #rek i{font-style:normal;font-size:18px}
 #rek span{flex:1;min-width:0}
 #rek b,#rek small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #rek b{font-size:15px}
 #rek small{font-size:12px;font-weight:500;color:var(--xira)}
 #rek em{font-style:normal;font-size:14px;font-weight:700;padding:7px 14px;border-radius:9px;background:linear-gradient(180deg,#fce6ae,#eebd5f);color:#3a2503}
-body:has(#guruh[hidden]) #rek{bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 8px)}
+body:has(#guruh[hidden]) #rek{bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 66px)}
 body:has(textarea:focus) #rek{display:none}
 @keyframes rek-silk{0%,60%,100%{transform:none}66%{transform:rotate(-16deg) scale(1.15)}72%{transform:rotate(14deg) scale(1.15)}78%{transform:rotate(-10deg)}84%{transform:rotate(6deg)}}
 @keyframes rek-nur{0%{left:-40%}55%,100%{left:130%}}
@@ -325,11 +325,11 @@ body:has(textarea:focus) #rek{display:none}
 @media (prefers-reduced-motion:reduce){#rek,#rek::after,#rek .rek-quti{animation:none}}
 /* pastdagi qatorlar sahifa raqamini yopmasin: raqam dasturxon tepasiga */
 body.rek .sahnav{order:-1;margin:0 0 10px}
-body.rek main{padding-bottom:calc(116px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
-body.rek .varaq{padding-bottom:calc(116px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+body.rek main{padding-bottom:calc(184px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+body.rek .varaq{padding-bottom:calc(184px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
 /* sovg'a ochilish oynasi: pastdagi tugmalar uni yopmasin */
 body .ochilish{padding-bottom:calc(120px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
-body.rek .ochilish{padding-bottom:calc(112px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+body.rek .ochilish{padding-bottom:calc(180px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
 /* ixcham ko'rinish: matn va tugmalar ~15% kichik (input 16px qoladi, iPhone yaqinlashtirib yubormasin) */
 body{font-size:14px}
 body main{gap:11px}
@@ -1606,7 +1606,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261212c';
+const SAYT_VER = '20261212d';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
