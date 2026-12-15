@@ -1585,14 +1585,17 @@ const REK = TG?.initDataUnsafe?.user?.id === 7045637579;   // hozircha faqat ega
 if(REK){
   document.body.classList.add("rek");
   const hamkorKanal = () => openTg("https://t.me/+W4cBQhSRos0xNjVl");
+  // statistika: ko'rdi / qatordan bosdi / oynadan bosdi (xato bo'lsa jim o'tadi, tugma ishlashiga xalaqit bermaydi)
+  const rekSan = w => { try{ api("/api/rek", {w}).catch(()=>{}) }catch{} };
+  rekSan("korgan");
   const oyna = el("div",{id:"kirish"});
   const otkaz = el("button",{type:"button", className:"back", onclick:()=>oyna.remove()}, "O'tkazib yuborish");
   oyna.append(el("small",null,"HAMKOR KANAL"), el("div",{className:"quticha"},"🎧"),
     el("h1",null,"Плейлист | 🎧"),
     el("ul",null, ["🎵 Eng yaxshi qo'shiqlar","📅 Har kuni yangi","👥 51 ming obunachi"].map(x => el("li",null,x))),
-    el("button",{type:"button", className:"gold", onclick:()=>{ oyna.remove(); hamkorKanal() }}, "Kanalga kirish"), otkaz);
+    el("button",{type:"button", className:"gold", onclick:()=>{ rekSan("oyna"); oyna.remove(); hamkorKanal() }}, "Kanalga kirish"), otkaz);
   document.body.append(oyna);
-  document.body.append(el("button",{type:"button", id:"rek", onclick:hamkorKanal},
+  document.body.append(el("button",{type:"button", id:"rek", onclick:()=>{ rekSan("qator"); hamkorKanal() }},
     el("i",{className:"rek-quti"},"🎧"), el("span",null, el("b",null,"Плейлист | 🎧"), el("small",null,"Eng yaxshi qo'shiqlar, har kuni")), el("em",null,"Kirish")));
 }
 addEventListener("hashchange", route);
@@ -1608,7 +1611,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261215c';
+const SAYT_VER = '20261215d';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
