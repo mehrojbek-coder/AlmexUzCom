@@ -1581,7 +1581,7 @@ function route(){
 }
 document.body.append(qorYog(), hammaTugma, guruhTugma, tilTugma);
 // reklama: hammaga ko'rinadi (o'chirish uchun false)
-const REK = true;   // hammaga ko'rinadi (o'chirish: false)
+const REK = false;   // hammaga ko'rinadi (o'chirish: false)
 if(REK){
   document.body.classList.add("rek");
   const hamkorKanal = () => openTg("https://t.me/+W4cBQhSRos0xNjVl");
@@ -1611,7 +1611,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261215f';
+const SAYT_VER = '20261216a';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
