@@ -1,56 +1,13 @@
-// Ittifoq galaktikasi (faqat Padshax Owner uchun): galaktika va tergov doskasi ko'rinishlari
+// Ittifoq shajarasi (faqat Padshax Owner uchun): tergov doskasi ko'rinishi
 (() => {
 const NS = "http://www.w3.org/2000/svg";
 const mk = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e };
 const kes = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
-const RANG = ["#7F77DD", "#1D9E75", "#D85A30", "#D4537E", "#378ADD", "#BA7517", "#639922", "#993556"];
 const FON = [["#26215C", "#AFA9EC"], ["#04342C", "#5DCAA5"], ["#4A1B0C", "#F0997B"], ["#4B1528", "#ED93B1"],
   ["#042C53", "#85B7EB"], ["#412402", "#EF9F27"], ["#173404", "#97C459"], ["#72243E", "#D4537E"]];
 const NAMUNA = { namuna: true, orglar: [
   { n: "Kazino", it: ["Ittifoq 1", "Ittifoq 2"] }, { n: "Camelot", it: ["Ittifoq 3", "Ittifoq 4", "Ittifoq 5"] },
   { n: "Azakaban", it: ["Ittifoq 6"] }, { n: "Xarvard", it: ["Ittifoq 7", "Ittifoq 8"] }, { n: "Omon", it: ["Ittifoq 9", "Ittifoq 10"] }] };
-
-function galaktika(data, cap) {
-  const N = data.orglar.length, cx = 190, cy = 215, R = 100;
-  const svg = mk("svg", { viewBox: "0 0 380 430", width: "100%", role: "img", "aria-label": "Ittifoq galaktikasi" });
-  svg.style.cssText = "display:block;border-radius:14px;background:#0b0b16";
-  let s = 7; const rn = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-  for (let i = 0; i < 55; i++) mk("circle", { cx: rn() * 380, cy: rn() * 430, r: 0.6 + rn() * 0.9, fill: "#cfd2ff", opacity: 0.3 + rn() * 0.5 }, svg);
-  mk("circle", { cx, cy, r: R, fill: "none", stroke: "#3a3a66", "stroke-width": 0.5, "stroke-dasharray": "3 5" }, svg);
-  mk("circle", { cx, cy, r: 150, fill: "none", stroke: "#25254a", "stroke-width": 0.5, "stroke-dasharray": "2 7" }, svg);
-  const halo = mk("circle", { cx, cy, r: 38, fill: "#F5C451", opacity: 0.18 }, svg);
-  if (!TINCH) mk("animate", { attributeName: "r", values: "34;42;34", dur: "4s", repeatCount: "indefinite" }, halo);
-  mk("circle", { cx, cy, r: 26, fill: "#F5C451" }, svg);
-  mk("circle", { cx, cy, r: 18, fill: "#FAEEDA" }, svg);
-  const sun = mk("text", { x: cx, y: 263, "text-anchor": "middle", "font-size": 12, "font-weight": 500, fill: "#FAC775" }, svg);
-  sun.textContent = "Padshax Owner";
-  const orglar = data.orglar.map((o, i) => {
-    const k = o.it.length, g = mk("g", { tabindex: "0", role: "button", "aria-label": `${o.n} org, ${k} ta ittifoq` }, svg);
-    g.style.cursor = "pointer";
-    const rang = RANG[i % RANG.length];
-    const x = { o, a: i * 2 * Math.PI / N - Math.PI / 2, k, mr: k > 3 ? 24 : 21 };
-    x.ring = mk("circle", { r: 17, fill: "none", stroke: rang, "stroke-width": 1, opacity: 0 }, g);
-    x.p = mk("circle", { r: 11, fill: rang }, g);
-    x.t = mk("text", { "text-anchor": "middle", "font-size": 12, "font-weight": 500, fill: "#E8E8F5" }, g); x.t.textContent = kes(o.n, 11);
-    x.m = o.it.map(() => mk("circle", { r: 4.5, fill: "#D6D8F5", opacity: 0.9 }, g));
-    const pick = () => {
-      orglar.forEach(y => y.ring.setAttribute("opacity", y === x ? 1 : 0));
-      cap(`${o.n} — ${k ? o.it.join(", ") : "ittifoq yo'q"}`);
-    };
-    g.addEventListener("click", pick);
-    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick() } });
-    return x;
-  });
-  const draw = t => orglar.forEach(x => {
-    const a = x.a + t * 0.07, px = cx + Math.cos(a) * R, py = cy + Math.sin(a) * R;
-    for (const e of [x.p, x.ring]) { e.setAttribute("cx", px); e.setAttribute("cy", py) }
-    x.t.setAttribute("x", px + Math.cos(a) * 36); x.t.setAttribute("y", py + Math.sin(a) * 36 + 4);
-    x.m.forEach((m, j) => { const b = t * (0.7 + j * 0.15) + j * (6.283 / x.m.length); m.setAttribute("cx", px + Math.cos(b) * x.mr); m.setAttribute("cy", py + Math.sin(b) * x.mr) });
-  });
-  draw(0);
-  if (!TINCH) { const t0 = performance.now(); const f = n => { if (!svg.isConnected) return; draw((n - t0) / 1000); requestAnimationFrame(f) }; requestAnimationFrame(f) }
-  return svg;
-}
 
 function doska(data, cap) {
   const N = data.orglar.length, maxK = Math.max(1, ...data.orglar.map(o => o.it.length));
@@ -106,20 +63,10 @@ window.galaktikaEkran = async function () {
   let data = NAMUNA;
   try { const r = await api("/api/shajara"); if (r && Array.isArray(r.orglar) && r.orglar.length) data = r } catch {}
   if (location.hash !== "#/galaktika") return;
-  let rejim = store.get("galaktika") === "doska" ? "doska" : "galaktika";
   const joy = el("div"), izoh = el("p", { className: "kichik", ariaLive: "polite" }, "Birini bosing: bog'lanishlar ko'rinadi");
-  const g1 = btn("🪐 Galaktika", () => qur("galaktika")), g2 = btn("🕵️ Doska", () => qur("doska"));
-  function qur(r) {
-    rejim = r; store.set("galaktika", r);
-    g1.className = r === "galaktika" ? "gold" : ""; g2.className = r === "doska" ? "gold" : "";
-    g1.setAttribute("aria-pressed", r === "galaktika"); g2.setAttribute("aria-pressed", r === "doska");
-    izoh.textContent = "Birini bosing: bog'lanishlar ko'rinadi";
-    joy.replaceChildren((r === "galaktika" ? galaktika : doska)(data, t => { izoh.textContent = t }));
-  }
-  screen(h1("Ittifoq galaktikasi"), p("Padshax Owner → orglar → ittifoqlar"),
-    el("div", { style: "display:flex;gap:10px" }, g1, g2), joy, izoh,
+  joy.append(doska(data, t => { izoh.textContent = t }));
+  screen(h1("Ittifoq shajarasi"), p("Padshax Owner → orglar → ittifoqlar"), joy, izoh,
     data.namuna ? p("Hozircha namuna ma'lumot: haqiqiy orglar va ittifoqlar keyin ulanadi.") : null,
     end(back(orq)));
-  qur(rejim);
 };
 })();
