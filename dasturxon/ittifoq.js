@@ -9,7 +9,7 @@ const FON = [["#1d1850", "#4a3fa8", "#CECBF6"], ["#04342C", "#0F6E56", "#9FE1CB"
   ["#042C53", "#185FA5", "#B5D4F4"], ["#412402", "#854F0B", "#FAC775"], ["#173404", "#3B6D11", "#C0DD97"], ["#501313", "#A32D2D", "#F7C1C1"]];
 const L = n => ({ n, photo: "img/" + n.toLowerCase() + ".jpg" });
 const NAMUNA = { orglar: [
-  { n: "old·owner", full: "old • owner", rol: "PIK 1-organizator · Kazino va Camelot reklama kapitani", photo: "img/old-owner.jpg", it: [L("Kazino"), L("Camelot")] },
+  { n: "Old Jama", full: "Old Jama", rol: "PIK 1-organizator · Kazino va Camelot reklama kapitani", photo: "img/old-owner.jpg", it: [L("Kazino"), L("Camelot")] },
   { ...L("Padshax"), itf: true, it: [] }, { ...L("Azakaban"), itf: true, it: [] }, { ...L("Xarvard"), itf: true, it: [] }, { ...L("Omon"), itf: true, it: [] }] };
 
 if (!document.getElementById("shj-css")) {
