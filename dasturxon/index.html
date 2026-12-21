@@ -1615,7 +1615,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261221t';
+const SAYT_VER = '20261221u';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
