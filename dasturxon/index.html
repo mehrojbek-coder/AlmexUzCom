@@ -639,7 +639,7 @@ async function home(){
     men.querySelector("b").after(el("small",null,T("Mening profilim")));
   }
   if(!r.id) return screen(men, h1(T("Seni kim yaxshi taniydi?")), namoyish(NAMUNA, T("Namuna dasturxon. Sizniki do'stlaringiz bilan to'ladi.")),
-    btn(T("O'z dasturxonimni ochaman"), ()=>go("#/new"), "gold"), kirish(), borgan, end(back(orqaga)));
+    btn(T("O'z dasturxonimni ochaman"), ()=>go("#/new"), "gold"), kirish(), borgan, ittifoqTugma(), end(back(orqaga)));
   const son = (n, t) => el("div",null, el("b",null,String(n)), el("span",null,t));
   let mehmon = [];
   if(r.stats.guests){ try{ mehmon = (await api(`/api/tables/${r.id}`, null, r.key)).guests }catch{} }
@@ -650,7 +650,7 @@ async function home(){
     btn(T("Mening dasturxonim"), ()=>go(`#/t/${r.id}/o/${r.key}`), "gold"),
     Date.now() < OCHILISH ? sanoq() : btn(T("🎁 Tilaklarni ochish"), ()=>go("#/marosim"), "gold"),
     r.profil ? null : el("div",{className:"stat"}, son(r.stats.guests,T("mehmon")), son(r.stats.wishes,T("tilak")), son(r.stats.avg,T("o'rtacha ball"))),
-    r.profil ? null : borgan, end(back(orqaga)));
+    r.profil ? null : borgan, ittifoqTugma(), end(back(orqaga)));
 }
 
 const vaqt = ms => {
@@ -1551,6 +1551,10 @@ function sovgaVaraq(id, ism, s, balans){
 
 let qaytish = "#/", topdan = "#/";   // topdan: "Barcha dasturxonlar"ga qaysi oynadan kirilgan
 const ortga = () => go(qaytish);
+// Ittifoq galaktikasi: hozircha faqat sayt egasiga (kod alohida faylda, kerak bo'lganda yuklanadi)
+const egaMi = TG?.initDataUnsafe?.user?.id === 7045637579;
+const ittifoqTugma = () => egaMi ? btn("🪐 Ittifoq galaktikasi", () => go("#/galaktika")) : null;
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=1"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala();
   if(chala && location.hash===chala.hash){
@@ -1559,9 +1563,10 @@ function route(){
     return;
   }
   if(!/^#\/top/.test(location.hash)) topdan = location.hash || "#/";
-  if(!/^#\/(mehmonlar|fon|qayta|marosim)$/.test(location.hash)) qaytish = location.hash || "#/";
+  if(!/^#\/(mehmonlar|fon|qayta|marosim|galaktika)$/.test(location.hash)) qaytish = location.hash || "#/";
   const d = location.hash.match(/^#\/demo(?:\/(\d+))?$/);
   if(d) return demo(d[1]);
+  if(location.hash==="#/galaktika" && egaMi) return galaktikaOch().then(() => window.galaktikaEkran?.());
   if(location.hash==="#/mehmonlar" && TG) return mehmonlar();
   if(location.hash==="#/fon" && TG) return fonTanlash();
   if(location.hash==="#/profil" && TG) return mening();
@@ -1609,7 +1614,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261221a';
+const SAYT_VER = '20261221b';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
