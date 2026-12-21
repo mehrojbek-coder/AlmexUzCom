@@ -155,13 +155,14 @@ function doska(onPick) {
   return svg;
 }
 
+let HOLAT = "";
 async function odamlarniYukla() {
   const ids = [...new Set(ITT.flatMap(t => t.orglar.map(o => o.tg).filter(Boolean)))];
   if (!ids.length) return;
   try {
     const r = await api("/api/shajara?ids=" + ids.join(","));
-    ITT.forEach(t => t.orglar.forEach(o => { const d = o.tg && r.odamlar?.[o.tg]; if (d && d.name) { o.n = d.name; if (d.photo) o.photo = d.photo; o.user = d.username } }));
-  } catch {}
+    ITT.forEach(t => t.orglar.forEach(o => { const d = o.tg && r.odamlar?.[o.tg]; if (d?.yashirin) HOLAT = "yashirin"; else if (r.odamlar && o.tg && !d) HOLAT = HOLAT || "bazada topilmadi"; if (d && d.name) { o.n = d.name; if (d.photo) o.photo = d.photo; o.user = d.username } }));
+  } catch (e) { HOLAT = String(e?.message || e).slice(0, 80) }
 }
 
 window.galaktikaEkran = async function () {
@@ -176,6 +177,7 @@ window.galaktikaEkran = async function () {
     dosye.replaceChildren(...[el("small", null, "DOSYE"), el("b", null, i.title), i.rol,
       i.items.length ? el("div", null, i.items.map(t => el("i", null, t))) : null,
       i.orglar?.length ? [el("span", { className: "shj-h" }, "ORGLAR"), i.orglar.map(o => el("div", { className: "shj-o" }, (o.photo ? el("img", { src: o.photo, alt: "" }) : el("span", { className: "shj-av" }, "?")), el("div", null, el("strong", null, o.n), o.user ? " @" + o.user : "", el("br"), o.rol)))] : null,
+      (i.orglar?.some(o => o.tg && String(o.n).startsWith("ID ")) && HOLAT) ? el("small", null, "Server: " + HOLAT) : null,
       i.tarix?.length ? [el("span", { className: "shj-h" }, "TARIX"), el("div", { className: "shj-tl" }, i.tarix.map(([d, m]) => el("p", null, el("strong", null, d), " " + m)))] : null].flat(Infinity).filter(x => x != null));
     try { dosye.scrollIntoView({ behavior: TINCH ? "auto" : "smooth", block: "nearest" }) } catch {}
   };
