@@ -15,14 +15,14 @@ const ITT = [
     ["12.10.2025", "Kazinoning 1-owneri Pazeek (@Pazeek) ittifoqni Padshax Owner Mehrojga sotdi. Mehroj sotib oldi va shundan beri egalik qiladi."]] },
   { n: "Camelot", photo: "img/camelot.jpg", yil: "2025", zona: "pik", orglar: [OLD], tarix: [["15.11.2025", "Camelot ittifoqi ochildi."]] },
   { n: "Padshax", photo: "img/padshax.jpg", yil: "2026", zona: "padshax", orglar: [
-    { tg: 1239540970, rol: "Padshax hozirgi organizator" }, { tg: 8334919786, rol: "Padshax hozirgi organizator" },
+    { tg: 1239540970, joriy: true, rol: "Padshax hozirgi organizator" }, { tg: 8334919786, joriy: true, rol: "Padshax hozirgi organizator" },
     { tg: 8997018392, rol: "Padshax 1-organizator" }, { tg: 8110374958, rol: "Padshax 1-organizator" }], tarix: [["12.01.2026", "Padshax ittifoqi ochildi."]] },
   { n: "Azakaban", photo: "img/azakaban.jpg", orglar: [], tarix: [] },
   { n: "Xarvard", photo: "img/xarvard.jpg", yil: "2026", orglar: [], tarix: [["13.08.2026", "Mehroj tomonidan sotib olingan."]] },
-  { n: "Omon", photo: "img/omon.jpg", yil: "2026", orglar: [{ tg: 8997139393, rol: "Omon Organizator" }], tarix: [["08.09.2026", "Ittifoq Mehrojga sotildi, Mehroj sotib oldi."]] }];
+  { n: "Omon", photo: "img/omon.jpg", yil: "2026", orglar: [{ tg: 8997139393, joriy: true, rol: "Omon Organizator" }], tarix: [["08.09.2026", "Ittifoq Mehrojga sotildi, Mehroj sotib oldi."]] }];
 const odamAt = o => { if (o.tg && !o.n) o.n = "ID " + o.tg; return o };
 ITT.forEach(t => t.orglar.forEach(odamAt));
-const ZONA = [{ id: "pik", n: "PIK" }, { id: "padshax", n: "PADSHAX" }, { id: "almex", n: "ALMEX" }];
+const ZONA = [{ id: "pik", n: "PIK", orglar: [] }, { id: "padshax", n: "PADSHAX", orglar: [] }, { id: "almex", n: "ALMEX", orglar: [] }];
 
 if (!document.getElementById("shj-css")) {
   const st = document.createElement("style"); st.id = "shj-css";
@@ -82,7 +82,7 @@ function doska(onPick) {
   const nodes = [];
   nodes.push({ id: "o", lv: "owner", x: W / 2, y: Y_OWN, w: 112, h: 108, rot: 0, info: { title: me.first_name || "Mehroj", belgi: "Padshax Owner", rol: (me.username ? "@" + me.username + " · " : "") + "Eng tepada", items: ZONA.map(z => z.n + " zonasi") } });
   ZONA.forEach((z, i) => nodes.push({ id: "z" + z.id, lv: "zona", n: z.n, x: colX(i), y: Y_Z, w: CW, h: 74, p: "o", rot: [-1.2, 0.8, -0.7][i],
-    info: { title: z.n + " zonasi", rol: "Turnir zonasi", items: ITT.filter(t => t.zona === z.id).map(t => t.n) } }));
+    info: { title: z.n + " zonasi", rol: "Turnir zonasi", items: ITT.filter(t => t.zona === z.id).map(t => t.n), orglar: z.orglar } }));
   const ROT = [-2.2, 1.6, -1.2, 2, -1.7, 1.3];
   ITT.forEach((t, i) => nodes.push({ id: "i" + i, lv: "it", n: t.n, photo: t.photo, yil: t.yil, zona: t.zona, x: colX(i % 3), y: i < 3 ? Y_I1 : Y_I2, w: CW, h: CH, p: t.zona ? "z" + t.zona : null, rot: ROT[i],
     info: { title: t.n, rol: "Ittifoq" + (t.yil ? ` · ${t.yil}-yil` : ""), items: [], orglar: t.orglar, tarix: t.tarix } }));
@@ -177,9 +177,10 @@ async function toifadanOrglar() {
         const tf = String(x.toifa || "").toLowerCase();
         if (x.padshax || !x.name || !/org/.test(tf)) continue;
         const kalit = Object.keys(ATAMA).find(k => tf.includes(k));
-        const t = kalit && ITT.find(i => i.n === ATAMA[kalit]);
+        const zk = /almx|almex/.test(tf) ? "almex" : /\bpik\b/.test(tf) ? "pik" : null;
+        const t = kalit ? ITT.find(i => i.n === ATAMA[kalit]) : zk ? ZONA.find(z => z.id === zk) : null;
         if (!t || t.orglar.some(o => o.n === x.name)) continue;
-        t.orglar.push({ n: x.name, photo: x.photo || undefined, rol: String(x.toifa).replace(/\borg\b/i, "Organizator") });
+        t.orglar.push({ n: x.name, photo: x.photo || undefined, rol: String(x.toifa).replace(/\borg\b/i, "Organizator").replace(/^almx/i, "Almex") });
       }
       if (!r.yana) break; dan += (r.top || []).length;
     }
@@ -191,7 +192,7 @@ window.galaktikaEkran = async function () {
   document.body.classList.add("shj");
   await Promise.all([odamlarniYukla(), toifadanOrglar()]);
   // ID bo'yicha topilmagan joy egalari o'rniga TOPdan topilgan orglar yetarli bo'lsa, ID qatorlarini olib tashlaydi
-  ITT.forEach(t => { const bosh = t.orglar.filter(o => o.tg && String(o.n).startsWith("ID ")), topilgan = t.orglar.filter(o => !o.tg); if (bosh.length && topilgan.length >= bosh.length) t.orglar = topilgan; });
+  ITT.forEach(t => { const bosh = t.orglar.filter(o => o.tg && o.joriy && String(o.n).startsWith("ID ")), topilgan = t.orglar.filter(o => !o.tg); if (bosh.length && topilgan.length >= bosh.length) t.orglar = t.orglar.filter(o => !bosh.includes(o)); });
   const tozala = () => { if (location.hash !== "#/galaktika") { document.body.classList.remove("shj"); removeEventListener("hashchange", tozala) } };
   addEventListener("hashchange", tozala);
   const dosye = el("div", { className: "shj-dosye", ariaLive: "polite", hidden: true });
