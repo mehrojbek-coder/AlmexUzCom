@@ -7,10 +7,17 @@ const SERIF = "Lora,Georgia,serif", MONO = "'Courier New',Courier,monospace";
 // [quyuq, o'rta, harf rangi]
 const FON = [["#1d1850", "#4a3fa8", "#CECBF6"], ["#04342C", "#0F6E56", "#9FE1CB"], ["#4A1B0C", "#993C1D", "#F5C4B3"], ["#4B1528", "#993556", "#F4C0D1"],
   ["#042C53", "#185FA5", "#B5D4F4"], ["#412402", "#854F0B", "#FAC775"], ["#173404", "#3B6D11", "#C0DD97"], ["#501313", "#A32D2D", "#F7C1C1"]];
-const L = n => ({ n, photo: "img/" + n.toLowerCase() + ".jpg" });
+const L = (n, extra) => ({ n, photo: "img/" + n.toLowerCase() + ".jpg", ...extra });
 const NAMUNA = { orglar: [
-  { n: "Old Jama", full: "Old Jama", rol: "PIK 1-organizator · Kazino va Camelot reklama kapitani", photo: "img/old-owner.jpg", it: [L("Kazino"), L("Camelot")] },
-  { ...L("Padshax"), itf: true, it: [] }, { ...L("Azakaban"), itf: true, it: [] }, { ...L("Xarvard"), itf: true, it: [] }, { ...L("Omon"), itf: true, it: [] }] };
+  { n: "Old Jama", full: "Old Jama", rol: "PIK 1-organizator · Kazino va Camelot reklama kapitani", photo: "img/old-owner.jpg", it: [
+    L("Kazino", { yil: "2024", tarix: [
+      ["03.12.2024", "Kazino ittifoqi ochildi."],
+      ["12.10.2025", "Kazinoning 1-owneri Pazeek (@Pazeek) ittifoqni Padshax Owner Mehrojga sotdi. Mehroj sotib oldi va shundan beri egalik qiladi."]] }),
+    L("Camelot", { yil: "2025", tarix: [["15.11.2025", "Camelot ittifoqi ochildi."]] })] },
+  { ...L("Padshax", { yil: "2026", tarix: [["12.01.2026", "Padshax ittifoqi ochildi."]] }), itf: true, it: [] },
+  { ...L("Azakaban"), itf: true, it: [] },
+  { ...L("Xarvard", { yil: "2026", tarix: [["13.08.2026", "Mehroj tomonidan sotib olingan."]] }), itf: true, it: [] },
+  { ...L("Omon", { yil: "2026", tarix: [["08.09.2026", "Ittifoq Mehrojga sotildi, Mehroj sotib oldi."]] }), itf: true, it: [] }] };
 
 if (!document.getElementById("shj-css")) {
   const st = document.createElement("style"); st.id = "shj-css";
@@ -21,6 +28,7 @@ if (!document.getElementById("shj-css")) {
 .shj-dosye small{display:block;font-size:11px;letter-spacing:2px;color:#9a3b30;margin-bottom:2px}
 .shj-dosye b{display:block;font:600 19px/1.25 Lora,Georgia,serif;margin-bottom:6px}
 .shj-dosye i{font-style:normal;display:inline-block;margin:4px 5px 0 0;padding:2px 9px;border-radius:99px;background:#2b2418;color:#EAE2CC;font-size:12px}
+.shj-tl{margin-top:10px;border-top:1px dashed #8a7656;padding-top:6px}.shj-tl p{margin:6px 0;text-align:left;color:#2b2418;font-size:13px}.shj-tl strong{color:#9a3b30}
 .shj-dosye.yangi{animation:shj-in .35s ease-out}
 @keyframes shj-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}`;
   document.head.append(st);
@@ -67,10 +75,10 @@ function doska(data, onPick) {
   const ROT = [-2.6, 1.8, -1.3, 2.5, -1.9, 1.2, -2.2, 2];
   data.orglar.forEach((o, i) => {
     const x = 4 + slot * i + slot / 2;
-    nodes.push({ id: "g" + i, n: kes(o.n, Math.max(6, Math.floor(OW / (OW < 70 ? 5.6 : 7.2)))), x, y: Y_ORG, w: OW, h: ORG_H, p: "o", lv: "org", f: i % FON.length, rot: ROT[i % ROT.length], photo: o.photo, letter: (o.n[0] || "?").toUpperCase(), k: o.it.length, itf: o.itf,
-      info: { title: o.full || o.n, rol: o.itf ? "Ittifoq" : (o.rol || `Org · ${o.it.length} ta ittifoq`), items: o.it.map(nm) } });
-    o.it.forEach((t, j) => nodes.push({ id: `g${i}_${j}`, photo: t.photo, n: kes(nm(t), Math.max(5, Math.floor((NW - (t.photo ? 30 : 6)) / (t.photo ? 6 : 6.3)))), x: Math.min(374 - NW / 2, Math.max(6 + NW / 2, x + (j % 2 ? 3 : -3))), y: Y_IT + j * 42, w: NW, h: 32, p: "g" + i, lv: "it", rot: (j % 2 ? 2.4 : -2.2),
-      info: { title: nm(t), rol: `Ittifoq · ${o.full || o.n} tarkibida`, items: [] } }));
+    nodes.push({ id: "g" + i, n: kes(o.n, Math.max(6, Math.floor(OW / (OW < 70 ? 5.6 : 7.2)))), x, y: Y_ORG, w: OW, h: ORG_H, p: "o", lv: "org", f: i % FON.length, rot: ROT[i % ROT.length], photo: o.photo, letter: (o.n[0] || "?").toUpperCase(), k: o.it.length, itf: o.itf, yil: o.yil,
+      info: { title: o.full || o.n, rol: o.itf ? "Ittifoq" : (o.rol || `Org · ${o.it.length} ta ittifoq`), items: o.it.map(nm), tarix: o.tarix } });
+    o.it.forEach((t, j) => nodes.push({ id: `g${i}_${j}`, photo: t.photo, n: kes(nm(t), Math.max(5, Math.floor((NW - (t.photo ? 30 : 6)) / (t.photo ? 5.6 : 6.3)))), x: Math.min(374 - NW / 2, Math.max(6 + NW / 2, x + (j % 2 ? 3 : -3))), y: Y_IT + j * 42, w: NW, h: 32, p: "g" + i, lv: "it", rot: (j % 2 ? 2.4 : -2.2),
+      info: { title: nm(t), rol: `Ittifoq · ${o.full || o.n} tarkibida`, items: [], tarix: t.tarix } }));
   });
   const by = {}; nodes.forEach(n => by[n.id] = n);
   const lvOrder = { owner: 0, org: 1, it: 2 };
@@ -120,14 +128,14 @@ function doska(data, onPick) {
       }
       mk("rect", { x: x + 6.5, y: y + 10.5, width: n.w - 13, height: ph - 1, fill: "none", stroke: "#fff", "stroke-opacity": 0.14 }, g);
       const t = mk("text", { x: n.x, y: y + ORG_H - 21, "text-anchor": "middle", "font-size": OW < 70 ? 10.5 : 12.5, "font-weight": 600, fill: "#2b2418", "font-family": SERIF }, g); t.textContent = n.n;
-      const c = mk("text", { x: n.x, y: y + ORG_H - 7, "text-anchor": "middle", "font-size": 10.5, fill: "#8a7656", "font-family": MONO }, g); c.textContent = n.k ? `${n.k} ittifoq` : (n.itf ? "ittifoq" : "org");
+      const c = mk("text", { x: n.x, y: y + ORG_H - 7, "text-anchor": "middle", "font-size": 10.5, fill: "#8a7656", "font-family": MONO }, g); c.textContent = n.k ? `${n.k} ittifoq` : (n.itf ? (n.yil ? `${n.yil}-yil` : "ittifoq") : "org");
       mk("rect", { x: n.x - 17, y: y - 7, width: 34, height: 13, fill: "#EADFC0", opacity: 0.8, transform: `rotate(-4 ${n.x} ${y})` }, g);
     } else {
       mk("path", { d: `M${x + n.w - 9} ${y + n.h} L${x + n.w} ${y + n.h - 9} L${x + n.w} ${y + n.h} Z`, fill: "#B9A66B" }, g);
       const lg = n.photo && /^img\//.test(n.photo);
       if (lg) { const cp = mk("clipPath", { id: "cpn" + idx }, D); mk("rect", { x: x + 5, y: y + 6, width: 22, height: 22, rx: 3 }, cp);
         mk("image", { href: n.photo, x: x + 5, y: y + 6, width: 22, height: 22, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#cpn${idx})` }, g); }
-      const t = mk("text", { x: lg ? n.x + 13 : n.x, y: y + 20, "text-anchor": "middle", "font-size": lg ? 10 : 11.5, "font-weight": 600, fill: "#2b2418", "font-family": MONO }, g); t.textContent = n.n;
+      const t = mk("text", { x: lg ? n.x + 13 : n.x, y: y + 20, "text-anchor": "middle", "font-size": lg ? 9.5 : 11.5, "font-weight": 600, fill: "#2b2418", "font-family": MONO }, g); t.textContent = n.n;
       mk("rect", { x: x + 8, y: y + 25, width: n.w - 16, height: 1, fill: "#2b2418", opacity: 0.25 }, g);
     }
     if (n.lv !== "org") pin(g, n.x, y + 3);
@@ -162,7 +170,8 @@ window.galaktikaEkran = async function () {
   bosh();
   const info = i => {
     dosye.classList.remove("yangi"); void dosye.offsetWidth; dosye.classList.add("yangi");
-    dosye.replaceChildren(el("small", null, "DOSYE"), el("b", null, i.title), i.rol, el("br"), i.items.map(t => el("i", null, t)));
+    dosye.replaceChildren(el("small", null, "DOSYE"), el("b", null, i.title), i.rol, el("br"), i.items.map(t => el("i", null, t)),
+      i.tarix?.length ? el("div", { className: "shj-tl" }, i.tarix.map(([d, m]) => el("p", null, el("strong", null, d), " " + m))) : null);
   };
   const son = (n, t) => el("div", null, el("b", null, String(n)), el("span", null, t));
   const itSoni = data.orglar.reduce((a, o) => a + o.it.length + (o.itf ? 1 : 0), 0), orSoni = data.orglar.filter(o => !o.itf).length;
