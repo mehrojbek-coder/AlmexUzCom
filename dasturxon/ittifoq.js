@@ -59,7 +59,9 @@ function doska(data, onPick) {
   const sm = mk("text", { x: 58, y: 38, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "#E24B4A", "font-family": MONO, "letter-spacing": 2 }, stamp); sm.textContent = "MAXFIY";
 
   const S = mk("g", {}, svg), C = mk("g", {}, svg);
-  const nodes = [{ id: "o", n: "Padshax Owner", x: 190, y: Y_OWN, w: 118, h: 112, lv: "owner", rot: 0, info: { title: "Padshax Owner", rol: data.ittifoqlar ? `Eng tepada · ${N} ta ittifoq` : `Eng tepada · ${N} ta org`, items: data.orglar.map(o => o.n) } }];
+  const me = (typeof TG !== "undefined" && TG?.initDataUnsafe?.user) || {};
+  const meIsm = [me.first_name, me.last_name].filter(Boolean).join(" ") + (me.username ? ` (@${me.username})` : "");
+  const nodes = [{ id: "o", n: "Padshax Owner", x: 190, y: Y_OWN, w: 118, h: 112, lv: "owner", rot: 0, info: { title: "Padshax Owner", rol: (meIsm ? meIsm + " · " : "") + (data.ittifoqlar ? `Eng tepada · ${N} ta ittifoq` : `Eng tepada · ${N} ta org`), items: data.orglar.map(o => o.n) } }];
   const ROT = [-2.6, 1.8, -1.3, 2.5, -1.9, 1.2, -2.2, 2];
   data.orglar.forEach((o, i) => {
     const x = 4 + slot * i + slot / 2;
@@ -91,8 +93,14 @@ function doska(data, onPick) {
     if (n.lv === "owner") {
       mk("rect", { x: x + 1.5, y: y + 1.5, width: n.w - 3, height: n.h - 3, rx: 3, fill: "none", stroke: "url(#gld)", "stroke-width": 3 }, g);
       mk("rect", { x: x + 9, y: y + 14, width: n.w - 18, height: 62, fill: "url(#own)" }, g);
-      mk("circle", { cx: n.x, cy: y + 38, r: 12, fill: "#F5C451" }, g);
-      mk("path", { d: `M${n.x - 27} ${y + 76} Q${n.x} ${y + 40} ${n.x + 27} ${y + 76} Z`, fill: "#F5C451" }, g);
+      const ou = (typeof TG !== "undefined" && TG?.initDataUnsafe?.user) || {};
+      if (ou.photo_url && /^https:\/\//.test(ou.photo_url)) {
+        const cp = mk("clipPath", { id: "cpo" }, D); mk("rect", { x: x + 9, y: y + 14, width: n.w - 18, height: 62 }, cp);
+        mk("image", { href: ou.photo_url, x: x + 9, y: y + 14, width: n.w - 18, height: 62, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#cpo)" }, g);
+      } else {
+        mk("circle", { cx: n.x, cy: y + 38, r: 12, fill: "#F5C451" }, g);
+        mk("path", { d: `M${n.x - 27} ${y + 76} Q${n.x} ${y + 40} ${n.x + 27} ${y + 76} Z`, fill: "#F5C451" }, g);
+      }
       mk("rect", { x: x + 9, y: y + 82, width: n.w - 18, height: 21, fill: "#1c1710" }, g);
       const t = mk("text", { x: n.x, y: y + 96.5, "text-anchor": "middle", "font-size": 12.5, "font-weight": 600, fill: "#FAC775", "font-family": SERIF, "letter-spacing": 0.4 }, g); t.textContent = "Padshax Owner";
       const cr = mk("g", { transform: `translate(${n.x} ${y - 2})` }, g);
