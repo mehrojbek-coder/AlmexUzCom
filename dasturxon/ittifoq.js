@@ -188,6 +188,8 @@ window.galaktikaEkran = async function () {
   const orq = ortga;
   document.body.classList.add("shj");
   await Promise.all([odamlarniYukla(), toifadanOrglar()]);
+  // ID bo'yicha topilmagan joy egalari o'rniga TOPdan topilgan orglar yetarli bo'lsa, ID qatorlarini olib tashlaydi
+  ITT.forEach(t => { const bosh = t.orglar.filter(o => o.tg && String(o.n).startsWith("ID ")), topilgan = t.orglar.filter(o => !o.tg); if (bosh.length && topilgan.length >= bosh.length) t.orglar = topilgan; });
   const tozala = () => { if (location.hash !== "#/galaktika") { document.body.classList.remove("shj"); removeEventListener("hashchange", tozala) } };
   addEventListener("hashchange", tozala);
   const dosye = el("div", { className: "shj-dosye", ariaLive: "polite", hidden: true });
