@@ -165,10 +165,29 @@ async function odamlarniYukla() {
   } catch (e) { HOLAT = String(e?.message || e).slice(0, 80) }
 }
 
+// TOP ro'yxatidan: toifasida ittifoq nomi va "org" bor odamlarni shu ittifoqning orglariga qo'shadi
+const ATAMA = { kazino: "Kazino", camelot: "Camelot", padshax: "Padshax", azakaban: "Azakaban", azkaban: "Azakaban", xarvard: "Xarvard", harvard: "Xarvard", omon: "Omon" };
+async function toifadanOrglar() {
+  try {
+    for (let dan = 0, sahifa = 0; sahifa < 12; sahifa++) {
+      const r = await api("/api/top?from=" + dan);
+      for (const x of r.top || []) {
+        const tf = String(x.toifa || "").toLowerCase();
+        if (x.padshax || !x.name || !/org/.test(tf)) continue;
+        const kalit = Object.keys(ATAMA).find(k => tf.includes(k));
+        const t = kalit && ITT.find(i => i.n === ATAMA[kalit]);
+        if (!t || t.orglar.some(o => o.n === x.name)) continue;
+        t.orglar.push({ n: x.name, photo: x.photo || undefined, rol: x.toifa });
+      }
+      if (!r.yana) break; dan += (r.top || []).length;
+    }
+  } catch {}
+}
+
 window.galaktikaEkran = async function () {
   const orq = ortga;
   document.body.classList.add("shj");
-  await odamlarniYukla();
+  await Promise.all([odamlarniYukla(), toifadanOrglar()]);
   const tozala = () => { if (location.hash !== "#/galaktika") { document.body.classList.remove("shj"); removeEventListener("hashchange", tozala) } };
   addEventListener("hashchange", tozala);
   const dosye = el("div", { className: "shj-dosye", ariaLive: "polite", hidden: true });
