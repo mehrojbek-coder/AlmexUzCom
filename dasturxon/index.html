@@ -1555,7 +1555,7 @@ const ortga = () => go(qaytish);
 // Ittifoq shajarasi: hozircha faqat sayt egasiga (kod alohida faylda, kerak bo'lganda yuklanadi)
 const egaMi = TG?.initDataUnsafe?.user?.id === 7045637579;
 const ittifoqTugma = () => egaMi ? btn("🕵️ Ittifoq shajarasi", () => go("#/galaktika")) : null;
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=18"; s.onload = ok; document.head.append(s) });
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=19"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala();
   if(chala && location.hash===chala.hash){

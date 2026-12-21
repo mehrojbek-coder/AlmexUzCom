@@ -178,6 +178,22 @@ function doska(onPick) {
 }
 
 let HOLAT = "";
+// oxirgi yuklangan ma'lumot qurilmada saqlanadi: keyingi safar sahifa darrov to'liq ochiladi
+const KESH = "shj_kesh1", TOPQO = [];
+function keshOl() {
+  try {
+    const k = JSON.parse(localStorage.getItem(KESH) || "null"); if (!k) return;
+    ITT.forEach(t => t.orglar.forEach(o => { const d = o.tg && k.odam?.[o.tg]; if (d?.name) { o.n = d.name; if (d.photo) o.photo = d.photo; o.user = d.user } }));
+    (k.top || []).forEach(x => { const t = x.zona ? ZONA.find(z => z.id === x.key) : ITT.find(i => i.n === x.key); if (t && !t.orglar.some(o => o.n === x.org.n)) t.orglar.push(x.org) });
+  } catch {}
+}
+function keshYoz() {
+  try {
+    const odam = {};
+    ITT.forEach(t => t.orglar.forEach(o => { if (o.tg && o.n && !String(o.n).startsWith("ID ")) odam[o.tg] = { name: o.n, photo: o.photo && o.photo.length < 30000 ? o.photo : undefined, user: o.user } }));
+    localStorage.setItem(KESH, JSON.stringify({ odam, top: TOPQO }));
+  } catch {}
+}
 async function odamlarniYukla() {
   const ids = [...new Set(ITT.flatMap(t => t.orglar.map(o => o.tg).filter(Boolean)))];
   if (!ids.length) return;
@@ -200,7 +216,8 @@ async function toifadanOrglar() {
         const zk = /almx|almex/.test(tf) ? "almex" : /\bpik\b/.test(tf) ? "pik" : null;
         const t = kalit ? ITT.find(i => i.n === ATAMA[kalit]) : zk ? ZONA.find(z => z.id === zk) : null;
         if (!t || t.orglar.some(o => o.n === x.name)) continue;
-        t.orglar.push({ n: x.name, photo: x.photo || undefined, rol: String(x.toifa).replace(/\borg\b/i, "Organizator").replace(/^almx/i, "Almex") });
+        const org = { n: x.name, photo: x.photo || undefined, rol: String(x.toifa).replace(/\borg\b/i, "Organizator").replace(/^almx/i, "Almex") };
+        t.orglar.push(org); TOPQO.push({ zona: !kalit, key: t.id || t.n, org });
       }
       if (!r.yana) break; dan += (r.top || []).length;
     }
@@ -210,9 +227,7 @@ async function toifadanOrglar() {
 window.galaktikaEkran = async function () {
   const orq = ortga;
   document.body.classList.add("shj");
-  await Promise.all([odamlarniYukla(), toifadanOrglar()]);
-  // ID bo'yicha topilmagan joy egalari o'rniga TOPdan topilgan orglar yetarli bo'lsa, ID qatorlarini olib tashlaydi
-  ITT.forEach(t => { const bosh = t.orglar.filter(o => o.tg && o.joriy && String(o.n).startsWith("ID ")), topilgan = t.orglar.filter(o => !o.tg); if (bosh.length && topilgan.length >= bosh.length) t.orglar = t.orglar.filter(o => !bosh.includes(o)); });
+  keshOl();
   const tozala = () => { if (location.hash !== "#/galaktika") { document.body.classList.remove("shj"); removeEventListener("hashchange", tozala) } };
   addEventListener("hashchange", tozala);
   const dosye = el("div", { className: "shj-dosye", ariaLive: "polite", hidden: true });
@@ -225,6 +240,13 @@ window.galaktikaEkran = async function () {
       i.tarix?.length ? [el("span", { className: "shj-h" }, "TARIX"), el("div", { className: "shj-tl" }, i.tarix.map(([d, m]) => el("p", null, el("strong", null, d), " " + m)))] : null].flat(Infinity).filter(x => x != null));
     try { dosye.scrollIntoView({ behavior: TINCH ? "auto" : "smooth", block: "nearest" }) } catch {}
   };
-  screen(el("h1", { className: "shj-h1" }, "Ittifoq shajarasi"), el("p", { className: "shj-sub" }, "Padshax imperiyasi · 3 zona · 6 ittifoq"), doska(info), dosye, end(back(orq)));
+  let joriy = null; const infoK = i => { joriy = i; info(i) };
+  screen(el("h1", { className: "shj-h1" }, "Ittifoq shajarasi"), el("p", { className: "shj-sub" }, "Padshax imperiyasi · 3 zona · 6 ittifoq"), doska(infoK), dosye, end(back(orq)));
+  // sahifa darrov ochiladi; ma'lumot orqada yuklanadi va ochiq turgan dosye o'zi yangilanadi
+  await Promise.allSettled([odamlarniYukla(), toifadanOrglar()]);
+  // ID bo'yicha topilmagan joy egalari o'rniga TOPdan topilgan orglar yetarli bo'lsa, ID qatorlarini olib tashlaydi (o'z joyida: dosye havolasi buzilmaydi)
+  ITT.forEach(t => { const bosh = t.orglar.filter(o => o.tg && o.joriy && String(o.n).startsWith("ID ")), topilgan = t.orglar.filter(o => !o.tg); if (bosh.length && topilgan.length >= bosh.length) bosh.forEach(o => t.orglar.splice(t.orglar.indexOf(o), 1)); });
+  keshYoz();
+  if (joriy && location.hash === "#/galaktika" && !dosye.hidden) info(joriy);
 };
 })();
