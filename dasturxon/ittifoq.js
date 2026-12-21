@@ -15,11 +15,13 @@ const ITT = [
     ["12.10.2025", "Kazinoning 1-owneri Pazeek (@Pazeek) ittifoqni Padshax Owner Mehrojga sotdi. Mehroj sotib oldi va shundan beri egalik qiladi."]] },
   { n: "Camelot", photo: "img/camelot.jpg", yil: "2025", zona: "pik", orglar: [OLD], tarix: [["15.11.2025", "Camelot ittifoqi ochildi."]] },
   { n: "Padshax", photo: "img/padshax.jpg", yil: "2026", zona: "padshax", orglar: [
-    { n: "ID 1239540970", rol: "Hozirgi org" }, { n: "ID 8334919786", rol: "Hozirgi org" },
-    { n: "ID 8997018392", rol: "1-organizator" }, { n: "ID 8110374958", rol: "1-organizator" }], tarix: [["12.01.2026", "Padshax ittifoqi ochildi."]] },
+    { tg: 1239540970, rol: "Hozirgi org" }, { tg: 8334919786, rol: "Hozirgi org" },
+    { tg: 8997018392, rol: "1-organizator" }, { tg: 8110374958, rol: "1-organizator" }], tarix: [["12.01.2026", "Padshax ittifoqi ochildi."]] },
   { n: "Azakaban", photo: "img/azakaban.jpg", orglar: [], tarix: [] },
   { n: "Xarvard", photo: "img/xarvard.jpg", yil: "2026", orglar: [], tarix: [["13.08.2026", "Mehroj tomonidan sotib olingan."]] },
   { n: "Omon", photo: "img/omon.jpg", yil: "2026", orglar: [], tarix: [["08.09.2026", "Ittifoq Mehrojga sotildi, Mehroj sotib oldi."]] }];
+const odamAt = o => { if (o.tg && !o.n) o.n = "ID " + o.tg; return o };
+ITT.forEach(t => t.orglar.forEach(odamAt));
 const ZONA = [{ id: "pik", n: "PIK" }, { id: "padshax", n: "PADSHAX" }, { id: "almex", n: "ALMEX" }];
 
 if (!document.getElementById("shj-css")) {
@@ -153,9 +155,19 @@ function doska(onPick) {
   return svg;
 }
 
+async function odamlarniYukla() {
+  const ids = [...new Set(ITT.flatMap(t => t.orglar.map(o => o.tg).filter(Boolean)))];
+  if (!ids.length) return;
+  try {
+    const r = await api("/api/shajara?ids=" + ids.join(","));
+    ITT.forEach(t => t.orglar.forEach(o => { const d = o.tg && r.odamlar?.[o.tg]; if (d && d.name) { o.n = d.name; if (d.photo) o.photo = d.photo; o.user = d.username } }));
+  } catch {}
+}
+
 window.galaktikaEkran = async function () {
   const orq = ortga;
   document.body.classList.add("shj");
+  await odamlarniYukla();
   const tozala = () => { if (location.hash !== "#/galaktika") { document.body.classList.remove("shj"); removeEventListener("hashchange", tozala) } };
   addEventListener("hashchange", tozala);
   const dosye = el("div", { className: "shj-dosye", ariaLive: "polite", hidden: true });
@@ -163,7 +175,7 @@ window.galaktikaEkran = async function () {
     dosye.hidden = false; dosye.classList.remove("yangi"); void dosye.offsetWidth; dosye.classList.add("yangi");
     dosye.replaceChildren(...[el("small", null, "DOSYE"), el("b", null, i.title), i.rol,
       i.items.length ? el("div", null, i.items.map(t => el("i", null, t))) : null,
-      i.orglar?.length ? [el("span", { className: "shj-h" }, "ORGLAR"), i.orglar.map(o => el("div", { className: "shj-o" }, (o.photo ? el("img", { src: o.photo, alt: "" }) : el("span", { className: "shj-av" }, "?")), el("div", null, el("strong", null, o.n), el("br"), o.rol)))] : null,
+      i.orglar?.length ? [el("span", { className: "shj-h" }, "ORGLAR"), i.orglar.map(o => el("div", { className: "shj-o" }, (o.photo ? el("img", { src: o.photo, alt: "" }) : el("span", { className: "shj-av" }, "?")), el("div", null, el("strong", null, o.n), o.user ? " @" + o.user : "", el("br"), o.rol)))] : null,
       i.tarix?.length ? [el("span", { className: "shj-h" }, "TARIX"), el("div", { className: "shj-tl" }, i.tarix.map(([d, m]) => el("p", null, el("strong", null, d), " " + m)))] : null].flat(Infinity).filter(x => x != null));
     try { dosye.scrollIntoView({ behavior: TINCH ? "auto" : "smooth", block: "nearest" }) } catch {}
   };
