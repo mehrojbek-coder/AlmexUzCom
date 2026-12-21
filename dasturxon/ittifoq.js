@@ -9,19 +9,25 @@ const FON = [["#1d1850", "#4a3fa8", "#CECBF6"], ["#04342C", "#0F6E56", "#9FE1CB"
   ["#042C53", "#185FA5", "#B5D4F4"], ["#412402", "#854F0B", "#FAC775"], ["#173404", "#3B6D11", "#C0DD97"], ["#501313", "#A32D2D", "#F7C1C1"]];
 
 const OLD = { n: "Old Jama", rol: "PIK 1-organizator", izoh: "Kazino va Camelot reklama kapitani", photo: "img/old-owner.jpg" };
+const KC1 = { tg: 8845007911, rol: "Kazino va Camelot 1-organizator" };
+const FULL = [{ tg: 8421198122, joriy: true, rol: "Full organizator" }, { tg: 6380279876, joriy: true, rol: "Full organizator" }];
 const ITT = [
-  { n: "Kazino", photo: "img/kazino.jpg", yil: "2024", zona: "pik", orglar: [OLD], tarix: [
+  { n: "Kazino", photo: "img/kazino.jpg", yil: "2024", zona: "pik", orglar: [
+    { tg: 8820654218, joriy: true, rol: "Kazino hozirgi organizator" }, OLD, KC1,
+    { tg: 6380279876, rol: "Kazino 2-organizator" }, { tg: 8634466699, rol: "Kazino 3-organizator" }, { tg: 5153714924, rol: "Kazino 4-organizator" }], tarix: [
     ["03.12.2024", "Kazino ittifoqi ochildi."],
     ["12.10.2025", "Kazinoning 1-owneri Pazeek (@Pazeek) ittifoqni Padshax Owner Mehrojga sotdi. Mehroj sotib oldi va shundan beri egalik qiladi."]] },
-  { n: "Camelot", photo: "img/camelot.jpg", yil: "2025", zona: "pik", orglar: [OLD], tarix: [["15.11.2025", "Camelot ittifoqi ochildi."]] },
+  { n: "Camelot", photo: "img/camelot.jpg", yil: "2025", zona: "pik", orglar: [OLD, KC1], tarix: [["15.11.2025", "Camelot ittifoqi ochildi."]] },
   { n: "Padshax", photo: "img/padshax.jpg", yil: "2026", zona: "padshax", orglar: [
     { tg: 1239540970, joriy: true, rol: "Padshax hozirgi organizator" }, { tg: 8334919786, joriy: true, rol: "Padshax hozirgi organizator" },
-    { tg: 8997018392, rol: "Padshax 1-organizator" }, { tg: 8110374958, rol: "Padshax 1-organizator" }], tarix: [["12.01.2026", "Padshax ittifoqi ochildi."]] },
-  { n: "Azakaban", photo: "img/azakaban.jpg", orglar: [], tarix: [] },
+    { tg: 8997018392, rol: "Padshax 1-organizator" }, { tg: 8110374958, rol: "Padshax 1-organizator" },
+    { tg: 6590670246, rol: "Padshax full reklama kapitani" }], tarix: [["12.01.2026", "Padshax ittifoqi ochildi."]] },
+  { n: "Azakaban", photo: "img/azakaban.jpg", orglar: [{ tg: 1684346222, joriy: true, rol: "Azakaban Organizator" }], tarix: [] },
   { n: "Xarvard", photo: "img/xarvard.jpg", yil: "2026", orglar: [], tarix: [["13.08.2026", "Mehroj tomonidan sotib olingan."]] },
   { n: "Omon", photo: "img/omon.jpg", yil: "2026", orglar: [{ tg: 8997139393, joriy: true, rol: "Omon Organizator" }], tarix: [["08.09.2026", "Ittifoq Mehrojga sotildi, Mehroj sotib oldi."]] }];
 const odamAt = o => { if (o.tg && !o.n) o.n = "ID " + o.tg; return o };
-ITT.forEach(t => t.orglar.forEach(odamAt));
+ITT.forEach(t => t.orglar.forEach(odamAt)); FULL.forEach(odamAt);
+const BARCHA = [...ITT, { orglar: FULL }];
 const AKS = { Kazino: "#37c3f0", Camelot: "#e0364a", Padshax: "#f0c14b", Azakaban: "#8fa6c4", Xarvard: "#a566f0", Omon: "#ff7a1f" };
 const ZONA = [{ id: "pik", n: "PIK", orglar: [] }, { id: "padshax", n: "PADSHAX", orglar: [] }, { id: "almex", n: "ALMEX", orglar: [] }];
 
@@ -92,7 +98,7 @@ function doska(onPick) {
   const meIsm = [me.first_name, me.last_name].filter(Boolean).join(" ") + (me.username ? ` (@${me.username})` : "");
   const colX = i => GX + i * (CW + GX) + CW / 2;
   const nodes = [];
-  nodes.push({ id: "o", lv: "owner", x: W / 2, y: Y_OWN, w: 112, h: 108, rot: 0, info: { title: me.first_name || "Mehroj", belgi: "Padshax Owner", rol: (me.username ? "@" + me.username + " · " : "") + "Eng tepada", items: ZONA.map(z => z.n + " zonasi") } });
+  nodes.push({ id: "o", lv: "owner", x: W / 2, y: Y_OWN, w: 112, h: 108, rot: 0, info: { title: me.first_name || "Mehroj", belgi: "Padshax Owner", rol: (me.username ? "@" + me.username + " · " : "") + "Eng tepada", items: ZONA.map(z => z.n + " zonasi"), orglar: FULL } });
   ZONA.forEach((z, i) => nodes.push({ id: "z" + z.id, lv: "zona", n: z.n, x: colX(i), y: Y_Z, w: CW, h: 74, p: "o", rot: [-1.2, 0.8, -0.7][i],
     info: { title: z.n + " zonasi", rol: "Turnir zonasi", items: ITT.filter(t => t.zona === z.id).map(t => t.n), orglar: z.orglar } }));
   const ROT = [-2.2, 1.6, -1.2, 2, -1.7, 1.3];
@@ -183,23 +189,23 @@ const KESH = "shj_kesh1", TOPQO = [];
 function keshOl() {
   try {
     const k = JSON.parse(localStorage.getItem(KESH) || "null"); if (!k) return;
-    ITT.forEach(t => t.orglar.forEach(o => { const d = o.tg && k.odam?.[o.tg]; if (d?.name) { o.n = d.name; if (d.photo) o.photo = d.photo; o.user = d.user } }));
+    BARCHA.forEach(t => t.orglar.forEach(o => { const d = o.tg && k.odam?.[o.tg]; if (d?.name) { o.n = d.name; if (d.photo) o.photo = d.photo; o.user = d.user } }));
     (k.top || []).forEach(x => { const t = x.zona ? ZONA.find(z => z.id === x.key) : ITT.find(i => i.n === x.key); if (t && !t.orglar.some(o => o.n === x.org.n)) t.orglar.push(x.org) });
   } catch {}
 }
 function keshYoz() {
   try {
     const odam = {};
-    ITT.forEach(t => t.orglar.forEach(o => { if (o.tg && o.n && !String(o.n).startsWith("ID ")) odam[o.tg] = { name: o.n, photo: o.photo && o.photo.length < 30000 ? o.photo : undefined, user: o.user } }));
+    BARCHA.forEach(t => t.orglar.forEach(o => { if (o.tg && o.n && !String(o.n).startsWith("ID ")) odam[o.tg] = { name: o.n, photo: o.photo && o.photo.length < 30000 ? o.photo : undefined, user: o.user } }));
     localStorage.setItem(KESH, JSON.stringify({ odam, top: TOPQO }));
   } catch {}
 }
 async function odamlarniYukla() {
-  const ids = [...new Set(ITT.flatMap(t => t.orglar.map(o => o.tg).filter(Boolean)))];
+  const ids = [...new Set(BARCHA.flatMap(t => t.orglar.map(o => o.tg).filter(Boolean)))];
   if (!ids.length) return;
   try {
     const r = await api("/api/shajara?ids=" + ids.join(","));
-    ITT.forEach(t => t.orglar.forEach(o => { const d = o.tg && r.odamlar?.[o.tg]; if (d?.yashirin) HOLAT = "yashirin"; else if (r.odamlar && o.tg && !d) HOLAT = HOLAT || "bazada topilmadi"; if (d && d.name) { o.n = d.name; if (d.photo) o.photo = d.photo; o.user = d.username } }));
+    BARCHA.forEach(t => t.orglar.forEach(o => { const d = o.tg && r.odamlar?.[o.tg]; if (d?.yashirin) HOLAT = "yashirin"; else if (r.odamlar && o.tg && !d) HOLAT = HOLAT || "bazada topilmadi"; if (d && d.name) { o.n = d.name; if (d.photo) o.photo = d.photo; o.user = d.username } }));
   } catch (e) { HOLAT = String(e?.message || e).slice(0, 80) }
 }
 
