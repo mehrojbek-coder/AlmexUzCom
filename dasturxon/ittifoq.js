@@ -19,7 +19,7 @@ const ITT = [
     { tg: 8997018392, rol: "1-organizator" }, { tg: 8110374958, rol: "1-organizator" }], tarix: [["12.01.2026", "Padshax ittifoqi ochildi."]] },
   { n: "Azakaban", photo: "img/azakaban.jpg", orglar: [], tarix: [] },
   { n: "Xarvard", photo: "img/xarvard.jpg", yil: "2026", orglar: [], tarix: [["13.08.2026", "Mehroj tomonidan sotib olingan."]] },
-  { n: "Omon", photo: "img/omon.jpg", yil: "2026", orglar: [], tarix: [["08.09.2026", "Ittifoq Mehrojga sotildi, Mehroj sotib oldi."]] }];
+  { n: "Omon", photo: "img/omon.jpg", yil: "2026", orglar: [{ tg: 8997139393, rol: "Org" }], tarix: [["08.09.2026", "Ittifoq Mehrojga sotildi, Mehroj sotib oldi."]] }];
 const odamAt = o => { if (o.tg && !o.n) o.n = "ID " + o.tg; return o };
 ITT.forEach(t => t.orglar.forEach(odamAt));
 const ZONA = [{ id: "pik", n: "PIK" }, { id: "padshax", n: "PADSHAX" }, { id: "almex", n: "ALMEX" }];
