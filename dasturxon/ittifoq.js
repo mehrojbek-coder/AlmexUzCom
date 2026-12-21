@@ -183,7 +183,7 @@ function doska(onPick) {
   return svg;
 }
 
-let HOLAT = "";
+let HOLAT = "", YANGILA = () => {};
 // oxirgi yuklangan ma'lumot qurilmada saqlanadi: keyingi safar sahifa darrov to'liq ochiladi
 const KESH = "shj_kesh1", TOPQO = [];
 function keshOl() {
@@ -215,6 +215,7 @@ async function toifadanOrglar() {
   try {
     for (let dan = 0, sahifa = 0; sahifa < 12; sahifa++) {
       const r = await api("/api/top?from=" + dan);
+      const oldin = TOPQO.length;
       for (const x of r.top || []) {
         const tf = String(x.toifa || "").toLowerCase();
         if (x.padshax || !x.name || !/org/.test(tf)) continue;
@@ -225,6 +226,7 @@ async function toifadanOrglar() {
         const org = { n: x.name, photo: x.photo || undefined, rol: String(x.toifa).replace(/\borg\b/i, "Organizator").replace(/^almx/i, "Almex") };
         t.orglar.push(org); TOPQO.push({ zona: !kalit, key: t.id || t.n, org });
       }
+      if (TOPQO.length !== oldin) YANGILA();
       if (!r.yana) break; dan += (r.top || []).length;
     }
   } catch {}
@@ -249,10 +251,14 @@ window.galaktikaEkran = async function () {
   let joriy = null; const infoK = i => { joriy = i; info(i) };
   screen(el("h1", { className: "shj-h1" }, "Ittifoq shajarasi"), el("p", { className: "shj-sub" }, "Padshax imperiyasi · 3 zona · 6 ittifoq"), doska(infoK), dosye, end(back(orq)));
   // sahifa darrov ochiladi; ma'lumot orqada yuklanadi va ochiq turgan dosye o'zi yangilanadi
-  await Promise.allSettled([odamlarniYukla(), toifadanOrglar()]);
-  // ID bo'yicha topilmagan joy egalari o'rniga TOPdan topilgan orglar yetarli bo'lsa, ID qatorlarini olib tashlaydi (o'z joyida: dosye havolasi buzilmaydi)
-  ITT.forEach(t => { const bosh = t.orglar.filter(o => o.tg && o.joriy && String(o.n).startsWith("ID ")), topilgan = t.orglar.filter(o => !o.tg); if (bosh.length && topilgan.length >= bosh.length) bosh.forEach(o => t.orglar.splice(t.orglar.indexOf(o), 1)); });
-  keshYoz();
-  if (joriy && location.hash === "#/galaktika" && !dosye.hidden) info(joriy);
+  const tugat = () => {
+    // ID bo'yicha topilmagan joy egalari o'rniga TOPdan topilgan orglar yetarli bo'lsa, ID qatorlarini olib tashlaydi (o'z joyida: dosye havolasi buzilmaydi)
+    ITT.forEach(t => { const bosh = t.orglar.filter(o => o.tg && o.joriy && String(o.n).startsWith("ID ")), topilgan = t.orglar.filter(o => !o.tg); if (bosh.length && topilgan.length >= bosh.length) bosh.forEach(o => t.orglar.splice(t.orglar.indexOf(o), 1)); });
+    keshYoz();
+    if (joriy && location.hash === "#/galaktika" && !dosye.hidden) info(joriy);
+  };
+  YANGILA = tugat;
+  // har manba tayyor bo'lishi bilan ekran yangilanadi (ikkalasini kutmaydi)
+  odamlarniYukla().finally(tugat); toifadanOrglar().finally(tugat);
 };
 })();
