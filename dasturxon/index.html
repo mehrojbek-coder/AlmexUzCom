@@ -1555,7 +1555,7 @@ const ortga = () => go(qaytish);
 // Ittifoq shajarasi: hozircha faqat sayt egasiga (kod alohida faylda, kerak bo'lganda yuklanadi)
 const egaMi = TG?.initDataUnsafe?.user?.id === 7045637579;
 const ittifoqTugma = () => egaMi ? btn("🕵️ Ittifoq shajarasi", () => go("#/galaktika")) : null;
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=3"; s.onload = ok; document.head.append(s) });
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=4"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala();
   if(chala && location.hash===chala.hash){
@@ -1615,7 +1615,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261221e';
+const SAYT_VER = '20261221f';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());

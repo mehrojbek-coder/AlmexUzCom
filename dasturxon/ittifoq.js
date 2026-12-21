@@ -7,9 +7,9 @@ const SERIF = "Lora,Georgia,serif", MONO = "'Courier New',Courier,monospace";
 // [quyuq, o'rta, harf rangi]
 const FON = [["#1d1850", "#4a3fa8", "#CECBF6"], ["#04342C", "#0F6E56", "#9FE1CB"], ["#4A1B0C", "#993C1D", "#F5C4B3"], ["#4B1528", "#993556", "#F4C0D1"],
   ["#042C53", "#185FA5", "#B5D4F4"], ["#412402", "#854F0B", "#FAC775"], ["#173404", "#3B6D11", "#C0DD97"], ["#501313", "#A32D2D", "#F7C1C1"]];
-const NAMUNA = { namuna: true, orglar: [
-  { n: "Kazino", it: ["Ittifoq 1", "Ittifoq 2"] }, { n: "Camelot", it: ["Ittifoq 3", "Ittifoq 4", "Ittifoq 5"] },
-  { n: "Azakaban", it: ["Ittifoq 6"] }, { n: "Xarvard", it: ["Ittifoq 7", "Ittifoq 8"] }, { n: "Omon", it: ["Ittifoq 9", "Ittifoq 10"] }] };
+const NAMUNA = { ittifoqlar: true, orglar: [
+  { n: "Kazino", photo: "img/kazino.jpg", it: [] }, { n: "Camelot", photo: "img/camelot.jpg", it: [] }, { n: "Padshax", photo: "img/padshax.jpg", it: [] },
+  { n: "Azakaban", photo: "img/azakaban.jpg", it: [] }, { n: "Xarvard", photo: "img/xarvard.jpg", it: [] }, { n: "Omon", photo: "img/omon.jpg", it: [] }] };
 
 if (!document.getElementById("shj-css")) {
   const st = document.createElement("style"); st.id = "shj-css";
@@ -27,8 +27,8 @@ if (!document.getElementById("shj-css")) {
 
 function doska(data, onPick) {
   const N = data.orglar.length, maxK = Math.max(1, ...data.orglar.map(o => o.it.length));
-  const slot = 356 / N, OW = Math.max(46, Math.min(96, slot - 8)), NW = Math.min(78, slot - 4);
-  const Y_OWN = 48, Y_ORG = 204, ORG_H = 102, Y_IT = 352, H = Y_IT + maxK * 42 + 28;
+  const slot = 372 / N, OW = Math.max(46, Math.min(96, slot - 4)), NW = Math.min(78, slot - 4);
+  const Y_OWN = 48, Y_ORG = 204, ORG_H = 102, Y_IT = 352, H = data.ittifoqlar ? Y_ORG + ORG_H + 44 : Y_IT + maxK * 42 + 28;
   const svg = mk("svg", { viewBox: `0 0 380 ${H}`, width: "100%", role: "img", "aria-label": "Ittifoq shajarasi: tergov doskasi" });
   svg.style.cssText = "display:block;border-radius:16px;box-shadow:0 14px 34px #000a";
   const D = mk("defs", {}, svg);
@@ -59,12 +59,12 @@ function doska(data, onPick) {
   const sm = mk("text", { x: 58, y: 38, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "#E24B4A", "font-family": MONO, "letter-spacing": 2 }, stamp); sm.textContent = "MAXFIY";
 
   const S = mk("g", {}, svg), C = mk("g", {}, svg);
-  const nodes = [{ id: "o", n: "Padshax Owner", x: 190, y: Y_OWN, w: 118, h: 112, lv: "owner", rot: 0, info: { title: "Padshax Owner", rol: `Eng tepada · ${N} ta org`, items: data.orglar.map(o => o.n) } }];
+  const nodes = [{ id: "o", n: "Padshax Owner", x: 190, y: Y_OWN, w: 118, h: 112, lv: "owner", rot: 0, info: { title: "Padshax Owner", rol: data.ittifoqlar ? `Eng tepada · ${N} ta ittifoq` : `Eng tepada · ${N} ta org`, items: data.orglar.map(o => o.n) } }];
   const ROT = [-2.6, 1.8, -1.3, 2.5, -1.9, 1.2, -2.2, 2];
   data.orglar.forEach((o, i) => {
-    const x = 12 + slot * i + slot / 2;
+    const x = 4 + slot * i + slot / 2;
     nodes.push({ id: "g" + i, n: kes(o.n, Math.max(6, Math.floor(OW / 7.2))), x, y: Y_ORG, w: OW, h: ORG_H, p: "o", lv: "org", f: i % FON.length, rot: ROT[i % ROT.length], photo: o.photo, letter: (o.n[0] || "?").toUpperCase(), k: o.it.length,
-      info: { title: o.n, rol: `Org · ${o.it.length} ta ittifoq`, items: o.it } });
+      info: { title: o.n, rol: data.ittifoqlar ? "Ittifoq" : `Org · ${o.it.length} ta ittifoq`, items: o.it } });
     o.it.forEach((t, j) => nodes.push({ id: `g${i}_${j}`, n: kes(t, Math.max(6, Math.floor((NW - 6) / 6.3))), x: Math.min(374 - NW / 2, Math.max(6 + NW / 2, x + (j % 2 ? 3 : -3))), y: Y_IT + j * 42, w: NW, h: 32, p: "g" + i, lv: "it", rot: (j % 2 ? 2.4 : -2.2),
       info: { title: t, rol: `Ittifoq · ${o.n} tarkibida`, items: [] } }));
   });
@@ -102,15 +102,15 @@ function doska(data, onPick) {
     } else if (n.lv === "org") {
       const f = FON[n.f], ph = ORG_H - 40;
       mk("rect", { x: x + 6, y: y + 10, width: n.w - 12, height: ph, fill: `url(#f${n.f})` }, g);
-      if (n.photo && /^https:\/\//.test(n.photo)) {
+      if (n.photo && /^(https:\/\/|img\/)/.test(n.photo)) {
         const cp = mk("clipPath", { id: "cp" + idx }, D); mk("rect", { x: x + 6, y: y + 10, width: n.w - 12, height: ph }, cp);
-        mk("image", { href: n.photo, x: x + 6, y: y + 10, width: n.w - 12, height: ph, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#cp${idx})` }, g);
+        mk("image", { href: n.photo, x: x + 6, y: y + 10, width: n.w - 12, height: ph, preserveAspectRatio: "xMidYMid meet", "clip-path": `url(#cp${idx})` }, g);
       } else {
         const l = mk("text", { x: n.x, y: y + 10 + ph / 2 + 11, "text-anchor": "middle", "font-size": 34, "font-weight": 600, fill: f[2], "font-family": SERIF }, g); l.textContent = n.letter;
       }
       mk("rect", { x: x + 6.5, y: y + 10.5, width: n.w - 13, height: ph - 1, fill: "none", stroke: "#fff", "stroke-opacity": 0.14 }, g);
-      const t = mk("text", { x: n.x, y: y + ORG_H - 21, "text-anchor": "middle", "font-size": 12.5, "font-weight": 600, fill: "#2b2418", "font-family": SERIF }, g); t.textContent = n.n;
-      const c = mk("text", { x: n.x, y: y + ORG_H - 7, "text-anchor": "middle", "font-size": 10.5, fill: "#8a7656", "font-family": MONO }, g); c.textContent = `${n.k} ittifoq`;
+      const t = mk("text", { x: n.x, y: y + ORG_H - 21, "text-anchor": "middle", "font-size": OW < 70 ? 10.5 : 12.5, "font-weight": 600, fill: "#2b2418", "font-family": SERIF }, g); t.textContent = n.n;
+      const c = mk("text", { x: n.x, y: y + ORG_H - 7, "text-anchor": "middle", "font-size": 10.5, fill: "#8a7656", "font-family": MONO }, g); c.textContent = n.k ? `${n.k} ittifoq` : "ittifoq";
       mk("rect", { x: n.x - 17, y: y - 7, width: 34, height: 13, fill: "#EADFC0", opacity: 0.8, transform: `rotate(-4 ${n.x} ${y})` }, g);
     } else {
       mk("path", { d: `M${x + n.w - 9} ${y + n.h} L${x + n.w} ${y + n.h - 9} L${x + n.w} ${y + n.h} Z`, fill: "#B9A66B" }, g);
@@ -153,10 +153,10 @@ window.galaktikaEkran = async function () {
   };
   const son = (n, t) => el("div", null, el("b", null, String(n)), el("span", null, t));
   const itSoni = data.orglar.reduce((a, o) => a + o.it.length, 0);
-  screen(h1("Ittifoq shajarasi"), p("Padshax Owner → orglar → ittifoqlar"),
-    el("div", { className: "shj-stat" }, son(data.orglar.length, "org"), son(itSoni, "ittifoq")),
+  screen(h1("Ittifoq shajarasi"), p(data.ittifoqlar ? "Padshax Owner → ittifoqlar" : "Padshax Owner → orglar → ittifoqlar"),
+    el("div", { className: "shj-stat" }, data.ittifoqlar ? son(data.orglar.length, "ittifoq") : [son(data.orglar.length, "org"), son(itSoni, "ittifoq")]),
     doska(data, info), dosye,
-    data.namuna ? p("Hozircha namuna ma'lumot: haqiqiy orglar va ittifoqlar keyin ulanadi.") : null,
+    data.ittifoqlar ? p("Orglar (Telegramdan) keyin ulanadi.") : null,
     end(back(orq)));
 };
 })();
