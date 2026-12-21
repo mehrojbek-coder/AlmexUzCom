@@ -8,18 +8,18 @@ const SERIF = "Lora,Georgia,serif", MONO = "'Courier New',Courier,monospace";
 const FON = [["#1d1850", "#4a3fa8", "#CECBF6"], ["#04342C", "#0F6E56", "#9FE1CB"], ["#4A1B0C", "#993C1D", "#F5C4B3"], ["#4B1528", "#993556", "#F4C0D1"],
   ["#042C53", "#185FA5", "#B5D4F4"], ["#412402", "#854F0B", "#FAC775"], ["#173404", "#3B6D11", "#C0DD97"], ["#501313", "#A32D2D", "#F7C1C1"]];
 
-const OLD = { n: "Old Jama", rol: "PIK 1-organizator · reklama kapitani", photo: "img/old-owner.jpg" };
+const OLD = { n: "Old Jama", rol: "PIK 1-organizator", izoh: "Kazino va Camelot reklama kapitani", photo: "img/old-owner.jpg" };
 const ITT = [
   { n: "Kazino", photo: "img/kazino.jpg", yil: "2024", zona: "pik", orglar: [OLD], tarix: [
     ["03.12.2024", "Kazino ittifoqi ochildi."],
     ["12.10.2025", "Kazinoning 1-owneri Pazeek (@Pazeek) ittifoqni Padshax Owner Mehrojga sotdi. Mehroj sotib oldi va shundan beri egalik qiladi."]] },
   { n: "Camelot", photo: "img/camelot.jpg", yil: "2025", zona: "pik", orglar: [OLD], tarix: [["15.11.2025", "Camelot ittifoqi ochildi."]] },
   { n: "Padshax", photo: "img/padshax.jpg", yil: "2026", zona: "padshax", orglar: [
-    { tg: 1239540970, rol: "Hozirgi org" }, { tg: 8334919786, rol: "Hozirgi org" },
-    { tg: 8997018392, rol: "1-organizator" }, { tg: 8110374958, rol: "1-organizator" }], tarix: [["12.01.2026", "Padshax ittifoqi ochildi."]] },
+    { tg: 1239540970, rol: "Padshax hozirgi organizator" }, { tg: 8334919786, rol: "Padshax hozirgi organizator" },
+    { tg: 8997018392, rol: "Padshax 1-organizator" }, { tg: 8110374958, rol: "Padshax 1-organizator" }], tarix: [["12.01.2026", "Padshax ittifoqi ochildi."]] },
   { n: "Azakaban", photo: "img/azakaban.jpg", orglar: [], tarix: [] },
   { n: "Xarvard", photo: "img/xarvard.jpg", yil: "2026", orglar: [], tarix: [["13.08.2026", "Mehroj tomonidan sotib olingan."]] },
-  { n: "Omon", photo: "img/omon.jpg", yil: "2026", orglar: [{ tg: 8997139393, rol: "Org" }], tarix: [["08.09.2026", "Ittifoq Mehrojga sotildi, Mehroj sotib oldi."]] }];
+  { n: "Omon", photo: "img/omon.jpg", yil: "2026", orglar: [{ tg: 8997139393, rol: "Omon Organizator" }], tarix: [["08.09.2026", "Ittifoq Mehrojga sotildi, Mehroj sotib oldi."]] }];
 const odamAt = o => { if (o.tg && !o.n) o.n = "ID " + o.tg; return o };
 ITT.forEach(t => t.orglar.forEach(odamAt));
 const ZONA = [{ id: "pik", n: "PIK" }, { id: "padshax", n: "PADSHAX" }, { id: "almex", n: "ALMEX" }];
@@ -41,7 +41,9 @@ if (!document.getElementById("shj-css")) {
 
 if (!document.getElementById("shj-css2")) {
   const st = document.createElement("style"); st.id = "shj-css2";
-  st.textContent = `body.shj #guruh,body.shj #hamma{display:none!important}
+  st.textContent = `.shj-dosye i.egasi{margin:3px 0 0;padding:2px 10px;background:linear-gradient(135deg,#ffe9a8,#f0bd4c);color:#4a3200;font:700 11px/1.6 system-ui,sans-serif;display:block;width:fit-content}
+.shj-dosye .shj-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.shj-dosye .shj-t b{margin:0}.shj-dosye .shj-iz{font-size:12px;color:#5a4a2c}
+body.shj #guruh,body.shj #hamma{display:none!important}
 .shj-dosye .shj-o{display:flex;align-items:center;gap:8px;margin:6px 0}.shj-dosye .shj-o img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #b88a2e}
 .shj-dosye .shj-av{width:30px;height:30px;border-radius:50%;border:2px solid #b88a2e;background:#2b2418;color:#FCE6AE;display:flex;align-items:center;justify-content:center;font:600 14px Lora,Georgia,serif;flex:none}.shj-dosye .shj-h{display:block;font-size:11px;letter-spacing:2px;color:#9a3b30;margin:10px 0 2px}`;
   document.head.append(st);
@@ -78,7 +80,7 @@ function doska(onPick) {
   const meIsm = [me.first_name, me.last_name].filter(Boolean).join(" ") + (me.username ? ` (@${me.username})` : "");
   const colX = i => GX + i * (CW + GX) + CW / 2;
   const nodes = [];
-  nodes.push({ id: "o", lv: "owner", x: W / 2, y: Y_OWN, w: 112, h: 108, rot: 0, info: { title: "Padshax Owner", rol: (meIsm ? meIsm + " · " : "") + "Eng tepada", items: ZONA.map(z => z.n + " zonasi") } });
+  nodes.push({ id: "o", lv: "owner", x: W / 2, y: Y_OWN, w: 112, h: 108, rot: 0, info: { title: me.first_name || "Mehroj", belgi: "Padshax Owner", rol: (me.username ? "@" + me.username + " · " : "") + "Eng tepada", items: ZONA.map(z => z.n + " zonasi") } });
   ZONA.forEach((z, i) => nodes.push({ id: "z" + z.id, lv: "zona", n: z.n, x: colX(i), y: Y_Z, w: CW, h: 74, p: "o", rot: [-1.2, 0.8, -0.7][i],
     info: { title: z.n + " zonasi", rol: "Turnir zonasi", items: ITT.filter(t => t.zona === z.id).map(t => t.n) } }));
   const ROT = [-2.2, 1.6, -1.2, 2, -1.7, 1.3];
@@ -177,7 +179,7 @@ async function toifadanOrglar() {
         const kalit = Object.keys(ATAMA).find(k => tf.includes(k));
         const t = kalit && ITT.find(i => i.n === ATAMA[kalit]);
         if (!t || t.orglar.some(o => o.n === x.name)) continue;
-        t.orglar.push({ n: x.name, photo: x.photo || undefined, rol: x.toifa });
+        t.orglar.push({ n: x.name, photo: x.photo || undefined, rol: String(x.toifa).replace(/\borg\b/i, "Organizator") });
       }
       if (!r.yana) break; dan += (r.top || []).length;
     }
@@ -195,9 +197,9 @@ window.galaktikaEkran = async function () {
   const dosye = el("div", { className: "shj-dosye", ariaLive: "polite", hidden: true });
   const info = i => {
     dosye.hidden = false; dosye.classList.remove("yangi"); void dosye.offsetWidth; dosye.classList.add("yangi");
-    dosye.replaceChildren(...[el("small", null, "DOSYE"), el("b", null, i.title), i.rol,
+    dosye.replaceChildren(...[el("small", null, "DOSYE"), i.belgi ? el("div", { className: "shj-t" }, el("b", null, i.title), egasi(i.belgi)) : el("b", null, i.title), i.rol,
       i.items.length ? el("div", null, i.items.map(t => el("i", null, t))) : null,
-      i.orglar?.length ? [el("span", { className: "shj-h" }, "ORGLAR"), i.orglar.map(o => el("div", { className: "shj-o" }, (o.photo ? el("img", { src: o.photo, alt: "" }) : el("span", { className: "shj-av" }, "?")), el("div", null, el("strong", null, o.n), o.user ? " @" + o.user : "", el("br"), o.rol)))] : null,
+      i.orglar?.length ? [el("span", { className: "shj-h" }, "ORGLAR"), i.orglar.map(o => el("div", { className: "shj-o" }, (o.photo ? el("img", { src: o.photo, alt: "" }) : el("span", { className: "shj-av" }, "?")), el("div", null, el("strong", null, o.n), o.user ? " @" + o.user : "", egasi(o.rol), o.izoh ? el("span", { className: "shj-iz" }, o.izoh) : null)))] : null,
       (i.orglar?.some(o => o.tg && String(o.n).startsWith("ID ")) && HOLAT) ? el("small", null, "Server: " + HOLAT) : null,
       i.tarix?.length ? [el("span", { className: "shj-h" }, "TARIX"), el("div", { className: "shj-tl" }, i.tarix.map(([d, m]) => el("p", null, el("strong", null, d), " " + m)))] : null].flat(Infinity).filter(x => x != null));
     try { dosye.scrollIntoView({ behavior: TINCH ? "auto" : "smooth", block: "nearest" }) } catch {}
