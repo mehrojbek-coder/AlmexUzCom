@@ -362,18 +362,14 @@ body #ovoz{width:30px;font-size:13px}
 body #til{right:44px}
 body #guruh,body #rek{min-height:0}
 body #rek{border-radius:13px}
-/* pastdagi ikki tugma bitta qatorda, ixcham */
-body #hamma,body #guruh{bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 8px);height:36px;line-height:36px;width:calc(50% - 20px);max-width:170px;margin:0;padding:0 8px;font-size:13px;overflow:hidden;text-overflow:ellipsis}
-body #hamma{left:auto;right:calc(50% + 4px);translate:none}
-body #guruh{left:calc(50% + 4px);right:auto}
-body:has(#guruh[hidden]) #hamma{right:50%;translate:50% 0}
-body main{padding-bottom:calc(62px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
-body .varaq{padding-bottom:calc(58px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
-body #rek{bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 50px)}
-body:has(#guruh[hidden]) #rek{bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 50px)}
-body.rek main,body.rek .varaq{padding-bottom:calc(100px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
-body .ochilish{padding-bottom:calc(58px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
-body.rek .ochilish{padding-bottom:calc(100px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+/* pastdagi ikki tugma: joyi avvalgidek, ixchamroq */
+body #hamma{bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 8px);height:34px;line-height:34px;padding:0 18px;font-size:13px}
+body #guruh{bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 48px);width:max-content;max-width:calc(100% - 32px);height:32px;line-height:32px;padding:0 18px;font-size:12.5px}
+body main{padding-bottom:calc(92px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+body .varaq{padding-bottom:calc(88px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+body .ochilish{padding-bottom:calc(88px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+body.rek main,body.rek .varaq{padding-bottom:calc(86px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+body.rek .ochilish{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
 /* hamkor: ilova har ochilganda to'liq oyna */
 #kirish{position:fixed;inset:0;z-index:7000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 24px) 28px calc(24px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px));text-align:center;overflow:auto;background:radial-gradient(circle at 50% 34%,#33478f,#070c20 74%)}
 #kirish>*{flex:none}
@@ -387,7 +383,7 @@ body.rek .ochilish{padding-bottom:calc(100px + env(safe-area-inset-bottom) + var
 </head>
 <body>
 <main id="app"></main>
-<script src="til/til.js?v=2"></script>
+<script src="til/til.js?v=3"></script>
 <script src="savollar.js?v=3"></script>
 <script src="taomlar.js?v=2"></script>
 <script>
@@ -451,7 +447,7 @@ if(TG){ TG.ready(); TG.expand(); try{ TG.setHeaderColor("#0b1230"); TG.setBackgr
   if(TG.isVersionAtLeast?.("8.0") && /^(ios|android)/.test(TG.platform)){ try{ TG.requestFullscreen(); TG.disableVerticalSwipes() }catch{} }
 }
 const DX_GURUH = "https://t.me/+-L13F9oiqVsxMjQy";
-const guruhTugma = el("button",{type:"button", id:"guruh", ariaLabel:"Dasturxonchilar guruhi", onclick:()=>openTg(DX_GURUH)}, T("💬 Guruh"));
+const guruhTugma = el("button",{type:"button", id:"guruh", ariaLabel:"Dasturxonchilar guruhi", onclick:()=>openTg(DX_GURUH)}, T("💬 Dasturxonchilar guruhiga qo'shiling"));
 const openTg = url => TG ? TG.openTelegramLink(url) : open(url, "_blank");
 const MEN = (TG?.initDataUnsafe?.user?.first_name||"").trim().slice(0,24) || "Mehmon";
 const mem = {};
@@ -475,7 +471,7 @@ let chala = null;
 const hammaTugma = el("button",{type:"button", id:"hamma", onclick:()=>{
   if(app.querySelector(".opt, textarea, .tanlov")) chala = {hash:location.hash, oyna:[...app.children].filter(e => !e.matches(".parda"))};
   go("#/top");
-}}, T("🏆 Dasturxonlar"));
+}}, T("🏆 Barcha dasturxonlar"));
 // til tanlash (savolga javob yoki tilak yozish paytida yashirinadi: sahifa qayta yuklanadi)
 const tilTugma = el("button",{type:"button", id:"til", ariaLabel:"Til / Язык / Language", onclick:()=>{
   const parda = el("div",{className:"parda"}), yop = () => parda.remove();
