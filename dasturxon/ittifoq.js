@@ -162,9 +162,9 @@ function doska(onPick) {
   const nodes = [];
   nodes.push({ id: "o", lv: "owner", x: W / 2, y: Y_OWN, w: 112, h: 108, rot: 0, accent: GD, info: { accent: GD, title: me.first_name || "Mehroj", belgi: "Padshax Owner", rol: (me.username ? "@" + me.username + " · " : "") + "Eng tepada", items: ZONA.map(z => z.n + " zonasi"), orglar: FULL } });
   ZONA.forEach((z, i) => nodes.push({ id: "z" + z.id, lv: "zona", n: z.n, x: colX(i), y: Y_Z, w: CW, h: 74, p: "o", rot: 0, accent: ZC[z.id], tart: TART_Z[z.id],
-    info: { accent: ZC[z.id], title: z.n + " zonasi", rol: "Turnir zonasi · " + TART_Z[z.id] + "-bo'lib ochilgan", items: ITT.filter(t => t.zona === z.id).map(t => t.n), orglar: z.orglar } }));
+    info: { accent: ZC[z.id], title: z.n + " zonasi", rol: (z.id === "padshax" ? "Yagona family zona: hamma ittifoqni birlashtirib turadi" : "Turnir zonasi") + " · " + TART_Z[z.id] + "-bo'lib ochilgan", items: z.id === "padshax" ? ITT.map(t => t.n) : ITT.filter(t => t.zona === z.id).map(t => t.n), orglar: z.orglar } }));
   ITT.forEach((t, i) => nodes.push({ id: "i" + i, lv: "it", n: t.n, photo: t.photo, yil: t.yil, zona: t.zona, x: colX(i % 3), y: i < 3 ? Y_I1 : Y_I2, w: CW, h: CH, p: t.zona ? "z" + t.zona : null, rot: 0, accent: AKS[t.n], tart: TART_IT[t.n],
-    info: { accent: AKS[t.n], title: t.n, rol: "Ittifoq" + (t.yil ? ` · ${t.yil}-yil` : "") + ` · ${TART_IT[t.n]}-bo'lib ochilgan`, items: [], orglar: t.orglar, tarix: t.tarix, guruhBot: t.n.toLowerCase() } }));
+    info: { accent: AKS[t.n], title: t.n, rol: (t.n === "Padshax" ? "Ham ittifoq, ham yagona family zona" : "Ittifoq") + (t.yil ? ` · ${t.yil}-yil` : "") + ` · ${TART_IT[t.n]}-bo'lib ochilgan`, items: [], orglar: t.orglar, tarix: t.tarix, guruhBot: t.n.toLowerCase() } }));
   const by = {}; nodes.forEach(n => by[n.id] = n);
   const lvOrder = { owner: 0, zona: 1, it: 2 };
 
@@ -217,7 +217,7 @@ function doska(onPick) {
       [[x + 6, y + 6, 1, 1], [x + n.w - 6, y + 6, -1, 1], [x + 6, y + n.h - 6, 1, -1], [x + n.w - 6, y + n.h - 6, -1, -1]].forEach(([a, b, s, u]) => mk("path", { d: `M${a} ${b + 7 * u} V${b} H${a + 7 * s}`, fill: "none", stroke: n.accent, "stroke-opacity": 0.7, "stroke-width": 1 }, g));
       const tt = mk("text", { x: n.x, y: y + 32, "text-anchor": "middle", "font-size": 16, "font-weight": 800, fill: "#fff", "font-family": MONOF, "letter-spacing": 3 }, g); tt.textContent = n.n;
       mk("rect", { x: n.x - 22, y: y + 40, width: 44, height: 1.6, rx: 1, fill: n.accent }, g);
-      const st = mk("text", { x: n.x, y: y + 57, "text-anchor": "middle", "font-size": 8.5, fill: n.accent, "font-family": MONOF, "letter-spacing": 2 }, g); st.textContent = "TURNIR ZONASI";
+      const st = mk("text", { x: n.x, y: y + 57, "text-anchor": "middle", "font-size": 8.5, fill: n.accent, "font-family": MONOF, "letter-spacing": 2 }, g); st.textContent = n.id === "zpadshax" ? "FAMILY ZONA" : "TURNIR ZONASI";
     } else {
       frame(n.accent || CY, 1.4, 10);
       const pw = n.w - 14, ph = pw - 14;
