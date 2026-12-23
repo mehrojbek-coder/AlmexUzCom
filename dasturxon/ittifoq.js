@@ -93,7 +93,7 @@ body.shj main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .shj-gq{width:100%;box-sizing:border-box;margin:2px 0 8px;padding:10px 12px;border-radius:12px;border:1px solid #2a2c31;background:#111215;color:#fff;font:14px system-ui,sans-serif;outline:none}
 .shj-gq:focus{border-color:#c4a468}
 .shj-gr{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid #222428;content-visibility:auto;contain-intrinsic-size:auto 52px}.shj-gr:last-child{border-bottom:0}
-.shj-gr>div{min-width:0}.shj-gr.tap{cursor:pointer}.shj-gr.tap:active{background:rgba(196,164,104,.1)}
+.shj-gl-i{width:34px;height:34px;border-radius:9px;object-fit:cover;flex:none;box-shadow:0 0 0 1px #2c2e33}.shj-gr>div{min-width:0}.shj-gr.tap{cursor:pointer}.shj-gr.tap:active{background:rgba(196,164,104,.1)}
 .shj-dosye .shj-gr b{font:600 13px/1.3 system-ui,sans-serif;margin:0;color:#fff}
 .shj-dosye .shj-gr small{display:block;margin:1px 0 0;letter-spacing:0;font-size:11px;font-weight:400;color:#8d8f94;text-transform:none}
 .shj-gn{margin-left:auto;flex:none;font:700 12px system-ui,sans-serif;color:#c4a468;white-space:nowrap}
@@ -405,10 +405,12 @@ window.galaktikaEkran = async function () {
       if (!list.length) { box.replaceChildren(sar, el("p", { className: "shj-gm" }, "Bu bot hali birorta guruhni ko'rmagan.")); return }
       const jami = list.reduce((a, g) => a + (g.members || 0), 0), adm = list.filter(g => g.admin).length;
       const vaqt = r.updated ? new Date(r.updated * 1000).toLocaleString("uz-UZ", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+      const logo = ITT.find(t => t.n.toLowerCase() === bot)?.photo || "";
       const ul = el("div", { className: "shj-gl" });
       const qur = list2 => ul.replaceChildren(...list2.slice(0, ul._lim || 60).map(g => {
         const ochiq = !!g.username;
         const row = el("div", { className: "shj-gr" },
+          logo ? el("img", { className: "shj-gl-i", src: logo, alt: "", loading: "lazy" }) : null,
           el("div", null, el("b", null, (g.admin ? "⭐ " : "") + (g.title || "Nomsiz")),
             el("small", null, [ochiq ? "@" + g.username : "yopiq guruh", g.owner ? "egasi: " + g.owner + (g.owner_user ? " @" + g.owner_user : "") : ""].filter(Boolean).join(" · "))),
           g.members != null ? el("span", { className: "shj-gn" }, "👥 " + g.members.toLocaleString("en-US")) : null);
