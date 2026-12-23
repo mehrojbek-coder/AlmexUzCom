@@ -515,22 +515,21 @@ window.galaktikaEkran = async function () {
   const ICON = { map: "◈", imp: "⚑", list: "☻", tx: "◷" };
   const tabs = {};
   const kor = k => {
-    [["map", pMap], ["imp", pImp], ["list", pList], ["tx", pTarix]].forEach(([kk, pn]) => { pn.hidden = kk !== k; tabs[kk].classList.toggle("on", kk === k) });
+    [["map", pMap], ["imp", pImp], ["list", pList]].forEach(([kk, pn]) => { pn.hidden = kk !== k; tabs[kk].classList.toggle("on", kk === k) });
     if (k === "imp") impChiz();
     if (k === "list") mansabChiz(pList, (o, c) => profil(o, c));
-    if (k === "tx") tarixChiz(pTarix);
     try { window.scrollTo({ top: 0, behavior: TINCH ? "auto" : "smooth" }) } catch {}
   };
-  [["map", "Shajara"], ["imp", "Imperiya"], ["list", "Мансабпараслар"], ["tx", "Tarix"]].forEach(([k, t]) => { tabs[k] = el("button", { type: "button", className: "shj-tb", onclick: () => kor(k) }, el("i", null, k === "list" ? el("img", { src: "img/mansab.jpg", alt: "", className: "shj-ti-img" }) : ICON[k]), el("span", null, t)); tab.append(tabs[k]) });
+  [["map", "Shajara"], ["list", "Мансабпараслар"], ["imp", "Xarita"]].forEach(([k, t]) => { tabs[k] = el("button", { type: "button", className: "shj-tb", onclick: () => kor(k) }, el("i", null, k === "list" ? el("img", { src: "img/mansab.jpg", alt: "", className: "shj-ti-img" }) : ICON[k]), el("span", null, t)); tab.append(tabs[k]) });
   tabs.map.classList.add("on");
   document.body.append(tab);
   const tozaTab = () => { if (location.hash !== "#/galaktika") { tab.remove(); removeEventListener("hashchange", tozaTab) } };
   addEventListener("hashchange", tozaTab);
   screen(el("div", { className: "shj-hd" }, el("h1", { className: "shj-h1" }, "Padshax imperiyasi"),
-      el("div", { className: "shj-hr" }, el("p", { className: "shj-sub" }, "3 zona · 6 ittifoq"), el("button", { type: "button", className: "shj-hb", onclick: () => kor("tx") }, "▷ Tarixni ko'rish"))),
-    pMap, pImp, pList, pTarix, end(back(orq)));
+      el("div", { className: "shj-hr" }, el("p", { className: "shj-sub" }, "3 zona · 6 ittifoq"), el("button", { type: "button", className: "shj-hb", onclick: () => kor("imp") }, "▷ Xaritani ko'rish"))),
+    pMap, pImp, pList, end(back(orq)));
   // yordamchilar uchun faqat odamlar ro'yxati (xarita, tarix va guruhlar yopiq)
-  if (TG?.initDataUnsafe?.user?.id !== 7045637579) { tabs.map.style.display = "none"; tabs.imp.style.display = "none"; pImp.remove(); tabs.tx.style.display = "none"; tabs.list.style.maxWidth = "none"; document.querySelector(".shj-hd")?.remove(); pMap.remove(); pTarix.remove(); kor("list") }
+  if (TG?.initDataUnsafe?.user?.id !== 7045637579) { tabs.map.style.display = "none"; tabs.imp.style.display = "none"; pImp.remove(); tabs.list.style.maxWidth = "none"; document.querySelector(".shj-hd")?.remove(); pMap.remove(); kor("list") }
   // sahifa darrov ochiladi; ma'lumot orqada yuklanadi va ochiq turgan dosye o'zi yangilanadi
   const tugat = () => {
     // ID bo'yicha topilmagan joy egalari o'rniga TOPdan topilgan orglar yetarli bo'lsa, ID qatorlarini olib tashlaydi (o'z joyida: dosye havolasi buzilmaydi)
