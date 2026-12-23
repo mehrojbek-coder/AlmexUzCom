@@ -25,11 +25,12 @@ const ITT = [
   { n: "Azakaban", photo: "img/azakaban.jpg", orglar: [{ tg: 1684346222, joriy: true, rol: "Azakaban Organizator" }], tarix: [] },
   { n: "Xarvard", photo: "img/xarvard.jpg", yil: "2026", orglar: [], tarix: [["13.08.2026", "Mehroj tomonidan sotib olingan."]] },
   { n: "Omon", photo: "img/omon.jpg", yil: "2026", orglar: [{ tg: 8997139393, joriy: true, rol: "Omon Organizator" }], tarix: [["08.09.2026", "Ittifoq Mehrojga sotildi, Mehroj sotib oldi."]] }];
+const ZONA = [{ id: "pik", n: "PIK", orglar: [{ tg: 8899443067, joriy: true, rol: "PIK zonasi organizatori" }] }, { id: "padshax", n: "PADSHAX", orglar: [{ tg: 8232464824, joriy: true, rol: "Padshax Tournament 1-organizator" }] }, { id: "almex", n: "ALMEX", orglar: [{ tg: 7582952871, joriy: true, rol: "Almex zonasi organizatori" }] }];
+const ZCOL = { pik: "#ff4fd8", padshax: "#ffd24a", almex: "#3dffa8" };
 const odamAt = o => { if (o.tg && !o.n) o.n = "ID " + o.tg; return o };
-ITT.forEach(t => t.orglar.forEach(odamAt)); FULL.forEach(odamAt);
-const BARCHA = [...ITT, { orglar: FULL }];
+ITT.forEach(t => t.orglar.forEach(odamAt)); ZONA.forEach(z => z.orglar.forEach(odamAt)); FULL.forEach(odamAt);
+const BARCHA = [...ITT, ...ZONA, { orglar: FULL }];
 const AKS = { Kazino: "#37c3f0", Camelot: "#e0364a", Padshax: "#f0c14b", Azakaban: "#8fa6c4", Xarvard: "#a566f0", Omon: "#ff7a1f" };
-const ZONA = [{ id: "pik", n: "PIK", orglar: [] }, { id: "padshax", n: "PADSHAX", orglar: [] }, { id: "almex", n: "ALMEX", orglar: [] }];
 
 if (!document.getElementById("shj-css")) {
   const st = document.createElement("style"); st.id = "shj-css";
@@ -301,6 +302,7 @@ window.galaktikaEkran = async function () {
     const key = x => x.tg || x;
     const roles = [];
     ITT.forEach(t => t.orglar.forEach(x => { if (key(x) === key(o)) roles.push({ n: t.n, rol: x.rol, joriy: !!x.joriy, c: AKS[t.n] }) }));
+    ZONA.forEach(z => z.orglar.forEach(x => { if (key(x) === key(o)) roles.push({ n: z.n + " zonasi", rol: x.rol, joriy: !!x.joriy, c: ZCOL[z.id] }) }));
     FULL.forEach(x => { if (key(x) === key(o)) roles.push({ n: "Padshax imperiyasi", rol: x.rol, joriy: !!x.joriy, c: "#f0c14b" }) });
     const yopish = () => { bg.remove(); document.removeEventListener("keydown", esc) };
     const esc = e => { if (e.key === "Escape") yopish() };
