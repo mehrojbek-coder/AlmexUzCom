@@ -30,6 +30,7 @@ button,input,textarea{font:inherit;width:100%;border:0;border-radius:16px;min-he
 button{font-weight:650;cursor:pointer;background:#ffffff0a;color:var(--sut);box-shadow:inset 0 0 0 1px var(--chiziq);transition:transform .12s}
 button:active{transform:scale(.98)}
 button:focus-visible,textarea:focus-visible{outline:2px solid var(--chiroq2);outline-offset:2px}
+button.shjbtn{background:linear-gradient(135deg,#7b4dff 0%,#c94fd8 45%,#ff8a5c 100%);color:#fff;font-weight:750;letter-spacing:.2px;text-shadow:0 1px 2px #0005;box-shadow:inset 0 1px 0 #ffffff55,0 10px 26px -8px #b44dff99}
 button.gold{background:linear-gradient(180deg,#fce6ae,#eebd5f);color:#3a2503;box-shadow:inset 0 1px 0 #fff9,0 10px 26px -10px #f1c36a99}
 button.back{background:none;box-shadow:none;color:var(--xira);font-weight:500;min-height:46px}
 button.opt{text-align:left;padding:14px 20px;font-weight:500;line-height:1.35}
@@ -1564,8 +1565,8 @@ const ortga = () => go(qaytish);
 const egaMi = TG?.initDataUnsafe?.user?.id === 7045637579;
 const SHJ_RUXSAT = [1239540970,1684346222,5153714924,5809547952,6380279876,6590670246,7045637579,7582952871,8110374958,8232464824,8334919786,8421198122,8557337301,8634466699,8726960590,8769647744,8820654218,8845007911,8899443067,8997018392,8997139393,9291724037,9293434813];
 const shjMi = egaMi || SHJ_RUXSAT.includes(TG?.initDataUnsafe?.user?.id);
-const ittifoqTugma = () => egaMi ? btn("🕵️ Ittifoq shajarasi", () => go("#/galaktika")) : shjMi ? btn("👥 Мансабпараслар", () => go("#/galaktika")) : null;
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261224a"; s.onload = ok; document.head.append(s) });
+const ittifoqTugma = () => egaMi ? btn("🕵️ Ittifoq shajarasi", () => go("#/galaktika"), "shjbtn") : shjMi ? btn("👥 Мансабпараслар", () => go("#/galaktika"), "shjbtn") : null;
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261224b"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala();
   if(chala && location.hash===chala.hash){
@@ -1625,7 +1626,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261224a';
+const SAYT_VER = '20261224b';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
