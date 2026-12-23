@@ -10,7 +10,7 @@ const FON = [["#1d1850", "#4a3fa8", "#CECBF6"], ["#04342C", "#0F6E56", "#9FE1CB"
 
 const OLD = { n: "Old Jama", rol: "PIK 1-organizator", izoh: "Kazino va Camelot reklama kapitani", photo: "img/old-owner.jpg" };
 const KC1 = { tg: 8845007911, rol: "Kazino va Camelot 1-organizator" };
-const FULL = [{ tg: 8421198122, joriy: true, rol: "Full organizator · Yordamchi organizator" }, { tg: 6380279876, joriy: true, rol: "Full organizator" }, { tg: 8769647744, joriy: true, rol: "Yordamchi organizator" }];
+const FULL = [{ tg: 7045637579, joriy: true, owner: true, rol: "Padshax Owner · eng tepada" }, { tg: 8421198122, joriy: true, rol: "Full organizator · Yordamchi organizator" }, { tg: 6380279876, joriy: true, rol: "Full organizator" }, { tg: 8769647744, joriy: true, rol: "Yordamchi organizator" }];
 const ITT = [
   { n: "Kazino", photo: "img/kazino.jpg", yil: "2024", zona: "pik", orglar: [
     { tg: 8820654218, joriy: true, rol: "Kazino hozirgi organizator" }, OLD, KC1,
@@ -71,7 +71,16 @@ if (!document.getElementById("shj-css2")) {
 .shj-dosye .shj-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.shj-dosye .shj-t b{margin:0}.shj-dosye .shj-iz{font-size:12px;color:#5a4a2c}
 body.shj #guruh,body.shj #hamma{display:none!important}
 .shj-dosye .shj-o{display:flex;align-items:center;gap:8px;margin:6px 0}.shj-dosye .shj-o img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #b88a2e}
-.shj-tb i img.shj-ti-img{width:24px!important;height:24px!important;max-width:none!important;border-radius:50%;object-fit:cover;display:block}.shj-tb.on .shj-ti-img{box-shadow:0 0 0 1.5px #e3c071}.shj-mh{display:flex;align-items:center;gap:12px;margin:2px 0 12px;text-align:left}.shj-mh img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1.5px solid #e3c071}.shj-mh b{display:block;font:600 21px Lora,Georgia,serif;color:#f1e6c8}.shj-mh small{color:#8b9a93;font-size:12px}.shj-dosye .shj-av{width:30px;height:30px;border-radius:50%;border:2px solid #b88a2e;background:#2b2418;color:#FCE6AE;display:flex;align-items:center;justify-content:center;font:600 14px Lora,Georgia,serif;flex:none}.shj-dosye .shj-h{display:block;font-size:11px;letter-spacing:2px;color:#9a3b30;margin:10px 0 2px}`;
+.shj-tb i img.shj-ti-img{width:24px!important;height:24px!important;max-width:none!important;border-radius:50%;object-fit:cover;display:block}.shj-tb.on .shj-ti-img{box-shadow:0 0 0 1.5px #e3c071}.shj-sc{display:block;margin-top:3px;color:#e3c071;font-size:12px}
+.shj-soc{margin-top:14px;text-align:left}.shj-lkr{margin:8px 0}
+.shj-lk{margin:0;padding:8px 16px;min-height:0;border-radius:99px;border:1px solid rgba(227,192,113,.5);background:rgba(227,192,113,.06);color:#e3c071;font:700 14px system-ui,sans-serif;box-shadow:none}.shj-lk.on{background:rgba(227,192,113,.2)}
+.shj-ta{width:100%;box-sizing:border-box;margin:0 0 8px;padding:10px 12px;border-radius:12px;border:1px solid #2b3631;background:#0f1513;color:#f1e6c8;font:14px system-ui,sans-serif;resize:none}
+.shj-yb{margin:0 0 10px;padding:9px 18px;min-height:0;border-radius:99px;border:0;background:#e3c071;color:#1d1708;font:700 13.5px system-ui,sans-serif;box-shadow:none}.shj-yb:disabled{opacity:.5}
+.shj-cl{max-height:210px;overflow:auto}.shj-ci{display:flex;gap:10px;padding:9px 0;border-top:1px solid #1d2723;position:relative}
+.shj-ci img,.shj-ca{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;background:#1a221f;color:#e3c071;font:700 14px system-ui,sans-serif}
+.shj-ci b{font:700 13px system-ui,sans-serif;color:#f1e6c8}.shj-ci b small{color:#7a8b84;font-weight:400}.shj-ci p{margin:2px 0 0;text-align:left;color:#cfc6ab;font-size:13px;word-break:break-word}
+.shj-cx{position:absolute;right:0;top:6px;margin:0;padding:2px 6px;min-height:0;background:none;border:0;box-shadow:none;color:#7a8b84;font-size:13px}
+.shj-mh{display:flex;align-items:center;gap:12px;margin:2px 0 12px;text-align:left}.shj-mh img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1.5px solid #e3c071}.shj-mh b{display:block;font:600 21px Lora,Georgia,serif;color:#f1e6c8}.shj-mh small{color:#8b9a93;font-size:12px}.shj-dosye .shj-av{width:30px;height:30px;border-radius:50%;border:2px solid #b88a2e;background:#2b2418;color:#FCE6AE;display:flex;align-items:center;justify-content:center;font:600 14px Lora,Georgia,serif;flex:none}.shj-dosye .shj-h{display:block;font-size:11px;letter-spacing:2px;color:#9a3b30;margin:10px 0 2px}`;
   document.head.append(st);
 }
 
@@ -298,14 +307,15 @@ async function toifadanOrglar() {
   } catch {}
 }
 
+let SOC = {};
 function mansabChiz(box, ochish) {
   const map = new Map();
   const qosh = (o, joy, c) => { const k = o.tg || o.n; let r = map.get(k); if (!r) map.set(k, r = { o, rol: [], joriy: false, c });
-    if (o.photo && !r.o.photo) r.o = o; else if (o.user && !r.o.user) r.o = o; r.rol.push(joy + ": " + (o.rol || "")); if (o.joriy) r.joriy = true };
+    if (o.photo && !r.o.photo) r.o = o; else if (o.user && !r.o.user) r.o = o; if (o.owner) r.o.owner = true; r.rol.push(joy + ": " + (o.rol || "")); if (o.joriy) r.joriy = true };
   FULL.forEach(o => qosh(o, "Imperiya", "#e3c071"));
   ZONA.forEach(z => z.orglar.forEach(o => qosh(o, z.n + " zonasi", ZCOL[z.id])));
   ITT.forEach(t => t.orglar.forEach(o => qosh(o, t.n, AKS[t.n])));
-  const list = [...map.values()].sort((x, y) => (y.joriy - x.joriy) || (y.rol.length - x.rol.length));
+  const list = [...map.values()].sort((x, y) => (!!y.o.owner - !!x.o.owner) || (y.rol.length - x.rol.length) || (y.joriy - x.joriy));
   const ul = el("div", null);
   const qur = arr => ul.replaceChildren(...arr.map(r => {
     const nom = String(r.o.n || ""), yoq = nom.startsWith("ID ");
@@ -313,10 +323,12 @@ function mansabChiz(box, ochish) {
     const row = el("button", { type: "button", className: "shj-lr" }, av,
       el("div", null, el("b", null, nom), el("small", null, [r.o.user ? "@" + r.o.user : (r.o.tg && !yoq ? "ID " + r.o.tg : ""), r.joriy ? "HOZIRGI" : "AVVALGI"].filter(Boolean).join(" · ")),
         el("small", null, r.rol.slice(0, 2).join(" | ") + (r.rol.length > 2 ? ` | +${r.rol.length - 2}` : ""))), el("span", { className: "shj-ch" }, "›"));
+    const sc = el("span", { className: "shj-sc" }); sc.dataset.k = String(r.o.tg || "old"); row.querySelector("div").append(sc);
     row.style.setProperty("--c", r.c); row.onclick = () => ochish(r.o, r.c); return row }));
-  qur(list);
+  const sanash = () => { if (!ul.isConnected && !box.isConnected) return; api("/api/shj_soc").then(x => { SOC = x; ul.querySelectorAll(".shj-sc").forEach(e => { const l = x.layk?.[e.dataset.k] || 0, z = x.izoh?.[e.dataset.k] || 0; e.textContent = (l ? "♥ " + l : "") + (l && z ? "  " : "") + (z ? "💬 " + z : "") }) }).catch(() => {}) };
+  qur(list); sanash(); box.sanash = sanash;
   const qi = el("input", { className: "shj-gq", type: "search", placeholder: "Ism, @username yoki ID…", oninput: e => { const q = e.target.value.trim().toLowerCase();
-    qur(q ? list.filter(r => [r.o.n, r.o.user, r.o.tg, r.rol.join(" ")].join(" ").toLowerCase().includes(q)) : list) } });
+    qur(q ? list.filter(r => [r.o.n, r.o.user, r.o.tg, r.rol.join(" ")].join(" ").toLowerCase().includes(q)) : list); sanash() } });
   box.replaceChildren(el("div", { className: "shj-mh" }, el("img", { src: "img/mansab.jpg", alt: "" }), el("div", null, el("b", null, "Мансабпараслар"), el("small", null, `${list.length} ta odam · bosib profilini va Telegramini oching`))), qi, ul);
 }
 function tarixChiz(box) {
@@ -341,18 +353,38 @@ window.galaktikaEkran = async function () {
     ITT.forEach(t => t.orglar.forEach(x => { if (key(x) === key(o)) roles.push({ n: t.n, rol: x.rol, joriy: !!x.joriy, c: AKS[t.n] }) }));
     ZONA.forEach(z => z.orglar.forEach(x => { if (key(x) === key(o)) roles.push({ n: z.n + " zonasi", rol: x.rol, joriy: !!x.joriy, c: ZCOL[z.id] }) }));
     FULL.forEach(x => { if (key(x) === key(o)) roles.push({ n: "Padshax imperiyasi", rol: x.rol, joriy: !!x.joriy, c: "#f0c14b" }) });
-    const yopish = () => { bg.remove(); document.removeEventListener("keydown", esc) };
+    const yopish = () => { try { document.querySelector(".shj-pn:not([hidden])")?.firstChild; const lc = document.querySelector(".shj-pn:not([hidden])"); lc?.sanash?.() } catch {} bg.remove(); document.removeEventListener("keydown", esc) };
     const esc = e => { if (e.key === "Escape") yopish() };
     const nom = String(o.n || "");
     const av = o.photo ? el("img", { className: "shj-pf", src: o.photo, alt: "" }) : el("span", { className: "shj-pf" }, nom.startsWith("ID ") ? "?" : nom.slice(0, 1).toUpperCase());
     const tgb = o.tg ? el("button", { className: "shj-tgb" }, "Telegramda ochish") : null;
+    // layk va izohlar
+    const SK = String(o.tg || "old");
+    const lb = el("button", { type: "button", className: "shj-lk" }, "♡ 0");
+    const ta = el("textarea", { className: "shj-ta", rows: 2, maxLength: 500, placeholder: "Izoh yoki sharh yozing…" });
+    const yb = el("button", { type: "button", className: "shj-yb" }, "Yuborish");
+    const lst = el("div", { className: "shj-cl" }, el("p", { className: "shj-gm" }, "Izohlar yuklanmoqda…"));
+    const soc = el("div", { className: "shj-soc" }, el("small", null, "SHARHLAR"), el("div", { className: "shj-lkr" }, lb), ta, yb, lst);
+    let liked = (SOC.men || []).includes(SK), ln = SOC.layk?.[SK] || 0;
+    const lbYoz = () => { lb.textContent = (liked ? "♥ " : "♡ ") + ln; lb.classList.toggle("on", liked) };
+    lbYoz();
+    lb.onclick = async () => { try { TG?.HapticFeedback?.impactOccurred?.("light") } catch {} liked = !liked; ln += liked ? 1 : -1; lbYoz();
+      try { const r = await api("/api/shj_layk", { k: SK }); liked = r.liked; ln = r.n; SOC.layk = { ...(SOC.layk || {}), [SK]: ln }; SOC.men = liked ? [...new Set([...(SOC.men || []), SK])] : (SOC.men || []).filter(x => x !== SK) } catch { liked = !liked; ln += liked ? 1 : -1 } lbYoz() };
+    const vaqt = t => new Date(t).toLocaleString("uz-UZ", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    const izRow = z => { const d = el("div", { className: "shj-ci" }, z.photo ? el("img", { src: z.photo, alt: "" }) : el("span", { className: "shj-ca" }, (z.name || "?").slice(0, 1).toUpperCase()),
+        el("div", null, el("b", null, z.name || "Mehmon", el("small", null, " · " + vaqt(z.t))), el("p", null, z.text)));
+      if (z.mine) { const x = el("button", { type: "button", className: "shj-cx", title: "O'chirish" }, "✕"); x.onclick = async () => { try { await api("/api/shj_izoh_del", { id: z.id }); d.remove() } catch {} }; d.append(x) } return d };
+    const yukla = async () => { try { const r = await api("/api/shj_izoh?k=" + SK); lst.replaceChildren(...(r.izohlar.length ? r.izohlar.map(izRow) : [el("p", { className: "shj-gm" }, "Hali izoh yo'q. Birinchi bo'ling.")])) } catch { lst.replaceChildren(el("p", { className: "shj-gm" }, "Server javob bermadi.")) } };
+    yb.onclick = async () => { const t = ta.value.trim(); if (!t) return; yb.disabled = true;
+      try { const r = await api("/api/shj_izoh", { k: SK, t }); ta.value = ""; if (lst.querySelector(".shj-gm")) lst.replaceChildren(); lst.prepend(izRow(r.izoh)); SOC.izoh = { ...(SOC.izoh || {}), [SK]: (SOC.izoh?.[SK] || 0) + 1 } } catch (e) { alert(e?.message || "Yuborilmadi") } yb.disabled = false };
+    yukla();
     const bk = el("button", { className: "shj-bk" }, "Orqaga");
     const card = el("div", { className: "shj-pr" }, el("small", null, "PROFIL"),
       el("div", { className: "shj-ph" }, av, el("div", null, el("h3", null, nom), o.user ? el("div", { className: "shj-un" }, "@" + o.user) : null, o.tg && !nom.startsWith("ID ") ? el("div", { className: "shj-id" }, "ID " + o.tg) : null)),
       el("small", null, "LAVOZIMLARI"), roles.length ? roles.map(r => { const d = el("div", { className: "shj-ls" }, el("b", null, r.n, el("span", { className: "shj-hl" }, r.joriy ? "HOZIRGI" : "AVVALGI")), el("span", null, r.rol || "")); d.style.setProperty("--c", r.c || "#b88a2e"); return d })
         : el("div", { className: "shj-ls" }, el("span", null, o.rol || "")),
       o.izoh ? el("div", { className: "shj-ls" }, el("span", null, o.izoh)) : null,
-      el("div", { className: "shj-bt" }, tgb, bk));
+      soc, el("div", { className: "shj-bt" }, tgb, bk));
     card.style.setProperty("--ac", ac || "#ffc27a");
     const bg = el("div", { className: "shj-pr-bg" }, card);
     bg.addEventListener("click", e => { if (e.target === bg) yopish() }); bk.onclick = yopish;
