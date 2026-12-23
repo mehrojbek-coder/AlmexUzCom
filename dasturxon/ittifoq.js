@@ -42,7 +42,8 @@ if (!document.getElementById("shj-css")) {
 .shj-dosye i{font-style:normal;display:inline-block;margin:4px 5px 0 0;padding:2px 9px;border-radius:99px;background:#2b2418;color:#EAE2CC;font-size:12px}
 .shj-tl{margin-top:10px;border-top:1px dashed #8a7656;padding-top:6px}.shj-tl p{margin:6px 0;text-align:left;color:#2b2418;font-size:13px}.shj-tl strong{color:#9a3b30}
 .shj-dosye.yangi{animation:shj-in .35s ease-out}
-.shj-kut{animation:shjkut 1.1s ease-in-out infinite;color:#8a7656}.shj-av.shj-kut{background:#d9c99f;color:transparent}@keyframes shjkut{0%,100%{opacity:.35}50%{opacity:1}}@keyframes shj-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}`;
+.shj-kut{animation:shjkut 1.1s ease-in-out infinite;color:#8a7656}.shj-av.shj-kut{background:#d9c99f;color:transparent}@keyframes shjkut{0%,100%{opacity:.35}50%{opacity:1}}@keyframes shj-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.shj-stg .shj-o,.shj-stg .shj-tl p,.shj-stg>div>i{animation:shj-st .42s cubic-bezier(.2,.9,.3,1.1) backwards;animation-delay:calc(var(--k,0)*75ms + 120ms)}@keyframes shj-st{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.shj-stg .shj-o,.shj-stg .shj-tl p,.shj-stg>div>i{animation:none}}`;
   document.head.append(st);
 }
 
@@ -112,6 +113,9 @@ function doska(onPick) {
     const d = `M${x1} ${y1} Q${(x1 + x2) / 2} ${Math.max(y1, y2) + 12} ${x2} ${y2}`;
     n.sh = mk("path", { d, fill: "none", stroke: "#000", "stroke-width": 2.4, opacity: 0.35, transform: "translate(1.5 3)", pathLength: 1 }, S);
     n.s = mk("path", { d, fill: "none", stroke: "#D23B32", "stroke-width": 1.8, "stroke-linecap": "round", pathLength: 1 }, S);
+    n.f = mk("path", { d, fill: "none", stroke: "#FFE2A8", "stroke-width": 1.7, "stroke-linecap": "round", pathLength: 1, opacity: 0, "pointer-events": "none" }, S);
+    n.f.style.cssText = "stroke-dasharray:.03 .08;transition:opacity .35s";
+    if (!TINCH) n.f.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -0.11 }], { duration: 800, iterations: Infinity, easing: "linear" });
     if (!TINCH) { const pg = mk("g", { "pointer-events": "none" }, S); const bg = mk("circle", { r: 5.5, fill: "#ff8a6a", opacity: 0.22 }, pg), pt = mk("circle", { r: 2.1, fill: "#fff0d0" }, pg);
       for (const c of [bg, pt]) mk("animateMotion", { path: d, dur: `${3.4 + (i % 3) * 0.5}s`, repeatCount: "indefinite", begin: `${2.2 + i * 0.45}s` }, c); }
     if (!TINCH) for (const e of [n.sh, n.s]) { e.style.strokeDasharray = 1; e.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 900, delay: 700 + 80 * i, easing: "ease-out", fill: "backwards" }) }
@@ -126,6 +130,8 @@ function doska(onPick) {
     if (n.lv === "owner") { const gl = mk("ellipse", { cx: n.x, cy: y + n.h / 2, rx: 96, ry: 84, fill: "url(#og)", "pointer-events": "none" }, g);
       if (!TINCH) mk("animate", { attributeName: "opacity", values: "0.55;1;0.55", dur: "3.6s", repeatCount: "indefinite" }, gl); }
     if (!TINCH && n.lv !== "owner") mk("animateTransform", { attributeName: "transform", type: "translate", values: "0 0;0 -2.6;0 0", dur: `${4 + (idx % 3) * 0.7}s`, repeatCount: "indefinite", additive: "sum" }, g);
+    if (!TINCH) { const A = n.lv === "owner" ? 0.35 : 0.9, px = n.x, py = y + 3;
+      mk("animateTransform", { attributeName: "transform", type: "rotate", values: `${-A} ${px} ${py};${A} ${px} ${py};${-A} ${px} ${py}`, keyTimes: "0;0.5;1", calcMode: "spline", keySplines: ".45 0 .55 1;.45 0 .55 1", dur: `${5.2 + (idx % 4) * 0.6}s`, begin: `${(idx % 5) * 0.4}s`, repeatCount: "indefinite", additive: "sum" }, g); }
     const card = mk("g", { filter: "url(#shd)" }, g);
     if (n.lv === "owner") {
       n.paper = mk("rect", { x, y, width: n.w, height: n.h, rx: 4, fill: "url(#ppr)" }, card);
@@ -144,6 +150,8 @@ function doska(onPick) {
       const cr = mk("g", { transform: `translate(${n.x} ${y - 2})` }, g);
       mk("path", { d: "M-16 0 L-16 -13 L-8 -6 L0 -17 L8 -6 L16 -13 L16 0 Z", fill: "url(#gld)", stroke: "#8a6320", "stroke-width": 1 }, cr);
       [[-16, -14], [0, -18], [16, -14]].forEach(([a, b]) => mk("circle", { cx: a, cy: b, r: 2.2, fill: "#fff3c4" }, cr));
+      if (!TINCH) [[-22, -20, 0], [6, -26, 0.9], [23, -17, 1.7], [-8, -9, 2.4]].forEach(([a, b, dl]) => { const sp = mk("path", { d: `M${a} ${b - 4} L${a + 1.2} ${b - 1.2} L${a + 4} ${b} L${a + 1.2} ${b + 1.2} L${a} ${b + 4} L${a - 1.2} ${b + 1.2} L${a - 4} ${b} L${a - 1.2} ${b - 1.2} Z`, fill: "#fff7d6", opacity: 0, "pointer-events": "none" }, cr);
+        mk("animate", { attributeName: "opacity", values: "0;1;0;0", keyTimes: "0;0.15;0.4;1", dur: "3.2s", begin: `${dl}s`, repeatCount: "indefinite" }, sp); });
     } else if (n.lv === "zona") {
       n.paper = mk("rect", { x, y, width: n.w, height: n.h, rx: 8, fill: "url(#zon)" }, card);
       mk("rect", { x: x + 2, y: y + 2, width: n.w - 4, height: n.h - 4, rx: 6, fill: "none", stroke: "url(#gld)", "stroke-width": 2 }, g);
@@ -171,6 +179,7 @@ function doska(onPick) {
       try { TG?.HapticFeedback?.impactOccurred?.("light") } catch {}
       nodes.forEach(o => {
         const on = o === n || o.p === n.id || n.p === o.id || (n.p && o.id === by[n.p]?.p);
+        if (o.f) o.f.setAttribute("opacity", on && o === n ? 0.95 : on && o.p === n.id ? 0.95 : on && n.p === o.id ? 0.95 : 0);
         if (o.s) { o.s.setAttribute("stroke", on ? "#FF5A4F" : "#D23B32"); o.s.setAttribute("stroke-width", on ? 2.8 : 1.8); o.s.setAttribute("opacity", on ? 1 : 0.22); o.sh.setAttribute("opacity", on ? 0.4 : 0.1) }
         o.g.style.opacity = on ? 1 : 0.5; o.g.style.transform = o === n ? "translateY(-4px) scale(1.05)" : "none"; o.g.style.filter = o === n ? `drop-shadow(0 0 9px ${o.accent || "#f0c14b"})` : "none";
         o.paper.setAttribute("stroke", o === n ? (o.accent || "#E24B4A") : "none"); o.paper.setAttribute("stroke-width", 2);
@@ -239,16 +248,18 @@ window.galaktikaEkran = async function () {
   const tozala = () => { if (location.hash !== "#/galaktika") { document.body.classList.remove("shj"); removeEventListener("hashchange", tozala) } };
   addEventListener("hashchange", tozala);
   const dosye = el("div", { className: "shj-dosye", ariaLive: "polite", hidden: true });
-  const info = i => {
+  const info = (i, stg) => {
+    dosye.classList.toggle("shj-stg", !!stg && !TINCH);
     dosye.style.borderLeftColor = i.accent || "#C0392B"; dosye.hidden = false; dosye.classList.remove("yangi"); void dosye.offsetWidth; dosye.classList.add("yangi");
     dosye.replaceChildren(...[el("small", null, "DOSYE"), i.belgi ? el("div", { className: "shj-t" }, el("b", null, i.title), egasi(i.belgi)) : el("b", null, i.title), i.rol,
       i.items.length ? el("div", null, i.items.map(t => el("i", null, t))) : null,
       i.orglar?.length ? [el("span", { className: "shj-h" }, "ORGLAR"), i.orglar.map(o => el("div", { className: "shj-o" }, (o.photo ? el("img", { src: o.photo, alt: "" }) : el("span", { className: "shj-av" + (YUK > 0 && o.tg ? " shj-kut" : "") }, YUK > 0 && o.tg ? "" : "?")), el("div", null, el("strong", { className: YUK > 0 && String(o.n).startsWith("ID ") ? "shj-kut" : "" }, YUK > 0 && String(o.n).startsWith("ID ") ? "Yuklanmoqda…" : o.n), o.user ? " @" + o.user : "", egasi(o.rol), o.izoh ? el("span", { className: "shj-iz" }, o.izoh) : null)))] : null,
       (YUK <= 0 && i.orglar?.some(o => o.tg && String(o.n).startsWith("ID ")) && HOLAT) ? el("small", null, "Server: " + HOLAT) : null,
       i.tarix?.length ? [el("span", { className: "shj-h" }, "TARIX"), el("div", { className: "shj-tl" }, i.tarix.map(([d, m]) => el("p", null, el("strong", null, d), " " + m)))] : null].flat(Infinity).filter(x => x != null));
+    if (stg && !TINCH) dosye.querySelectorAll(".shj-o,.shj-tl p,div>i").forEach((e, k) => e.style.setProperty("--k", Math.min(k, 12)));
     try { dosye.scrollIntoView({ behavior: TINCH ? "auto" : "smooth", block: "nearest" }) } catch {}
   };
-  let joriy = null; const infoK = i => { joriy = i; info(i) };
+  let joriy = null; const infoK = i => { joriy = i; info(i, true) };
   screen(el("h1", { className: "shj-h1" }, "Ittifoq shajarasi"), el("p", { className: "shj-sub" }, "Padshax imperiyasi · 3 zona · 6 ittifoq"), doska(infoK), dosye, end(back(orq)));
   // sahifa darrov ochiladi; ma'lumot orqada yuklanadi va ochiq turgan dosye o'zi yangilanadi
   const tugat = () => {
