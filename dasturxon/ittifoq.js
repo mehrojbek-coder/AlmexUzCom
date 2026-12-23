@@ -289,7 +289,7 @@ function imperiya(onPick) {
   [[0, "#0f1a22"], [1, "#0a0f14"]].forEach(([o, c]) => mk("stop", { offset: o, "stop-color": c }, lg));
   mk("rect", { width: W, height: H, fill: "url(#sea)" }, svg);
   mk("image", { href: "img/xarita-fon.jpg", x: 0, y: 0, width: W, height: H, preserveAspectRatio: "xMidYMid slice", "pointer-events": "none" }, svg);
-  mk("rect", { width: W, height: H, fill: "#05090c", opacity: 0.3, "pointer-events": "none" }, svg);
+  mk("rect", { width: W, height: H, fill: "#05090c", opacity: 0.4, "pointer-events": "none" }, svg);
   // orol shakli: tartibli "tasodifiy" ko'pburchak, silliq egri chiziqlar bilan
   const blob = (cx, cy, r, seed) => {
     let sd = seed; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
