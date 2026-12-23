@@ -73,119 +73,154 @@ body.shj #guruh,body.shj #hamma{display:none!important}
   document.head.append(st);
 }
 
+if (!document.getElementById("shj-css3")) {
+  const st = document.createElement("style"); st.id = "shj-css3";
+  st.textContent = `body.shj{--tun:#03050c;--xira:#7fa3c7;--chiroq:#22e6ff;--chiroq2:#9ff6ff;--sut:#e8f6ff;--chiziq:#22e6ff38;background:radial-gradient(90% 45% at 12% -5%,rgba(34,230,255,.16),transparent 70%) fixed,radial-gradient(80% 40% at 100% 105%,rgba(255,43,214,.14),transparent 70%) fixed,#03050c}
+.shj-h1{font:800 24px/1.2 ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:4px;text-transform:uppercase;background:linear-gradient(90deg,#22e6ff,#fff 45%,#ff2bd6,#22e6ff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(34,230,255,.4))}
+.shj-sub{color:#5fd0ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:2.5px}
+.shj-dosye,.shj-pr{--m:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-family:var(--m);color:#dff6ff;background:linear-gradient(180deg,rgba(14,26,56,.95),rgba(5,9,22,.97));border:1px solid rgba(34,230,255,.3);box-shadow:0 0 26px rgba(34,230,255,.12),inset 0 0 34px rgba(34,230,255,.045)}
+.shj-dosye{border-left:4px solid #22e6ff;border-radius:14px}
+.shj-pr{border-radius:20px 20px 0 0;border-top:3px solid var(--ac,#22e6ff)}
+.shj-dosye small,.shj-pr small,.shj-dosye .shj-h{color:#22e6ff;letter-spacing:3px;font-size:10px}
+.shj-dosye .shj-h{margin-top:14px;padding-top:8px;border-top:1px dashed rgba(34,230,255,.25)}
+.shj-dosye b,.shj-pr h3{font-family:var(--m);font-weight:800;color:#fff;letter-spacing:.5px;text-shadow:0 0 14px rgba(34,230,255,.4)}
+.shj-dosye i{background:rgba(34,230,255,.1);border:1px solid rgba(34,230,255,.5);color:#bff4ff;border-radius:6px;font-family:var(--m)}
+.shj-dosye i.egasi{background:linear-gradient(135deg,#22e6ff,#ff2bd6);border:0;color:#04060e;border-radius:6px;letter-spacing:1px;text-transform:uppercase}
+.shj-dosye .shj-iz{color:#8fb4d8}
+.shj-dosye .shj-av,.shj-pr .shj-pf{background:#0a1226;color:#22e6ff;border-color:#22e6ff;font-family:var(--m);box-shadow:0 0 12px rgba(34,230,255,.4)}
+.shj-dosye .shj-o img{border-color:#22e6ff;box-shadow:0 0 12px rgba(34,230,255,.4)}
+.shj-dosye .shj-o span,.shj-dosye .shj-o div{color:#9bc4e6}.shj-dosye .shj-o strong{color:#fff}
+.shj-av.shj-kut{background:#16264a}.shj-kut{color:#22e6ff}
+.shj-tl{border-top-color:rgba(34,230,255,.3)}.shj-tl p{color:#dff6ff}.shj-tl strong{color:#ff7be8}
+.shj-o.shj-tap:active{background:rgba(34,230,255,.16)}.shj-o.shj-tap strong{text-decoration-color:rgba(34,230,255,.7)}
+.shj-pr-bg{background:rgba(2,4,12,.78)}
+.shj-pr .shj-un{color:#ff7be8}.shj-pr .shj-id{color:#6f93b8}
+.shj-pr .shj-ls{background:rgba(34,230,255,.06);border-left-color:var(--c,#22e6ff);border-radius:0 10px 10px 0}
+.shj-pr .shj-ls b{font-family:var(--m);color:#fff}.shj-pr .shj-ls span{color:#9bc4e6}
+.shj-pr .shj-hl{background:transparent;border:1px solid var(--c,#22e6ff);color:var(--c,#22e6ff);font-family:var(--m)}
+.shj-pr button{font-family:var(--m);letter-spacing:.5px;border-radius:10px}
+.shj-pr .shj-tgb{background:linear-gradient(135deg,#22e6ff,#8a5cff 60%,#ff2bd6);color:#04060e;box-shadow:0 0 18px rgba(34,230,255,.35)}
+.shj-pr .shj-bk{background:transparent;color:#bff4ff;border:1px solid rgba(34,230,255,.5)}
+.shj-stat div{border-color:rgba(34,230,255,.4);background:linear-gradient(180deg,rgba(34,230,255,.13),rgba(34,230,255,.02))}.shj-stat b{color:#fff;font-family:ui-monospace,Menlo,monospace}`;
+  document.head.append(st);
+}
+
 function doska(onPick) {
   const W = 380, CW = 106, CH = 122, GX = (W - 3 * CW) / 4;
-  const Y_OWN = 24, Y_Z = 168, Y_I1 = 300, Y_I2 = 440, H = Y_I2 + CH + 26;
+  const Y_OWN = 34, Y_Z = 176, Y_I1 = 308, Y_I2 = 448, H = Y_I2 + CH + 36;
+  const CY = "#22e6ff", MG = "#ff2bd6", GD = "#ffd24a", INK = "#04060e", MONOF = "ui-monospace,'SF Mono',Menlo,Consolas,monospace";
+  const ZC = { pik: "#ff4fd8", padshax: "#ffd24a", almex: "#3dffa8" };
   const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Ittifoq shajarasi" });
-  svg.style.cssText = "display:block;border-radius:16px;box-shadow:0 14px 34px #000a";
+  svg.style.cssText = "display:block;border-radius:16px;box-shadow:0 0 0 1px rgba(34,230,255,.35),0 0 30px rgba(34,230,255,.14),0 14px 34px #000a";
   const D = mk("defs", {}, svg);
   const grad = (id, a, stops) => { const g = mk("linearGradient", { id, ...a }, D); stops.forEach(([o, c, op]) => mk("stop", { offset: o, "stop-color": c, "stop-opacity": op ?? 1 }, g)) };
-  const rg = mk("radialGradient", { id: "bgr", cx: "50%", cy: "15%", r: "95%" }, D);
-  [[0, "#34271d"], [0.55, "#1b1511"], [1, "#0b0705"]].forEach(([o, c]) => mk("stop", { offset: o, "stop-color": c }, rg));
-  grad("ppr", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#F6EEDA"], [1, "#DFD2B0"]]);
-  grad("gld", { x1: 0, y1: 0, x2: 1, y2: 1 }, [[0, "#FCE6AE"], [0.5, "#EEBD5F"], [1, "#A9792A"]]);
-  grad("spt", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#fff6d8", 0.13], [1, "#fff6d8", 0]]);
-  grad("own", { x1: 0, y1: 0, x2: 1, y2: 1 }, [[0, "#4a3d22"], [1, "#17120b"]]);
-  const og = mk("radialGradient", { id: "og", cx: "50%", cy: "50%", r: "50%" }, D);
-  [[0, "#ffd77a", 0.55], [0.6, "#f0bd4c", 0.12], [1, "#f0bd4c", 0]].forEach(([o, c, op]) => mk("stop", { offset: o, "stop-color": c, "stop-opacity": op }, og));
-  grad("shn", { x1: 0, y1: 0, x2: 1, y2: 0 }, [[0, "#fff", 0], [0.5, "#fff", 0.38], [1, "#fff", 0]]);
-  grad("zon", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#3a2c1c"], [1, "#150f09"]]);
-  const fl = mk("filter", { id: "shd", x: "-20%", y: "-20%", width: "150%", height: "160%" }, D);
-  mk("feDropShadow", { dx: 2, dy: 5, stdDeviation: 3, "flood-color": "#000", "flood-opacity": 0.55 }, fl);
-  const gr = mk("filter", { id: "grn", x: 0, y: 0, width: "100%", height: "100%" }, D);
-  mk("feTurbulence", { type: "fractalNoise", baseFrequency: 0.85, numOctaves: 2, seed: 4 }, gr);
-  mk("feColorMatrix", { values: "0 0 0 0 0.95  0 0 0 0 0.85  0 0 0 0 0.65  0 0 0 0.10 0" }, gr);
-  mk("rect", { width: W, height: H, fill: "url(#bgr)" }, svg);
-  mk("rect", { width: W, height: H, filter: "url(#grn)", "pointer-events": "none" }, svg);
+  const rad = (id, a, stops) => { const g = mk("radialGradient", { id, ...a }, D); stops.forEach(([o, c, op]) => mk("stop", { offset: o, "stop-color": c, "stop-opacity": op ?? 1 }, g)) };
+  grad("card", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#101c3a"], [1, "#060a16"]]);
+  grad("nb", { x1: 0, y1: 0, x2: 1, y2: 1 }, [[0, CY], [0.55, "#8a5cff"], [1, MG]]);
+  grad("shn", { x1: 0, y1: 0, x2: 1, y2: 0 }, [[0, "#fff", 0], [0.5, "#fff", 0.3], [1, "#fff", 0]]);
+  grad("fade", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, INK, 0], [1, INK, 0.75]]);
+  grad("scn", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, CY, 0], [0.5, CY, 0.11], [1, CY, 0]]);
+  rad("bga", { cx: "18%", cy: "0%", r: "75%" }, [[0, CY, 0.24], [1, CY, 0]]);
+  rad("bgb", { cx: "92%", cy: "100%", r: "75%" }, [[0, MG, 0.22], [1, MG, 0]]);
+  rad("og", { cx: "50%", cy: "50%", r: "50%" }, [[0, CY, 0.4], [0.6, "#8a5cff", 0.12], [1, MG, 0]]);
+  const pt = mk("pattern", { id: "grd", width: 19, height: 19, patternUnits: "userSpaceOnUse" }, D);
+  mk("path", { d: "M19 0H0V19", fill: "none", stroke: "#2f5a96", "stroke-opacity": 0.3, "stroke-width": 0.6 }, pt);
+  mk("rect", { width: W, height: H, fill: INK }, svg);
+  mk("rect", { width: W, height: H, fill: "url(#bga)" }, svg);
+  mk("rect", { width: W, height: H, fill: "url(#bgb)" }, svg);
+  mk("rect", { width: W, height: H, fill: "url(#grd)" }, svg);
+  if (!TINCH) { const sc = mk("rect", { width: W, height: 34, y: -34, fill: "url(#scn)", "pointer-events": "none" }, svg);
+    mk("animate", { attributeName: "y", values: `-34;${H}`, dur: "7s", repeatCount: "indefinite" }, sc); }
   if (!TINCH) { let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-    for (let k = 0; k < 28; k++) { const cx = 14 + rnd() * (W - 28), cy = 40 + rnd() * (H - 60), r = 0.6 + rnd() * 1.3;
-      const c = mk("circle", { cx, cy, r, fill: "#ffe2a8", opacity: 0 }, svg); c.style.pointerEvents = "none";
+    for (let k = 0; k < 26; k++) { const cx = 14 + rnd() * (W - 28), cy = 40 + rnd() * (H - 60), r = 0.6 + rnd() * 1.2;
+      const c = mk("circle", { cx, cy, r, fill: k % 3 ? CY : MG, opacity: 0 }, svg); c.style.pointerEvents = "none";
       mk("animate", { attributeName: "cy", values: `${cy};${cy - 26 - rnd() * 30}`, dur: `${6 + rnd() * 6}s`, repeatCount: "indefinite", begin: `${rnd() * 5}s` }, c);
-      mk("animate", { attributeName: "opacity", values: "0;0.7;0", dur: `${6 + rnd() * 6}s`, repeatCount: "indefinite", begin: `${rnd() * 5}s` }, c); } }
-  mk("polygon", { points: `150,0 230,0 340,${Y_Z + 140} 40,${Y_Z + 140}`, fill: "url(#spt)", "pointer-events": "none" }, svg);
-  mk("rect", { x: 5, y: 5, width: W - 10, height: H - 10, rx: 12, fill: "none", stroke: "#5a4330", "stroke-width": 3 }, svg);
-  mk("rect", { x: 8.5, y: 8.5, width: W - 17, height: H - 17, rx: 10, fill: "none", stroke: "#2a1d12" }, svg);
-  [[16, 16], [W - 16, 16], [16, H - 16], [W - 16, H - 16]].forEach(([x, y]) => { mk("circle", { cx: x, cy: y, r: 3.4, fill: "#B88A2E" }, svg); mk("circle", { cx: x - 0.9, cy: y - 0.9, r: 1.1, fill: "#FCE6AE", opacity: 0.8 }, svg) });
+      mk("animate", { attributeName: "opacity", values: "0;0.75;0", dur: `${6 + rnd() * 6}s`, repeatCount: "indefinite", begin: `${rnd() * 5}s` }, c); } }
+  mk("rect", { x: 5, y: 5, width: W - 10, height: H - 10, rx: 12, fill: "none", stroke: CY, "stroke-opacity": 0.28 }, svg);
+  [[10, 10, 1, 1], [W - 10, 10, -1, 1], [10, H - 10, 1, -1], [W - 10, H - 10, -1, -1]].forEach(([x, y, a, b]) =>
+    mk("path", { d: `M${x} ${y + 17 * b} V${y} H${x + 17 * a}`, fill: "none", stroke: CY, "stroke-width": 2, "stroke-linecap": "round" }, svg));
+  const ft = mk("text", { x: 20, y: H - 14, "font-size": 8, fill: "#4d86bd", "font-family": MONOF, "letter-spacing": 2 }, svg); ft.textContent = "// ITTIFOQ XARITASI";
+  const on = mk("text", { x: W - 20, y: H - 14, "text-anchor": "end", "font-size": 8, fill: "#3dffa8", "font-family": MONOF, "letter-spacing": 2 }, svg); on.textContent = "● ONLINE";
+  if (!TINCH) mk("animate", { attributeName: "opacity", values: "1;.35;1", dur: "2.2s", repeatCount: "indefinite" }, on);
 
   const S = mk("g", {}, svg), C = mk("g", {}, svg);
+  // neon ramka: ikkita keng xira chiziq = porlash (filtrsiz, telefonda yengil)
+  const neon = (g, x, y, w, h, rx, col, sw) => { [[7, 0.1], [3.6, 0.2]].forEach(([k, o]) => mk("rect", { x, y, width: w, height: h, rx, fill: "none", stroke: col, "stroke-width": k, opacity: o, "pointer-events": "none" }, g)) };
   const me = (typeof TG !== "undefined" && TG?.initDataUnsafe?.user) || {};
-  const meIsm = [me.first_name, me.last_name].filter(Boolean).join(" ") + (me.username ? ` (@${me.username})` : "");
   const colX = i => GX + i * (CW + GX) + CW / 2;
   const nodes = [];
-  nodes.push({ id: "o", lv: "owner", x: W / 2, y: Y_OWN, w: 112, h: 108, rot: 0, info: { title: me.first_name || "Mehroj", belgi: "Padshax Owner", rol: (me.username ? "@" + me.username + " · " : "") + "Eng tepada", items: ZONA.map(z => z.n + " zonasi"), orglar: FULL } });
-  ZONA.forEach((z, i) => nodes.push({ id: "z" + z.id, lv: "zona", n: z.n, x: colX(i), y: Y_Z, w: CW, h: 74, p: "o", rot: [-1.2, 0.8, -0.7][i],
-    info: { title: z.n + " zonasi", rol: "Turnir zonasi", items: ITT.filter(t => t.zona === z.id).map(t => t.n), orglar: z.orglar } }));
-  const ROT = [-2.2, 1.6, -1.2, 2, -1.7, 1.3];
-  ITT.forEach((t, i) => nodes.push({ id: "i" + i, lv: "it", n: t.n, photo: t.photo, yil: t.yil, zona: t.zona, x: colX(i % 3), y: i < 3 ? Y_I1 : Y_I2, w: CW, h: CH, p: t.zona ? "z" + t.zona : null, rot: ROT[i], accent: AKS[t.n],
+  nodes.push({ id: "o", lv: "owner", x: W / 2, y: Y_OWN, w: 112, h: 108, rot: 0, accent: GD, info: { accent: GD, title: me.first_name || "Mehroj", belgi: "Padshax Owner", rol: (me.username ? "@" + me.username + " · " : "") + "Eng tepada", items: ZONA.map(z => z.n + " zonasi"), orglar: FULL } });
+  ZONA.forEach((z, i) => nodes.push({ id: "z" + z.id, lv: "zona", n: z.n, x: colX(i), y: Y_Z, w: CW, h: 74, p: "o", rot: 0, accent: ZC[z.id],
+    info: { accent: ZC[z.id], title: z.n + " zonasi", rol: "Turnir zonasi", items: ITT.filter(t => t.zona === z.id).map(t => t.n), orglar: z.orglar } }));
+  ITT.forEach((t, i) => nodes.push({ id: "i" + i, lv: "it", n: t.n, photo: t.photo, yil: t.yil, zona: t.zona, x: colX(i % 3), y: i < 3 ? Y_I1 : Y_I2, w: CW, h: CH, p: t.zona ? "z" + t.zona : null, rot: 0, accent: AKS[t.n],
     info: { accent: AKS[t.n], title: t.n, rol: "Ittifoq" + (t.yil ? ` · ${t.yil}-yil` : ""), items: [], orglar: t.orglar, tarix: t.tarix } }));
   const by = {}; nodes.forEach(n => by[n.id] = n);
   const lvOrder = { owner: 0, zona: 1, it: 2 };
 
   nodes.forEach((n, i) => {
-    if (!n.p) return; const q = by[n.p], x1 = q.x, y1 = q.y + q.h / 2, x2 = n.x, y2 = n.y + 3;
-    const d = `M${x1} ${y1} Q${(x1 + x2) / 2} ${Math.max(y1, y2) + 12} ${x2} ${y2}`;
-    n.sh = mk("path", { d, fill: "none", stroke: "#000", "stroke-width": 2.4, opacity: 0.35, transform: "translate(1.5 3)", pathLength: 1 }, S);
-    n.s = mk("path", { d, fill: "none", stroke: "#D23B32", "stroke-width": 1.8, "stroke-linecap": "round", pathLength: 1 }, S);
-    n.f = mk("path", { d, fill: "none", stroke: "#FFE2A8", "stroke-width": 1.7, "stroke-linecap": "round", pathLength: 1, opacity: 0, "pointer-events": "none" }, S);
+    if (!n.p) return; const q = by[n.p], x1 = q.x, y1 = q.y + q.h / 2, x2 = n.x, y2 = n.y + 3, col = n.accent || CY; n.col = col;
+    const d = `M${x1} ${y1} C${x1} ${(y1 + y2) / 2 + 14} ${x2} ${(y1 + y2) / 2 - 14} ${x2} ${y2}`;
+    n.sh = mk("path", { d, fill: "none", stroke: col, "stroke-width": 6, opacity: 0.13, "stroke-linecap": "round", pathLength: 1 }, S);
+    n.s = mk("path", { d, fill: "none", stroke: col, "stroke-width": 1.6, opacity: 0.9, "stroke-linecap": "round", pathLength: 1 }, S);
+    n.f = mk("path", { d, fill: "none", stroke: "#fff", "stroke-width": 1.9, "stroke-linecap": "round", pathLength: 1, opacity: 0, "pointer-events": "none" }, S);
     n.f.style.cssText = "stroke-dasharray:.03 .08;transition:opacity .35s";
-    if (!TINCH) n.f.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -0.11 }], { duration: 800, iterations: Infinity, easing: "linear" });
-    if (!TINCH) { const pg = mk("g", { "pointer-events": "none" }, S); const bg = mk("circle", { r: 5.5, fill: "#ff8a6a", opacity: 0.22 }, pg), pt = mk("circle", { r: 2.1, fill: "#fff0d0" }, pg);
-      for (const c of [bg, pt]) mk("animateMotion", { path: d, dur: `${3.4 + (i % 3) * 0.5}s`, repeatCount: "indefinite", begin: `${2.2 + i * 0.45}s` }, c); }
+    if (!TINCH) n.f.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -0.11 }], { duration: 700, iterations: Infinity, easing: "linear" });
+    if (!TINCH) { const pg = mk("g", { "pointer-events": "none" }, S); const bg = mk("circle", { r: 6, fill: col, opacity: 0.25 }, pg), pt2 = mk("circle", { r: 2.2, fill: "#fff" }, pg);
+      for (const c of [bg, pt2]) mk("animateMotion", { path: d, dur: `${2.6 + (i % 3) * 0.5}s`, repeatCount: "indefinite", begin: `${1.6 + i * 0.4}s` }, c); }
     if (!TINCH) for (const e of [n.sh, n.s]) { e.style.strokeDasharray = 1; e.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 900, delay: 700 + 80 * i, easing: "ease-out", fill: "backwards" }) }
   });
-  const pin = (g, x, y) => { mk("circle", { cx: x + 1, cy: y + 2, r: 4.6, fill: "#000", opacity: 0.4 }, g); mk("circle", { cx: x, cy: y, r: 4.6, fill: "#B88A2E" }, g); mk("circle", { cx: x, cy: y, r: 3.6, fill: "#E9C25F" }, g); mk("circle", { cx: x - 1.1, cy: y - 1.2, r: 1.2, fill: "#fff", opacity: 0.75 }, g) };
+  const pin = (g, x, y, col) => { mk("circle", { cx: x, cy: y, r: 7, fill: col, opacity: 0.18 }, g); mk("circle", { cx: x, cy: y, r: 4.2, fill: INK, stroke: col, "stroke-width": 1.6 }, g); mk("circle", { cx: x, cy: y, r: 1.7, fill: col }, g) };
 
   nodes.forEach((n, idx) => {
     const outer = mk("g", { tabindex: "0", role: "button", "aria-label": `${n.info.title}, ${n.info.rol}` }, C);
     outer.style.cssText = "cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .25s ease,opacity .25s;outline:none";
     n.g = outer;
-    const g = mk("g", { transform: `rotate(${n.rot} ${n.x} ${n.y + n.h / 2})` }, outer), x = n.x - n.w / 2, y = n.y;
-    if (n.lv === "owner") { const gl = mk("ellipse", { cx: n.x, cy: y + n.h / 2, rx: 96, ry: 84, fill: "url(#og)", "pointer-events": "none" }, g);
-      if (!TINCH) mk("animate", { attributeName: "opacity", values: "0.55;1;0.55", dur: "3.6s", repeatCount: "indefinite" }, gl); }
-    if (!TINCH && n.lv !== "owner") mk("animateTransform", { attributeName: "transform", type: "translate", values: "0 0;0 -2.6;0 0", dur: `${4 + (idx % 3) * 0.7}s`, repeatCount: "indefinite", additive: "sum" }, g);
-    if (!TINCH) { const A = n.lv === "owner" ? 0.35 : 0.9, px = n.x, py = y + 3;
-      mk("animateTransform", { attributeName: "transform", type: "rotate", values: `${-A} ${px} ${py};${A} ${px} ${py};${-A} ${px} ${py}`, keyTimes: "0;0.5;1", calcMode: "spline", keySplines: ".45 0 .55 1;.45 0 .55 1", dur: `${5.2 + (idx % 4) * 0.6}s`, begin: `${(idx % 5) * 0.4}s`, repeatCount: "indefinite", additive: "sum" }, g); }
-    const card = mk("g", { filter: "url(#shd)" }, g);
+    const g = mk("g", {}, outer), x = n.x - n.w / 2, y = n.y;
+    if (n.lv === "owner") { const gl = mk("ellipse", { cx: n.x, cy: y + n.h / 2, rx: 100, ry: 86, fill: "url(#og)", "pointer-events": "none" }, g);
+      if (!TINCH) mk("animate", { attributeName: "opacity", values: "0.5;1;0.5", dur: "3.6s", repeatCount: "indefinite" }, gl); }
+    if (!TINCH && n.lv !== "owner") mk("animateTransform", { attributeName: "transform", type: "translate", values: "0 0;0 -2.4;0 0", dur: `${4 + (idx % 3) * 0.7}s`, repeatCount: "indefinite", additive: "sum" }, g);
+    const card = mk("g", {}, g);
+    const frame = (col, sw, rx) => { n.paper = mk("rect", { x, y, width: n.w, height: n.h, rx, fill: "url(#card)", stroke: col, "stroke-width": sw }, card); n.sk = col; n.sw = sw; neon(g, x, y, n.w, n.h, rx, col, sw) };
     if (n.lv === "owner") {
-      n.paper = mk("rect", { x, y, width: n.w, height: n.h, rx: 4, fill: "url(#ppr)" }, card);
-      mk("rect", { x: x + 1.5, y: y + 1.5, width: n.w - 3, height: n.h - 3, rx: 3, fill: "none", stroke: "url(#gld)", "stroke-width": 3 }, g);
-      mk("rect", { x: x + 9, y: y + 12, width: n.w - 18, height: 62, fill: "url(#own)" }, g);
+      frame("url(#nb)", 1.8, 12);
+      mk("rect", { x: x + 9, y: y + 12, width: n.w - 18, height: 62, rx: 7, fill: "#0a1226" }, g);
       const ou = me;
       if (ou.photo_url && /^https:\/\//.test(ou.photo_url)) {
-        const cp = mk("clipPath", { id: "cpo" }, D); mk("rect", { x: x + 9, y: y + 12, width: n.w - 18, height: 62 }, cp);
+        const cp = mk("clipPath", { id: "cpo" }, D); mk("rect", { x: x + 9, y: y + 12, width: n.w - 18, height: 62, rx: 7 }, cp);
         mk("image", { href: ou.photo_url, x: x + 9, y: y + 12, width: n.w - 18, height: 62, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#cpo)" }, g);
       } else {
-        mk("circle", { cx: n.x, cy: y + 36, r: 12, fill: "#F5C451" }, g);
-        mk("path", { d: `M${n.x - 27} ${y + 74} Q${n.x} ${y + 38} ${n.x + 27} ${y + 74} Z`, fill: "#F5C451" }, g);
+        mk("circle", { cx: n.x, cy: y + 36, r: 12, fill: CY, opacity: 0.85 }, g);
+        mk("path", { d: `M${n.x - 27} ${y + 74} Q${n.x} ${y + 38} ${n.x + 27} ${y + 74} Z`, fill: CY, opacity: 0.85 }, g);
       }
-      mk("rect", { x: x + 9, y: y + 80, width: n.w - 18, height: 20, fill: "#1c1710" }, g);
-      const t = mk("text", { x: n.x, y: y + 94, "text-anchor": "middle", "font-size": 12, "font-weight": 600, fill: "#FAC775", "font-family": SERIF }, g); t.textContent = "Padshax Owner";
+      mk("rect", { x: x + 9, y: y + 12, width: n.w - 18, height: 62, rx: 7, fill: "none", stroke: CY, "stroke-opacity": 0.45 }, g);
+      mk("rect", { x: x + 9, y: y + 80, width: n.w - 18, height: 20, rx: 5, fill: "#08122a", stroke: CY, "stroke-opacity": 0.4 }, g);
+      const t = mk("text", { x: n.x, y: y + 94, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: CY, "font-family": MONOF, "letter-spacing": 1.4 }, g); t.textContent = "PADSHAX OWNER";
       const cr = mk("g", { transform: `translate(${n.x} ${y - 2})` }, g);
-      mk("path", { d: "M-16 0 L-16 -13 L-8 -6 L0 -17 L8 -6 L16 -13 L16 0 Z", fill: "url(#gld)", stroke: "#8a6320", "stroke-width": 1 }, cr);
+      [[5, 0.16], [2.4, 0.35]].forEach(([k, o]) => mk("path", { d: "M-16 0 L-16 -13 L-8 -6 L0 -17 L8 -6 L16 -13 L16 0 Z", fill: "none", stroke: GD, "stroke-width": k, opacity: o, "stroke-linejoin": "round" }, cr));
+      mk("path", { d: "M-16 0 L-16 -13 L-8 -6 L0 -17 L8 -6 L16 -13 L16 0 Z", fill: "#1a1405", stroke: GD, "stroke-width": 1.5, "stroke-linejoin": "round" }, cr);
       [[-16, -14], [0, -18], [16, -14]].forEach(([a, b]) => mk("circle", { cx: a, cy: b, r: 2.2, fill: "#fff3c4" }, cr));
       if (!TINCH) [[-22, -20, 0], [6, -26, 0.9], [23, -17, 1.7], [-8, -9, 2.4]].forEach(([a, b, dl]) => { const sp = mk("path", { d: `M${a} ${b - 4} L${a + 1.2} ${b - 1.2} L${a + 4} ${b} L${a + 1.2} ${b + 1.2} L${a} ${b + 4} L${a - 1.2} ${b + 1.2} L${a - 4} ${b} L${a - 1.2} ${b - 1.2} Z`, fill: "#fff7d6", opacity: 0, "pointer-events": "none" }, cr);
         mk("animate", { attributeName: "opacity", values: "0;1;0;0", keyTimes: "0;0.15;0.4;1", dur: "3.2s", begin: `${dl}s`, repeatCount: "indefinite" }, sp); });
     } else if (n.lv === "zona") {
-      n.paper = mk("rect", { x, y, width: n.w, height: n.h, rx: 8, fill: "url(#zon)" }, card);
-      mk("rect", { x: x + 2, y: y + 2, width: n.w - 4, height: n.h - 4, rx: 6, fill: "none", stroke: "url(#gld)", "stroke-width": 2 }, g);
-      mk("rect", { x: x + 7, y: y + 7, width: n.w - 14, height: n.h - 14, rx: 4, fill: "none", stroke: "#EEBD5F", "stroke-opacity": 0.3 }, g);
-      const tt = mk("text", { x: n.x, y: y + 32, "text-anchor": "middle", "font-size": 16, "font-weight": 700, fill: "#FCE6AE", "font-family": SERIF, "letter-spacing": 1 }, g); tt.textContent = n.n;
-      const ln = mk("rect", { x: n.x - 22, y: y + 40, width: 44, height: 1.5, fill: "#EEBD5F", opacity: 0.7 }, g);
-      const st = mk("text", { x: n.x, y: y + 57, "text-anchor": "middle", "font-size": 9.5, fill: "#C9B98E", "font-family": MONO, "letter-spacing": 0.5 }, g); st.textContent = "TURNIR ZONASI";
+      frame(n.accent, 1.4, 10);
+      [[x + 6, y + 6, 1, 1], [x + n.w - 6, y + 6, -1, 1], [x + 6, y + n.h - 6, 1, -1], [x + n.w - 6, y + n.h - 6, -1, -1]].forEach(([a, b, s, u]) => mk("path", { d: `M${a} ${b + 7 * u} V${b} H${a + 7 * s}`, fill: "none", stroke: n.accent, "stroke-opacity": 0.7, "stroke-width": 1 }, g));
+      const tt = mk("text", { x: n.x, y: y + 32, "text-anchor": "middle", "font-size": 16, "font-weight": 800, fill: "#fff", "font-family": MONOF, "letter-spacing": 3 }, g); tt.textContent = n.n;
+      mk("rect", { x: n.x - 22, y: y + 40, width: 44, height: 1.6, rx: 1, fill: n.accent }, g);
+      const st = mk("text", { x: n.x, y: y + 57, "text-anchor": "middle", "font-size": 8.5, fill: n.accent, "font-family": MONOF, "letter-spacing": 2 }, g); st.textContent = "TURNIR ZONASI";
     } else {
-      n.paper = mk("rect", { x, y, width: n.w, height: n.h, rx: 2, fill: "url(#ppr)" }, card);
-      const pw = n.w - 14, ph = pw;
-      mk("rect", { x: x + 7, y: y + 9, width: pw, height: ph - 14, fill: "#120d09" }, g);
-      const cp = mk("clipPath", { id: "cpi" + idx }, D); mk("rect", { x: x + 7, y: y + 9, width: pw, height: ph - 14 }, cp);
-      mk("image", { href: n.photo, x: x + 7, y: y + 9, width: pw, height: ph - 14, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#cpi${idx})` }, g);
-      if (!TINCH) { const sh = mk("rect", { x: x + 7 - 30, y: y + 9, width: 26, height: ph - 14, fill: "url(#shn)", "clip-path": `url(#cpi${idx})`, "pointer-events": "none", transform: "skewX(-18)" }, g);
+      frame(n.accent || CY, 1.4, 10);
+      const pw = n.w - 14, ph = pw - 14;
+      mk("rect", { x: x + 7, y: y + 8, width: pw, height: ph, rx: 6, fill: "#0a1226" }, g);
+      const cp = mk("clipPath", { id: "cpi" + idx }, D); mk("rect", { x: x + 7, y: y + 8, width: pw, height: ph, rx: 6 }, cp);
+      mk("image", { href: n.photo, x: x + 7, y: y + 8, width: pw, height: ph, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#cpi${idx})` }, g);
+      mk("rect", { x: x + 7, y: y + 8 + ph * 0.55, width: pw, height: ph * 0.45, fill: "url(#fade)", "clip-path": `url(#cpi${idx})`, "pointer-events": "none" }, g);
+      if (!TINCH) { const sh = mk("rect", { x: x + 7 - 30, y: y + 8, width: 26, height: ph, fill: "url(#shn)", "clip-path": `url(#cpi${idx})`, "pointer-events": "none", transform: "skewX(-18)" }, g);
         mk("animateTransform", { attributeName: "transform", type: "translate", values: `0 0;0 0;${pw + 60} 0`, keyTimes: "0;0.62;1", dur: "6s", begin: `${idx * 0.8}s`, repeatCount: "indefinite", additive: "sum" }, sh); }
-      if (n.accent) mk("rect", { x: x + 7, y: y + n.h - 4, width: pw, height: 2.5, rx: 1, fill: n.accent, opacity: 0.9 }, g);
-      const t = mk("text", { x: n.x, y: y + n.h - 21, "text-anchor": "middle", "font-size": 14, "font-weight": 600, fill: "#2b2418", "font-family": SERIF }, g); t.textContent = n.n;
-      const c = mk("text", { x: n.x, y: y + n.h - 7, "text-anchor": "middle", "font-size": 11, fill: "#8a7656", "font-family": MONO }, g); c.textContent = n.yil ? `${n.yil}-yil` : "ittifoq";
-      mk("rect", { x: n.x - 18, y: y - 7, width: 36, height: 13, fill: "#EADFC0", opacity: 0.8, transform: `rotate(-4 ${n.x} ${y})` }, g);
+      mk("rect", { x: x + 7, y: y + 8, width: pw, height: ph, rx: 6, fill: "none", stroke: n.accent, "stroke-opacity": 0.5 }, g);
+      const t = mk("text", { x: n.x, y: y + n.h - 21, "text-anchor": "middle", "font-size": 13, "font-weight": 800, fill: "#fff", "font-family": MONOF, "letter-spacing": 1 }, g); t.textContent = n.n.toUpperCase();
+      const c = mk("text", { x: n.x, y: y + n.h - 8, "text-anchor": "middle", "font-size": 9.5, fill: n.accent, "font-family": MONOF, "letter-spacing": 1.5 }, g); c.textContent = n.yil ? `${n.yil}-YIL` : "ITTIFOQ";
     }
-    if (n.lv !== "it") pin(g, n.x, y + 3);
+    if (n.p) pin(g, n.x, y + 3, n.col || n.accent || CY);
     if (!TINCH) outer.animate([{ transform: "translateY(-34px) scale(.92)", opacity: 0 }, { transform: "none", opacity: 1 }],
       { duration: 560, delay: 130 * lvOrder[n.lv] + 40 * idx, easing: "cubic-bezier(.2,.9,.3,1.25)", fill: "backwards" });
     const pick = () => {
@@ -193,9 +228,9 @@ function doska(onPick) {
       nodes.forEach(o => {
         const on = o === n || o.p === n.id || n.p === o.id || (n.p && o.id === by[n.p]?.p);
         if (o.f) o.f.setAttribute("opacity", on && o === n ? 0.95 : on && o.p === n.id ? 0.95 : on && n.p === o.id ? 0.95 : 0);
-        if (o.s) { o.s.setAttribute("stroke", on ? "#FF5A4F" : "#D23B32"); o.s.setAttribute("stroke-width", on ? 2.8 : 1.8); o.s.setAttribute("opacity", on ? 1 : 0.22); o.sh.setAttribute("opacity", on ? 0.4 : 0.1) }
-        o.g.style.opacity = on ? 1 : 0.5; o.g.style.transform = o === n ? "translateY(-4px) scale(1.05)" : "none"; o.g.style.filter = o === n ? `drop-shadow(0 0 9px ${o.accent || "#f0c14b"})` : "none";
-        o.paper.setAttribute("stroke", o === n ? (o.accent || "#E24B4A") : "none"); o.paper.setAttribute("stroke-width", 2);
+        if (o.s) { o.s.setAttribute("stroke-width", on ? 2.8 : 1.6); o.s.setAttribute("opacity", on ? 1 : 0.2); o.sh.setAttribute("opacity", on ? 0.3 : 0.04) }
+        o.g.style.opacity = on ? 1 : 0.45; o.g.style.transform = o === n ? "translateY(-4px) scale(1.05)" : "none"; o.g.style.filter = o === n ? `drop-shadow(0 0 9px ${o.accent || CY})` : "none";
+        o.paper.setAttribute("stroke", o === n ? "#fff" : o.sk); o.paper.setAttribute("stroke-width", o === n ? 2.2 : o.sw);
       });
       onPick(n.info);
     };
@@ -279,7 +314,7 @@ window.galaktikaEkran = async function () {
         : el("div", { className: "shj-ls" }, el("span", null, o.rol || "")),
       o.izoh ? el("div", { className: "shj-ls" }, el("span", null, o.izoh)) : null,
       el("div", { className: "shj-bt" }, tgb, bk));
-    card.style.setProperty("--ac", ac || "#C0392B");
+    card.style.setProperty("--ac", ac || "#22e6ff");
     const bg = el("div", { className: "shj-pr-bg" }, card);
     bg.addEventListener("click", e => { if (e.target === bg) yopish() }); bk.onclick = yopish;
     if (tgb) tgb.onclick = () => { const u = o.user ? "https://t.me/" + o.user : "tg://user?id=" + o.tg;
@@ -288,7 +323,7 @@ window.galaktikaEkran = async function () {
   };
   const info = (i, stg) => {
     dosye.classList.toggle("shj-stg", !!stg && !TINCH);
-    dosye.style.borderLeftColor = i.accent || "#C0392B"; dosye.hidden = false; dosye.classList.remove("yangi"); void dosye.offsetWidth; dosye.classList.add("yangi");
+    dosye.style.borderLeftColor = i.accent || "#22e6ff"; dosye.hidden = false; dosye.classList.remove("yangi"); void dosye.offsetWidth; dosye.classList.add("yangi");
     dosye.replaceChildren(...[el("small", null, "DOSYE"), i.belgi ? el("div", { className: "shj-t" }, el("b", null, i.title), egasi(i.belgi)) : el("b", null, i.title), i.rol,
       i.items.length ? el("div", null, i.items.map(t => el("i", null, t))) : null,
       i.orglar?.length ? [el("span", { className: "shj-h" }, "ORGLAR"), i.orglar.map(o => el("div", { className: "shj-o" }, (o.photo ? el("img", { src: o.photo, alt: "" }) : el("span", { className: "shj-av" + (YUK > 0 && o.tg ? " shj-kut" : "") }, YUK > 0 && o.tg ? "" : "?")), el("div", null, el("strong", { className: YUK > 0 && String(o.n).startsWith("ID ") ? "shj-kut" : "" }, YUK > 0 && String(o.n).startsWith("ID ") ? "Yuklanmoqda…" : o.n), o.user ? " @" + o.user : "", egasi(o.rol), o.izoh ? el("span", { className: "shj-iz" }, o.izoh) : null)))] : null,
@@ -299,7 +334,7 @@ window.galaktikaEkran = async function () {
     try { dosye.scrollIntoView({ behavior: TINCH ? "auto" : "smooth", block: "nearest" }) } catch {}
   };
   let joriy = null; const infoK = i => { joriy = i; info(i, true) };
-  screen(el("h1", { className: "shj-h1" }, "Ittifoq shajarasi"), el("p", { className: "shj-sub" }, "Padshax imperiyasi · 3 zona · 6 ittifoq"), doska(infoK), dosye, end(back(orq)));
+  screen(el("h1", { className: "shj-h1" }, "Ittifoq shajarasi"), el("p", { className: "shj-sub" }, "PADSHAX IMPERIYASI · 3 ZONA · 6 ITTIFOQ"), doska(infoK), dosye, end(back(orq)));
   // sahifa darrov ochiladi; ma'lumot orqada yuklanadi va ochiq turgan dosye o'zi yangilanadi
   const tugat = () => {
     // ID bo'yicha topilmagan joy egalari o'rniga TOPdan topilgan orglar yetarli bo'lsa, ID qatorlarini olib tashlaydi (o'z joyida: dosye havolasi buzilmaydi)
