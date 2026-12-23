@@ -26,6 +26,7 @@ const ITT = [
   { n: "Xarvard", photo: "img/xarvard.jpg", yil: "2026", orglar: [], tarix: [["13.08.2026", "Mehroj tomonidan sotib olingan."]] },
   { n: "Omon", photo: "img/omon.jpg", yil: "2026", orglar: [{ tg: 8997139393, joriy: true, rol: "Omon Organizator" }], tarix: [["08.09.2026", "Ittifoq Mehrojga sotildi, Mehroj sotib oldi."]] }];
 const ZONA = [{ id: "pik", n: "PIK", orglar: [{ tg: 8899443067, joriy: true, rol: "PIK zonasi organizatori" }, { tg: 8557337301, joriy: true, rol: "PIK turnir hakam kontrol" }] }, { id: "padshax", n: "PADSHAX", orglar: [{ tg: 8232464824, joriy: true, rol: "Padshax Tournament 1-organizator" }, { tg: 8557337301, joriy: true, rol: "Padshax turnir hakam kontrol" }] }, { id: "almex", n: "ALMEX", orglar: [{ tg: 7582952871, joriy: true, rol: "Almex zonasi organizatori" }] }];
+const TART_IT = { Kazino: 1, Camelot: 2, Padshax: 3, Azakaban: 4, Xarvard: 6, Omon: 8 }, TART_Z = { pik: 5, almex: 7, padshax: 9 };  // ochilish tartibi (ittifoq va zonalar birgalikda)
 const ZCOL = { pik: "#ff4fd8", padshax: "#ffd24a", almex: "#3dffa8" };
 const odamAt = o => { if (o.tg && !o.n) o.n = "ID " + o.tg; return o };
 ITT.forEach(t => t.orglar.forEach(odamAt)); ZONA.forEach(z => z.orglar.forEach(odamAt)); FULL.forEach(odamAt);
@@ -160,10 +161,10 @@ function doska(onPick) {
   const colX = i => GX + i * (CW + GX) + CW / 2;
   const nodes = [];
   nodes.push({ id: "o", lv: "owner", x: W / 2, y: Y_OWN, w: 112, h: 108, rot: 0, accent: GD, info: { accent: GD, title: me.first_name || "Mehroj", belgi: "Padshax Owner", rol: (me.username ? "@" + me.username + " · " : "") + "Eng tepada", items: ZONA.map(z => z.n + " zonasi"), orglar: FULL } });
-  ZONA.forEach((z, i) => nodes.push({ id: "z" + z.id, lv: "zona", n: z.n, x: colX(i), y: Y_Z, w: CW, h: 74, p: "o", rot: 0, accent: ZC[z.id],
-    info: { accent: ZC[z.id], title: z.n + " zonasi", rol: "Turnir zonasi", items: ITT.filter(t => t.zona === z.id).map(t => t.n), orglar: z.orglar } }));
-  ITT.forEach((t, i) => nodes.push({ id: "i" + i, lv: "it", n: t.n, photo: t.photo, yil: t.yil, zona: t.zona, x: colX(i % 3), y: i < 3 ? Y_I1 : Y_I2, w: CW, h: CH, p: t.zona ? "z" + t.zona : null, rot: 0, accent: AKS[t.n],
-    info: { accent: AKS[t.n], title: t.n, rol: "Ittifoq" + (t.yil ? ` · ${t.yil}-yil` : ""), items: [], orglar: t.orglar, tarix: t.tarix, guruhBot: t.n.toLowerCase() } }));
+  ZONA.forEach((z, i) => nodes.push({ id: "z" + z.id, lv: "zona", n: z.n, x: colX(i), y: Y_Z, w: CW, h: 74, p: "o", rot: 0, accent: ZC[z.id], tart: TART_Z[z.id],
+    info: { accent: ZC[z.id], title: z.n + " zonasi", rol: "Turnir zonasi · " + TART_Z[z.id] + "-bo'lib ochilgan", items: ITT.filter(t => t.zona === z.id).map(t => t.n), orglar: z.orglar } }));
+  ITT.forEach((t, i) => nodes.push({ id: "i" + i, lv: "it", n: t.n, photo: t.photo, yil: t.yil, zona: t.zona, x: colX(i % 3), y: i < 3 ? Y_I1 : Y_I2, w: CW, h: CH, p: t.zona ? "z" + t.zona : null, rot: 0, accent: AKS[t.n], tart: TART_IT[t.n],
+    info: { accent: AKS[t.n], title: t.n, rol: "Ittifoq" + (t.yil ? ` · ${t.yil}-yil` : "") + ` · ${TART_IT[t.n]}-bo'lib ochilgan`, items: [], orglar: t.orglar, tarix: t.tarix, guruhBot: t.n.toLowerCase() } }));
   const by = {}; nodes.forEach(n => by[n.id] = n);
   const lvOrder = { owner: 0, zona: 1, it: 2 };
 
@@ -230,6 +231,9 @@ function doska(onPick) {
       const t = mk("text", { x: n.x, y: y + n.h - 21, "text-anchor": "middle", "font-size": 13, "font-weight": 800, fill: "#fff", "font-family": MONOF, "letter-spacing": 1 }, g); t.textContent = n.n.toUpperCase();
       const c = mk("text", { x: n.x, y: y + n.h - 8, "text-anchor": "middle", "font-size": 9.5, fill: n.accent, "font-family": MONOF, "letter-spacing": 1.5 }, g); c.textContent = n.yil ? `${n.yil}-YIL` : "ITTIFOQ";
     }
+    if (n.tart) { const zn = n.lv === "zona", cx = zn ? x + n.w - 25 : x + 11, cy = zn ? y + 3 : y + 12;
+      mk("rect", { x: cx, y: cy, width: 20, height: 13, rx: 4, fill: INK, "fill-opacity": 0.85, stroke: n.accent, "stroke-opacity": 0.8 }, g);
+      const tn = mk("text", { x: cx + 10, y: cy + 9.8, "text-anchor": "middle", "font-size": 8.5, "font-weight": 800, fill: n.accent, "font-family": MONOF }, g); tn.textContent = "#" + n.tart; }
     if (n.p) pin(g, n.x, y + 3, n.col || n.accent || CY);
     if (!TINCH) outer.animate([{ transform: "translateY(-34px) scale(.92)", opacity: 0 }, { transform: "none", opacity: 1 }],
       { duration: 560, delay: 130 * lvOrder[n.lv] + 40 * idx, easing: "cubic-bezier(.2,.9,.3,1.25)", fill: "backwards" });
