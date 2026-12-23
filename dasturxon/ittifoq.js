@@ -64,13 +64,16 @@ body.shj .shj-hb{flex:none;width:auto;margin:0;padding:8px 14px;min-height:0;bor
 .shj-pn{animation:shj-fade .28s ease-out}
 @keyframes shj-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .shj-pn svg path{transition:stroke-width .3s ease,opacity .3s ease}
-.shj-tabs{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:flex;justify-content:space-around;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#111215;border-top:1px solid #26282c}
-body.shj .shj-tb{flex:1;max-width:150px;width:auto;margin:0;padding:6px 4px;min-height:0;background:none;box-shadow:none;border:0;border-radius:12px;color:#7d7f84;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 11px system-ui,sans-serif;transition:background .2s,color .2s}
+.shj-tabs{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:flex;justify-content:space-around;padding:8px 10px calc(10px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px));background:#111215;border-top:1px solid #26282c}
+body.shj .shj-tb{flex:1;max-width:150px;width:auto;margin:0;padding:6px 4px;min-height:0;background:none;box-shadow:none;border:0;border-radius:12px;color:#7d7f84;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 12.5px system-ui,sans-serif;transition:background .2s,color .2s}
 .shj-tb i{font-style:normal;font-size:20px;line-height:1}
 .shj-tb.on{color:#ffc247;background:linear-gradient(180deg,rgba(255,194,71,.18),rgba(255,138,61,.08))}
 .shj-tb i img.shj-ti-img{width:24px;height:24px;max-width:none;border-radius:50%;object-fit:cover;display:block}
 .shj-tb.on .shj-ti-img{box-shadow:0 0 0 1.5px #c4a468}
-body.shj main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+body.shj main{padding-bottom:calc(150px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px));padding-left:8px;padding-right:8px;max-width:470px;padding-top:calc(var(--tepa) + 14px)}
+body.shj.and .shj-tabs{padding-bottom:max(34px,calc(10px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px)))}
+body.shj.and main{padding-bottom:190px}
+.shj-hd{padding-left:8px;padding-right:8px}
 .shj-dosye,.shj-pr{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#ece6d6;text-align:left;overflow-wrap:anywhere}
 .shj-dosye{margin-top:12px;padding:16px;border-radius:18px;background:#17181b;border:1px solid #2a2c31;border-left:3px solid #c4a468;font-size:14px;line-height:1.55;box-shadow:0 10px 28px rgba(0,0,0,.4);min-width:0;position:relative}
 .shj-dosye.yangi{animation:shj-open .38s cubic-bezier(.2,.8,.2,1)}
@@ -444,7 +447,7 @@ function tarixChiz(box) {
 
 window.galaktikaEkran = async function () {
   const orq = ortga;
-  document.body.classList.add("shj");
+  document.body.classList.add("shj"); if (/Android/i.test(navigator.userAgent)) document.body.classList.add("and");
   keshOl();
   // yaqinlashtirish/kattalashtirishni o'chiradi (qo'sh bosish va ikki barmoq bilan cho'zish), chiqqanda qaytaradi
   const vp = document.querySelector('meta[name="viewport"]'), vpAsl = vp?.getAttribute("content");
@@ -452,7 +455,7 @@ window.galaktikaEkran = async function () {
   const zoomYoq = e => { if (e.touches && e.touches.length > 1) e.preventDefault() }, gYoq = e => e.preventDefault();
   let oxirgiTap = 0; const ikkiTap = e => { const t = Date.now(); if (t - oxirgiTap < 350 && !/INPUT|TEXTAREA/.test(e.target?.tagName || "")) e.preventDefault(); oxirgiTap = t };
   document.addEventListener("touchmove", zoomYoq, { passive: false }); document.addEventListener("gesturestart", gYoq); document.addEventListener("gesturechange", gYoq); document.addEventListener("touchend", ikkiTap, { passive: false });
-  const tozala = () => { if (location.hash !== "#/galaktika") { document.body.classList.remove("shj"); removeEventListener("hashchange", tozala);
+  const tozala = () => { if (location.hash !== "#/galaktika") { document.body.classList.remove("shj", "and"); removeEventListener("hashchange", tozala);
     try { if (vp && vpAsl) vp.setAttribute("content", vpAsl) } catch {}
     document.removeEventListener("touchmove", zoomYoq); document.removeEventListener("gesturestart", gYoq); document.removeEventListener("gesturechange", gYoq); document.removeEventListener("touchend", ikkiTap) } };
   addEventListener("hashchange", tozala);
