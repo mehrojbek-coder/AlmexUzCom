@@ -35,7 +35,7 @@ const ITT = [
   { n: "Omon", photo: "img/omon.jpg", yil: "2026", orglar: [{ tg: 8997139393, joriy: true, rol: "Omon Organizator" }], tarix: [["08.09.2026", "Ittifoq Mehrojga sotildi, Mehroj sotib oldi."]] }];
 const ZONA = [{ id: "pik", n: "PIK", orglar: [{ tg: 8899443067, joriy: true, rol: "PIK zonasi organizatori" }, { tg: 9069060534, joriy: true, rol: "PIK turnir hakam kontrol" }, { tg: 8557337301, rol: "PIK turnir hakam kontrol" }] }, { id: "padshax", n: "PADSHAX", orglar: [{ tg: 8232464824, joriy: true, rol: "Padshax Tournament 1-organizator" }, { tg: 8557337301, joriy: true, rol: "Padshax turnir hakam kontrol" }] }, { id: "almex", n: "ALMEX", orglar: [{ tg: 7582952871, joriy: true, rol: "Almex zonasi organizatori" }] }];
 const TART_IT = { Kazino: 1, Camelot: 2, Padshax: 3, Azakaban: 4, Xarvard: 6, Omon: 8 }, TART_Z = { pik: 5, almex: 7, padshax: 9 };  // ochilish tartibi (ittifoq va zonalar birgalikda)
-const ZCOL = { pik: "#b58a90", padshax: "#c4a468", almex: "#8fae99" };
+const ZCOL = { pik: "#ff7a90", padshax: "#ffc247", almex: "#3fd9a8" };
 // logolar: ittifoq logosi har joyda; zonalarda Padshax logosi yoki monogramma; imperiya uchun guruh logosi
 const LOGOP = n => { const t = ITT.find(x => x.n === n); if (t) return t.photo; if (n === "PADSHAX zonasi") return ITT.find(x => x.n === "Padshax").photo; if (n === "Padshax imperiyasi" || n === "Imperiya") return "img/mansab.jpg"; return ""; };
 const logoEl = (n, big) => {
@@ -47,7 +47,7 @@ const logoEl = (n, big) => {
 const odamAt = o => { if (o.tg && !o.n) o.n = "ID " + o.tg; return o };
 ITT.forEach(t => t.orglar.forEach(odamAt)); ZONA.forEach(z => z.orglar.forEach(odamAt)); FULL.forEach(odamAt);
 const BARCHA = [...ITT, ...ZONA, { orglar: FULL }];
-const AKS = { Kazino: "#6fa3b8", Camelot: "#b5656d", Padshax: "#c4a468", Azakaban: "#8f9fb3", Xarvard: "#9a82b8", Omon: "#c28a5e" };
+const AKS = { Kazino: "#38bdf8", Camelot: "#ff5f7a", Padshax: "#ffc247", Azakaban: "#7c9cff", Xarvard: "#b66dff", Omon: "#ff8a3d" };
 
 if (!document.getElementById("shj-css6")) {
   const st = document.createElement("style"); st.id = "shj-css6";
@@ -67,7 +67,7 @@ body.shj .shj-hb{flex:none;width:auto;margin:0;padding:8px 14px;min-height:0;bor
 .shj-tabs{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:flex;justify-content:space-around;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#111215;border-top:1px solid #26282c}
 body.shj .shj-tb{flex:1;max-width:150px;width:auto;margin:0;padding:6px 4px;min-height:0;background:none;box-shadow:none;border:0;border-radius:12px;color:#7d7f84;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 11px system-ui,sans-serif;transition:background .2s,color .2s}
 .shj-tb i{font-style:normal;font-size:20px;line-height:1}
-.shj-tb.on{color:#c4a468;background:rgba(196,164,104,.09)}
+.shj-tb.on{color:#ffc247;background:linear-gradient(180deg,rgba(255,194,71,.18),rgba(255,138,61,.08))}
 .shj-tb i img.shj-ti-img{width:24px;height:24px;max-width:none;border-radius:50%;object-fit:cover;display:block}
 .shj-tb.on .shj-ti-img{box-shadow:0 0 0 1.5px #c4a468}
 body.shj main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
@@ -146,10 +146,10 @@ body.shj .shj-cx{position:absolute;right:0;top:6px;width:auto;margin:0;padding:2
 
 function doska(onPick) {
   const W = 380, CW = 106, CH = 122, GX = (W - 3 * CW) / 4;
-  const OR = 34, Y_OWN = 30, Y_Z = 152, ZH = 58, Y_I1 = 254, Y_I2 = 390, Y_R = Y_I2 + CH + 8, GH = 76, H = Y_R + 34 + 2 * GH + 14;
+  const OR = 34, Y_OWN = 30, Y_Z = 152, ZH = 58, Y_I1 = 254, Y_I2 = 390, Y_R = Y_I2 + CH + 8, GH = 96, H = Y_R + 38 + 2 * GH + 14;
   const GOLD = "#c4a468", CREAM = "#ece6d6", PANEL = "#17181b", LINE = "#2c2e33", INK = "#0e0f11", MUTED = "#8d8f94";
   const SANS = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif", SERIF = "Lora,Georgia,serif";
-  const ZC = { pik: "#b58a90", padshax: "#c4a468", almex: "#8fae99" };
+  const ZC = { pik: "#ff7a90", padshax: "#ffc247", almex: "#3fd9a8" };
   const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Ittifoq shajarasi" });
   svg.style.cssText = "display:block;border-radius:22px;border:1px solid #2a2c31";
   const D = mk("defs", {}, svg);
@@ -218,7 +218,7 @@ function doska(onPick) {
       const st = mk("text", { x: n.x, y: y + 45, "text-anchor": "middle", "font-size": 10.5, fill: MUTED, "font-family": SANS }, g); st.textContent = n.id === "zpadshax" ? "Family zonasi" : "Turnir zonasi";
       if (n.tart) chip(g, n, x + n.w - 25, y + 5);
     } else {
-      n.paper = mk("rect", { x, y, width: n.w, height: n.h, rx: 15, fill: PANEL, stroke: LINE, "stroke-width": 1.1 }, g); n.sk = LINE; n.sw = 1.1;
+      n.paper = mk("rect", { x, y, width: n.w, height: n.h, rx: 15, fill: PANEL, stroke: n.accent, "stroke-opacity": 0.55, "stroke-width": 1.4 }, g); n.sk = n.accent; n.sw = 1.4;
       const ls = 74, lx = n.x - ls / 2, ly = y + 12;
       mk("rect", { x: lx, y: ly, width: ls, height: ls, rx: 15, fill: "#101614" }, g);
       const cp = mk("clipPath", { id: "cpi" + idx }, D); mk("rect", { x: lx, y: ly, width: ls, height: ls, rx: 15 }, cp);
@@ -238,7 +238,7 @@ function doska(onPick) {
         if (o.f) o.f.setAttribute("opacity", on && o === n ? 0.95 : on && o.p === n.id ? 0.95 : on && n.p === o.id ? 0.95 : 0);
         if (o.s) { o.s.setAttribute("stroke-width", on ? 2 : 1.1); o.s.setAttribute("opacity", on ? 1 : 0.18); o.sh.setAttribute("opacity", on ? 0.16 : 0.03) }
         o.g.style.opacity = on ? 1 : 0.45; o.g.style.transform = o === n ? "translateY(-3px) scale(1.04)" : "none"; 
-        o.paper.setAttribute("stroke", o === n ? (o.accent || GOLD) : o.sk); o.paper.setAttribute("stroke-width", o === n ? 2 : o.sw); o.paper.setAttribute("stroke-opacity", o === n ? 1 : (o.lv === "zona" ? 0.5 : 1));
+        o.paper.setAttribute("stroke", o === n ? (o.accent || GOLD) : o.sk); o.paper.setAttribute("stroke-width", o === n ? 2 : o.sw); o.paper.setAttribute("stroke-opacity", o === n ? 1 : (o.lv === "owner" ? 1 : 0.55));
       });
       onPick(n.info);
     };
@@ -250,26 +250,26 @@ function doska(onPick) {
   svg.ildiz = () => {
     RG.replaceChildren();
     const x0 = W / 2, y0 = Y_I2 + CH, yT = Y_R + 14;
-    const lbl = mk("text", { x: x0, y: Y_R + 8, "text-anchor": "middle", "font-size": 10, "letter-spacing": 2, fill: MUTED, "font-family": SANS }, RG); lbl.textContent = "ORGANIZATORLAR";
+    const lbl = mk("text", { x: x0, y: Y_R + 8, "text-anchor": "middle", "font-size": 12, "letter-spacing": 2, fill: GOLD, "font-family": SANS, "font-weight": 700 }, RG); lbl.textContent = "ORGANIZATORLAR";
     ITT.forEach((t, i) => {
-      const cx = colX(i % 3), gy = Y_R + 34 + (i < 3 ? 0 : GH), col = AKS[t.n] || GOLD, n = by["i" + i];
-      const d = i < 3 ? `M${x0} ${y0} C${x0} ${y0 + 16} ${cx} ${yT} ${cx} ${gy}` : `M${cx} ${gy - GH + 52} L${cx} ${gy}`;
+      const cx = colX(i % 3), gy = Y_R + 38 + (i < 3 ? 0 : GH), col = AKS[t.n] || GOLD, n = by["i" + i];
+      const d = i < 3 ? `M${x0} ${y0} C${x0} ${y0 + 16} ${cx} ${yT} ${cx} ${gy}` : `M${cx} ${gy - 10} L${cx} ${gy}`;
       mk("path", { d, fill: "none", stroke: col, "stroke-width": 1.1, opacity: 0.45, "stroke-linecap": "round" }, RG);
       const g = mk("g", {}, RG); g.style.cursor = "pointer";
-      mk("rect", { x: cx - CW / 2, y: gy, width: CW, height: GH - 10, rx: 13, fill: PANEL, stroke: col, "stroke-opacity": 0.35 }, g);
-      const nm = mk("text", { x: cx, y: gy + 15, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: col, "font-family": SANS }, g); nm.textContent = t.n;
-      const lst = t.orglar.filter(o => o.joriy), show = lst.slice(0, 3), more = lst.length - show.length, r = 10.5, step = 24;
-      if (!lst.length) { const e = mk("text", { x: cx, y: gy + 42, "text-anchor": "middle", "font-size": 10, fill: MUTED, "font-family": SANS }, g); e.textContent = "—"; }
+      mk("rect", { x: cx - CW / 2, y: gy, width: CW, height: GH - 10, rx: 14, fill: col, "fill-opacity": 0.1, stroke: col, "stroke-opacity": 0.6, "stroke-width": 1.3 }, g);
+      const nm = mk("text", { x: cx, y: gy + 21, "text-anchor": "middle", "font-size": 14, "font-weight": 800, fill: col, "font-family": SANS }, g); nm.textContent = t.n;
+      const lst = t.orglar.filter(o => o.joriy), show = lst.slice(0, 3), more = lst.length - show.length, r = 12.5, step = 26;
+      if (!lst.length) { const e = mk("text", { x: cx, y: gy + 58, "text-anchor": "middle", "font-size": 12, fill: MUTED, "font-family": SANS }, g); e.textContent = "—"; }
       const cnt = show.length + (more > 0 ? 1 : 0), sx = cx - (cnt - 1) * step / 2;
       show.forEach((o, k) => {
-        const ax = sx + k * step, ay = gy + 38, id = `rc${i}_${k}`;
+        const ax = sx + k * step, ay = gy + 54, id = `rc${i}_${k}`;
         mk("circle", { cx: ax, cy: ay, r: r + 1, fill: INK, stroke: col, "stroke-opacity": 0.7 }, g);
         if (o.photo && /^(https:|data:image)/.test(o.photo)) { const cp = mk("clipPath", { id }, g); mk("circle", { cx: ax, cy: ay, r }, cp);
           mk("image", { href: o.photo, x: ax - r, y: ay - r, width: r * 2, height: r * 2, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#${id})` }, g); }
-        else { const ch = mk("text", { x: ax, y: ay + 4, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: col, "font-family": SANS }, g); ch.textContent = (String(o.n || "?").replace(/^ID\s*/, "#")[0] || "?").toUpperCase(); }
+        else { const ch = mk("text", { x: ax, y: ay + 4, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: col, "font-family": SANS }, g); ch.textContent = (String(o.n || "?").replace(/^ID\s*/, "#")[0] || "?").toUpperCase(); }
       });
-      if (more > 0) { const ax = sx + show.length * step; mk("circle", { cx: ax, cy: gy + 38, r: r + 1, fill: INK, stroke: col, "stroke-opacity": 0.5 }, g);
-        const m = mk("text", { x: ax, y: gy + 42, "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: CREAM, "font-family": SANS }, g); m.textContent = "+" + more; }
+      if (more > 0) { const ax = sx + show.length * step; mk("circle", { cx: ax, cy: gy + 54, r: r + 1, fill: INK, stroke: col, "stroke-opacity": 0.5 }, g);
+        const m = mk("text", { x: ax, y: gy + 59, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: CREAM, "font-family": SANS }, g); m.textContent = "+" + more; }
       g.addEventListener("click", () => n && n.pick());
     });
   };
@@ -281,7 +281,7 @@ function doska(onPick) {
 
 // IMPERIYA XARITASI: har ittifoq alohida orol, ichida logosi va hozirgi organizatorlari (statik, yengil)
 function imperiya(onPick) {
-  const W = 380, H = 1300, GOLD = "#c4a468", CREAM = "#ece6d6", INK = "#0e0f11", PANEL = "#17181b", MUTED = "#8d8f94";
+  const W = 380, H = 1430, GOLD = "#c4a468", CREAM = "#ece6d6", INK = "#0e0f11", PANEL = "#17181b", MUTED = "#8d8f94";
   const SANS = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
   const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Imperiya xaritasi" });
   svg.style.cssText = "display:block;border-radius:22px;border:1px solid #2a2c31";
@@ -327,25 +327,25 @@ function imperiya(onPick) {
   if (me.photo_url && /^https:\/\//.test(me.photo_url)) mk("image", { href: me.photo_url, x: OX - 24, y: OY - 28, width: 48, height: 48, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#imp_o)" }, svg);
   else { mk("circle", { cx: OX, cy: OY - 10, r: 8, fill: GOLD, opacity: 0.8 }, svg); mk("path", { d: `M${OX - 17} ${OY + 16} Q${OX} ${OY - 8} ${OX + 17} ${OY + 16} Z`, fill: GOLD, opacity: 0.8, "clip-path": "url(#imp_o)" }, svg) }
   toj(svg, OX, OY - 34, 12);
-  const ot = mk("text", { x: OX, y: OY + 36, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: CREAM, "font-family": SANS }, svg); ot.textContent = "Padshax Owner";
+  const ot = mk("text", { x: OX, y: OY + 36, "text-anchor": "middle", "font-size": 14, "font-weight": 800, fill: CREAM, "font-family": SANS }, svg); ot.textContent = "Padshax Owner";
   // zonalar: Ownerdan keyingi qatorda uchta lavha (ichida zona organizatorlari)
-  const ZC2 = { pik: "#b58a90", padshax: "#c4a468", almex: "#8fae99" };
+  const ZC2 = { pik: "#ff7a90", padshax: "#ffc247", almex: "#3fd9a8" };
   ZONA.forEach((z, k) => {
     const zx = [68, 190, 312][k], zy = 196, zc = ZC2[z.id] || GOLD;
     mk("path", { d: `M${OX} ${OY + 40} C${OX} ${OY + 70} ${zx} ${zy - 50} ${zx} ${zy - 30}`, fill: "none", stroke: zc, "stroke-width": 1.2, opacity: 0.6 }, svg);
     const g = mk("g", { role: "img", "aria-label": z.n + " zonasi" }, svg);
-    mk("rect", { x: zx - 56, y: zy - 30, width: 112, height: 44, rx: 14, fill: "#101417", "fill-opacity": 0.92, stroke: zc, "stroke-opacity": 0.6, "stroke-width": 1.2 }, g);
-    const zt = mk("text", { x: zx, y: zy - 4, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800, "letter-spacing": 1.2, fill: zc, "font-family": SANS }, g); zt.textContent = z.n;
+    mk("rect", { x: zx - 56, y: zy - 30, width: 112, height: 44, rx: 14, fill: zc, "fill-opacity": 0.14, stroke: zc, "stroke-opacity": 0.85, "stroke-width": 1.5 }, g);
+    const zt = mk("text", { x: zx, y: zy - 4, "text-anchor": "middle", "font-size": 15, "font-weight": 800, "letter-spacing": 1.2, fill: zc, "font-family": SANS }, g); zt.textContent = z.n;
   });
   // ittifoq orollari
   isl.forEach(({ t, i, x, y, col }) => {
     const g = mk("g", { role: "img", "aria-label": t.n + " oroli" }, svg);
-    mk("path", { d: blob(x, y, 78, 31 + i * 17), fill: col, opacity: 0.07, stroke: col, "stroke-opacity": 0.14, "stroke-width": 8 }, g);   // qirg'oq
-    mk("path", { d: blob(x, y, 70, 31 + i * 17), fill: "#141719", stroke: col, "stroke-opacity": 0.55, "stroke-width": 1.2 }, g);
+    mk("path", { d: blob(x, y, 78, 31 + i * 17), fill: col, opacity: 0.2, stroke: col, "stroke-opacity": 0.3, "stroke-width": 8 }, g);   // qirg'oq
+    mk("path", { d: blob(x, y, 70, 31 + i * 17), fill: "#0f1417", "fill-opacity": 0.82, stroke: col, "stroke-opacity": 0.85, "stroke-width": 1.5 }, g);
     const cp = mk("clipPath", { id: "imp_l" + i }, D); mk("rect", { x: x - 27, y: y - 50, width: 54, height: 54, rx: 13 }, cp);
     mk("rect", { x: x - 29, y: y - 52, width: 58, height: 58, rx: 14, fill: INK, stroke: col, "stroke-opacity": 0.7 }, g);
     mk("image", { href: t.photo, x: x - 27, y: y - 50, width: 54, height: 54, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#imp_l${i})` }, g);
-    const nm = mk("text", { x, y: y + 22, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: CREAM, "font-family": SANS }, g); nm.textContent = t.n;
+    const nm = mk("text", { x, y: y + 22, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: CREAM, "font-family": SANS }, g); nm.textContent = t.n;
   });
   // MANSABPARASTLAR: hamma odam alohida (rasm + ism), dizayn uchun
   const pm = new Map();
@@ -353,13 +353,13 @@ function imperiya(onPick) {
   FULL.forEach(o => add(o, "#c4a468")); ZONA.forEach(z => z.orglar.forEach(o => add(o, ZC2[z.id]))); ITT.forEach(t => t.orglar.forEach(o => add(o, AKS[t.n])));
   const ppl = [...pm.values()].filter(r => !r.o.owner).sort((p, q) => (q.n - p.n) || (q.j - p.j));
   const py = 742, pg2 = mk("g", { role: "img", "aria-label": "Мансабпараслар" }, svg);
-  const pt = mk("text", { x: OX, y: py - 22, "text-anchor": "middle", "font-size": 11, "letter-spacing": 2, fill: GOLD, opacity: 0.85, "font-family": SANS, "font-weight": 700 }, pg2); pt.textContent = "МАНСАБПАРАСЛАР";
+  const pt = mk("text", { x: OX, y: py - 22, "text-anchor": "middle", "font-size": 14, "letter-spacing": 2, fill: GOLD, opacity: 1, "font-family": SANS, "font-weight": 700 }, pg2); pt.textContent = "МАНСАБПАРАСЛАР";
   ppl.forEach((r, k) => {
-    const ax = 52 + (k % 4) * 92, ay = py + 20 + Math.floor(k / 4) * 74, o = r.o, rr = 19, id = `imp_p${k}`, col = r.j ? r.c : "#6b6e75";
+    const ax = 52 + (k % 4) * 92, ay = py + 24 + Math.floor(k / 4) * 84, o = r.o, rr = 22, id = `imp_p${k}`, col = r.j ? r.c : "#6b6e75";
     mk("circle", { cx: ax, cy: ay, r: rr + 2, fill: INK, stroke: col, "stroke-width": 1.4, "stroke-opacity": r.j ? 0.9 : 0.6 }, pg2);
     if (o.photo && /^(https:|data:image|img\/)/.test(o.photo)) { const c2 = mk("clipPath", { id }, pg2); mk("circle", { cx: ax, cy: ay, r: rr }, c2); mk("image", { href: o.photo, x: ax - rr, y: ay - rr, width: rr * 2, height: rr * 2, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#${id})` }, pg2) }
-    else { const ch = mk("text", { x: ax, y: ay + 5, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: col, "font-family": SANS }, pg2); ch.textContent = (String(o.n || "?").replace(/^ID\s*/, "#")[0] || "?").toUpperCase() }
-    const nm0 = String(o.n || "?"), nm = mk("text", { x: ax, y: ay + rr + 15, "text-anchor": "middle", "font-size": 9.5, fill: r.j ? CREAM : MUTED, "font-family": SANS }, pg2); nm.textContent = nm0.length > 12 ? nm0.slice(0, 11) + "…" : nm0;
+    else { const ch = mk("text", { x: ax, y: ay + 5, "text-anchor": "middle", "font-size": 17, "font-weight": 700, fill: col, "font-family": SANS }, pg2); ch.textContent = (String(o.n || "?").replace(/^ID\s*/, "#")[0] || "?").toUpperCase() }
+    const nm0 = String(o.n || "?"), nm = mk("text", { x: ax, y: ay + rr + 17, "text-anchor": "middle", "font-size": 11.5, fill: r.j ? CREAM : MUTED, "font-family": SANS }, pg2); nm.textContent = nm0.length > 11 ? nm0.slice(0, 10) + "…" : nm0;
   });
   return svg;
 }
