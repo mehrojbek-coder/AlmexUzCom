@@ -13,7 +13,7 @@ const KC1 = { tg: 8845007911, rol: "Kazino va Camelot 1-organizator" };
 const FULL = [{ tg: 7045637579, joriy: true, owner: true, rol: "Padshax Owner · eng tepada" }, { tg: 8487817471, joriy: true, rol: "Full reyd kapitan" }, { tg: 8421198122, joriy: true, rol: "Full organizator · Yordamchi organizator" }, { tg: 6380279876, joriy: true, rol: "Full organizator" }, { tg: 8769647744, joriy: true, rol: "Yordamchi organizator" }, { tg: 8997018392, joriy: true, rol: "Full organizator · Padshax Family va ittifoqi asoschilaridan biri" }, { tg: 8110374958, joriy: true, rol: "Full organizator · Padshax Family va ittifoqi asoschilaridan biri" }];
 const ITT = [
   { n: "Kazino", photo: "img/kazino.jpg", yil: "2024", zona: "pik", orglar: [
-    { tg: 8820654218, joriy: true, rol: "Kazino hozirgi organizator" }, OLD, KC1,
+    { tg: 8820654218, joriy: true, rol: "Kazino hozirgi organizator" }, { tg: 8822132345, joriy: true, rol: "Kazino reklama kapitani" }, OLD, KC1,
     { tg: 6380279876, rol: "Kazino 2-organizator" }, { tg: 8634466699, rol: "Kazino 3-organizator" }, { tg: 5153714924, rol: "Kazino 4-organizator" }], tarix: [
     ["03.12.2024", "Kazino ittifoqi ochildi."],
     ["12.10.2025", "Kazinoning 1-owneri Pazeek (@Pazeek) ittifoqni Padshax Owner Mehrojga sotdi. Mehroj sotib oldi va shundan beri egalik qiladi."]] },
