@@ -408,12 +408,10 @@ window.galaktikaEkran = async function () {
       const ul = el("div", { className: "shj-gl" });
       const qur = list2 => ul.replaceChildren(...list2.slice(0, ul._lim || 60).map(g => {
         const ochiq = !!g.username;
-        const row = el("div", { className: "shj-gr" + (ochiq ? " tap" : "") },
+        const row = el("div", { className: "shj-gr" },
           el("div", null, el("b", null, (g.admin ? "⭐ " : "") + (g.title || "Nomsiz")),
             el("small", null, [ochiq ? "@" + g.username : "yopiq guruh", g.owner ? "egasi: " + g.owner + (g.owner_user ? " @" + g.owner_user : "") : ""].filter(Boolean).join(" · "))),
           g.members != null ? el("span", { className: "shj-gn" }, "👥 " + g.members.toLocaleString("en-US")) : null);
-        if (ochiq) row.onclick = () => { try { TG?.HapticFeedback?.impactOccurred?.("light") } catch {} const u = "https://t.me/" + g.username;
-          try { if (TG?.openTelegramLink) return TG.openTelegramLink(u); const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove() } catch { try { location.href = u } catch {} } };
         return row }), ...(list2.length > (ul._lim || 60) ? [el("button", { type: "button", className: "shj-more", onclick: () => { ul._lim = (ul._lim || 60) + 60; qur(list2) } }, `Yana ${list2.length - (ul._lim || 60)} ta guruh…`)] : []));
       qur(list);
       const qi = list.length > 8 ? el("input", { className: "shj-gq", type: "search", placeholder: "Guruh qidirish…", oninput: e => { ul._lim = 60; ul.scrollTop = 0; const q = e.target.value.trim().toLowerCase(); qur(q ? list.filter(g => [g.title, g.username, g.owner].filter(Boolean).join(" ").toLowerCase().includes(q)) : list) } }) : null;
