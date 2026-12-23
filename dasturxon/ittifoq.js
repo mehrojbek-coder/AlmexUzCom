@@ -102,6 +102,15 @@ if (!document.getElementById("shj-css3")) {
 .shj-pr button{font-family:var(--m);letter-spacing:.5px;border-radius:10px}
 .shj-pr .shj-tgb{background:linear-gradient(135deg,#22e6ff,#8a5cff 60%,#ff2bd6);color:#04060e;box-shadow:0 0 18px rgba(34,230,255,.35)}
 .shj-pr .shj-bk{background:transparent;color:#bff4ff;border:1px solid rgba(34,230,255,.5)}
+.shj-gm{margin:4px 0 6px;text-align:left;color:#8fb4d8;font-size:12px}
+.shj-gl{max-height:340px;overflow:auto;border-radius:10px;border:1px solid rgba(34,230,255,.18);scrollbar-width:thin;scrollbar-color:#22e6ff44 transparent}
+.shj-gq{width:100%;box-sizing:border-box;margin:2px 0 8px;padding:9px 12px;border-radius:10px;border:1px solid rgba(34,230,255,.4);background:rgba(34,230,255,.06);color:#fff;font:13px var(--m);outline:none}
+.shj-gq:focus{border-color:#22e6ff;box-shadow:0 0 12px rgba(34,230,255,.3)}
+.shj-gr{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid rgba(34,230,255,.12)}.shj-gr:last-child{border-bottom:0}
+.shj-gr.tap{cursor:pointer}.shj-gr.tap:active{background:rgba(34,230,255,.14)}
+.shj-dosye .shj-gr b{font:700 13px/1.3 var(--m);margin:0;color:#fff;text-shadow:none}
+.shj-dosye .shj-gr small{display:block;margin:1px 0 0;letter-spacing:0;font-size:11px;color:#7fa3c7}
+.shj-gn{margin-left:auto;flex:none;font:700 12px var(--m);color:#22e6ff;white-space:nowrap}
 .shj-stat div{border-color:rgba(34,230,255,.4);background:linear-gradient(180deg,rgba(34,230,255,.13),rgba(34,230,255,.02))}.shj-stat b{color:#fff;font-family:ui-monospace,Menlo,monospace}`;
   document.head.append(st);
 }
@@ -154,7 +163,7 @@ function doska(onPick) {
   ZONA.forEach((z, i) => nodes.push({ id: "z" + z.id, lv: "zona", n: z.n, x: colX(i), y: Y_Z, w: CW, h: 74, p: "o", rot: 0, accent: ZC[z.id],
     info: { accent: ZC[z.id], title: z.n + " zonasi", rol: "Turnir zonasi", items: ITT.filter(t => t.zona === z.id).map(t => t.n), orglar: z.orglar } }));
   ITT.forEach((t, i) => nodes.push({ id: "i" + i, lv: "it", n: t.n, photo: t.photo, yil: t.yil, zona: t.zona, x: colX(i % 3), y: i < 3 ? Y_I1 : Y_I2, w: CW, h: CH, p: t.zona ? "z" + t.zona : null, rot: 0, accent: AKS[t.n],
-    info: { accent: AKS[t.n], title: t.n, rol: "Ittifoq" + (t.yil ? ` · ${t.yil}-yil` : ""), items: [], orglar: t.orglar, tarix: t.tarix } }));
+    info: { accent: AKS[t.n], title: t.n, rol: "Ittifoq" + (t.yil ? ` · ${t.yil}-yil` : ""), items: [], orglar: t.orglar, tarix: t.tarix, guruhBot: t.n.toLowerCase() } }));
   const by = {}; nodes.forEach(n => by[n.id] = n);
   const lvOrder = { owner: 0, zona: 1, it: 2 };
 
@@ -241,6 +250,7 @@ function doska(onPick) {
   return svg;
 }
 
+const GKESH = {};
 let HOLAT = "", YANGILA = () => {}, YUK = 0;
 // oxirgi yuklangan ma'lumot qurilmada saqlanadi: keyingi safar sahifa darrov to'liq ochiladi
 const KESH = "shj_kesh1", TOPQO = [];
@@ -323,14 +333,46 @@ window.galaktikaEkran = async function () {
       try { if (o.user && TG?.openTelegramLink) return TG.openTelegramLink(u); const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove() } catch { try { location.href = u } catch {} } };
     document.addEventListener("keydown", esc); document.body.append(bg);
   };
+  // ittifoqning guruhlari: ittifoq boti yozgan ro'yxat Dasturxon serveridan olinadi (faqat sayt egasiga)
+  const guruhYoz = async (box, bot) => {
+    if (!box) return;
+    const chiz = r => {
+      if (!box.isConnected) return;
+      const list = r?.guruhlar;
+      const sar = el("span", { className: "shj-h" }, list ? `GURUHLAR · ${list.length}` : "GURUHLAR");
+      if (!list) { box.replaceChildren(sar, el("p", { className: "shj-gm" }, "Ma'lumot hali kelmadi. Bot guruhlarni tekshirib yozadi: birinchi marta bir necha daqiqa, keyin har 3 soatda.")); return }
+      if (!list.length) { box.replaceChildren(sar, el("p", { className: "shj-gm" }, "Bu bot hali birorta guruhni ko'rmagan.")); return }
+      const jami = list.reduce((a, g) => a + (g.members || 0), 0), adm = list.filter(g => g.admin).length;
+      const vaqt = r.updated ? new Date(r.updated * 1000).toLocaleString("uz-UZ", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+      const ul = el("div", { className: "shj-gl" });
+      const qur = list2 => ul.replaceChildren(...list2.map(g => {
+        const ochiq = !!g.username;
+        const row = el("div", { className: "shj-gr" + (ochiq ? " tap" : "") },
+          el("div", null, el("b", null, (g.admin ? "⭐ " : "") + (g.title || "Nomsiz")),
+            el("small", null, [ochiq ? "@" + g.username : "yopiq guruh", g.owner ? "egasi: " + g.owner + (g.owner_user ? " @" + g.owner_user : "") : ""].filter(Boolean).join(" · "))),
+          g.members != null ? el("span", { className: "shj-gn" }, "👥 " + g.members.toLocaleString("en-US")) : null);
+        if (ochiq) row.onclick = () => { try { TG?.HapticFeedback?.impactOccurred?.("light") } catch {} const u = "https://t.me/" + g.username;
+          try { if (TG?.openTelegramLink) return TG.openTelegramLink(u); const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove() } catch { try { location.href = u } catch {} } };
+        return row }));
+      qur(list);
+      const qi = list.length > 8 ? el("input", { className: "shj-gq", type: "search", placeholder: "Guruh qidirish…", oninput: e => { const q = e.target.value.trim().toLowerCase(); qur(q ? list.filter(g => (g.title + " " + g.username + " " + g.owner).toLowerCase().includes(q)) : list) } }) : null;
+      box.replaceChildren(sar, el("p", { className: "shj-gm" }, `Jami a'zo: ${jami.toLocaleString("en-US")} · bot admin: ${adm}` + (vaqt ? ` · yangilangan: ${vaqt}` : "")), qi, ul);
+    };
+    if (GKESH[bot]) return chiz(GKESH[bot]);
+    box.replaceChildren(el("span", { className: "shj-h" }, "GURUHLAR"), el("p", { className: "shj-gm shj-kut" }, "Yuklanmoqda…"));
+    try { const r = await api("/api/ittifoq_guruh?b=" + bot); if (r?.guruhlar) GKESH[bot] = r; chiz(r) }
+    catch { if (box.isConnected) box.replaceChildren(el("span", { className: "shj-h" }, "GURUHLAR"), el("p", { className: "shj-gm" }, "Server javob bermadi. Keyinroq qayta bosing.")) }
+  };
   const info = (i, stg) => {
     dosye.classList.toggle("shj-stg", !!stg && !TINCH);
     dosye.style.borderLeftColor = i.accent || "#22e6ff"; dosye.hidden = false; dosye.classList.remove("yangi"); void dosye.offsetWidth; dosye.classList.add("yangi");
     dosye.replaceChildren(...[el("small", null, "DOSYE"), i.belgi ? el("div", { className: "shj-t" }, el("b", null, i.title), egasi(i.belgi)) : el("b", null, i.title), i.rol,
       i.items.length ? el("div", null, i.items.map(t => el("i", null, t))) : null,
       i.orglar?.length ? [el("span", { className: "shj-h" }, "ORGLAR"), i.orglar.map(o => el("div", { className: "shj-o" }, (o.photo ? el("img", { src: o.photo, alt: "" }) : el("span", { className: "shj-av" + (YUK > 0 && o.tg ? " shj-kut" : "") }, YUK > 0 && o.tg ? "" : "?")), el("div", null, el("strong", { className: YUK > 0 && String(o.n).startsWith("ID ") ? "shj-kut" : "" }, YUK > 0 && String(o.n).startsWith("ID ") ? "Yuklanmoqda…" : o.n), o.user ? " @" + o.user : "", egasi(o.rol), o.izoh ? el("span", { className: "shj-iz" }, o.izoh) : null)))] : null,
+      i.guruhBot ? el("div", { className: "shj-gbox" }) : null,
       (YUK <= 0 && i.orglar?.some(o => o.tg && String(o.n).startsWith("ID ")) && HOLAT) ? el("small", null, "Server: " + HOLAT) : null,
       i.tarix?.length ? [el("span", { className: "shj-h" }, "TARIX"), el("div", { className: "shj-tl" }, i.tarix.map(([d, m]) => el("p", null, el("strong", null, d), " " + m)))] : null].flat(Infinity).filter(x => x != null));
+    if (i.guruhBot) guruhYoz(dosye.querySelector(".shj-gbox"), i.guruhBot);
     if (stg && !TINCH) dosye.querySelectorAll(".shj-o,.shj-tl p,div>i").forEach((e, k) => e.style.setProperty("--k", Math.min(k, 12)));
     dosye.querySelectorAll(".shj-o").forEach((r, k) => { const o = i.orglar?.[k]; if (!o) return; r.classList.add("shj-tap"); r.onclick = () => { try { TG?.HapticFeedback?.impactOccurred?.("light") } catch {} profil(o, i.accent) }; });
     try { dosye.scrollIntoView({ behavior: TINCH ? "auto" : "smooth", block: "nearest" }) } catch {}
