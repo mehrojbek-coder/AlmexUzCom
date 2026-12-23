@@ -71,7 +71,7 @@ if (!document.getElementById("shj-css2")) {
 .shj-dosye .shj-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.shj-dosye .shj-t b{margin:0}.shj-dosye .shj-iz{font-size:12px;color:#5a4a2c}
 body.shj #guruh,body.shj #hamma{display:none!important}
 .shj-dosye .shj-o{display:flex;align-items:center;gap:8px;margin:6px 0}.shj-dosye .shj-o img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #b88a2e}
-.shj-dosye .shj-av{width:30px;height:30px;border-radius:50%;border:2px solid #b88a2e;background:#2b2418;color:#FCE6AE;display:flex;align-items:center;justify-content:center;font:600 14px Lora,Georgia,serif;flex:none}.shj-dosye .shj-h{display:block;font-size:11px;letter-spacing:2px;color:#9a3b30;margin:10px 0 2px}`;
+.shj-tb i img.shj-ti-img{width:24px!important;height:24px!important;max-width:none!important;border-radius:50%;object-fit:cover;display:block}.shj-tb.on .shj-ti-img{box-shadow:0 0 0 1.5px #e3c071}.shj-mh{display:flex;align-items:center;gap:12px;margin:2px 0 12px;text-align:left}.shj-mh img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1.5px solid #e3c071}.shj-mh b{display:block;font:600 21px Lora,Georgia,serif;color:#f1e6c8}.shj-mh small{color:#8b9a93;font-size:12px}.shj-dosye .shj-av{width:30px;height:30px;border-radius:50%;border:2px solid #b88a2e;background:#2b2418;color:#FCE6AE;display:flex;align-items:center;justify-content:center;font:600 14px Lora,Georgia,serif;flex:none}.shj-dosye .shj-h{display:block;font-size:11px;letter-spacing:2px;color:#9a3b30;margin:10px 0 2px}`;
   document.head.append(st);
 }
 
@@ -317,7 +317,7 @@ function mansabChiz(box, ochish) {
   qur(list);
   const qi = el("input", { className: "shj-gq", type: "search", placeholder: "Ism, @username yoki ID…", oninput: e => { const q = e.target.value.trim().toLowerCase();
     qur(q ? list.filter(r => [r.o.n, r.o.user, r.o.tg, r.rol.join(" ")].join(" ").toLowerCase().includes(q)) : list) } });
-  box.replaceChildren(el("p", { className: "shj-gm" }, `Jami: ${list.length} ta odam · bosib profilini va Telegramini oching`), qi, ul);
+  box.replaceChildren(el("div", { className: "shj-mh" }, el("img", { src: "img/mansab.jpg", alt: "" }), el("div", null, el("b", null, "Мансабпараслар"), el("small", null, `${list.length} ta odam · bosib profilini va Telegramini oching`))), qi, ul);
 }
 function tarixChiz(box) {
   const hamma = [...ITT.map(t => ({ t: TART_IT[t.n], n: t.n, tur: "Ittifoq", yil: t.yil, c: AKS[t.n], tarix: t.tarix || [] })), ...ZONA.map(z => ({ t: TART_Z[z.id], n: z.n + " zonasi", tur: z.id === "padshax" ? "Family zona" : "Turnir zonasi", yil: "", c: ZCOL[z.id], tarix: [] }))].sort((a, b) => a.t - b.t);
@@ -418,7 +418,7 @@ window.galaktikaEkran = async function () {
     if (k === "tx") tarixChiz(pTarix);
     try { window.scrollTo({ top: 0, behavior: TINCH ? "auto" : "smooth" }) } catch {}
   };
-  [["map", "Shajara"], ["list", "Mansabparastlar"], ["tx", "Tarix"]].forEach(([k, t]) => { tabs[k] = el("button", { type: "button", className: "shj-tb", onclick: () => kor(k) }, el("i", null, ICON[k]), el("span", null, t)); tab.append(tabs[k]) });
+  [["map", "Shajara"], ["list", "Мансабпараслар"], ["tx", "Tarix"]].forEach(([k, t]) => { tabs[k] = el("button", { type: "button", className: "shj-tb", onclick: () => kor(k) }, el("i", null, k === "list" ? el("img", { src: "img/mansab.jpg", alt: "", className: "shj-ti-img" }) : ICON[k]), el("span", null, t)); tab.append(tabs[k]) });
   tabs.map.classList.add("on");
   document.body.append(tab);
   const tozaTab = () => { if (location.hash !== "#/galaktika") { tab.remove(); removeEventListener("hashchange", tozaTab) } };
