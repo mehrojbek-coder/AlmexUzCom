@@ -169,14 +169,14 @@ function doska(onPick) {
       mk("animate", { attributeName: "opacity", values: "0;0.5;0", dur: `${8 + rnd() * 6}s`, repeatCount: "indefinite", begin: `${rnd() * 6}s` }, c); } }
 
   const S = mk("g", {}, svg), C = mk("g", {}, svg);
-  const me = (typeof TG !== "undefined" && TG?.initDataUnsafe?.user) || {};
+  const me = (typeof TG !== "undefined" && TG?.initDataUnsafe?.user?.id === 7045637579 && TG.initDataUnsafe.user) || {};
   const colX = i => GX + i * (CW + GX) + CW / 2;
   const nodes = [];
   nodes.push({ id: "o", lv: "owner", x: W / 2, y: Y_OWN, w: OR * 2, h: OR * 2, accent: GOLD, info: { accent: GOLD, title: me.first_name || "Mehroj", belgi: "Padshax Owner", rol: (me.username ? "@" + me.username + " · " : "") + "Eng tepada", items: ZONA.map(z => z.n + " zonasi"), orglar: FULL } });
   ZONA.forEach((z, i) => nodes.push({ id: "z" + z.id, lv: "zona", n: z.n, x: colX(i), y: Y_Z, w: CW, h: ZH, p: "o", accent: ZC[z.id], tart: TART_Z[z.id],
     info: { accent: ZC[z.id], title: z.n + " zonasi", rol: (z.id === "padshax" ? "Yagona family zona: hamma ittifoqni birlashtirib turadi" : "Turnir zonasi") + " · " + TART_Z[z.id] + "-bo'lib ochilgan", items: z.id === "padshax" ? ITT.map(t => t.n) : ITT.filter(t => t.zona === z.id).map(t => t.n), orglar: z.orglar } }));
   ITT.forEach((t, i) => nodes.push({ id: "i" + i, lv: "it", n: t.n, photo: t.photo, yil: t.yil, zona: t.zona, x: colX(i % 3), y: i < 3 ? Y_I1 : Y_I2, w: CW, h: CH, p: t.zona ? "z" + t.zona : null, accent: AKS[t.n], tart: TART_IT[t.n],
-    info: { accent: AKS[t.n], title: t.n, rol: (t.n === "Padshax" ? "Ham ittifoq, ham yagona family zona" : "Ittifoq") + (t.yil ? ` · ${t.yil}-yil` : "") + ` · ${TART_IT[t.n]}-bo'lib ochilgan`, items: [], orglar: t.orglar, tarix: t.tarix, guruhBot: t.n.toLowerCase() } }));
+    info: { accent: AKS[t.n], title: t.n, rol: (t.n === "Padshax" ? "Ham ittifoq, ham yagona family zona" : "Ittifoq") + (t.yil ? ` · ${t.yil}-yil` : "") + ` · ${TART_IT[t.n]}-bo'lib ochilgan`, items: [], orglar: t.orglar, tarix: t.tarix, guruhBot: (TG?.initDataUnsafe?.user?.id === 7045637579) ? t.n.toLowerCase() : undefined } }));
   const by = {}; nodes.forEach(n => by[n.id] = n);
   const lvOrder = { owner: 0, zona: 1, it: 2 };
 
@@ -301,7 +301,7 @@ function imperiya(onPick) {
     for (let k = 0; k < n; k++) { const c = pts[k], e = m(pts[k], pts[(k + 1) % n]); d += ` Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${e[0].toFixed(1)} ${e[1].toFixed(1)}` }
     return d + "Z";
   };
-  const me = (typeof TG !== "undefined" && TG?.initDataUnsafe?.user) || {};
+  const me = (typeof TG !== "undefined" && TG?.initDataUnsafe?.user?.id === 7045637579 && TG.initDataUnsafe.user) || {};
   const OX = W / 2, OY = 78;
   const pos = [[98, 330], [284, 348], [96, 472], [286, 490], [102, 614], [282, 630]];
   const isl = ITT.map((t, i) => ({ t, i, x: pos[i][0], y: pos[i][1], col: AKS[t.n] || GOLD }));
@@ -476,6 +476,7 @@ window.galaktikaEkran = async function () {
     const yb = el("button", { type: "button", className: "shj-yb" }, "Yuborish");
     const lst = el("div", { className: "shj-cl" }, el("p", { className: "shj-gm" }, "Izohlar yuklanmoqda…"));
     const soc = el("div", { className: "shj-soc" }, el("small", null, "SHARHLAR"), el("div", { className: "shj-lkr" }, lb), ta, yb, lst);
+    api("/api/shj_soc").then(x => { if (x?.yoza === false) { ta.style.display = "none"; yb.style.display = "none" } }).catch(() => {});
     let liked = (SOC.men || []).includes(SK), ln = SOC.layk?.[SK] || 0;
     const lbYoz = () => { lb.textContent = (liked ? "♥ " : "♡ ") + ln; lb.classList.toggle("on", liked) };
     lbYoz();
@@ -576,8 +577,6 @@ window.galaktikaEkran = async function () {
   screen(el("div", { className: "shj-hd" }, el("h1", { className: "shj-h1" }, "Padshax imperiyasi"),
       el("div", { className: "shj-hr" }, el("p", { className: "shj-sub" }, "3 zona · 6 ittifoq"), el("button", { type: "button", className: "shj-hb", onclick: () => kor("tx") }, "▷ Tarixni ko'rish"))),
     pMap, pImp, pList, pTarix, end(back(orq)));
-  // yordamchilar uchun faqat odamlar ro'yxati (xarita, tarix va guruhlar yopiq)
-  if (TG?.initDataUnsafe?.user?.id !== 7045637579) { tabs.map.style.display = "none"; tabs.imp.style.display = "none"; pImp.remove(); tabs.list.style.maxWidth = "none"; document.querySelector(".shj-hd")?.remove(); pMap.remove(); pTarix.remove(); kor("list") }
   // sahifa darrov ochiladi; ma'lumot orqada yuklanadi va ochiq turgan dosye o'zi yangilanadi
   const tugat = () => {
     // ID bo'yicha topilmagan joy egalari o'rniga TOPdan topilgan orglar yetarli bo'lsa, ID qatorlarini olib tashlaydi (o'z joyida: dosye havolasi buzilmaydi)
