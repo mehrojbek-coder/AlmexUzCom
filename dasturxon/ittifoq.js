@@ -312,7 +312,7 @@ window.galaktikaEkran = async function () {
     const bk = el("button", { className: "shj-bk" }, "Orqaga");
     const card = el("div", { className: "shj-pr" }, el("small", null, "PROFIL"),
       el("div", { className: "shj-ph" }, av, el("div", null, el("h3", null, nom), o.user ? el("div", { className: "shj-un" }, "@" + o.user) : null, o.tg && !nom.startsWith("ID ") ? el("div", { className: "shj-id" }, "ID " + o.tg) : null)),
-      el("small", null, "LAVOZIMLARI"), roles.length ? roles.map(r => { const d = el("div", { className: "shj-ls" }, el("b", null, r.n, el("span", { className: "shj-hl" }, r.joriy ? "HOZIRGI" : "OLDINGI")), el("span", null, r.rol || "")); d.style.setProperty("--c", r.c || "#b88a2e"); return d })
+      el("small", null, "LAVOZIMLARI"), roles.length ? roles.map(r => { const d = el("div", { className: "shj-ls" }, el("b", null, r.n, el("span", { className: "shj-hl" }, r.joriy ? "HOZIRGI" : "AVVALGI")), el("span", null, r.rol || "")); d.style.setProperty("--c", r.c || "#b88a2e"); return d })
         : el("div", { className: "shj-ls" }, el("span", null, o.rol || "")),
       o.izoh ? el("div", { className: "shj-ls" }, el("span", null, o.izoh)) : null,
       el("div", { className: "shj-bt" }, tgb, bk));
