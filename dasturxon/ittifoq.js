@@ -44,6 +44,18 @@ if (!document.getElementById("shj-css")) {
 .shj-dosye.yangi{animation:shj-in .35s ease-out}
 .shj-kut{animation:shjkut 1.1s ease-in-out infinite;color:#8a7656}.shj-av.shj-kut{background:#d9c99f;color:transparent}@keyframes shjkut{0%,100%{opacity:.35}50%{opacity:1}}@keyframes shj-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .shj-stg .shj-o,.shj-stg .shj-tl p,.shj-stg>div>i{animation:shj-st .42s cubic-bezier(.2,.9,.3,1.1) backwards;animation-delay:calc(var(--k,0)*75ms + 120ms)}@keyframes shj-st{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.shj-pr-bg{position:fixed;inset:0;z-index:9999;background:rgba(4,8,22,.72);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;animation:shj-pb .25s ease-out}
+@keyframes shj-pb{from{opacity:0}to{opacity:1}}@keyframes shj-ps{from{transform:translateY(40px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.shj-pr{width:100%;max-width:460px;max-height:88vh;overflow:auto;box-sizing:border-box;padding:18px 18px 16px;border-radius:18px 18px 0 0;background:linear-gradient(180deg,#F3EBD6,#DDD0AE);color:#2b2418;font:13px/1.55 'Courier New',Courier,monospace;border-top:5px solid var(--ac,#C0392B);box-shadow:0 -10px 30px #000a;animation:shj-ps .32s cubic-bezier(.2,.9,.3,1.1)}
+.shj-pr small{display:block;font-size:11px;letter-spacing:2px;color:#9a3b30}
+.shj-pr .shj-ph{display:flex;gap:14px;align-items:center;margin:8px 0 12px}
+.shj-pr .shj-pf{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #b88a2e;box-shadow:0 4px 12px #0005;flex:none;background:#2b2418;color:#FCE6AE;display:flex;align-items:center;justify-content:center;font:600 34px Lora,Georgia,serif}
+.shj-pr h3{margin:0;font:600 21px/1.2 Lora,Georgia,serif}.shj-pr .shj-un{color:#9a3b30}.shj-pr .shj-id{color:#8a7656;font-size:11px}
+.shj-pr .shj-ls{margin:6px 0 0;padding:8px 10px;border-left:3px solid var(--c,#b88a2e);background:rgba(255,255,255,.35);border-radius:0 8px 8px 0}
+.shj-pr .shj-ls b{display:block;font:600 15px Lora,Georgia,serif}.shj-pr .shj-ls span{font-size:12px;color:#5a4a30}
+.shj-pr .shj-hl{display:inline-block;margin-left:6px;padding:0 8px;border-radius:99px;background:#2b2418;color:#fce6ae;font-size:10px;letter-spacing:1px}
+.shj-pr .shj-bt{display:flex;gap:10px;margin-top:14px}.shj-pr button{flex:1;padding:11px 8px;border-radius:12px;border:0;font:600 14px system-ui,sans-serif;cursor:pointer}
+.shj-pr .shj-tgb{background:linear-gradient(135deg,#ffe9a8,#f0bd4c);color:#4a3200}.shj-pr .shj-bk{background:#2b2418;color:#EAE2CC}
 .shj-o.shj-tap{cursor:pointer;border-radius:10px;padding:2px 4px;margin-left:-4px;transition:background .2s}.shj-o.shj-tap:active{background:rgba(184,138,46,.22)}.shj-o.shj-tap strong{text-decoration:underline dotted rgba(43,36,24,.4);text-underline-offset:3px}@media (prefers-reduced-motion:reduce){.shj-stg .shj-o,.shj-stg .shj-tl p,.shj-stg>div>i{animation:none}}`;
   document.head.append(st);
 }
@@ -249,6 +261,31 @@ window.galaktikaEkran = async function () {
   const tozala = () => { if (location.hash !== "#/galaktika") { document.body.classList.remove("shj"); removeEventListener("hashchange", tozala) } };
   addEventListener("hashchange", tozala);
   const dosye = el("div", { className: "shj-dosye", ariaLive: "polite", hidden: true });
+  // organizatorning alohida profili (saytning o'zida)
+  const profil = (o, ac) => {
+    const key = x => x.tg || x;
+    const roles = [];
+    ITT.forEach(t => t.orglar.forEach(x => { if (key(x) === key(o)) roles.push({ n: t.n, rol: x.rol, joriy: !!x.joriy, c: AKS[t.n] }) }));
+    FULL.forEach(x => { if (key(x) === key(o)) roles.push({ n: "Padshax imperiyasi", rol: x.rol, joriy: !!x.joriy, c: "#f0c14b" }) });
+    const yopish = () => { bg.remove(); document.removeEventListener("keydown", esc) };
+    const esc = e => { if (e.key === "Escape") yopish() };
+    const nom = String(o.n || "");
+    const av = o.photo ? el("img", { className: "shj-pf", src: o.photo, alt: "" }) : el("span", { className: "shj-pf" }, nom.startsWith("ID ") ? "?" : nom.slice(0, 1).toUpperCase());
+    const tgb = o.tg ? el("button", { className: "shj-tgb" }, "Telegramda ochish") : null;
+    const bk = el("button", { className: "shj-bk" }, "Orqaga");
+    const card = el("div", { className: "shj-pr" }, el("small", null, "PROFIL"),
+      el("div", { className: "shj-ph" }, av, el("div", null, el("h3", null, nom), o.user ? el("div", { className: "shj-un" }, "@" + o.user) : null, o.tg && !nom.startsWith("ID ") ? el("div", { className: "shj-id" }, "ID " + o.tg) : null)),
+      el("small", null, "LAVOZIMLARI"), roles.length ? roles.map(r => { const d = el("div", { className: "shj-ls" }, el("b", null, r.n, el("span", { className: "shj-hl" }, r.joriy ? "HOZIRGI" : "OLDINGI")), el("span", null, r.rol || "")); d.style.setProperty("--c", r.c || "#b88a2e"); return d })
+        : el("div", { className: "shj-ls" }, el("span", null, o.rol || "")),
+      o.izoh ? el("div", { className: "shj-ls" }, el("span", null, o.izoh)) : null,
+      el("div", { className: "shj-bt" }, tgb, bk));
+    card.style.setProperty("--ac", ac || "#C0392B");
+    const bg = el("div", { className: "shj-pr-bg" }, card);
+    bg.addEventListener("click", e => { if (e.target === bg) yopish() }); bk.onclick = yopish;
+    if (tgb) tgb.onclick = () => { const u = o.user ? "https://t.me/" + o.user : "tg://user?id=" + o.tg;
+      try { if (o.user && TG?.openTelegramLink) return TG.openTelegramLink(u); const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove() } catch { try { location.href = u } catch {} } };
+    document.addEventListener("keydown", esc); document.body.append(bg);
+  };
   const info = (i, stg) => {
     dosye.classList.toggle("shj-stg", !!stg && !TINCH);
     dosye.style.borderLeftColor = i.accent || "#C0392B"; dosye.hidden = false; dosye.classList.remove("yangi"); void dosye.offsetWidth; dosye.classList.add("yangi");
@@ -258,10 +295,7 @@ window.galaktikaEkran = async function () {
       (YUK <= 0 && i.orglar?.some(o => o.tg && String(o.n).startsWith("ID ")) && HOLAT) ? el("small", null, "Server: " + HOLAT) : null,
       i.tarix?.length ? [el("span", { className: "shj-h" }, "TARIX"), el("div", { className: "shj-tl" }, i.tarix.map(([d, m]) => el("p", null, el("strong", null, d), " " + m)))] : null].flat(Infinity).filter(x => x != null));
     if (stg && !TINCH) dosye.querySelectorAll(".shj-o,.shj-tl p,div>i").forEach((e, k) => e.style.setProperty("--k", Math.min(k, 12)));
-    dosye.querySelectorAll(".shj-o").forEach((r, k) => { const o = i.orglar?.[k]; if (!o || !o.tg) return; r.classList.add("shj-tap"); r.onclick = () => {
-      try { TG?.HapticFeedback?.impactOccurred?.("light") } catch {}
-      const u = o.user ? "https://t.me/" + o.user : "tg://user?id=" + o.tg;
-      try { if (o.user && TG?.openTelegramLink) return TG.openTelegramLink(u); const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove() } catch { try { location.href = u } catch {} } } });
+    dosye.querySelectorAll(".shj-o").forEach((r, k) => { const o = i.orglar?.[k]; if (!o) return; r.classList.add("shj-tap"); r.onclick = () => { try { TG?.HapticFeedback?.impactOccurred?.("light") } catch {} profil(o, i.accent) }; });
     try { dosye.scrollIntoView({ behavior: TINCH ? "auto" : "smooth", block: "nearest" }) } catch {}
   };
   let joriy = null; const infoK = i => { joriy = i; info(i, true) };
