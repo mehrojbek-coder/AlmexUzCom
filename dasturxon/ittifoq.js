@@ -128,7 +128,7 @@ body.shj .shj-cx{position:absolute;right:0;top:6px;width:auto;margin:0;padding:2
 
 function doska(onPick) {
   const W = 380, CW = 106, CH = 122, GX = (W - 3 * CW) / 4;
-  const OR = 34, Y_OWN = 30, Y_Z = 152, ZH = 58, Y_I1 = 254, Y_I2 = 390, H = Y_I2 + CH + 22;
+  const OR = 34, Y_OWN = 30, Y_Z = 152, ZH = 58, Y_I1 = 254, Y_I2 = 390, Y_R = Y_I2 + CH + 8, GH = 76, H = Y_R + 34 + 2 * GH + 14;
   const GOLD = "#c4a468", CREAM = "#ece6d6", PANEL = "#17181b", LINE = "#2c2e33", INK = "#0e0f11", MUTED = "#8d8f94";
   const SANS = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif", SERIF = "Lora,Georgia,serif";
   const ZC = { pik: "#b58a90", padshax: "#c4a468", almex: "#8fae99" };
@@ -230,6 +230,35 @@ function doska(onPick) {
     outer.addEventListener("click", pick);
     outer.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick() } });
   });
+  // ILDIZ: har ittifoq ostida faqat hozirgi organizatorlar (ma'lumot kelgach qayta chiziladi)
+  const RG = mk("g", {}, svg);
+  svg.ildiz = () => {
+    RG.replaceChildren();
+    const x0 = W / 2, y0 = Y_I2 + CH, yT = Y_R + 14;
+    const lbl = mk("text", { x: x0, y: Y_R + 8, "text-anchor": "middle", "font-size": 10, "letter-spacing": 2, fill: MUTED, "font-family": SANS }, RG); lbl.textContent = "ORGANIZATORLAR";
+    ITT.forEach((t, i) => {
+      const cx = colX(i % 3), gy = Y_R + 34 + (i < 3 ? 0 : GH), col = AKS[t.n] || GOLD, n = by["i" + i];
+      const d = i < 3 ? `M${x0} ${y0} C${x0} ${y0 + 16} ${cx} ${yT} ${cx} ${gy}` : `M${cx} ${gy - GH + 52} L${cx} ${gy}`;
+      mk("path", { d, fill: "none", stroke: col, "stroke-width": 1.1, opacity: 0.45, "stroke-linecap": "round" }, RG);
+      const g = mk("g", {}, RG); g.style.cursor = "pointer";
+      mk("rect", { x: cx - CW / 2, y: gy, width: CW, height: GH - 10, rx: 13, fill: PANEL, stroke: col, "stroke-opacity": 0.35 }, g);
+      const nm = mk("text", { x: cx, y: gy + 15, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: col, "font-family": SANS }, g); nm.textContent = t.n;
+      const lst = t.orglar.filter(o => o.joriy), show = lst.slice(0, 3), more = lst.length - show.length, r = 10.5, step = 24;
+      if (!lst.length) { const e = mk("text", { x: cx, y: gy + 42, "text-anchor": "middle", "font-size": 10, fill: MUTED, "font-family": SANS }, g); e.textContent = "—"; }
+      const cnt = show.length + (more > 0 ? 1 : 0), sx = cx - (cnt - 1) * step / 2;
+      show.forEach((o, k) => {
+        const ax = sx + k * step, ay = gy + 38, id = `rc${i}_${k}`;
+        mk("circle", { cx: ax, cy: ay, r: r + 1, fill: INK, stroke: col, "stroke-opacity": 0.7 }, g);
+        if (o.photo && /^(https:|data:image)/.test(o.photo)) { const cp = mk("clipPath", { id }, g); mk("circle", { cx: ax, cy: ay, r }, cp);
+          mk("image", { href: o.photo, x: ax - r, y: ay - r, width: r * 2, height: r * 2, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#${id})` }, g); }
+        else { const ch = mk("text", { x: ax, y: ay + 4, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: col, "font-family": SANS }, g); ch.textContent = (String(o.n || "?").replace(/^ID\s*/, "#")[0] || "?").toUpperCase(); }
+      });
+      if (more > 0) { const ax = sx + show.length * step; mk("circle", { cx: ax, cy: gy + 38, r: r + 1, fill: INK, stroke: col, "stroke-opacity": 0.5 }, g);
+        const m = mk("text", { x: ax, y: gy + 42, "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: CREAM, "font-family": SANS }, g); m.textContent = "+" + more; }
+      g.addEventListener("click", () => n && n.pick());
+    });
+  };
+  svg.ildiz();
   svg.tanla = nom => { const n = nodes.find(o => o.n === nom && o.lv === "it"); if (n) n.pick() };
   return svg;
 }
@@ -442,6 +471,7 @@ window.galaktikaEkran = async function () {
     // ID bo'yicha topilmagan joy egalari o'rniga TOPdan topilgan orglar yetarli bo'lsa, ID qatorlarini olib tashlaydi (o'z joyida: dosye havolasi buzilmaydi)
     keshYoz();
     if (joriy && location.hash === "#/galaktika" && !dosye.hidden) info(joriy);
+    try { xarita.ildiz() } catch {}
   };
   YANGILA = tugat;
   // har manba tayyor bo'lishi bilan ekran yangilanadi (ikkalasini kutmaydi)
