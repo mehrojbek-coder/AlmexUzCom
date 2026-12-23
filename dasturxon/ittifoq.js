@@ -17,7 +17,7 @@ const ITT = [
     { tg: 6380279876, rol: "Kazino 2-organizator" }, { tg: 8634466699, rol: "Kazino 3-organizator" }, { tg: 5153714924, rol: "Kazino 4-organizator" }], tarix: [
     ["03.12.2024", "Kazino ittifoqi ochildi."],
     ["12.10.2025", "Kazinoning 1-owneri Pazeek (@Pazeek) ittifoqni Padshax Owner Mehrojga sotdi. Mehroj sotib oldi va shundan beri egalik qiladi."]] },
-  { n: "Camelot", photo: "img/camelot.jpg", yil: "2025", zona: "pik", orglar: [{ tg: 7582952871, joriy: true, rol: "Camelot hozirgi organizator" }, { tg: 5809547952, joriy: true, rol: "Camelot hozirgi organizator" }, OLD, KC1, { tg: 8726960590, rol: "Camelot organizator" }, { tg: 9291724037, rol: "Camelot organizator" }], tarix: [["15.11.2025", "Camelot ittifoqi ochildi."]] },
+  { n: "Camelot", photo: "img/camelot.jpg", yil: "2025", zona: "pik", orglar: [{ tg: 7582952871, joriy: true, rol: "Camelot hozirgi organizator" }, { tg: 5809547952, joriy: true, rol: "Camelot hozirgi organizator" }, OLD, KC1, { tg: 9293434813, rol: "Camelot reklama kapitani" }, { tg: 8726960590, rol: "Camelot organizator" }, { tg: 9291724037, rol: "Camelot organizator" }], tarix: [["15.11.2025", "Camelot ittifoqi ochildi."]] },
   { n: "Padshax", photo: "img/padshax.jpg", yil: "2026", zona: "padshax", orglar: [
     { tg: 1239540970, joriy: true, rol: "Padshax hozirgi organizator" }, { tg: 8334919786, joriy: true, rol: "Padshax hozirgi organizator" },
     { tg: 8997018392, rol: "Padshax 1-organizator" }, { tg: 8110374958, rol: "Padshax 1-organizator" },
