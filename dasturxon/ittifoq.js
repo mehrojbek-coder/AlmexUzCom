@@ -10,7 +10,7 @@ const FON = [["#1d1850", "#4a3fa8", "#CECBF6"], ["#04342C", "#0F6E56", "#9FE1CB"
 
 const OLD = { n: "Old Jama", rol: "PIK 1-organizator", izoh: "Kazino va Camelot reklama kapitani", photo: "img/old-owner.jpg" };
 const KC1 = { tg: 8845007911, rol: "Kazino va Camelot 1-organizator" };
-const FULL = [{ tg: 7045637579, joriy: true, owner: true, rol: "Padshax Owner · eng tepada" }, { tg: 8421198122, joriy: true, rol: "Full organizator · Yordamchi organizator" }, { tg: 6380279876, joriy: true, rol: "Full organizator" }, { tg: 8769647744, joriy: true, rol: "Yordamchi organizator" }, { tg: 8997018392, joriy: true, rol: "Full organizator · Padshax Family va ittifoqi asoschilaridan biri" }, { tg: 8110374958, joriy: true, rol: "Full organizator · Padshax Family va ittifoqi asoschilaridan biri" }];
+const FULL = [{ tg: 8487817471, joriy: true, rol: "Full reyd kapitan" }, { tg: 7045637579, joriy: true, owner: true, rol: "Padshax Owner · eng tepada" }, { tg: 8421198122, joriy: true, rol: "Full organizator · Yordamchi organizator" }, { tg: 6380279876, joriy: true, rol: "Full organizator" }, { tg: 8769647744, joriy: true, rol: "Yordamchi organizator" }, { tg: 8997018392, joriy: true, rol: "Full organizator · Padshax Family va ittifoqi asoschilaridan biri" }, { tg: 8110374958, joriy: true, rol: "Full organizator · Padshax Family va ittifoqi asoschilaridan biri" }];
 const ITT = [
   { n: "Kazino", photo: "img/kazino.jpg", yil: "2024", zona: "pik", orglar: [
     { tg: 8820654218, joriy: true, rol: "Kazino hozirgi organizator" }, OLD, KC1,
