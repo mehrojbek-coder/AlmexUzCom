@@ -410,7 +410,7 @@ window.galaktikaEkran = async function () {
       const qur = list2 => ul.replaceChildren(...list2.slice(0, ul._lim || 60).map(g => {
         const ochiq = !!g.username;
         const row = el("div", { className: "shj-gr" },
-          logo ? el("img", { className: "shj-gl-i", src: logo, alt: "", loading: "lazy" }) : null,
+          (g.photo && /^(https:|data:image)/.test(g.photo) ? g.photo : logo) ? el("img", { className: "shj-gl-i", src: (g.photo && /^(https:|data:image)/.test(g.photo) ? g.photo : logo), alt: "", loading: "lazy" }) : null,
           el("div", null, el("b", null, (g.admin ? "⭐ " : "") + (g.title || "Nomsiz")),
             el("small", null, [ochiq ? "@" + g.username : "yopiq guruh", g.owner ? "egasi: " + g.owner + (g.owner_user ? " @" + g.owner_user : "") : ""].filter(Boolean).join(" · "))),
           g.members != null ? el("span", { className: "shj-gn" }, "👥 " + g.members.toLocaleString("en-US")) : null);
