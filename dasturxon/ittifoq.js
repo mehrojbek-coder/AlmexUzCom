@@ -279,7 +279,8 @@ async function odamlarniYukla() {
   const ids = [...new Set(BARCHA.flatMap(t => t.orglar.map(o => o.tg).filter(Boolean)))];
   if (!ids.length) return;
   try {
-    const r = await api("/api/shajara?ids=" + ids.join(","));
+    const r = { odamlar: {} };   // serverga bir so'rovda 20 tadan ko'p ID yuborib bo'lmaydi: bo'laklab so'raymiz
+    for (let i = 0; i < ids.length; i += 15) Object.assign(r.odamlar, (await api("/api/shajara?ids=" + ids.slice(i, i + 15).join(","))).odamlar || {});
     BARCHA.forEach(t => t.orglar.forEach(o => { const d = o.tg && r.odamlar?.[o.tg]; if (d?.yashirin) HOLAT = "yashirin"; else if (r.odamlar && o.tg && !d) HOLAT = HOLAT || "bazada topilmadi"; if (d && d.name) { o.n = d.name; if (d.photo) o.photo = d.photo; o.user = d.username } }));
   } catch (e) { HOLAT = String(e?.message || e).slice(0, 80) }
 }
@@ -323,7 +324,7 @@ function mansabChiz(box, ochish) {
     const row = el("button", { type: "button", className: "shj-lr" }, av,
       el("div", null, el("b", null, nom), el("small", null, [r.o.user ? "@" + r.o.user : (r.o.tg && !yoq ? "ID " + r.o.tg : ""), r.joriy ? "HOZIRGI" : "AVVALGI"].filter(Boolean).join(" · ")),
         el("small", null, r.rol.slice(0, 2).join(" | ") + (r.rol.length > 2 ? ` | +${r.rol.length - 2}` : ""))), el("span", { className: "shj-ch" }, "›"));
-    const sc = el("span", { className: "shj-sc" }); sc.dataset.k = String(r.o.tg || "old"); row.querySelector("div").append(sc);
+    const sc = el("span", { className: "shj-sc" }); sc.dataset.k = String(r.o.tg || "n_" + (String(r.o.n || "").toLowerCase().replace(/[^a-z0-9]+/g, "") || "old").slice(0, 30)); row.querySelector("div").append(sc);
     row.style.setProperty("--c", r.c); row.onclick = () => ochish(r.o, r.c); return row }));
   const sanash = () => { if (!ul.isConnected && !box.isConnected) return; api("/api/shj_soc").then(x => { SOC = x; ul.querySelectorAll(".shj-sc").forEach(e => { const l = x.layk?.[e.dataset.k] || 0, z = x.izoh?.[e.dataset.k] || 0; e.textContent = (l ? "♥ " + l : "") + (l && z ? "  " : "") + (z ? "💬 " + z : "") }) }).catch(() => {}) };
   qur(list); sanash(); box.sanash = sanash;
@@ -359,7 +360,7 @@ window.galaktikaEkran = async function () {
     const av = o.photo ? el("img", { className: "shj-pf", src: o.photo, alt: "" }) : el("span", { className: "shj-pf" }, nom.startsWith("ID ") ? "?" : nom.slice(0, 1).toUpperCase());
     const tgb = o.tg ? el("button", { className: "shj-tgb" }, "Telegramda ochish") : null;
     // layk va izohlar
-    const SK = String(o.tg || "old");
+    const SK = String(o.tg || "n_" + (String(o.n || "").toLowerCase().replace(/[^a-z0-9]+/g, "") || "old").slice(0, 30));
     const lb = el("button", { type: "button", className: "shj-lk" }, "♡ 0");
     const ta = el("textarea", { className: "shj-ta", rows: 2, maxLength: 500, placeholder: "Izoh yoki sharh yozing…" });
     const yb = el("button", { type: "button", className: "shj-yb" }, "Yuborish");
