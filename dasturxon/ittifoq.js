@@ -458,6 +458,8 @@ window.galaktikaEkran = async function () {
   screen(el("div", { className: "shj-hd" }, el("h1", { className: "shj-h1" }, "Padshax imperiyasi"),
       el("div", { className: "shj-hr" }, el("p", { className: "shj-sub" }, "3 zona · 6 ittifoq"), el("button", { type: "button", className: "shj-hb", onclick: () => kor("tx") }, "▷ Tarixni ko'rish"))),
     pMap, pList, pTarix, end(back(orq)));
+  // yordamchilar uchun faqat odamlar ro'yxati (xarita, tarix va guruhlar yopiq)
+  if (TG?.initDataUnsafe?.user?.id !== 7045637579) { tabs.map.style.display = "none"; tabs.tx.style.display = "none"; tabs.list.style.maxWidth = "none"; document.querySelector(".shj-hd")?.remove(); pMap.remove(); pTarix.remove(); kor("list") }
   // sahifa darrov ochiladi; ma'lumot orqada yuklanadi va ochiq turgan dosye o'zi yangilanadi
   const tugat = () => {
     // ID bo'yicha topilmagan joy egalari o'rniga TOPdan topilgan orglar yetarli bo'lsa, ID qatorlarini olib tashlaydi (o'z joyida: dosye havolasi buzilmaydi)
