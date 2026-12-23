@@ -263,6 +263,68 @@ function doska(onPick) {
   return svg;
 }
 
+
+// IMPERIYA XARITASI: har ittifoq alohida orol, ichida logosi va hozirgi organizatorlari (statik, yengil)
+function imperiya(onPick) {
+  const W = 380, H = 640, GOLD = "#c4a468", CREAM = "#ece6d6", INK = "#0e0f11", PANEL = "#17181b", MUTED = "#8d8f94";
+  const SANS = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+  const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Imperiya xaritasi" });
+  svg.style.cssText = "display:block;border-radius:22px;border:1px solid #2a2c31";
+  const D = mk("defs", {}, svg);
+  const lg = mk("linearGradient", { id: "sea", x1: 0, y1: 0, x2: 0, y2: 1 }, D);
+  [[0, "#0f1a22"], [1, "#0a0f14"]].forEach(([o, c]) => mk("stop", { offset: o, "stop-color": c }, lg));
+  mk("rect", { width: W, height: H, fill: "url(#sea)" }, svg);
+  // dengiz to'lqinlari (statik)
+  [70, 150, 250, 340, 430, 530, 610].forEach((y, i) => mk("path", { d: `M0 ${y} Q${W * 0.25} ${y - 8} ${W * 0.5} ${y} T${W} ${y - (i % 2 ? 5 : -5)}`, fill: "none", stroke: "#16232d", "stroke-width": 1 }, svg));
+  // orol shakli: tartibli "tasodifiy" ko'pburchak, silliq egri chiziqlar bilan
+  const blob = (cx, cy, r, seed) => {
+    let sd = seed; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    const n = 9, pts = [];
+    for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, rr = r * (0.82 + rnd() * 0.3); pts.push([cx + Math.cos(a) * rr * 1.12, cy + Math.sin(a) * rr * 0.9]) }
+    const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    let d = `M${m(pts[n - 1], pts[0]).join(" ")}`;
+    for (let k = 0; k < n; k++) { const c = pts[k], e = m(pts[k], pts[(k + 1) % n]); d += ` Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${e[0].toFixed(1)} ${e[1].toFixed(1)}` }
+    return d + "Z";
+  };
+  const me = (typeof TG !== "undefined" && TG?.initDataUnsafe?.user) || {};
+  const OX = W / 2, OY = 78;
+  const pos = [[100, 232], [282, 250], [96, 392], [286, 410], [104, 552], [280, 566]];
+  const isl = ITT.map((t, i) => ({ t, i, x: pos[i][0], y: pos[i][1], col: AKS[t.n] || GOLD }));
+  // ko'priklar (Ownerdan har orolga)
+  isl.forEach(o => mk("path", { d: `M${OX} ${OY + 40} C${OX} ${(OY + o.y) / 2 + 40} ${o.x} ${(OY + o.y) / 2 - 20} ${o.x} ${o.y - 56}`, fill: "none", stroke: o.col, "stroke-width": 1.2, "stroke-dasharray": "3 5", opacity: 0.5 }, svg));
+  // Owner oroli
+  mk("path", { d: blob(OX, OY, 52, 7), fill: "#1b1810", stroke: GOLD, "stroke-opacity": 0.6, "stroke-width": 1.4 }, svg);
+  const ocp = mk("clipPath", { id: "imp_o" }, D); mk("circle", { cx: OX, cy: OY - 4, r: 24 }, ocp);
+  mk("circle", { cx: OX, cy: OY - 4, r: 26, fill: PANEL, stroke: GOLD, "stroke-width": 1.8 }, svg);
+  if (me.photo_url && /^https:\/\//.test(me.photo_url)) mk("image", { href: me.photo_url, x: OX - 24, y: OY - 28, width: 48, height: 48, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#imp_o)" }, svg);
+  else { mk("circle", { cx: OX, cy: OY - 10, r: 8, fill: GOLD, opacity: 0.8 }, svg); mk("path", { d: `M${OX - 17} ${OY + 16} Q${OX} ${OY - 8} ${OX + 17} ${OY + 16} Z`, fill: GOLD, opacity: 0.8, "clip-path": "url(#imp_o)" }, svg) }
+  mk("path", { d: `M${OX - 12} ${OY - 31} L${OX - 12} ${OY - 40} L${OX - 6} ${OY - 35} L${OX} ${OY - 43} L${OX + 6} ${OY - 35} L${OX + 12} ${OY - 40} L${OX + 12} ${OY - 31} Z`, fill: "#1d1708", stroke: GOLD, "stroke-width": 1.2 }, svg);
+  const ot = mk("text", { x: OX, y: OY + 36, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: CREAM, "font-family": SANS }, svg); ot.textContent = "Padshax Owner";
+  // ittifoq orollari
+  isl.forEach(({ t, i, x, y, col }) => {
+    const g = mk("g", { tabindex: "0", role: "button", "aria-label": t.n + " oroli" }, svg); g.style.cssText = "cursor:pointer;outline:none";
+    mk("path", { d: blob(x, y, 82, 31 + i * 17), fill: col, opacity: 0.07, stroke: col, "stroke-opacity": 0.14, "stroke-width": 8 }, g);   // qirg'oq
+    mk("path", { d: blob(x, y, 74, 31 + i * 17), fill: "#141719", stroke: col, "stroke-opacity": 0.55, "stroke-width": 1.2 }, g);
+    const cp = mk("clipPath", { id: "imp_l" + i }, D); mk("rect", { x: x - 27, y: y - 50, width: 54, height: 54, rx: 13 }, cp);
+    mk("rect", { x: x - 29, y: y - 52, width: 58, height: 58, rx: 14, fill: INK, stroke: col, "stroke-opacity": 0.7 }, g);
+    mk("image", { href: t.photo, x: x - 27, y: y - 50, width: 54, height: 54, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#imp_l${i})` }, g);
+    const nm = mk("text", { x, y: y + 22, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: CREAM, "font-family": SANS }, g); nm.textContent = t.n;
+    const lst = t.orglar.filter(o => o.joriy), show = lst.slice(0, 4), more = lst.length - show.length, r = 10, step = 24;
+    const cnt = show.length + (more > 0 ? 1 : 0), sx = x - (cnt - 1) * step / 2, ay = y + 46;
+    if (!lst.length) { const e = mk("text", { x, y: ay + 3, "text-anchor": "middle", "font-size": 10, fill: MUTED, "font-family": SANS }, g); e.textContent = "organizator yo'q" }
+    show.forEach((o, k) => {
+      const ax = sx + k * step, id = `imp_a${i}_${k}`;
+      mk("circle", { cx: ax, cy: ay, r: r + 1, fill: INK, stroke: col, "stroke-opacity": 0.7 }, g);
+      if (o.photo && /^(https:|data:image)/.test(o.photo)) { const c2 = mk("clipPath", { id }, g); mk("circle", { cx: ax, cy: ay, r }, c2); mk("image", { href: o.photo, x: ax - r, y: ay - r, width: r * 2, height: r * 2, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#${id})` }, g) }
+      else { const ch = mk("text", { x: ax, y: ay + 4, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: col, "font-family": SANS }, g); ch.textContent = (String(o.n || "?").replace(/^ID\s*/, "#")[0] || "?").toUpperCase() }
+    });
+    if (more > 0) { const ax = sx + show.length * step; mk("circle", { cx: ax, cy: ay, r: r + 1, fill: INK, stroke: col, "stroke-opacity": 0.5 }, g); const m = mk("text", { x: ax, y: ay + 4, "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: CREAM, "font-family": SANS }, g); m.textContent = "+" + more }
+    g.addEventListener("click", () => onPick(t.n));
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(t.n) } });
+  });
+  return svg;
+}
+
 const GKESH = {};
 let HOLAT = "", YANGILA = () => {}, YUK = 0;
 // oxirgi yuklangan ma'lumot qurilmada saqlanadi: keyingi safar sahifa darrov to'liq ochiladi
@@ -446,32 +508,36 @@ window.galaktikaEkran = async function () {
   const xarita = doska(infoK);
   const pMap = el("div", { className: "shj-pn" }, xarita, el("p", { className: "shj-hint" }, "◦ Ittifoq ustiga bosib dosyeni oching"), dosye);
   const pList = el("div", { className: "shj-pn", hidden: true });
+  const pImp = el("div", { className: "shj-pn", hidden: true });
+  const impChiz = () => pImp.replaceChildren(imperiya(nom => { kor("map"); try { xarita.tanla(nom) } catch {} }), el("p", { className: "shj-hint" }, "◦ Orol ustiga bosing: ittifoq dosyesi ochiladi"));
   const pTarix = el("div", { className: "shj-pn", hidden: true });
   const tab = el("nav", { className: "shj-tabs" });
-  const ICON = { map: "◈", list: "☻", tx: "◷" };
+  const ICON = { map: "◈", imp: "⚑", list: "☻", tx: "◷" };
   const tabs = {};
   const kor = k => {
-    [["map", pMap], ["list", pList], ["tx", pTarix]].forEach(([kk, pn]) => { pn.hidden = kk !== k; tabs[kk].classList.toggle("on", kk === k) });
+    [["map", pMap], ["imp", pImp], ["list", pList], ["tx", pTarix]].forEach(([kk, pn]) => { pn.hidden = kk !== k; tabs[kk].classList.toggle("on", kk === k) });
+    if (k === "imp") impChiz();
     if (k === "list") mansabChiz(pList, (o, c) => profil(o, c));
     if (k === "tx") tarixChiz(pTarix);
     try { window.scrollTo({ top: 0, behavior: TINCH ? "auto" : "smooth" }) } catch {}
   };
-  [["map", "Shajara"], ["list", "Мансабпараслар"], ["tx", "Tarix"]].forEach(([k, t]) => { tabs[k] = el("button", { type: "button", className: "shj-tb", onclick: () => kor(k) }, el("i", null, k === "list" ? el("img", { src: "img/mansab.jpg", alt: "", className: "shj-ti-img" }) : ICON[k]), el("span", null, t)); tab.append(tabs[k]) });
+  [["map", "Shajara"], ["imp", "Imperiya"], ["list", "Мансабпараслар"], ["tx", "Tarix"]].forEach(([k, t]) => { tabs[k] = el("button", { type: "button", className: "shj-tb", onclick: () => kor(k) }, el("i", null, k === "list" ? el("img", { src: "img/mansab.jpg", alt: "", className: "shj-ti-img" }) : ICON[k]), el("span", null, t)); tab.append(tabs[k]) });
   tabs.map.classList.add("on");
   document.body.append(tab);
   const tozaTab = () => { if (location.hash !== "#/galaktika") { tab.remove(); removeEventListener("hashchange", tozaTab) } };
   addEventListener("hashchange", tozaTab);
   screen(el("div", { className: "shj-hd" }, el("h1", { className: "shj-h1" }, "Padshax imperiyasi"),
       el("div", { className: "shj-hr" }, el("p", { className: "shj-sub" }, "3 zona · 6 ittifoq"), el("button", { type: "button", className: "shj-hb", onclick: () => kor("tx") }, "▷ Tarixni ko'rish"))),
-    pMap, pList, pTarix, end(back(orq)));
+    pMap, pImp, pList, pTarix, end(back(orq)));
   // yordamchilar uchun faqat odamlar ro'yxati (xarita, tarix va guruhlar yopiq)
-  if (TG?.initDataUnsafe?.user?.id !== 7045637579) { tabs.map.style.display = "none"; tabs.tx.style.display = "none"; tabs.list.style.maxWidth = "none"; document.querySelector(".shj-hd")?.remove(); pMap.remove(); pTarix.remove(); kor("list") }
+  if (TG?.initDataUnsafe?.user?.id !== 7045637579) { tabs.map.style.display = "none"; tabs.imp.style.display = "none"; pImp.remove(); tabs.tx.style.display = "none"; tabs.list.style.maxWidth = "none"; document.querySelector(".shj-hd")?.remove(); pMap.remove(); pTarix.remove(); kor("list") }
   // sahifa darrov ochiladi; ma'lumot orqada yuklanadi va ochiq turgan dosye o'zi yangilanadi
   const tugat = () => {
     // ID bo'yicha topilmagan joy egalari o'rniga TOPdan topilgan orglar yetarli bo'lsa, ID qatorlarini olib tashlaydi (o'z joyida: dosye havolasi buzilmaydi)
     keshYoz();
     if (joriy && location.hash === "#/galaktika" && !dosye.hidden) info(joriy);
     try { xarita.ildiz() } catch {}
+    if (!pImp.hidden && pImp.isConnected) impChiz();
   };
   YANGILA = tugat;
   // har manba tayyor bo'lishi bilan ekran yangilanadi (ikkalasini kutmaydi)
