@@ -77,173 +77,174 @@ body.shj #guruh,body.shj #hamma{display:none!important}
 
 if (!document.getElementById("shj-css3")) {
   const st = document.createElement("style"); st.id = "shj-css3";
-  st.textContent = `body.shj{--tun:#120d1c;--xira:#c2a897;--chiroq:#ffc27a;--chiroq2:#9ff6ff;--sut:#e8f6ff;--chiziq:#ffc27a38;background:radial-gradient(90% 45% at 12% -5%,rgba(255,194,122,.16),transparent 70%) fixed,radial-gradient(80% 40% at 100% 105%,rgba(255,122,156,.14),transparent 70%) fixed,#120d1c}
-.shj-h1{font:800 27px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.5px;background:linear-gradient(90deg,#ffc27a,#fff 45%,#ff7a9c,#ffc27a);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(255,194,122,.4))}
-.shj-sub{text-transform:none;color:#e9c9ae;font:13px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.3px}
-.shj-dosye,.shj-pr{--m:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-family:var(--m);color:#fff1e0;background:linear-gradient(180deg,rgba(44,30,60,.96),rgba(24,16,36,.98));border:1px solid rgba(255,194,122,.3);box-shadow:0 0 26px rgba(255,194,122,.12),inset 0 0 34px rgba(255,194,122,.045)}
-.shj-dosye{border-left:4px solid #ffc27a;border-radius:20px}
-.shj-pr{border-radius:26px 26px 0 0;border-top:3px solid var(--ac,#ffc27a)}
-.shj-dosye small,.shj-pr small,.shj-dosye .shj-h{color:#ffc27a;letter-spacing:2px;font-size:11px}
-.shj-dosye .shj-h{margin-top:14px;padding-top:8px;border-top:1px dashed rgba(255,194,122,.25)}
-.shj-dosye b,.shj-pr h3{font-family:var(--m);font-weight:800;color:#fff;letter-spacing:0;text-shadow:0 0 16px rgba(255,194,122,.3)}
-.shj-dosye i{background:rgba(255,194,122,.1);border:1px solid rgba(255,194,122,.5);color:#ffe9cf;border-radius:99px;font-family:var(--m)}
-.shj-dosye i.egasi{background:linear-gradient(135deg,#ffd9a0,#ff9fb4);border:0;color:#2a1600;border-radius:99px;letter-spacing:.2px}
-.shj-dosye .shj-iz{color:#cdb3a0}
-.shj-dosye .shj-av,.shj-pr .shj-pf{background:#1b1330;color:#ffc27a;border-color:#ffc27a;font-family:var(--m);box-shadow:0 0 12px rgba(255,194,122,.4)}
-.shj-dosye .shj-o img{border-color:#ffc27a;box-shadow:0 0 12px rgba(255,194,122,.4)}
-.shj-dosye .shj-o span,.shj-dosye .shj-o div{color:#d9bfae}.shj-dosye .shj-o strong{color:#fff}
-.shj-av.shj-kut{background:#2a1d3a}.shj-kut{color:#ffc27a}
-.shj-tl{border-top-color:rgba(255,194,122,.3)}.shj-tl p{color:#fff1e0}.shj-tl strong{color:#ffb3c7}
-.shj-o.shj-tap:active{background:rgba(255,194,122,.16)}.shj-o.shj-tap strong{text-decoration-color:rgba(255,194,122,.7)}
-.shj-pr-bg{background:rgba(12,7,20,.78)}
-.shj-pr .shj-un{color:#ffb3c7}.shj-pr .shj-id{color:#b79e8d}
-.shj-pr .shj-ls{background:rgba(255,194,122,.06);border-left-color:var(--c,#ffc27a);border-radius:0 10px 10px 0}
-.shj-pr .shj-ls b{font-family:var(--m);color:#fff}.shj-pr .shj-ls span{color:#d9bfae}
-.shj-pr .shj-hl{background:transparent;border:1px solid var(--c,#ffc27a);color:var(--c,#ffc27a);font-family:var(--m)}
+  st.textContent = `body.shj{--tun:#0b0f0e;--xira:#8b9a93;--chiroq:#e3c071;--chiroq2:#9ff6ff;--sut:#e8f6ff;--chiziq:#e3c07138;background:radial-gradient(90% 45% at 12% -5%,rgba(227,192,113,.16),transparent 70%) fixed,radial-gradient(80% 40% at 100% 105%,rgba(217,154,166,.14),transparent 70%) fixed,#0b0f0e}
+.shj-h1{font:800 27px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.5px;background:linear-gradient(90deg,#e3c071,#fff 45%,#d99aa6,#e3c071);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(227,192,113,.4))}
+.shj-sub{text-transform:none;color:#9fb3aa;font:13px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.3px}
+.shj-dosye,.shj-pr{--m:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-family:var(--m);color:#f1e6c8;background:linear-gradient(180deg,rgba(22,29,26,.97),rgba(13,18,16,.98));border:1px solid rgba(227,192,113,.3);box-shadow:0 0 26px rgba(227,192,113,.12),inset 0 0 34px rgba(227,192,113,.045)}
+.shj-dosye{border-left:4px solid #e3c071;border-radius:20px}
+.shj-pr{border-radius:26px 26px 0 0;border-top:3px solid var(--ac,#e3c071)}
+.shj-dosye small,.shj-pr small,.shj-dosye .shj-h{color:#e3c071;letter-spacing:2px;font-size:11px}
+.shj-dosye .shj-h{margin-top:14px;padding-top:8px;border-top:1px dashed rgba(227,192,113,.25)}
+.shj-dosye b,.shj-pr h3{font-family:var(--m);font-weight:800;color:#fff;letter-spacing:0;text-shadow:0 0 16px rgba(227,192,113,.3)}
+.shj-dosye i{background:rgba(227,192,113,.1);border:1px solid rgba(227,192,113,.5);color:#f1e6c8;border-radius:99px;font-family:var(--m)}
+.shj-dosye i.egasi{background:linear-gradient(135deg,#f0d896,#d9b08a);border:0;color:#2a2008;border-radius:99px;letter-spacing:.2px}
+.shj-dosye .shj-iz{color:#8b9a93}
+.shj-dosye .shj-av,.shj-pr .shj-pf{background:#101614;color:#e3c071;border-color:#e3c071;font-family:var(--m);box-shadow:0 0 12px rgba(227,192,113,.4)}
+.shj-dosye .shj-o img{border-color:#e3c071;box-shadow:0 0 12px rgba(227,192,113,.4)}
+.shj-dosye .shj-o span,.shj-dosye .shj-o div{color:#a9b7b0}.shj-dosye .shj-o strong{color:#fff}
+.shj-av.shj-kut{background:#1a221f}.shj-kut{color:#e3c071}
+.shj-tl{border-top-color:rgba(227,192,113,.3)}.shj-tl p{color:#f1e6c8}.shj-tl strong{color:#e8b4bd}
+.shj-o.shj-tap:active{background:rgba(227,192,113,.16)}.shj-o.shj-tap strong{text-decoration-color:rgba(227,192,113,.7)}
+.shj-pr-bg{background:rgba(5,8,7,.8)}
+.shj-pr .shj-un{color:#e8b4bd}.shj-pr .shj-id{color:#7a8b84}
+.shj-pr .shj-ls{background:rgba(227,192,113,.06);border-left-color:var(--c,#e3c071);border-radius:0 10px 10px 0}
+.shj-pr .shj-ls b{font-family:var(--m);color:#fff}.shj-pr .shj-ls span{color:#a9b7b0}
+.shj-pr .shj-hl{background:transparent;border:1px solid var(--c,#e3c071);color:var(--c,#e3c071);font-family:var(--m)}
 .shj-pr button{font-family:var(--m);letter-spacing:.5px;border-radius:10px}
-.shj-pr .shj-tgb{background:linear-gradient(135deg,#ffc27a,#b07cff 60%,#ff7a9c);color:#120d1c;box-shadow:0 0 18px rgba(255,194,122,.35)}
-.shj-pr .shj-bk{background:transparent;color:#ffe9cf;border:1px solid rgba(255,194,122,.5)}
-.shj-gm{margin:4px 0 6px;text-align:left;color:#cdb3a0;font-size:12px}
-.shj-gl{max-height:340px;overflow:auto;border-radius:10px;border:1px solid rgba(255,194,122,.18);scrollbar-width:thin;scrollbar-color:#ffc27a44 transparent}
-.shj-gq{width:100%;box-sizing:border-box;margin:2px 0 8px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,194,122,.4);background:rgba(255,194,122,.06);color:#fff;font:13px var(--m);outline:none}
-.shj-gq:focus{border-color:#ffc27a;box-shadow:0 0 12px rgba(255,194,122,.3)}
-.shj-gr{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid rgba(255,194,122,.12)}.shj-gr:last-child{border-bottom:0}
-.shj-gr.tap{cursor:pointer}.shj-gr.tap:active{background:rgba(255,194,122,.14)}
+.shj-pr .shj-tgb{background:linear-gradient(135deg,#e3c071,#8fcfa0 60%,#d99aa6);color:#0b0f0e;box-shadow:0 0 18px rgba(227,192,113,.35)}
+.shj-pr .shj-bk{background:transparent;color:#f1e6c8;border:1px solid rgba(227,192,113,.5)}
+.shj-gm{margin:4px 0 6px;text-align:left;color:#8b9a93;font-size:12px}
+.shj-gl{max-height:340px;overflow:auto;border-radius:10px;border:1px solid rgba(227,192,113,.18);scrollbar-width:thin;scrollbar-color:#e3c07144 transparent}
+.shj-gq{width:100%;box-sizing:border-box;margin:2px 0 8px;padding:9px 12px;border-radius:10px;border:1px solid rgba(227,192,113,.4);background:rgba(227,192,113,.06);color:#fff;font:13px var(--m);outline:none}
+.shj-gq:focus{border-color:#e3c071;box-shadow:0 0 12px rgba(227,192,113,.3)}
+.shj-gr{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid rgba(227,192,113,.12)}.shj-gr:last-child{border-bottom:0}
+.shj-gr.tap{cursor:pointer}.shj-gr.tap:active{background:rgba(227,192,113,.14)}
 .shj-dosye .shj-gr b{font:700 13px/1.3 var(--m);margin:0;color:#fff;text-shadow:none}
-.shj-dosye .shj-gr small{display:block;margin:1px 0 0;letter-spacing:0;font-size:11px;color:#c2a897}
-.shj-gn{margin-left:auto;flex:none;font:700 12px var(--m);color:#ffc27a;white-space:nowrap}
-.shj-stat div{border-color:rgba(255,194,122,.4);background:linear-gradient(180deg,rgba(255,194,122,.13),rgba(255,194,122,.02))}.shj-stat b{color:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}`;
+.shj-dosye .shj-gr small{display:block;margin:1px 0 0;letter-spacing:0;font-size:11px;color:#8b9a93}
+.shj-gn{margin-left:auto;flex:none;font:700 12px var(--m);color:#e3c071;white-space:nowrap}
+.shj-stat div{border-color:rgba(227,192,113,.4);background:linear-gradient(180deg,rgba(227,192,113,.13),rgba(227,192,113,.02))}.shj-stat b{color:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}`;
+  document.head.append(st);
+}
+
+if (!document.getElementById("shj-css4")) {
+  const st = document.createElement("style"); st.id = "shj-css4";
+  st.textContent = `body.shj{--tun:#0b0f0e;--xira:#8b9a93;--sut:#f1e6c8;--chiroq:#e3c071;background:radial-gradient(90% 40% at 50% -8%,rgba(60,92,74,.28),transparent 70%) fixed,#0b0f0e}
+.shj-hd{padding:6px 2px 2px}
+.shj-h1{margin:6px 0 4px;text-align:left;font:600 34px/1.1 Lora,Georgia,serif;letter-spacing:0;text-transform:none;background:none;-webkit-text-fill-color:#f1e6c8;color:#f1e6c8;filter:none;animation:none}
+.shj-hr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 14px}
+.shj-sub{margin:0;flex:1;white-space:nowrap;text-align:left;text-transform:none;color:#8fb8a8;font:13px system-ui,-apple-system,sans-serif;letter-spacing:.3px}
+.shj-hb{flex:none;width:auto!important;max-width:none!important;white-space:nowrap;margin:0;padding:8px 14px;min-height:0;border-radius:99px;border:1px solid rgba(227,192,113,.5);background:rgba(227,192,113,.06);color:#e3c071;font:600 12.5px system-ui,sans-serif;box-shadow:none}
+.shj-hint{margin:10px 0 12px;text-align:center;color:#8b9a93;font-size:12px}
+.shj-tabs{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:flex;justify-content:space-around;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(11,15,14,.94);backdrop-filter:blur(10px);border-top:1px solid #232d29}
+.shj-tb{flex:1;max-width:140px;margin:0;padding:6px 4px;min-height:0;background:none;box-shadow:none;border:0;border-radius:12px;color:#7a8b84;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 11.5px system-ui,sans-serif}
+.shj-tb i{font-style:normal;font-size:20px;line-height:1}.shj-tb.on{color:#e3c071;background:rgba(227,192,113,.08)}
+.shj-lr{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:12px;min-height:0;text-align:left;border-radius:16px;border:1px solid #232d29;border-left:3px solid var(--c,#e3c071);background:#141a18;color:#f1e6c8;box-shadow:none}
+.shj-lr img{width:54px;height:54px;border-radius:13px;object-fit:cover;flex:none}.shj-lr b{display:block;font:700 16px system-ui,sans-serif}
+.shj-lr small{display:block;color:#8b9a93;font-size:12px;margin-top:2px}.shj-lr .shj-ch{margin-left:auto;color:#e3c071;font-size:22px}
+.shj-tx{margin-top:6px}.shj-ti{display:flex;gap:12px;padding:12px 4px 14px;border-bottom:1px solid #1d2723;text-align:left}
+.shj-tn{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--c,#e3c071);color:var(--c,#e3c071);display:flex;align-items:center;justify-content:center;font:700 12px system-ui,sans-serif}
+.shj-ti b{display:block;font:700 16px system-ui,sans-serif;color:#f1e6c8}.shj-ti small{display:block;color:#8b9a93;font-size:12px;margin-bottom:4px}
+.shj-ti p{margin:5px 0 0;text-align:left;color:#cfc6ab;font-size:13px}.shj-ti strong{color:var(--c,#e3c071)}
+.shj-dosye{border-radius:18px;margin-top:12px}
+body.shj main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}`;
   document.head.append(st);
 }
 
 function doska(onPick) {
   const W = 380, CW = 106, CH = 122, GX = (W - 3 * CW) / 4;
-  const Y_OWN = 34, Y_Z = 176, Y_I1 = 308, Y_I2 = 448, H = Y_I2 + CH + 36;
-  const CY = "#ffc27a", MG = "#ff7a9c", GD = "#ffd24a", INK = "#120d1c", MONOF = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
-  const ZC = { pik: "#ff7ab6", padshax: "#ffd24a", almex: "#5fe3a1" };
+  const OR = 34, Y_OWN = 30, Y_Z = 152, ZH = 58, Y_I1 = 254, Y_I2 = 390, H = Y_I2 + CH + 22;
+  const GOLD = "#e3c071", CREAM = "#f1e6c8", PANEL = "#141a18", LINE = "#2b3631", INK = "#0b0f0e", MUTED = "#8b9a93";
+  const SANS = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif", SERIF = "Lora,Georgia,serif";
+  const ZC = { pik: "#d99aa6", padshax: "#e3c071", almex: "#8fcfa0" };
   const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Ittifoq shajarasi" });
-  svg.style.cssText = "display:block;border-radius:16px;box-shadow:0 0 0 1px rgba(255,194,122,.35),0 0 30px rgba(255,194,122,.14),0 14px 34px #000a";
+  svg.style.cssText = "display:block;border-radius:22px;border:1px solid #232d29";
   const D = mk("defs", {}, svg);
-  const grad = (id, a, stops) => { const g = mk("linearGradient", { id, ...a }, D); stops.forEach(([o, c, op]) => mk("stop", { offset: o, "stop-color": c, "stop-opacity": op ?? 1 }, g)) };
   const rad = (id, a, stops) => { const g = mk("radialGradient", { id, ...a }, D); stops.forEach(([o, c, op]) => mk("stop", { offset: o, "stop-color": c, "stop-opacity": op ?? 1 }, g)) };
-  grad("card", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#2a1d3a"], [1, "#150f22"]]);
-  grad("nb", { x1: 0, y1: 0, x2: 1, y2: 1 }, [[0, CY], [0.55, "#b07cff"], [1, MG]]);
-  grad("shn", { x1: 0, y1: 0, x2: 1, y2: 0 }, [[0, "#fff", 0], [0.5, "#fff", 0.3], [1, "#fff", 0]]);
-  grad("fade", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, INK, 0], [1, INK, 0.75]]);
-  grad("scn", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, CY, 0], [0.5, CY, 0.11], [1, CY, 0]]);
-  rad("bga", { cx: "18%", cy: "0%", r: "75%" }, [[0, CY, 0.24], [1, CY, 0]]);
-  rad("bgb", { cx: "92%", cy: "100%", r: "75%" }, [[0, MG, 0.22], [1, MG, 0]]);
-  rad("bgc", { cx: "50%", cy: "55%", r: "60%" }, [[0, "#b07cff", 0.13], [1, "#b07cff", 0]]);
-  rad("og", { cx: "50%", cy: "50%", r: "50%" }, [[0, CY, 0.4], [0.6, "#b07cff", 0.12], [1, MG, 0]]);
-  const pt = mk("pattern", { id: "grd", width: 19, height: 19, patternUnits: "userSpaceOnUse" }, D);
-  mk("path", { d: "M19 0H0V19", fill: "none", stroke: "#6b4a7a", "stroke-opacity": 0.3, "stroke-width": 0.6 }, pt);
-  mk("rect", { width: W, height: H, fill: INK }, svg);
-  mk("rect", { width: W, height: H, fill: "url(#bga)" }, svg);
-  mk("rect", { width: W, height: H, fill: "url(#bgb)" }, svg);
-  mk("rect", { width: W, height: H, fill: "url(#bgc)" }, svg);
-  if (!TINCH) { let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-    for (let k = 0; k < 26; k++) { const cx = 14 + rnd() * (W - 28), cy = 40 + rnd() * (H - 60), r = 0.6 + rnd() * 1.2;
-      const c = mk("circle", { cx, cy, r, fill: k % 3 ? CY : MG, opacity: 0 }, svg); c.style.pointerEvents = "none";
-      mk("animate", { attributeName: "cy", values: `${cy};${cy - 26 - rnd() * 30}`, dur: `${6 + rnd() * 6}s`, repeatCount: "indefinite", begin: `${rnd() * 5}s` }, c);
-      mk("animate", { attributeName: "opacity", values: "0;0.75;0", dur: `${6 + rnd() * 6}s`, repeatCount: "indefinite", begin: `${rnd() * 5}s` }, c); } }
-  mk("rect", { x: 5, y: 5, width: W - 10, height: H - 10, rx: 14, fill: "none", stroke: CY, "stroke-opacity": 0.22 }, svg);
+  const lin = (id, a, stops) => { const g = mk("linearGradient", { id, ...a }, D); stops.forEach(([o, c, op]) => mk("stop", { offset: o, "stop-color": c, "stop-opacity": op ?? 1 }, g)) };
+  lin("bgv", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#121915"], [1, "#0b0f0e"]]);
+  rad("halo", { cx: "50%", cy: "50%", r: "50%" }, [[0, GOLD, 0.28], [1, GOLD, 0]]);
+  rad("glw", { cx: "50%", cy: "0%", r: "80%" }, [[0, "#2f4a3c", 0.35], [1, "#2f4a3c", 0]]);
+  mk("rect", { width: W, height: H, fill: "url(#bgv)" }, svg);
+  mk("rect", { width: W, height: H, fill: "url(#glw)" }, svg);
+  // tinch to'lqinsimon chiziqlar (fon bezagi)
+  [0.34, 0.52, 0.7].forEach((k, i) => mk("path", { d: `M0 ${H * k} Q${W * 0.3} ${H * k - 18} ${W * 0.55} ${H * k} T${W} ${H * k - 6}`, fill: "none", stroke: "#1d2723", "stroke-width": 1 }, svg));
+  if (!TINCH) { let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    for (let k = 0; k < 14; k++) { const cx = 14 + rnd() * (W - 28), cy = 20 + rnd() * (H - 40), r = 0.6 + rnd() * 0.9;
+      const c = mk("circle", { cx, cy, r, fill: GOLD, opacity: 0 }, svg); c.style.pointerEvents = "none";
+      mk("animate", { attributeName: "cy", values: `${cy};${cy - 22 - rnd() * 22}`, dur: `${8 + rnd() * 6}s`, repeatCount: "indefinite", begin: `${rnd() * 6}s` }, c);
+      mk("animate", { attributeName: "opacity", values: "0;0.5;0", dur: `${8 + rnd() * 6}s`, repeatCount: "indefinite", begin: `${rnd() * 6}s` }, c); } }
 
   const S = mk("g", {}, svg), C = mk("g", {}, svg);
-  // neon ramka: ikkita keng xira chiziq = porlash (filtrsiz, telefonda yengil)
-  const neon = (g, x, y, w, h, rx, col, sw) => { [[10, 0.07], [5, 0.15]].forEach(([k, o]) => mk("rect", { x, y, width: w, height: h, rx, fill: "none", stroke: col, "stroke-width": k, opacity: o, "pointer-events": "none" }, g)) };
   const me = (typeof TG !== "undefined" && TG?.initDataUnsafe?.user) || {};
   const colX = i => GX + i * (CW + GX) + CW / 2;
   const nodes = [];
-  nodes.push({ id: "o", lv: "owner", x: W / 2, y: Y_OWN, w: 112, h: 108, rot: 0, accent: GD, info: { accent: GD, title: me.first_name || "Mehroj", belgi: "Padshax Owner", rol: (me.username ? "@" + me.username + " · " : "") + "Eng tepada", items: ZONA.map(z => z.n + " zonasi"), orglar: FULL } });
-  ZONA.forEach((z, i) => nodes.push({ id: "z" + z.id, lv: "zona", n: z.n, x: colX(i), y: Y_Z, w: CW, h: 74, p: "o", rot: 0, accent: ZC[z.id], tart: TART_Z[z.id],
+  nodes.push({ id: "o", lv: "owner", x: W / 2, y: Y_OWN, w: OR * 2, h: OR * 2, accent: GOLD, info: { accent: GOLD, title: me.first_name || "Mehroj", belgi: "Padshax Owner", rol: (me.username ? "@" + me.username + " · " : "") + "Eng tepada", items: ZONA.map(z => z.n + " zonasi"), orglar: FULL } });
+  ZONA.forEach((z, i) => nodes.push({ id: "z" + z.id, lv: "zona", n: z.n, x: colX(i), y: Y_Z, w: CW, h: ZH, p: "o", accent: ZC[z.id], tart: TART_Z[z.id],
     info: { accent: ZC[z.id], title: z.n + " zonasi", rol: (z.id === "padshax" ? "Yagona family zona: hamma ittifoqni birlashtirib turadi" : "Turnir zonasi") + " · " + TART_Z[z.id] + "-bo'lib ochilgan", items: z.id === "padshax" ? ITT.map(t => t.n) : ITT.filter(t => t.zona === z.id).map(t => t.n), orglar: z.orglar } }));
-  ITT.forEach((t, i) => nodes.push({ id: "i" + i, lv: "it", n: t.n, photo: t.photo, yil: t.yil, zona: t.zona, x: colX(i % 3), y: i < 3 ? Y_I1 : Y_I2, w: CW, h: CH, p: t.zona ? "z" + t.zona : null, rot: 0, accent: AKS[t.n], tart: TART_IT[t.n],
+  ITT.forEach((t, i) => nodes.push({ id: "i" + i, lv: "it", n: t.n, photo: t.photo, yil: t.yil, zona: t.zona, x: colX(i % 3), y: i < 3 ? Y_I1 : Y_I2, w: CW, h: CH, p: t.zona ? "z" + t.zona : null, accent: AKS[t.n], tart: TART_IT[t.n],
     info: { accent: AKS[t.n], title: t.n, rol: (t.n === "Padshax" ? "Ham ittifoq, ham yagona family zona" : "Ittifoq") + (t.yil ? ` · ${t.yil}-yil` : "") + ` · ${TART_IT[t.n]}-bo'lib ochilgan`, items: [], orglar: t.orglar, tarix: t.tarix, guruhBot: t.n.toLowerCase() } }));
   const by = {}; nodes.forEach(n => by[n.id] = n);
   const lvOrder = { owner: 0, zona: 1, it: 2 };
 
   nodes.forEach((n, i) => {
-    if (!n.p) return; const q = by[n.p], x1 = q.x, y1 = q.y + q.h / 2, x2 = n.x, y2 = n.y + 3, col = n.accent || CY; n.col = col;
-    const d = `M${x1} ${y1} C${x1} ${(y1 + y2) / 2 + 14} ${x2} ${(y1 + y2) / 2 - 14} ${x2} ${y2}`;
-    n.sh = mk("path", { d, fill: "none", stroke: col, "stroke-width": 6, opacity: 0.13, "stroke-linecap": "round", pathLength: 1 }, S);
-    n.s = mk("path", { d, fill: "none", stroke: col, "stroke-width": 1.6, opacity: 0.9, "stroke-linecap": "round", pathLength: 1 }, S);
-    n.f = mk("path", { d, fill: "none", stroke: "#fff", "stroke-width": 1.9, "stroke-linecap": "round", pathLength: 1, opacity: 0, "pointer-events": "none" }, S);
+    if (!n.p) return; const q = by[n.p], x1 = q.x, y1 = q.y + q.h / 2, x2 = n.x, y2 = n.y + 1, col = n.lv === "zona" ? n.accent : (by[n.p].accent || GOLD);
+    n.col = col;
+    const d = `M${x1} ${y1} C${x1} ${(y1 + y2) / 2 + 10} ${x2} ${(y1 + y2) / 2 - 10} ${x2} ${y2}`;
+    n.sh = mk("path", { d, fill: "none", stroke: col, "stroke-width": 4, opacity: 0.06, "stroke-linecap": "round", pathLength: 1 }, S);
+    n.s = mk("path", { d, fill: "none", stroke: col, "stroke-width": 1.1, opacity: 0.55, "stroke-linecap": "round", pathLength: 1 }, S);
+    n.f = mk("path", { d, fill: "none", stroke: "#fff3d0", "stroke-width": 1.6, "stroke-linecap": "round", pathLength: 1, opacity: 0, "pointer-events": "none" }, S);
     n.f.style.cssText = "stroke-dasharray:.03 .08;transition:opacity .35s";
-    if (!TINCH) n.f.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -0.11 }], { duration: 700, iterations: Infinity, easing: "linear" });
-    if (!TINCH) { const pg = mk("g", { "pointer-events": "none" }, S); const bg = mk("circle", { r: 6, fill: col, opacity: 0.25 }, pg), pt2 = mk("circle", { r: 2.2, fill: "#fff" }, pg);
-      for (const c of [bg, pt2]) mk("animateMotion", { path: d, dur: `${2.6 + (i % 3) * 0.5}s`, repeatCount: "indefinite", begin: `${1.6 + i * 0.4}s` }, c); }
-    if (!TINCH) for (const e of [n.sh, n.s]) { e.style.strokeDasharray = 1; e.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 900, delay: 700 + 80 * i, easing: "ease-out", fill: "backwards" }) }
+    if (!TINCH) n.f.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -0.11 }], { duration: 900, iterations: Infinity, easing: "linear" });
+    if (!TINCH) { const pg = mk("g", { "pointer-events": "none" }, S); const bg = mk("circle", { r: 4.5, fill: col, opacity: 0.16 }, pg), pt2 = mk("circle", { r: 1.7, fill: CREAM }, pg);
+      for (const c of [bg, pt2]) mk("animateMotion", { path: d, dur: `${4 + (i % 3) * 0.6}s`, repeatCount: "indefinite", begin: `${1.8 + i * 0.5}s` }, c); }
+    if (!TINCH) for (const e of [n.sh, n.s]) { e.style.strokeDasharray = 1; e.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 900, delay: 600 + 80 * i, easing: "ease-out", fill: "backwards" }) }
   });
-  const pin = (g, x, y, col) => { mk("circle", { cx: x, cy: y, r: 7, fill: col, opacity: 0.18 }, g); mk("circle", { cx: x, cy: y, r: 4.2, fill: INK, stroke: col, "stroke-width": 1.6 }, g); mk("circle", { cx: x, cy: y, r: 1.7, fill: col }, g) };
+  const pin = (g, x, y, col) => { mk("circle", { cx: x, cy: y, r: 3.6, fill: INK, stroke: col, "stroke-width": 1.2 }, g); mk("circle", { cx: x, cy: y, r: 1.3, fill: col }, g) };
+  const chip = (g, n, cx, cy) => { mk("rect", { x: cx, y: cy, width: 21, height: 14, rx: 7, fill: INK, "fill-opacity": 0.8, stroke: n.accent, "stroke-opacity": 0.55 }, g);
+    const tn = mk("text", { x: cx + 10.5, y: cy + 10, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700, fill: n.accent, "font-family": SANS }, g); tn.textContent = "#" + n.tart };
 
   nodes.forEach((n, idx) => {
     const outer = mk("g", { tabindex: "0", role: "button", "aria-label": `${n.info.title}, ${n.info.rol}` }, C);
     outer.style.cssText = "cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .25s ease,opacity .25s;outline:none";
     n.g = outer;
     const g = mk("g", {}, outer), x = n.x - n.w / 2, y = n.y;
-    if (n.lv === "owner") { const gl = mk("ellipse", { cx: n.x, cy: y + n.h / 2, rx: 100, ry: 86, fill: "url(#og)", "pointer-events": "none" }, g);
-      if (!TINCH) mk("animate", { attributeName: "opacity", values: "0.5;1;0.5", dur: "3.6s", repeatCount: "indefinite" }, gl); }
-    if (!TINCH && n.lv !== "owner") mk("animateTransform", { attributeName: "transform", type: "translate", values: "0 0;0 -2.4;0 0", dur: `${4 + (idx % 3) * 0.7}s`, repeatCount: "indefinite", additive: "sum" }, g);
-    const card = mk("g", {}, g);
-    const frame = (col, sw, rx) => { n.paper = mk("rect", { x, y, width: n.w, height: n.h, rx, fill: "url(#card)", stroke: col, "stroke-width": sw }, card); n.sk = col; n.sw = sw; neon(g, x, y, n.w, n.h, rx, col, sw) };
     if (n.lv === "owner") {
-      frame("url(#nb)", 2, 18);
-      mk("rect", { x: x + 9, y: y + 12, width: n.w - 18, height: 62, rx: 12, fill: "#1b1330" }, g);
-      const ou = me;
-      if (ou.photo_url && /^https:\/\//.test(ou.photo_url)) {
-        const cp = mk("clipPath", { id: "cpo" }, D); mk("rect", { x: x + 9, y: y + 12, width: n.w - 18, height: 62, rx: 12 }, cp);
-        mk("image", { href: ou.photo_url, x: x + 9, y: y + 12, width: n.w - 18, height: 62, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#cpo)" }, g);
-      } else {
-        mk("circle", { cx: n.x, cy: y + 36, r: 12, fill: CY, opacity: 0.85 }, g);
-        mk("path", { d: `M${n.x - 27} ${y + 74} Q${n.x} ${y + 38} ${n.x + 27} ${y + 74} Z`, fill: CY, opacity: 0.85 }, g);
-      }
-      mk("rect", { x: x + 9, y: y + 12, width: n.w - 18, height: 62, rx: 12, fill: "none", stroke: CY, "stroke-opacity": 0.45 }, g);
-      mk("rect", { x: x + 9, y: y + 80, width: n.w - 18, height: 20, rx: 5, fill: "#1b1330", stroke: CY, "stroke-opacity": 0.4 }, g);
-      const t = mk("text", { x: n.x, y: y + 94, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: GD, "font-family": MONOF, "letter-spacing": 0.3 }, g); t.textContent = "Padshax Owner";
-      const cr = mk("g", { transform: `translate(${n.x} ${y - 2})` }, g);
-      [[5, 0.16], [2.4, 0.35]].forEach(([k, o]) => mk("path", { d: "M-16 0 L-16 -13 L-8 -6 L0 -17 L8 -6 L16 -13 L16 0 Z", fill: "none", stroke: GD, "stroke-width": k, opacity: o, "stroke-linejoin": "round" }, cr));
-      mk("path", { d: "M-16 0 L-16 -13 L-8 -6 L0 -17 L8 -6 L16 -13 L16 0 Z", fill: "#1a1405", stroke: GD, "stroke-width": 1.5, "stroke-linejoin": "round" }, cr);
-      [[-16, -14], [0, -18], [16, -14]].forEach(([a, b]) => mk("circle", { cx: a, cy: b, r: 2.2, fill: "#fff3c4" }, cr));
-      if (!TINCH) [[-22, -20, 0], [6, -26, 0.9], [23, -17, 1.7], [-8, -9, 2.4]].forEach(([a, b, dl]) => { const sp = mk("path", { d: `M${a} ${b - 4} L${a + 1.2} ${b - 1.2} L${a + 4} ${b} L${a + 1.2} ${b + 1.2} L${a} ${b + 4} L${a - 1.2} ${b + 1.2} L${a - 4} ${b} L${a - 1.2} ${b - 1.2} Z`, fill: "#fff7d6", opacity: 0, "pointer-events": "none" }, cr);
-        mk("animate", { attributeName: "opacity", values: "0;1;0;0", keyTimes: "0;0.15;0.4;1", dur: "3.2s", begin: `${dl}s`, repeatCount: "indefinite" }, sp); });
+      const hl = mk("circle", { cx: n.x, cy: y + OR, r: OR + 26, fill: "url(#halo)", "pointer-events": "none" }, g);
+      if (!TINCH) mk("animate", { attributeName: "opacity", values: "0.55;1;0.55", dur: "4.2s", repeatCount: "indefinite" }, hl);
+      mk("circle", { cx: n.x, cy: y + OR, r: OR + 5, fill: "none", stroke: GOLD, "stroke-opacity": 0.28 }, g);
+      n.paper = mk("circle", { cx: n.x, cy: y + OR, r: OR, fill: PANEL, stroke: GOLD, "stroke-width": 2 }, g); n.sk = GOLD; n.sw = 2;
+      const ou = me, cp = mk("clipPath", { id: "cpo" }, D); mk("circle", { cx: n.x, cy: y + OR, r: OR - 3 }, cp);
+      if (ou.photo_url && /^https:\/\//.test(ou.photo_url)) mk("image", { href: ou.photo_url, x: n.x - OR, y, width: OR * 2, height: OR * 2, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#cpo)" }, g);
+      else { mk("circle", { cx: n.x, cy: y + OR - 8, r: 11, fill: GOLD, opacity: 0.8 }, g); mk("path", { d: `M${n.x - 24} ${y + OR + 26} Q${n.x} ${y + OR - 6} ${n.x + 24} ${y + OR + 26} Z`, fill: GOLD, opacity: 0.8, "clip-path": "url(#cpo)" }, g); }
+      const cr = mk("g", { transform: `translate(${n.x} ${y - 1})` }, g);
+      mk("path", { d: "M-13 0 L-13 -10 L-6.5 -4.5 L0 -13 L6.5 -4.5 L13 -10 L13 0 Z", fill: "#1d1708", stroke: GOLD, "stroke-width": 1.4, "stroke-linejoin": "round" }, cr);
+      if (!TINCH) [[-18, -14, 0], [10, -19, 1.1], [19, -9, 2.2]].forEach(([a, b, dl]) => { const sp = mk("path", { d: `M${a} ${b - 3.5} L${a + 1} ${b - 1} L${a + 3.5} ${b} L${a + 1} ${b + 1} L${a} ${b + 3.5} L${a - 1} ${b + 1} L${a - 3.5} ${b} L${a - 1} ${b - 1} Z`, fill: "#fff3d0", opacity: 0, "pointer-events": "none" }, cr);
+        mk("animate", { attributeName: "opacity", values: "0;1;0;0", keyTimes: "0;0.15;0.4;1", dur: "3.6s", begin: `${dl}s`, repeatCount: "indefinite" }, sp); });
+      const t = mk("text", { x: n.x, y: y + OR * 2 + 17, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: CREAM, "font-family": SANS }, g); t.textContent = "Padshax Owner";
     } else if (n.lv === "zona") {
-      frame(n.accent, 1.6, 18);
-      const tt = mk("text", { x: n.x, y: y + 32, "text-anchor": "middle", "font-size": 16, "font-weight": 800, fill: "#fff", "font-family": MONOF, "letter-spacing": 1.2 }, g); tt.textContent = n.n;
-      mk("rect", { x: n.x - 22, y: y + 40, width: 44, height: 1.6, rx: 1, fill: n.accent }, g);
-      const st = mk("text", { x: n.x, y: y + 57, "text-anchor": "middle", "font-size": 10, fill: n.accent, "font-family": MONOF, "letter-spacing": 0.3 }, g); st.textContent = n.id === "zpadshax" ? "Family zona" : "Turnir zonasi";
+      n.paper = mk("rect", { x, y, width: n.w, height: n.h, rx: 13, fill: PANEL, stroke: n.accent, "stroke-opacity": 0.5, "stroke-width": 1.2 }, g); n.sk = n.accent; n.sw = 1.2; n.paper.setAttribute("stroke-opacity", 0.5);
+      const tt = mk("text", { x: n.x, y: y + 27, "text-anchor": "middle", "font-size": 14.5, "font-weight": 800, fill: n.accent, "font-family": SANS, "letter-spacing": 1.4 }, g); tt.textContent = n.n;
+      const st = mk("text", { x: n.x, y: y + 45, "text-anchor": "middle", "font-size": 10.5, fill: MUTED, "font-family": SANS }, g); st.textContent = n.id === "zpadshax" ? "Family zonasi" : "Turnir zonasi";
+      if (n.tart) chip(g, n, x + n.w - 25, y + 5);
     } else {
-      frame(n.accent || CY, 1.8, 18);
-      const pw = n.w - 14, ph = pw - 14;
-      mk("rect", { x: x + 7, y: y + 8, width: pw, height: ph, rx: 12, fill: "#1b1330" }, g);
-      const cp = mk("clipPath", { id: "cpi" + idx }, D); mk("rect", { x: x + 7, y: y + 8, width: pw, height: ph, rx: 12 }, cp);
-      mk("image", { href: n.photo, x: x + 7, y: y + 8, width: pw, height: ph, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#cpi${idx})` }, g);
-      mk("rect", { x: x + 7, y: y + 8 + ph * 0.55, width: pw, height: ph * 0.45, fill: "url(#fade)", "clip-path": `url(#cpi${idx})`, "pointer-events": "none" }, g);
-      if (!TINCH) { const sh = mk("rect", { x: x + 7 - 30, y: y + 8, width: 26, height: ph, fill: "url(#shn)", "clip-path": `url(#cpi${idx})`, "pointer-events": "none", transform: "skewX(-18)" }, g);
-        mk("animateTransform", { attributeName: "transform", type: "translate", values: `0 0;0 0;${pw + 60} 0`, keyTimes: "0;0.62;1", dur: "6s", begin: `${idx * 0.8}s`, repeatCount: "indefinite", additive: "sum" }, sh); }
-      mk("rect", { x: x + 7, y: y + 8, width: pw, height: ph, rx: 12, fill: "none", stroke: n.accent, "stroke-opacity": 0.45 }, g);
-      const t = mk("text", { x: n.x, y: y + n.h - 21, "text-anchor": "middle", "font-size": 14.5, "font-weight": 800, fill: "#fff", "font-family": MONOF, "letter-spacing": 0.2 }, g); t.textContent = n.n;
-      const c = mk("text", { x: n.x, y: y + n.h - 8, "text-anchor": "middle", "font-size": 11, fill: n.accent, "font-family": MONOF, "letter-spacing": 0.2 }, g); c.textContent = n.yil ? `${n.yil}-yil` : "ittifoq";
+      n.paper = mk("rect", { x, y, width: n.w, height: n.h, rx: 15, fill: PANEL, stroke: LINE, "stroke-width": 1.1 }, g); n.sk = LINE; n.sw = 1.1;
+      const ls = 74, lx = n.x - ls / 2, ly = y + 12;
+      mk("rect", { x: lx, y: ly, width: ls, height: ls, rx: 15, fill: "#101614" }, g);
+      const cp = mk("clipPath", { id: "cpi" + idx }, D); mk("rect", { x: lx, y: ly, width: ls, height: ls, rx: 15 }, cp);
+      mk("image", { href: n.photo, x: lx, y: ly, width: ls, height: ls, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#cpi${idx})` }, g);
+      mk("rect", { x: lx, y: ly, width: ls, height: ls, rx: 15, fill: "none", stroke: n.accent, "stroke-opacity": 0.4 }, g);
+      const t = mk("text", { x: n.x, y: y + n.h - 24, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: CREAM, "font-family": SANS }, g); t.textContent = n.n;
+      const c = mk("text", { x: n.x, y: y + n.h - 9, "text-anchor": "middle", "font-size": 10.5, fill: MUTED, "font-family": SANS }, g); c.textContent = n.yil ? `${n.yil}-yil` : "ittifoq";
+      if (n.tart) chip(g, n, x + 7, y + 7);
     }
-    if (n.tart) { const zn = n.lv === "zona", cx = zn ? x + n.w - 25 : x + 11, cy = zn ? y + 3 : y + 12;
-      mk("rect", { x: cx, y: cy, width: 20, height: 13, rx: 4, fill: INK, "fill-opacity": 0.85, stroke: n.accent, "stroke-opacity": 0.8 }, g);
-      const tn = mk("text", { x: cx + 10, y: cy + 9.8, "text-anchor": "middle", "font-size": 8.5, "font-weight": 800, fill: n.accent, "font-family": MONOF }, g); tn.textContent = "#" + n.tart; }
-    if (n.p) pin(g, n.x, y + 3, n.col || n.accent || CY);
-    if (!TINCH) outer.animate([{ transform: "translateY(-34px) scale(.92)", opacity: 0 }, { transform: "none", opacity: 1 }],
-      { duration: 560, delay: 130 * lvOrder[n.lv] + 40 * idx, easing: "cubic-bezier(.2,.9,.3,1.25)", fill: "backwards" });
-    const pick = () => {
+    if (n.p) pin(g, n.x, y + 1, n.col || GOLD);
+    if (!TINCH) outer.animate([{ transform: "translateY(-22px) scale(.95)", opacity: 0 }, { transform: "none", opacity: 1 }],
+      { duration: 520, delay: 110 * lvOrder[n.lv] + 35 * idx, easing: "cubic-bezier(.2,.9,.3,1.15)", fill: "backwards" });
+    const pick = n.pick = () => {
       try { TG?.HapticFeedback?.impactOccurred?.("light") } catch {}
       nodes.forEach(o => {
         const on = o === n || o.p === n.id || n.p === o.id || (n.p && o.id === by[n.p]?.p);
         if (o.f) o.f.setAttribute("opacity", on && o === n ? 0.95 : on && o.p === n.id ? 0.95 : on && n.p === o.id ? 0.95 : 0);
-        if (o.s) { o.s.setAttribute("stroke-width", on ? 2.8 : 1.6); o.s.setAttribute("opacity", on ? 1 : 0.2); o.sh.setAttribute("opacity", on ? 0.3 : 0.04) }
-        o.g.style.opacity = on ? 1 : 0.45; o.g.style.transform = o === n ? "translateY(-4px) scale(1.05)" : "none"; o.g.style.filter = o === n ? `drop-shadow(0 0 9px ${o.accent || CY})` : "none";
-        o.paper.setAttribute("stroke", o === n ? "#fff" : o.sk); o.paper.setAttribute("stroke-width", o === n ? 2.2 : o.sw);
+        if (o.s) { o.s.setAttribute("stroke-width", on ? 2 : 1.1); o.s.setAttribute("opacity", on ? 1 : 0.18); o.sh.setAttribute("opacity", on ? 0.16 : 0.03) }
+        o.g.style.opacity = on ? 1 : 0.45; o.g.style.transform = o === n ? "translateY(-3px) scale(1.04)" : "none"; o.g.style.filter = o === n ? `drop-shadow(0 6px 14px ${(o.accent || GOLD)}55)` : "none";
+        o.paper.setAttribute("stroke", o === n ? (o.accent || GOLD) : o.sk); o.paper.setAttribute("stroke-width", o === n ? 2 : o.sw); o.paper.setAttribute("stroke-opacity", o === n ? 1 : (o.lv === "zona" ? 0.5 : 1));
       });
       onPick(n.info);
     };
     outer.addEventListener("click", pick);
     outer.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick() } });
   });
+  svg.tanla = nom => { const n = nodes.find(o => o.n === nom && o.lv === "it"); if (n) n.pick() };
   return svg;
 }
 
@@ -295,6 +296,20 @@ async function toifadanOrglar() {
       if (!r.yana) break; dan += (r.top || []).length;
     }
   } catch {}
+}
+
+function ittifoqlarChiz(box, ochish) {
+  box.replaceChildren(...ITT.map(t => {
+    const row = el("button", { type: "button", className: "shj-lr" }, el("img", { src: t.photo, alt: "" }),
+      el("div", null, el("b", null, t.n), el("small", null, [t.yil ? t.yil + "-yil" : "ittifoq", (t.orglar.length || 0) + " organizator", "#" + TART_IT[t.n] + " ochilgan"].join(" · "))), el("span", { className: "shj-ch" }, "›"));
+    row.style.setProperty("--c", AKS[t.n]); row.onclick = () => ochish(t.n); return row }));
+}
+function tarixChiz(box) {
+  const hamma = [...ITT.map(t => ({ t: TART_IT[t.n], n: t.n, tur: "Ittifoq", yil: t.yil, c: AKS[t.n], tarix: t.tarix || [] })), ...ZONA.map(z => ({ t: TART_Z[z.id], n: z.n + " zonasi", tur: z.id === "padshax" ? "Family zona" : "Turnir zonasi", yil: "", c: ZCOL[z.id], tarix: [] }))].sort((a, b) => a.t - b.t);
+  box.replaceChildren(el("p", { className: "shj-gm" }, "Ochilish tartibi bo'yicha"), el("div", { className: "shj-tx" }, hamma.map(h => {
+    const it = el("div", { className: "shj-ti" }, el("span", { className: "shj-tn" }, "#" + h.t), el("div", null, el("b", null, h.n), el("small", null, [h.tur, h.yil ? h.yil + "-yil" : ""].filter(Boolean).join(" · ")),
+      h.tarix.map(([d, m]) => el("p", null, el("strong", null, d), " " + m))));
+    it.style.setProperty("--c", h.c); return it })));
 }
 
 window.galaktikaEkran = async function () {
@@ -362,7 +377,7 @@ window.galaktikaEkran = async function () {
   };
   const info = (i, stg) => {
     dosye.classList.toggle("shj-stg", !!stg && !TINCH);
-    dosye.style.borderLeftColor = i.accent || "#ffc27a"; dosye.hidden = false; dosye.classList.remove("yangi"); void dosye.offsetWidth; dosye.classList.add("yangi");
+    dosye.style.borderLeftColor = i.accent || "#e3c071"; dosye.hidden = false; dosye.classList.remove("yangi"); void dosye.offsetWidth; dosye.classList.add("yangi");
     dosye.replaceChildren(...[el("small", null, "DOSYE"), i.belgi ? el("div", { className: "shj-t" }, el("b", null, i.title), egasi(i.belgi)) : el("b", null, i.title), i.rol,
       i.items.length ? el("div", null, i.items.map(t => el("i", null, t))) : null,
       i.orglar?.length ? [el("span", { className: "shj-h" }, "ORGLAR"), i.orglar.map(o => el("div", { className: "shj-o" }, (o.photo ? el("img", { src: o.photo, alt: "" }) : el("span", { className: "shj-av" + (YUK > 0 && o.tg ? " shj-kut" : "") }, YUK > 0 && o.tg ? "" : "?")), el("div", null, el("strong", { className: YUK > 0 && String(o.n).startsWith("ID ") ? "shj-kut" : "" }, YUK > 0 && String(o.n).startsWith("ID ") ? "Yuklanmoqda…" : o.n), o.user ? " @" + o.user : "", egasi(o.rol), o.izoh ? el("span", { className: "shj-iz" }, o.izoh) : null)))] : null,
@@ -375,7 +390,27 @@ window.galaktikaEkran = async function () {
     try { dosye.scrollIntoView({ behavior: TINCH ? "auto" : "smooth", block: "nearest" }) } catch {}
   };
   let joriy = null; const infoK = i => { joriy = i; info(i, true) };
-  screen(el("h1", { className: "shj-h1" }, "Ittifoq shajarasi"), el("p", { className: "shj-sub" }, "Padshax imperiyasi · 3 zona · 6 ittifoq"), doska(infoK), dosye, end(back(orq)));
+  const xarita = doska(infoK);
+  const pMap = el("div", { className: "shj-pn" }, xarita, el("p", { className: "shj-hint" }, "◦ Ittifoq ustiga bosib dosyeni oching"), dosye);
+  const pList = el("div", { className: "shj-pn", hidden: true });
+  const pTarix = el("div", { className: "shj-pn", hidden: true });
+  const tab = el("nav", { className: "shj-tabs" });
+  const ICON = { map: "◈", list: "☷", tx: "◷" };
+  const tabs = {};
+  const kor = k => {
+    [["map", pMap], ["list", pList], ["tx", pTarix]].forEach(([kk, pn]) => { pn.hidden = kk !== k; tabs[kk].classList.toggle("on", kk === k) });
+    if (k === "list" && !pList.childNodes.length) ittifoqlarChiz(pList, nom => { kor("map"); xarita.tanla(nom); try { dosye.scrollIntoView({ behavior: "smooth", block: "start" }) } catch {} });
+    if (k === "tx") tarixChiz(pTarix);
+    try { window.scrollTo({ top: 0, behavior: TINCH ? "auto" : "smooth" }) } catch {}
+  };
+  [["map", "Shajara"], ["list", "Ittifoqlar"], ["tx", "Tarix"]].forEach(([k, t]) => { tabs[k] = el("button", { type: "button", className: "shj-tb", onclick: () => kor(k) }, el("i", null, ICON[k]), el("span", null, t)); tab.append(tabs[k]) });
+  tabs.map.classList.add("on");
+  document.body.append(tab);
+  const tozaTab = () => { if (location.hash !== "#/galaktika") { tab.remove(); removeEventListener("hashchange", tozaTab) } };
+  addEventListener("hashchange", tozaTab);
+  screen(el("div", { className: "shj-hd" }, el("h1", { className: "shj-h1" }, "Padshax imperiyasi"),
+      el("div", { className: "shj-hr" }, el("p", { className: "shj-sub" }, "3 zona · 6 ittifoq"), el("button", { type: "button", className: "shj-hb", onclick: () => kor("tx") }, "▷ Tarixni ko'rish"))),
+    pMap, pList, pTarix, end(back(orq)));
   // sahifa darrov ochiladi; ma'lumot orqada yuklanadi va ochiq turgan dosye o'zi yangilanadi
   const tugat = () => {
     // ID bo'yicha topilmagan joy egalari o'rniga TOPdan topilgan orglar yetarli bo'lsa, ID qatorlarini olib tashlaydi (o'z joyida: dosye havolasi buzilmaydi)
