@@ -124,6 +124,7 @@ body.shj .shj-lr{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 
 .shj-lr b{display:block;font:600 16px system-ui,sans-serif;overflow-wrap:anywhere}.shj-lr small{display:block;color:#8d8f94;font-size:12px;margin-top:2px;overflow-wrap:anywhere}
 .shj-lr .shj-ch{margin-left:auto;color:#c4a468;font-size:22px;flex:none}.shj-sc{display:block;margin-top:3px;color:#c4a468;font-size:12px}
 .shj-tx{margin-top:6px}.shj-ti{display:flex;gap:12px;padding:12px 4px 14px;border-bottom:1px solid #222428;text-align:left}.shj-ti>div{min-width:0}
+body.shj{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}body.shj .shj-pn,body.shj .shj-hd{max-width:430px;margin-left:auto;margin-right:auto}body.shj *{-webkit-tap-highlight-color:transparent}
 .shj-lg{width:20px;height:20px;border-radius:6px;object-fit:cover;vertical-align:-5px;margin-right:6px;flex:none}.shj-lgb{width:44px;height:44px;border-radius:12px;margin:0;box-shadow:0 0 0 1px #2c2e33}.shj-lm{display:inline-flex;align-items:center;justify-content:center;font:800 8px system-ui,sans-serif;background:#1d2024;color:var(--c,#c4a468);box-shadow:inset 0 0 0 1px var(--c,#c4a468)}.shj-lgb.shj-lm{font-size:12px}.shj-tw{position:relative;flex:none;width:44px;height:44px;display:block}.shj-tw i{position:absolute;right:-5px;bottom:-5px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:#0e0f11;border:1.5px solid var(--c,#c4a468);color:var(--c,#c4a468);font:700 10px/17px system-ui,sans-serif;font-style:normal;text-align:center;box-sizing:border-box}.shj-lgs{display:flex;gap:4px;margin-top:3px}.shj-lgs .shj-lg{margin:0;width:18px;height:18px;border-radius:5px}
 .shj-tn{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--c,#c4a468);color:var(--c,#c4a468);display:flex;align-items:center;justify-content:center;font:700 12px system-ui,sans-serif}
 .shj-ti b{display:block;font:600 16px system-ui,sans-serif;color:#ece6d6}.shj-ti small{display:block;color:#8d8f94;font-size:12px;margin-bottom:4px}
@@ -431,7 +432,7 @@ function mansabChiz(box, ochish) {
   qur(list); sanash(); box.sanash = sanash;
   const qi = el("input", { className: "shj-gq", type: "search", placeholder: "Ism, @username yoki ID…", oninput: e => { ul._lim = 50; const q = e.target.value.trim().toLowerCase();
     qur(q ? list.filter(r => [r.o.n, r.o.user, r.o.tg, r.rol.join(" ")].join(" ").toLowerCase().includes(q)) : list); sanash() } });
-  box.replaceChildren(el("div", { className: "shj-mh" }, el("img", { src: "img/mansab.jpg", alt: "" }), el("div", null, el("b", null, "Мансабпараслар"), el("small", null, `${list.length} ta odam · bosib profilini va Telegramini oching`))), qi, ul);
+  box.replaceChildren(el("div", { className: "shj-mh" }, el("img", { src: "img/mansab.jpg", alt: "" }), el("div", null, el("b", null, "Мансабпараслар"), el("small", null, `${list.length} ta odam · bosib profilini va Telegramini oching`))), ul);
 }
 function tarixChiz(box) {
   const hamma = [...ITT.map(t => ({ t: TART_IT[t.n], n: t.n, tur: "Ittifoq", yil: t.yil, c: AKS[t.n], tarix: t.tarix || [] })), ...ZONA.map(z => ({ t: TART_Z[z.id], n: z.n + " zonasi", tur: z.id === "padshax" ? "Family zona" : "Turnir zonasi", yil: "", c: ZCOL[z.id], tarix: [] }))].sort((a, b) => a.t - b.t);
@@ -445,7 +446,15 @@ window.galaktikaEkran = async function () {
   const orq = ortga;
   document.body.classList.add("shj");
   keshOl();
-  const tozala = () => { if (location.hash !== "#/galaktika") { document.body.classList.remove("shj"); removeEventListener("hashchange", tozala) } };
+  // yaqinlashtirish/kattalashtirishni o'chiradi (qo'sh bosish va ikki barmoq bilan cho'zish), chiqqanda qaytaradi
+  const vp = document.querySelector('meta[name="viewport"]'), vpAsl = vp?.getAttribute("content");
+  try { vp?.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover") } catch {}
+  const zoomYoq = e => { if (e.touches && e.touches.length > 1) e.preventDefault() }, gYoq = e => e.preventDefault();
+  let oxirgiTap = 0; const ikkiTap = e => { const t = Date.now(); if (t - oxirgiTap < 350 && !/INPUT|TEXTAREA/.test(e.target?.tagName || "")) e.preventDefault(); oxirgiTap = t };
+  document.addEventListener("touchmove", zoomYoq, { passive: false }); document.addEventListener("gesturestart", gYoq); document.addEventListener("gesturechange", gYoq); document.addEventListener("touchend", ikkiTap, { passive: false });
+  const tozala = () => { if (location.hash !== "#/galaktika") { document.body.classList.remove("shj"); removeEventListener("hashchange", tozala);
+    try { if (vp && vpAsl) vp.setAttribute("content", vpAsl) } catch {}
+    document.removeEventListener("touchmove", zoomYoq); document.removeEventListener("gesturestart", gYoq); document.removeEventListener("gesturechange", gYoq); document.removeEventListener("touchend", ikkiTap) } };
   addEventListener("hashchange", tozala);
   const dosye = el("div", { className: "shj-dosye", ariaLive: "polite", hidden: true });
   // organizatorning alohida profili (saytning o'zida)
@@ -517,7 +526,7 @@ window.galaktikaEkran = async function () {
         return row }), ...(list2.length > (ul._lim || 60) ? [el("button", { type: "button", className: "shj-more", onclick: () => { ul._lim = (ul._lim || 60) + 60; qur(list2) } }, `Yana ${list2.length - (ul._lim || 60)} ta guruh…`)] : []));
       qur(list);
       const qi = list.length > 8 ? el("input", { className: "shj-gq", type: "search", placeholder: "Guruh qidirish…", oninput: e => { ul._lim = 60; ul.scrollTop = 0; const q = e.target.value.trim().toLowerCase(); qur(q ? list.filter(g => [g.title, g.username, g.owner].filter(Boolean).join(" ").toLowerCase().includes(q)) : list) } }) : null;
-      box.replaceChildren(sar, el("p", { className: "shj-gm" }, `Jami a'zo: ${jami.toLocaleString("en-US")} · bot admin: ${adm}` + (vaqt ? ` · yangilangan: ${vaqt}` : "")), qi, ul);
+      box.replaceChildren(sar, el("p", { className: "shj-gm" }, `Jami a'zo: ${jami.toLocaleString("en-US")} · bot admin: ${adm}` + (vaqt ? ` · yangilangan: ${vaqt}` : "")), ul);
     };
     if (GKESH[bot]) chiz(GKESH[bot]); else box.replaceChildren(el("span", { className: "shj-h" }, "GURUHLAR"), el("p", { className: "shj-gm shj-kut" }, "Yuklanmoqda…"));
     // ro'yxat har safar yangidan olinadi; ochiq turganda har 60 soniyada (qidirayotgan bo'lsa tegilmaydi)
