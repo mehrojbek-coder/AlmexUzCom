@@ -8,21 +8,21 @@ const SERIF = "Lora,Georgia,serif", MONO = "'Courier New',Courier,monospace";
 const FON = [["#1d1850", "#4a3fa8", "#CECBF6"], ["#04342C", "#0F6E56", "#9FE1CB"], ["#4A1B0C", "#993C1D", "#F5C4B3"], ["#4B1528", "#993556", "#F4C0D1"],
   ["#042C53", "#185FA5", "#B5D4F4"], ["#412402", "#854F0B", "#FAC775"], ["#173404", "#3B6D11", "#C0DD97"], ["#501313", "#A32D2D", "#F7C1C1"]];
 
-const OLD = { n: "Old Jama", rol: "PIK 1-organizator", izoh: "Kazino va Camelot reklama kapitani", photo: "img/old-owner.jpg" };
+const OLD = { n: "Old Jama", rol: "PIK 1-organizator", izoh: "Kazino va Camelot rek kapitani", photo: "img/old-owner.jpg" };
 const KC1 = { tg: 8845007911, rol: "Kazino va Camelot 1-organizator" };
 const KC2 = { tg: 6416383474, rol: "Kazino va Camelot organizator" };
 const FULL = [{ tg: 7045637579, joriy: true, owner: true, rol: "Padshax Owner · eng tepada" }, { tg: 7691463090, joriy: true, rol: "Imperiya paxani" }, { tg: 8845007911, rol: "Full organizator" }, { tg: 8487817471, joriy: true, rol: "Full reyd kapitan" }, { tg: 8421198122, joriy: true, rol: "Full organizator · Yordamchi organizator" }, { tg: 6380279876, joriy: true, rol: "Full organizator" }, { tg: 8769647744, joriy: true, rol: "Yordamchi organizator" }, { tg: 8997018392, joriy: true, rol: "Full organizator · Padshax Family va ittifoqi asoschilaridan biri" }, { tg: 8110374958, joriy: true, rol: "Full organizator · Padshax Family va ittifoqi asoschilaridan biri" }];
 const ITT = [
   { n: "Kazino", photo: "img/kazino.jpg", yil: "2024", zona: "pik", orglar: [
-    { tg: 8820654218, joriy: true, rol: "Kazino hozirgi organizator" }, { tg: 8822132345, joriy: true, rol: "Kazino reklama kapitani" }, OLD, KC1, KC2,
+    { tg: 8820654218, joriy: true, rol: "Kazino hozirgi organizator" }, { tg: 8822132345, joriy: true, rol: "Kazino rek kapitani" }, OLD, KC1, KC2,
     { tg: 6380279876, rol: "Kazino 2-organizator" }, { tg: 8634466699, rol: "Kazino 3-organizator" }, { tg: 5153714924, rol: "Kazino 4-organizator" }], tarix: [
     ["03.12.2024", "Kazino ittifoqi ochildi."],
     ["12.10.2025", "Kazinoning 1-owneri Pazeek (@Pazeek) ittifoqni Padshax Owner Mehrojga sotdi. Mehroj sotib oldi va shundan beri egalik qiladi."]] },
-  { n: "Camelot", photo: "img/camelot.jpg", yil: "2025", zona: "pik", orglar: [{ tg: 7582952871, joriy: true, rol: "Camelot hozirgi organizator" }, { tg: 5809547952, joriy: true, rol: "Camelot hozirgi organizator" }, OLD, KC1, KC2, { tg: 9293434813, rol: "Camelot reklama kapitani" }, { tg: 8726960590, rol: "Camelot organizator" }, { tg: 9291724037, rol: "Camelot organizator" }], tarix: [["15.11.2025", "Camelot ittifoqi ochildi."]] },
+  { n: "Camelot", photo: "img/camelot.jpg", yil: "2025", zona: "pik", orglar: [{ tg: 7582952871, joriy: true, rol: "Camelot hozirgi organizator" }, { tg: 5809547952, joriy: true, rol: "Camelot hozirgi organizator" }, OLD, KC1, KC2, { tg: 9293434813, rol: "Camelot rek kapitani" }, { tg: 8726960590, rol: "Camelot organizator" }, { tg: 9291724037, rol: "Camelot organizator" }], tarix: [["15.11.2025", "Camelot ittifoqi ochildi."]] },
   { n: "Padshax", photo: "img/padshax.jpg", yil: "2026", zona: "padshax", orglar: [
     { tg: 1239540970, joriy: true, rol: "Padshax hozirgi organizator" }, { tg: 8334919786, joriy: true, rol: "Padshax hozirgi organizator" },
     { tg: 8997018392, rol: "Padshax 1-organizator" }, { tg: 8110374958, rol: "Padshax 1-organizator" },
-    { tg: 6590670246, rol: "Padshax full reklama kapitani" }], tarix: [["12.01.2026", "Padshax ittifoqi ochildi."]] },
+    { tg: 6590670246, rol: "Padshax full rek kapitani" }], tarix: [["12.01.2026", "Padshax ittifoqi ochildi."]] },
   { n: "Azakaban", photo: "img/azakaban.jpg", orglar: [{ tg: 1684346222, joriy: true, rol: "Azakaban Organizator" }], tarix: [] },
   { n: "Xarvard", photo: "img/xarvard.jpg", yil: "2026", orglar: [{ tg: 8358583316, joriy: true, rol: "Xarvard Organizator" }, { tg: 5116902942, rol: "Xarvard 1-organizator" }], tarix: [["13.08.2026", "Mehroj tomonidan sotib olingan."]] },
   { n: "Omon", photo: "img/omon.jpg", yil: "2026", orglar: [{ tg: 8997139393, joriy: true, rol: "Omon Organizator" }], tarix: [["08.09.2026", "Ittifoq Mehrojga sotildi, Mehroj sotib oldi."]] }];
