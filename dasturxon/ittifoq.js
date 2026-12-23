@@ -274,24 +274,8 @@ function imperiya(onPick) {
   const lg = mk("linearGradient", { id: "sea", x1: 0, y1: 0, x2: 0, y2: 1 }, D);
   [[0, "#0f1a22"], [1, "#0a0f14"]].forEach(([o, c]) => mk("stop", { offset: o, "stop-color": c }, lg));
   mk("rect", { width: W, height: H, fill: "url(#sea)" }, svg);
-  // dengiz to'lqinlari (statik)
-  [70, 150, 250, 340, 430, 530, 610].forEach((y, i) => mk("path", { d: `M0 ${y} Q${W * 0.25} ${y - 8} ${W * 0.5} ${y} T${W} ${y - (i % 2 ? 5 : -5)}`, fill: "none", stroke: "#16232d", "stroke-width": 1 }, svg));
-  // orqa fon: xarita to'ri, uzoq kichik orolchalar, kompas (hammasi statik va xira)
-  const G = mk("g", { "pointer-events": "none" }, svg);
-  for (let x = 38; x < W; x += 38) mk("path", { d: `M${x} 0 V${H}`, stroke: "#1a2731", "stroke-width": 0.6, "stroke-dasharray": "2 6", fill: "none" }, G);
-  for (let y = 40; y < H; y += 40) mk("path", { d: `M0 ${y} H${W}`, stroke: "#1a2731", "stroke-width": 0.6, "stroke-dasharray": "2 6", fill: "none" }, G);
-  [[26, 150, 9], [352, 120, 7], [358, 330, 11], [24, 318, 8], [190, 330, 7], [190, 478, 8], [350, 500, 7], [30, 470, 6]].forEach(([x, y, r], i) => {
-    mk("ellipse", { cx: x, cy: y, rx: r * 1.4, ry: r, fill: "#12202a", stroke: "#1f3340", "stroke-width": 0.8 }, G);
-    mk("path", { d: `M${x - r} ${y + r + 4} q${r} 3 ${r * 2} 0`, stroke: "#1f3340", fill: "none", "stroke-width": 0.7 }, G); });
-  const cx0 = 336, cy0 = 40, cr = 20;
-  mk("circle", { cx: cx0, cy: cy0, r: cr, fill: "none", stroke: GOLD, "stroke-opacity": 0.35 }, G);
-  mk("circle", { cx: cx0, cy: cy0, r: cr - 6, fill: "none", stroke: GOLD, "stroke-opacity": 0.2 }, G);
-  mk("path", { d: `M${cx0} ${cy0 - cr - 4} L${cx0 + 4} ${cy0} L${cx0} ${cy0 + cr + 4} L${cx0 - 4} ${cy0} Z`, fill: GOLD, opacity: 0.45 }, G);
-  mk("path", { d: `M${cx0 - cr - 4} ${cy0} L${cx0} ${cy0 - 4} L${cx0 + cr + 4} ${cy0} L${cx0} ${cy0 + 4} Z`, fill: GOLD, opacity: 0.25 }, G);
-  const tN = mk("text", { x: cx0, y: cy0 - cr - 7, "text-anchor": "middle", "font-size": 9, "font-weight": 700, fill: GOLD, opacity: 0.6, "font-family": SANS }, G); tN.textContent = "N";
-  const vg = mk("radialGradient", { id: "vig", cx: "50%", cy: "50%", r: "75%" }, D);
-  [[0.55, "#000", 0], [1, "#000", 0.45]].forEach(([o, c, op]) => mk("stop", { offset: o, "stop-color": c, "stop-opacity": op }, vg));
-  mk("rect", { width: W, height: H, fill: "url(#vig)", "pointer-events": "none" }, G);
+  mk("image", { href: "img/xarita-fon.jpg", x: 0, y: 0, width: W, height: H, preserveAspectRatio: "xMidYMid slice", "pointer-events": "none" }, svg);
+  mk("rect", { width: W, height: H, fill: "#05090c", opacity: 0.3, "pointer-events": "none" }, svg);
   // orol shakli: tartibli "tasodifiy" ko'pburchak, silliq egri chiziqlar bilan
   const blob = (cx, cy, r, seed) => {
     let sd = seed; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
