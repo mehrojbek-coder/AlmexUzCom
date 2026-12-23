@@ -2,6 +2,14 @@
 (() => {
 const NS = "http://www.w3.org/2000/svg";
 const mk = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e };
+// Telegramdagi kabi ko'k yulduzsimon nishon ichida qora toj (Owner uchun)
+const toj = (p, cx, cy, r) => {
+  const g = mk("g", { transform: `translate(${cx} ${cy}) scale(${r / 20})`, "pointer-events": "none" }, p), N = 64; let d = "";
+  for (let k = 0; k < N; k++) { const a = k / N * Math.PI * 2, rr = 19 * (1 + 0.1 * Math.cos(a * 8)); d += (k ? "L" : "M") + (Math.cos(a) * rr).toFixed(2) + " " + (Math.sin(a) * rr).toFixed(2) }
+  mk("path", { d: d + "Z", fill: "#1f8bff", "stroke-linejoin": "round", stroke: "#1f8bff", "stroke-width": 1.5 }, g);
+  mk("path", { d: "M-9.5 6.5 L-11 -5.5 L-5 -0.5 L0 -8.5 L5 -0.5 L11 -5.5 L9.5 6.5 Z", fill: "#0a1a2e", "stroke-linejoin": "round", stroke: "#0a1a2e", "stroke-width": 2 }, g);
+  return g;
+};
 const kes = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
 const SERIF = "Lora,Georgia,serif", MONO = "'Courier New',Courier,monospace";
 // [quyuq, o'rta, harf rangi]
@@ -192,10 +200,7 @@ function doska(onPick) {
       const ou = me, cp = mk("clipPath", { id: "cpo" }, D); mk("circle", { cx: n.x, cy: y + OR, r: OR - 3 }, cp);
       if (ou.photo_url && /^https:\/\//.test(ou.photo_url)) mk("image", { href: ou.photo_url, x: n.x - OR, y, width: OR * 2, height: OR * 2, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#cpo)" }, g);
       else { mk("circle", { cx: n.x, cy: y + OR - 8, r: 11, fill: GOLD, opacity: 0.8 }, g); mk("path", { d: `M${n.x - 24} ${y + OR + 26} Q${n.x} ${y + OR - 6} ${n.x + 24} ${y + OR + 26} Z`, fill: GOLD, opacity: 0.8, "clip-path": "url(#cpo)" }, g); }
-      const cr = mk("g", { transform: `translate(${n.x} ${y - 1})` }, g);
-      mk("path", { d: "M-13 0 L-13 -10 L-6.5 -4.5 L0 -13 L6.5 -4.5 L13 -10 L13 0 Z", fill: "#1d1708", stroke: GOLD, "stroke-width": 1.4, "stroke-linejoin": "round" }, cr);
-      if (!TINCH) [[-18, -14, 0], [10, -19, 1.1], [19, -9, 2.2]].forEach(([a, b, dl]) => { const sp = mk("path", { d: `M${a} ${b - 3.5} L${a + 1} ${b - 1} L${a + 3.5} ${b} L${a + 1} ${b + 1} L${a} ${b + 3.5} L${a - 1} ${b + 1} L${a - 3.5} ${b} L${a - 1} ${b - 1} Z`, fill: "#f3e6c4", opacity: 0, "pointer-events": "none" }, cr);
-        mk("animate", { attributeName: "opacity", values: "0;1;0;0", keyTimes: "0;0.15;0.4;1", dur: "3.6s", begin: `${dl}s`, repeatCount: "indefinite" }, sp); });
+      toj(g, n.x, y - 5, 12);
       const t = mk("text", { x: n.x, y: y + OR * 2 + 17, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: CREAM, "font-family": SANS }, g); t.textContent = "Padshax Owner";
     } else if (n.lv === "zona") {
       n.paper = mk("rect", { x, y, width: n.w, height: n.h, rx: 13, fill: PANEL, stroke: n.accent, "stroke-opacity": 0.5, "stroke-width": 1.2 }, g); n.sk = n.accent; n.sw = 1.2; n.paper.setAttribute("stroke-opacity", 0.5);
@@ -311,7 +316,7 @@ function imperiya(onPick) {
   mk("circle", { cx: OX, cy: OY - 4, r: 26, fill: PANEL, stroke: GOLD, "stroke-width": 1.8 }, svg);
   if (me.photo_url && /^https:\/\//.test(me.photo_url)) mk("image", { href: me.photo_url, x: OX - 24, y: OY - 28, width: 48, height: 48, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#imp_o)" }, svg);
   else { mk("circle", { cx: OX, cy: OY - 10, r: 8, fill: GOLD, opacity: 0.8 }, svg); mk("path", { d: `M${OX - 17} ${OY + 16} Q${OX} ${OY - 8} ${OX + 17} ${OY + 16} Z`, fill: GOLD, opacity: 0.8, "clip-path": "url(#imp_o)" }, svg) }
-  mk("path", { d: `M${OX - 12} ${OY - 31} L${OX - 12} ${OY - 40} L${OX - 6} ${OY - 35} L${OX} ${OY - 43} L${OX + 6} ${OY - 35} L${OX + 12} ${OY - 40} L${OX + 12} ${OY - 31} Z`, fill: "#1d1708", stroke: GOLD, "stroke-width": 1.2 }, svg);
+  toj(svg, OX, OY - 34, 12);
   const ot = mk("text", { x: OX, y: OY + 36, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: CREAM, "font-family": SANS }, svg); ot.textContent = "Padshax Owner";
   // zonalar: Ownerdan keyingi qatorda uchta lavha (ichida zona organizatorlari)
   const ZC2 = { pik: "#b58a90", padshax: "#c4a468", almex: "#8fae99" };
