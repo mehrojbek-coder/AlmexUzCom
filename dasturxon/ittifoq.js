@@ -27,7 +27,7 @@ const ITT = [
   { n: "Omon", photo: "img/omon.jpg", yil: "2026", orglar: [{ tg: 8997139393, joriy: true, rol: "Omon Organizator" }], tarix: [["08.09.2026", "Ittifoq Mehrojga sotildi, Mehroj sotib oldi."]] }];
 const ZONA = [{ id: "pik", n: "PIK", orglar: [{ tg: 8899443067, joriy: true, rol: "PIK zonasi organizatori" }, { tg: 8557337301, joriy: true, rol: "PIK turnir hakam kontrol" }] }, { id: "padshax", n: "PADSHAX", orglar: [{ tg: 8232464824, joriy: true, rol: "Padshax Tournament 1-organizator" }, { tg: 8557337301, joriy: true, rol: "Padshax turnir hakam kontrol" }] }, { id: "almex", n: "ALMEX", orglar: [{ tg: 7582952871, joriy: true, rol: "Almex zonasi organizatori" }] }];
 const TART_IT = { Kazino: 1, Camelot: 2, Padshax: 3, Azakaban: 4, Xarvard: 6, Omon: 8 }, TART_Z = { pik: 5, almex: 7, padshax: 9 };  // ochilish tartibi (ittifoq va zonalar birgalikda)
-const ZCOL = { pik: "#ff4fd8", padshax: "#ffd24a", almex: "#3dffa8" };
+const ZCOL = { pik: "#ff7ab6", padshax: "#ffd24a", almex: "#5fe3a1" };
 const odamAt = o => { if (o.tg && !o.n) o.n = "ID " + o.tg; return o };
 ITT.forEach(t => t.orglar.forEach(odamAt)); ZONA.forEach(z => z.orglar.forEach(odamAt)); FULL.forEach(odamAt);
 const BARCHA = [...ITT, ...ZONA, { orglar: FULL }];
@@ -77,86 +77,80 @@ body.shj #guruh,body.shj #hamma{display:none!important}
 
 if (!document.getElementById("shj-css3")) {
   const st = document.createElement("style"); st.id = "shj-css3";
-  st.textContent = `body.shj{--tun:#03050c;--xira:#7fa3c7;--chiroq:#22e6ff;--chiroq2:#9ff6ff;--sut:#e8f6ff;--chiziq:#22e6ff38;background:radial-gradient(90% 45% at 12% -5%,rgba(34,230,255,.16),transparent 70%) fixed,radial-gradient(80% 40% at 100% 105%,rgba(255,43,214,.14),transparent 70%) fixed,#03050c}
-.shj-h1{font:800 24px/1.2 ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:4px;text-transform:uppercase;background:linear-gradient(90deg,#22e6ff,#fff 45%,#ff2bd6,#22e6ff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(34,230,255,.4))}
-.shj-sub{color:#5fd0ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:2.5px}
-.shj-dosye,.shj-pr{--m:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-family:var(--m);color:#dff6ff;background:linear-gradient(180deg,rgba(14,26,56,.95),rgba(5,9,22,.97));border:1px solid rgba(34,230,255,.3);box-shadow:0 0 26px rgba(34,230,255,.12),inset 0 0 34px rgba(34,230,255,.045)}
-.shj-dosye{border-left:4px solid #22e6ff;border-radius:14px}
-.shj-pr{border-radius:20px 20px 0 0;border-top:3px solid var(--ac,#22e6ff)}
-.shj-dosye small,.shj-pr small,.shj-dosye .shj-h{color:#22e6ff;letter-spacing:3px;font-size:10px}
-.shj-dosye .shj-h{margin-top:14px;padding-top:8px;border-top:1px dashed rgba(34,230,255,.25)}
-.shj-dosye b,.shj-pr h3{font-family:var(--m);font-weight:800;color:#fff;letter-spacing:.5px;text-shadow:0 0 14px rgba(34,230,255,.4)}
-.shj-dosye i{background:rgba(34,230,255,.1);border:1px solid rgba(34,230,255,.5);color:#bff4ff;border-radius:6px;font-family:var(--m)}
-.shj-dosye i.egasi{background:linear-gradient(135deg,#22e6ff,#ff2bd6);border:0;color:#04060e;border-radius:6px;letter-spacing:1px;text-transform:uppercase}
-.shj-dosye .shj-iz{color:#8fb4d8}
-.shj-dosye .shj-av,.shj-pr .shj-pf{background:#0a1226;color:#22e6ff;border-color:#22e6ff;font-family:var(--m);box-shadow:0 0 12px rgba(34,230,255,.4)}
-.shj-dosye .shj-o img{border-color:#22e6ff;box-shadow:0 0 12px rgba(34,230,255,.4)}
-.shj-dosye .shj-o span,.shj-dosye .shj-o div{color:#9bc4e6}.shj-dosye .shj-o strong{color:#fff}
-.shj-av.shj-kut{background:#16264a}.shj-kut{color:#22e6ff}
-.shj-tl{border-top-color:rgba(34,230,255,.3)}.shj-tl p{color:#dff6ff}.shj-tl strong{color:#ff7be8}
-.shj-o.shj-tap:active{background:rgba(34,230,255,.16)}.shj-o.shj-tap strong{text-decoration-color:rgba(34,230,255,.7)}
-.shj-pr-bg{background:rgba(2,4,12,.78)}
-.shj-pr .shj-un{color:#ff7be8}.shj-pr .shj-id{color:#6f93b8}
-.shj-pr .shj-ls{background:rgba(34,230,255,.06);border-left-color:var(--c,#22e6ff);border-radius:0 10px 10px 0}
-.shj-pr .shj-ls b{font-family:var(--m);color:#fff}.shj-pr .shj-ls span{color:#9bc4e6}
-.shj-pr .shj-hl{background:transparent;border:1px solid var(--c,#22e6ff);color:var(--c,#22e6ff);font-family:var(--m)}
+  st.textContent = `body.shj{--tun:#120d1c;--xira:#c2a897;--chiroq:#ffc27a;--chiroq2:#9ff6ff;--sut:#e8f6ff;--chiziq:#ffc27a38;background:radial-gradient(90% 45% at 12% -5%,rgba(255,194,122,.16),transparent 70%) fixed,radial-gradient(80% 40% at 100% 105%,rgba(255,122,156,.14),transparent 70%) fixed,#120d1c}
+.shj-h1{font:800 27px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.5px;background:linear-gradient(90deg,#ffc27a,#fff 45%,#ff7a9c,#ffc27a);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(255,194,122,.4))}
+.shj-sub{text-transform:none;color:#e9c9ae;font:13px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.3px}
+.shj-dosye,.shj-pr{--m:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-family:var(--m);color:#fff1e0;background:linear-gradient(180deg,rgba(44,30,60,.96),rgba(24,16,36,.98));border:1px solid rgba(255,194,122,.3);box-shadow:0 0 26px rgba(255,194,122,.12),inset 0 0 34px rgba(255,194,122,.045)}
+.shj-dosye{border-left:4px solid #ffc27a;border-radius:20px}
+.shj-pr{border-radius:26px 26px 0 0;border-top:3px solid var(--ac,#ffc27a)}
+.shj-dosye small,.shj-pr small,.shj-dosye .shj-h{color:#ffc27a;letter-spacing:2px;font-size:11px}
+.shj-dosye .shj-h{margin-top:14px;padding-top:8px;border-top:1px dashed rgba(255,194,122,.25)}
+.shj-dosye b,.shj-pr h3{font-family:var(--m);font-weight:800;color:#fff;letter-spacing:0;text-shadow:0 0 16px rgba(255,194,122,.3)}
+.shj-dosye i{background:rgba(255,194,122,.1);border:1px solid rgba(255,194,122,.5);color:#ffe9cf;border-radius:99px;font-family:var(--m)}
+.shj-dosye i.egasi{background:linear-gradient(135deg,#ffd9a0,#ff9fb4);border:0;color:#2a1600;border-radius:99px;letter-spacing:.2px}
+.shj-dosye .shj-iz{color:#cdb3a0}
+.shj-dosye .shj-av,.shj-pr .shj-pf{background:#1b1330;color:#ffc27a;border-color:#ffc27a;font-family:var(--m);box-shadow:0 0 12px rgba(255,194,122,.4)}
+.shj-dosye .shj-o img{border-color:#ffc27a;box-shadow:0 0 12px rgba(255,194,122,.4)}
+.shj-dosye .shj-o span,.shj-dosye .shj-o div{color:#d9bfae}.shj-dosye .shj-o strong{color:#fff}
+.shj-av.shj-kut{background:#2a1d3a}.shj-kut{color:#ffc27a}
+.shj-tl{border-top-color:rgba(255,194,122,.3)}.shj-tl p{color:#fff1e0}.shj-tl strong{color:#ffb3c7}
+.shj-o.shj-tap:active{background:rgba(255,194,122,.16)}.shj-o.shj-tap strong{text-decoration-color:rgba(255,194,122,.7)}
+.shj-pr-bg{background:rgba(12,7,20,.78)}
+.shj-pr .shj-un{color:#ffb3c7}.shj-pr .shj-id{color:#b79e8d}
+.shj-pr .shj-ls{background:rgba(255,194,122,.06);border-left-color:var(--c,#ffc27a);border-radius:0 10px 10px 0}
+.shj-pr .shj-ls b{font-family:var(--m);color:#fff}.shj-pr .shj-ls span{color:#d9bfae}
+.shj-pr .shj-hl{background:transparent;border:1px solid var(--c,#ffc27a);color:var(--c,#ffc27a);font-family:var(--m)}
 .shj-pr button{font-family:var(--m);letter-spacing:.5px;border-radius:10px}
-.shj-pr .shj-tgb{background:linear-gradient(135deg,#22e6ff,#8a5cff 60%,#ff2bd6);color:#04060e;box-shadow:0 0 18px rgba(34,230,255,.35)}
-.shj-pr .shj-bk{background:transparent;color:#bff4ff;border:1px solid rgba(34,230,255,.5)}
-.shj-gm{margin:4px 0 6px;text-align:left;color:#8fb4d8;font-size:12px}
-.shj-gl{max-height:340px;overflow:auto;border-radius:10px;border:1px solid rgba(34,230,255,.18);scrollbar-width:thin;scrollbar-color:#22e6ff44 transparent}
-.shj-gq{width:100%;box-sizing:border-box;margin:2px 0 8px;padding:9px 12px;border-radius:10px;border:1px solid rgba(34,230,255,.4);background:rgba(34,230,255,.06);color:#fff;font:13px var(--m);outline:none}
-.shj-gq:focus{border-color:#22e6ff;box-shadow:0 0 12px rgba(34,230,255,.3)}
-.shj-gr{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid rgba(34,230,255,.12)}.shj-gr:last-child{border-bottom:0}
-.shj-gr.tap{cursor:pointer}.shj-gr.tap:active{background:rgba(34,230,255,.14)}
+.shj-pr .shj-tgb{background:linear-gradient(135deg,#ffc27a,#b07cff 60%,#ff7a9c);color:#120d1c;box-shadow:0 0 18px rgba(255,194,122,.35)}
+.shj-pr .shj-bk{background:transparent;color:#ffe9cf;border:1px solid rgba(255,194,122,.5)}
+.shj-gm{margin:4px 0 6px;text-align:left;color:#cdb3a0;font-size:12px}
+.shj-gl{max-height:340px;overflow:auto;border-radius:10px;border:1px solid rgba(255,194,122,.18);scrollbar-width:thin;scrollbar-color:#ffc27a44 transparent}
+.shj-gq{width:100%;box-sizing:border-box;margin:2px 0 8px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,194,122,.4);background:rgba(255,194,122,.06);color:#fff;font:13px var(--m);outline:none}
+.shj-gq:focus{border-color:#ffc27a;box-shadow:0 0 12px rgba(255,194,122,.3)}
+.shj-gr{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid rgba(255,194,122,.12)}.shj-gr:last-child{border-bottom:0}
+.shj-gr.tap{cursor:pointer}.shj-gr.tap:active{background:rgba(255,194,122,.14)}
 .shj-dosye .shj-gr b{font:700 13px/1.3 var(--m);margin:0;color:#fff;text-shadow:none}
-.shj-dosye .shj-gr small{display:block;margin:1px 0 0;letter-spacing:0;font-size:11px;color:#7fa3c7}
-.shj-gn{margin-left:auto;flex:none;font:700 12px var(--m);color:#22e6ff;white-space:nowrap}
-.shj-stat div{border-color:rgba(34,230,255,.4);background:linear-gradient(180deg,rgba(34,230,255,.13),rgba(34,230,255,.02))}.shj-stat b{color:#fff;font-family:ui-monospace,Menlo,monospace}`;
+.shj-dosye .shj-gr small{display:block;margin:1px 0 0;letter-spacing:0;font-size:11px;color:#c2a897}
+.shj-gn{margin-left:auto;flex:none;font:700 12px var(--m);color:#ffc27a;white-space:nowrap}
+.shj-stat div{border-color:rgba(255,194,122,.4);background:linear-gradient(180deg,rgba(255,194,122,.13),rgba(255,194,122,.02))}.shj-stat b{color:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}`;
   document.head.append(st);
 }
 
 function doska(onPick) {
   const W = 380, CW = 106, CH = 122, GX = (W - 3 * CW) / 4;
   const Y_OWN = 34, Y_Z = 176, Y_I1 = 308, Y_I2 = 448, H = Y_I2 + CH + 36;
-  const CY = "#22e6ff", MG = "#ff2bd6", GD = "#ffd24a", INK = "#04060e", MONOF = "ui-monospace,'SF Mono',Menlo,Consolas,monospace";
-  const ZC = { pik: "#ff4fd8", padshax: "#ffd24a", almex: "#3dffa8" };
+  const CY = "#ffc27a", MG = "#ff7a9c", GD = "#ffd24a", INK = "#120d1c", MONOF = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+  const ZC = { pik: "#ff7ab6", padshax: "#ffd24a", almex: "#5fe3a1" };
   const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Ittifoq shajarasi" });
-  svg.style.cssText = "display:block;border-radius:16px;box-shadow:0 0 0 1px rgba(34,230,255,.35),0 0 30px rgba(34,230,255,.14),0 14px 34px #000a";
+  svg.style.cssText = "display:block;border-radius:16px;box-shadow:0 0 0 1px rgba(255,194,122,.35),0 0 30px rgba(255,194,122,.14),0 14px 34px #000a";
   const D = mk("defs", {}, svg);
   const grad = (id, a, stops) => { const g = mk("linearGradient", { id, ...a }, D); stops.forEach(([o, c, op]) => mk("stop", { offset: o, "stop-color": c, "stop-opacity": op ?? 1 }, g)) };
   const rad = (id, a, stops) => { const g = mk("radialGradient", { id, ...a }, D); stops.forEach(([o, c, op]) => mk("stop", { offset: o, "stop-color": c, "stop-opacity": op ?? 1 }, g)) };
-  grad("card", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#101c3a"], [1, "#060a16"]]);
-  grad("nb", { x1: 0, y1: 0, x2: 1, y2: 1 }, [[0, CY], [0.55, "#8a5cff"], [1, MG]]);
+  grad("card", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, "#2a1d3a"], [1, "#150f22"]]);
+  grad("nb", { x1: 0, y1: 0, x2: 1, y2: 1 }, [[0, CY], [0.55, "#b07cff"], [1, MG]]);
   grad("shn", { x1: 0, y1: 0, x2: 1, y2: 0 }, [[0, "#fff", 0], [0.5, "#fff", 0.3], [1, "#fff", 0]]);
   grad("fade", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, INK, 0], [1, INK, 0.75]]);
   grad("scn", { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, CY, 0], [0.5, CY, 0.11], [1, CY, 0]]);
   rad("bga", { cx: "18%", cy: "0%", r: "75%" }, [[0, CY, 0.24], [1, CY, 0]]);
   rad("bgb", { cx: "92%", cy: "100%", r: "75%" }, [[0, MG, 0.22], [1, MG, 0]]);
-  rad("og", { cx: "50%", cy: "50%", r: "50%" }, [[0, CY, 0.4], [0.6, "#8a5cff", 0.12], [1, MG, 0]]);
+  rad("bgc", { cx: "50%", cy: "55%", r: "60%" }, [[0, "#b07cff", 0.13], [1, "#b07cff", 0]]);
+  rad("og", { cx: "50%", cy: "50%", r: "50%" }, [[0, CY, 0.4], [0.6, "#b07cff", 0.12], [1, MG, 0]]);
   const pt = mk("pattern", { id: "grd", width: 19, height: 19, patternUnits: "userSpaceOnUse" }, D);
-  mk("path", { d: "M19 0H0V19", fill: "none", stroke: "#2f5a96", "stroke-opacity": 0.3, "stroke-width": 0.6 }, pt);
+  mk("path", { d: "M19 0H0V19", fill: "none", stroke: "#6b4a7a", "stroke-opacity": 0.3, "stroke-width": 0.6 }, pt);
   mk("rect", { width: W, height: H, fill: INK }, svg);
   mk("rect", { width: W, height: H, fill: "url(#bga)" }, svg);
   mk("rect", { width: W, height: H, fill: "url(#bgb)" }, svg);
-  mk("rect", { width: W, height: H, fill: "url(#grd)" }, svg);
-  if (!TINCH) { const sc = mk("rect", { width: W, height: 34, y: -34, fill: "url(#scn)", "pointer-events": "none" }, svg);
-    mk("animate", { attributeName: "y", values: `-34;${H}`, dur: "7s", repeatCount: "indefinite" }, sc); }
+  mk("rect", { width: W, height: H, fill: "url(#bgc)" }, svg);
   if (!TINCH) { let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
     for (let k = 0; k < 26; k++) { const cx = 14 + rnd() * (W - 28), cy = 40 + rnd() * (H - 60), r = 0.6 + rnd() * 1.2;
       const c = mk("circle", { cx, cy, r, fill: k % 3 ? CY : MG, opacity: 0 }, svg); c.style.pointerEvents = "none";
       mk("animate", { attributeName: "cy", values: `${cy};${cy - 26 - rnd() * 30}`, dur: `${6 + rnd() * 6}s`, repeatCount: "indefinite", begin: `${rnd() * 5}s` }, c);
       mk("animate", { attributeName: "opacity", values: "0;0.75;0", dur: `${6 + rnd() * 6}s`, repeatCount: "indefinite", begin: `${rnd() * 5}s` }, c); } }
-  mk("rect", { x: 5, y: 5, width: W - 10, height: H - 10, rx: 12, fill: "none", stroke: CY, "stroke-opacity": 0.28 }, svg);
-  [[10, 10, 1, 1], [W - 10, 10, -1, 1], [10, H - 10, 1, -1], [W - 10, H - 10, -1, -1]].forEach(([x, y, a, b]) =>
-    mk("path", { d: `M${x} ${y + 17 * b} V${y} H${x + 17 * a}`, fill: "none", stroke: CY, "stroke-width": 2, "stroke-linecap": "round" }, svg));
-  const ft = mk("text", { x: 20, y: H - 14, "font-size": 8, fill: "#4d86bd", "font-family": MONOF, "letter-spacing": 2 }, svg); ft.textContent = "// ITTIFOQ XARITASI";
-  const on = mk("text", { x: W - 20, y: H - 14, "text-anchor": "end", "font-size": 8, fill: "#3dffa8", "font-family": MONOF, "letter-spacing": 2 }, svg); on.textContent = "● ONLINE";
-  if (!TINCH) mk("animate", { attributeName: "opacity", values: "1;.35;1", dur: "2.2s", repeatCount: "indefinite" }, on);
+  mk("rect", { x: 5, y: 5, width: W - 10, height: H - 10, rx: 14, fill: "none", stroke: CY, "stroke-opacity": 0.22 }, svg);
 
   const S = mk("g", {}, svg), C = mk("g", {}, svg);
   // neon ramka: ikkita keng xira chiziq = porlash (filtrsiz, telefonda yengil)
-  const neon = (g, x, y, w, h, rx, col, sw) => { [[7, 0.1], [3.6, 0.2]].forEach(([k, o]) => mk("rect", { x, y, width: w, height: h, rx, fill: "none", stroke: col, "stroke-width": k, opacity: o, "pointer-events": "none" }, g)) };
+  const neon = (g, x, y, w, h, rx, col, sw) => { [[10, 0.07], [5, 0.15]].forEach(([k, o]) => mk("rect", { x, y, width: w, height: h, rx, fill: "none", stroke: col, "stroke-width": k, opacity: o, "pointer-events": "none" }, g)) };
   const me = (typeof TG !== "undefined" && TG?.initDataUnsafe?.user) || {};
   const colX = i => GX + i * (CW + GX) + CW / 2;
   const nodes = [];
@@ -193,19 +187,19 @@ function doska(onPick) {
     const card = mk("g", {}, g);
     const frame = (col, sw, rx) => { n.paper = mk("rect", { x, y, width: n.w, height: n.h, rx, fill: "url(#card)", stroke: col, "stroke-width": sw }, card); n.sk = col; n.sw = sw; neon(g, x, y, n.w, n.h, rx, col, sw) };
     if (n.lv === "owner") {
-      frame("url(#nb)", 1.8, 12);
-      mk("rect", { x: x + 9, y: y + 12, width: n.w - 18, height: 62, rx: 7, fill: "#0a1226" }, g);
+      frame("url(#nb)", 2, 18);
+      mk("rect", { x: x + 9, y: y + 12, width: n.w - 18, height: 62, rx: 12, fill: "#1b1330" }, g);
       const ou = me;
       if (ou.photo_url && /^https:\/\//.test(ou.photo_url)) {
-        const cp = mk("clipPath", { id: "cpo" }, D); mk("rect", { x: x + 9, y: y + 12, width: n.w - 18, height: 62, rx: 7 }, cp);
+        const cp = mk("clipPath", { id: "cpo" }, D); mk("rect", { x: x + 9, y: y + 12, width: n.w - 18, height: 62, rx: 12 }, cp);
         mk("image", { href: ou.photo_url, x: x + 9, y: y + 12, width: n.w - 18, height: 62, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#cpo)" }, g);
       } else {
         mk("circle", { cx: n.x, cy: y + 36, r: 12, fill: CY, opacity: 0.85 }, g);
         mk("path", { d: `M${n.x - 27} ${y + 74} Q${n.x} ${y + 38} ${n.x + 27} ${y + 74} Z`, fill: CY, opacity: 0.85 }, g);
       }
-      mk("rect", { x: x + 9, y: y + 12, width: n.w - 18, height: 62, rx: 7, fill: "none", stroke: CY, "stroke-opacity": 0.45 }, g);
-      mk("rect", { x: x + 9, y: y + 80, width: n.w - 18, height: 20, rx: 5, fill: "#08122a", stroke: CY, "stroke-opacity": 0.4 }, g);
-      const t = mk("text", { x: n.x, y: y + 94, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: CY, "font-family": MONOF, "letter-spacing": 1.4 }, g); t.textContent = "PADSHAX OWNER";
+      mk("rect", { x: x + 9, y: y + 12, width: n.w - 18, height: 62, rx: 12, fill: "none", stroke: CY, "stroke-opacity": 0.45 }, g);
+      mk("rect", { x: x + 9, y: y + 80, width: n.w - 18, height: 20, rx: 5, fill: "#1b1330", stroke: CY, "stroke-opacity": 0.4 }, g);
+      const t = mk("text", { x: n.x, y: y + 94, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: GD, "font-family": MONOF, "letter-spacing": 0.3 }, g); t.textContent = "Padshax Owner";
       const cr = mk("g", { transform: `translate(${n.x} ${y - 2})` }, g);
       [[5, 0.16], [2.4, 0.35]].forEach(([k, o]) => mk("path", { d: "M-16 0 L-16 -13 L-8 -6 L0 -17 L8 -6 L16 -13 L16 0 Z", fill: "none", stroke: GD, "stroke-width": k, opacity: o, "stroke-linejoin": "round" }, cr));
       mk("path", { d: "M-16 0 L-16 -13 L-8 -6 L0 -17 L8 -6 L16 -13 L16 0 Z", fill: "#1a1405", stroke: GD, "stroke-width": 1.5, "stroke-linejoin": "round" }, cr);
@@ -213,23 +207,22 @@ function doska(onPick) {
       if (!TINCH) [[-22, -20, 0], [6, -26, 0.9], [23, -17, 1.7], [-8, -9, 2.4]].forEach(([a, b, dl]) => { const sp = mk("path", { d: `M${a} ${b - 4} L${a + 1.2} ${b - 1.2} L${a + 4} ${b} L${a + 1.2} ${b + 1.2} L${a} ${b + 4} L${a - 1.2} ${b + 1.2} L${a - 4} ${b} L${a - 1.2} ${b - 1.2} Z`, fill: "#fff7d6", opacity: 0, "pointer-events": "none" }, cr);
         mk("animate", { attributeName: "opacity", values: "0;1;0;0", keyTimes: "0;0.15;0.4;1", dur: "3.2s", begin: `${dl}s`, repeatCount: "indefinite" }, sp); });
     } else if (n.lv === "zona") {
-      frame(n.accent, 1.4, 10);
-      [[x + 6, y + 6, 1, 1], [x + n.w - 6, y + 6, -1, 1], [x + 6, y + n.h - 6, 1, -1], [x + n.w - 6, y + n.h - 6, -1, -1]].forEach(([a, b, s, u]) => mk("path", { d: `M${a} ${b + 7 * u} V${b} H${a + 7 * s}`, fill: "none", stroke: n.accent, "stroke-opacity": 0.7, "stroke-width": 1 }, g));
-      const tt = mk("text", { x: n.x, y: y + 32, "text-anchor": "middle", "font-size": 16, "font-weight": 800, fill: "#fff", "font-family": MONOF, "letter-spacing": 3 }, g); tt.textContent = n.n;
+      frame(n.accent, 1.6, 18);
+      const tt = mk("text", { x: n.x, y: y + 32, "text-anchor": "middle", "font-size": 16, "font-weight": 800, fill: "#fff", "font-family": MONOF, "letter-spacing": 1.2 }, g); tt.textContent = n.n;
       mk("rect", { x: n.x - 22, y: y + 40, width: 44, height: 1.6, rx: 1, fill: n.accent }, g);
-      const st = mk("text", { x: n.x, y: y + 57, "text-anchor": "middle", "font-size": 8.5, fill: n.accent, "font-family": MONOF, "letter-spacing": 2 }, g); st.textContent = n.id === "zpadshax" ? "FAMILY ZONA" : "TURNIR ZONASI";
+      const st = mk("text", { x: n.x, y: y + 57, "text-anchor": "middle", "font-size": 10, fill: n.accent, "font-family": MONOF, "letter-spacing": 0.3 }, g); st.textContent = n.id === "zpadshax" ? "Family zona" : "Turnir zonasi";
     } else {
-      frame(n.accent || CY, 1.4, 10);
+      frame(n.accent || CY, 1.8, 18);
       const pw = n.w - 14, ph = pw - 14;
-      mk("rect", { x: x + 7, y: y + 8, width: pw, height: ph, rx: 6, fill: "#0a1226" }, g);
-      const cp = mk("clipPath", { id: "cpi" + idx }, D); mk("rect", { x: x + 7, y: y + 8, width: pw, height: ph, rx: 6 }, cp);
+      mk("rect", { x: x + 7, y: y + 8, width: pw, height: ph, rx: 12, fill: "#1b1330" }, g);
+      const cp = mk("clipPath", { id: "cpi" + idx }, D); mk("rect", { x: x + 7, y: y + 8, width: pw, height: ph, rx: 12 }, cp);
       mk("image", { href: n.photo, x: x + 7, y: y + 8, width: pw, height: ph, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#cpi${idx})` }, g);
       mk("rect", { x: x + 7, y: y + 8 + ph * 0.55, width: pw, height: ph * 0.45, fill: "url(#fade)", "clip-path": `url(#cpi${idx})`, "pointer-events": "none" }, g);
       if (!TINCH) { const sh = mk("rect", { x: x + 7 - 30, y: y + 8, width: 26, height: ph, fill: "url(#shn)", "clip-path": `url(#cpi${idx})`, "pointer-events": "none", transform: "skewX(-18)" }, g);
         mk("animateTransform", { attributeName: "transform", type: "translate", values: `0 0;0 0;${pw + 60} 0`, keyTimes: "0;0.62;1", dur: "6s", begin: `${idx * 0.8}s`, repeatCount: "indefinite", additive: "sum" }, sh); }
-      mk("rect", { x: x + 7, y: y + 8, width: pw, height: ph, rx: 6, fill: "none", stroke: n.accent, "stroke-opacity": 0.5 }, g);
-      const t = mk("text", { x: n.x, y: y + n.h - 21, "text-anchor": "middle", "font-size": 13, "font-weight": 800, fill: "#fff", "font-family": MONOF, "letter-spacing": 1 }, g); t.textContent = n.n.toUpperCase();
-      const c = mk("text", { x: n.x, y: y + n.h - 8, "text-anchor": "middle", "font-size": 9.5, fill: n.accent, "font-family": MONOF, "letter-spacing": 1.5 }, g); c.textContent = n.yil ? `${n.yil}-YIL` : "ITTIFOQ";
+      mk("rect", { x: x + 7, y: y + 8, width: pw, height: ph, rx: 12, fill: "none", stroke: n.accent, "stroke-opacity": 0.45 }, g);
+      const t = mk("text", { x: n.x, y: y + n.h - 21, "text-anchor": "middle", "font-size": 14.5, "font-weight": 800, fill: "#fff", "font-family": MONOF, "letter-spacing": 0.2 }, g); t.textContent = n.n;
+      const c = mk("text", { x: n.x, y: y + n.h - 8, "text-anchor": "middle", "font-size": 11, fill: n.accent, "font-family": MONOF, "letter-spacing": 0.2 }, g); c.textContent = n.yil ? `${n.yil}-yil` : "ittifoq";
     }
     if (n.tart) { const zn = n.lv === "zona", cx = zn ? x + n.w - 25 : x + 11, cy = zn ? y + 3 : y + 12;
       mk("rect", { x: cx, y: cy, width: 20, height: 13, rx: 4, fill: INK, "fill-opacity": 0.85, stroke: n.accent, "stroke-opacity": 0.8 }, g);
@@ -330,7 +323,7 @@ window.galaktikaEkran = async function () {
         : el("div", { className: "shj-ls" }, el("span", null, o.rol || "")),
       o.izoh ? el("div", { className: "shj-ls" }, el("span", null, o.izoh)) : null,
       el("div", { className: "shj-bt" }, tgb, bk));
-    card.style.setProperty("--ac", ac || "#22e6ff");
+    card.style.setProperty("--ac", ac || "#ffc27a");
     const bg = el("div", { className: "shj-pr-bg" }, card);
     bg.addEventListener("click", e => { if (e.target === bg) yopish() }); bk.onclick = yopish;
     if (tgb) tgb.onclick = () => { const u = o.user ? "https://t.me/" + o.user : "tg://user?id=" + o.tg;
@@ -369,7 +362,7 @@ window.galaktikaEkran = async function () {
   };
   const info = (i, stg) => {
     dosye.classList.toggle("shj-stg", !!stg && !TINCH);
-    dosye.style.borderLeftColor = i.accent || "#22e6ff"; dosye.hidden = false; dosye.classList.remove("yangi"); void dosye.offsetWidth; dosye.classList.add("yangi");
+    dosye.style.borderLeftColor = i.accent || "#ffc27a"; dosye.hidden = false; dosye.classList.remove("yangi"); void dosye.offsetWidth; dosye.classList.add("yangi");
     dosye.replaceChildren(...[el("small", null, "DOSYE"), i.belgi ? el("div", { className: "shj-t" }, el("b", null, i.title), egasi(i.belgi)) : el("b", null, i.title), i.rol,
       i.items.length ? el("div", null, i.items.map(t => el("i", null, t))) : null,
       i.orglar?.length ? [el("span", { className: "shj-h" }, "ORGLAR"), i.orglar.map(o => el("div", { className: "shj-o" }, (o.photo ? el("img", { src: o.photo, alt: "" }) : el("span", { className: "shj-av" + (YUK > 0 && o.tg ? " shj-kut" : "") }, YUK > 0 && o.tg ? "" : "?")), el("div", null, el("strong", { className: YUK > 0 && String(o.n).startsWith("ID ") ? "shj-kut" : "" }, YUK > 0 && String(o.n).startsWith("ID ") ? "Yuklanmoqda…" : o.n), o.user ? " @" + o.user : "", egasi(o.rol), o.izoh ? el("span", { className: "shj-iz" }, o.izoh) : null)))] : null,
@@ -382,7 +375,7 @@ window.galaktikaEkran = async function () {
     try { dosye.scrollIntoView({ behavior: TINCH ? "auto" : "smooth", block: "nearest" }) } catch {}
   };
   let joriy = null; const infoK = i => { joriy = i; info(i, true) };
-  screen(el("h1", { className: "shj-h1" }, "Ittifoq shajarasi"), el("p", { className: "shj-sub" }, "PADSHAX IMPERIYASI · 3 ZONA · 6 ITTIFOQ"), doska(infoK), dosye, end(back(orq)));
+  screen(el("h1", { className: "shj-h1" }, "Ittifoq shajarasi"), el("p", { className: "shj-sub" }, "Padshax imperiyasi · 3 zona · 6 ittifoq"), doska(infoK), dosye, end(back(orq)));
   // sahifa darrov ochiladi; ma'lumot orqada yuklanadi va ochiq turgan dosye o'zi yangilanadi
   const tugat = () => {
     // ID bo'yicha topilmagan joy egalari o'rniga TOPdan topilgan orglar yetarli bo'lsa, ID qatorlarini olib tashlaydi (o'z joyida: dosye havolasi buzilmaydi)
