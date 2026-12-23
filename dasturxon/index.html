@@ -1566,7 +1566,7 @@ const egaMi = TG?.initDataUnsafe?.user?.id === 7045637579;
 const SHJ_RUXSAT = [1239540970,1684346222,5153714924,5809547952,6380279876,6590670246,7045637579,7582952871,8110374958,8232464824,8334919786,8421198122,8557337301,8634466699,8726960590,8769647744,8820654218,8845007911,8899443067,8997018392,8997139393,9291724037,9293434813];
 const shjMi = egaMi || SHJ_RUXSAT.includes(TG?.initDataUnsafe?.user?.id);
 const ittifoqTugma = () => egaMi ? btn("🕵️ Ittifoq shajarasi", () => go("#/galaktika"), "shjbtn") : shjMi ? btn("👥 Мансабпараслар", () => go("#/galaktika"), "shjbtn") : null;
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261224p"; s.onload = ok; document.head.append(s) });
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261224q"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala();
   if(chala && location.hash===chala.hash){
@@ -1626,7 +1626,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261224p';
+const SAYT_VER = '20261224q';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
