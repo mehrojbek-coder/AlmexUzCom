@@ -126,10 +126,10 @@ if (!document.getElementById("shj-css4")) {
 .shj-hb{flex:none;width:auto!important;max-width:none!important;white-space:nowrap;margin:0;padding:8px 14px;min-height:0;border-radius:99px;border:1px solid rgba(227,192,113,.5);background:rgba(227,192,113,.06);color:#e3c071;font:600 12.5px system-ui,sans-serif;box-shadow:none}
 .shj-hint{margin:10px 0 12px;text-align:center;color:#8b9a93;font-size:12px}
 .shj-tabs{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:flex;justify-content:space-around;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(11,15,14,.94);backdrop-filter:blur(10px);border-top:1px solid #232d29}
-.shj-tb{flex:1;max-width:140px;margin:0;padding:6px 4px;min-height:0;background:none;box-shadow:none;border:0;border-radius:12px;color:#7a8b84;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 11.5px system-ui,sans-serif}
+.shj-tb{flex:1;max-width:150px;font-size:11px!important;margin:0;padding:6px 4px;min-height:0;background:none;box-shadow:none;border:0;border-radius:12px;color:#7a8b84;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 11.5px system-ui,sans-serif}
 .shj-tb i{font-style:normal;font-size:20px;line-height:1}.shj-tb.on{color:#e3c071;background:rgba(227,192,113,.08)}
 .shj-lr{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:12px;min-height:0;text-align:left;border-radius:16px;border:1px solid #232d29;border-left:3px solid var(--c,#e3c071);background:#141a18;color:#f1e6c8;box-shadow:none}
-.shj-lr img{width:54px;height:54px;border-radius:13px;object-fit:cover;flex:none}.shj-lr b{display:block;font:700 16px system-ui,sans-serif}
+.shj-av{width:54px;height:54px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--c,#e3c071);color:var(--c,#e3c071);font:700 20px system-ui,sans-serif}.shj-lr img{width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none}.shj-lr b{display:block;font:700 16px system-ui,sans-serif}
 .shj-lr small{display:block;color:#8b9a93;font-size:12px;margin-top:2px}.shj-lr .shj-ch{margin-left:auto;color:#e3c071;font-size:22px}
 .shj-tx{margin-top:6px}.shj-ti{display:flex;gap:12px;padding:12px 4px 14px;border-bottom:1px solid #1d2723;text-align:left}
 .shj-tn{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--c,#e3c071);color:var(--c,#e3c071);display:flex;align-items:center;justify-content:center;font:700 12px system-ui,sans-serif}
@@ -298,11 +298,26 @@ async function toifadanOrglar() {
   } catch {}
 }
 
-function ittifoqlarChiz(box, ochish) {
-  box.replaceChildren(...ITT.map(t => {
-    const row = el("button", { type: "button", className: "shj-lr" }, el("img", { src: t.photo, alt: "" }),
-      el("div", null, el("b", null, t.n), el("small", null, [t.yil ? t.yil + "-yil" : "ittifoq", (t.orglar.length || 0) + " organizator", "#" + TART_IT[t.n] + " ochilgan"].join(" · "))), el("span", { className: "shj-ch" }, "›"));
-    row.style.setProperty("--c", AKS[t.n]); row.onclick = () => ochish(t.n); return row }));
+function mansabChiz(box, ochish) {
+  const map = new Map();
+  const qosh = (o, joy, c) => { const k = o.tg || o.n; let r = map.get(k); if (!r) map.set(k, r = { o, rol: [], joriy: false, c });
+    if (o.photo && !r.o.photo) r.o = o; else if (o.user && !r.o.user) r.o = o; r.rol.push(joy + ": " + (o.rol || "")); if (o.joriy) r.joriy = true };
+  FULL.forEach(o => qosh(o, "Imperiya", "#e3c071"));
+  ZONA.forEach(z => z.orglar.forEach(o => qosh(o, z.n + " zonasi", ZCOL[z.id])));
+  ITT.forEach(t => t.orglar.forEach(o => qosh(o, t.n, AKS[t.n])));
+  const list = [...map.values()].sort((x, y) => (y.joriy - x.joriy) || (y.rol.length - x.rol.length));
+  const ul = el("div", null);
+  const qur = arr => ul.replaceChildren(...arr.map(r => {
+    const nom = String(r.o.n || ""), yoq = nom.startsWith("ID ");
+    const av = r.o.photo ? el("img", { src: r.o.photo, alt: "" }) : el("span", { className: "shj-av" }, yoq ? "?" : nom.slice(0, 1).toUpperCase());
+    const row = el("button", { type: "button", className: "shj-lr" }, av,
+      el("div", null, el("b", null, nom), el("small", null, [r.o.user ? "@" + r.o.user : (r.o.tg && !yoq ? "ID " + r.o.tg : ""), r.joriy ? "HOZIRGI" : "AVVALGI"].filter(Boolean).join(" · ")),
+        el("small", null, r.rol.slice(0, 2).join(" | ") + (r.rol.length > 2 ? ` | +${r.rol.length - 2}` : ""))), el("span", { className: "shj-ch" }, "›"));
+    row.style.setProperty("--c", r.c); row.onclick = () => ochish(r.o, r.c); return row }));
+  qur(list);
+  const qi = el("input", { className: "shj-gq", type: "search", placeholder: "Ism, @username yoki ID…", oninput: e => { const q = e.target.value.trim().toLowerCase();
+    qur(q ? list.filter(r => [r.o.n, r.o.user, r.o.tg, r.rol.join(" ")].join(" ").toLowerCase().includes(q)) : list) } });
+  box.replaceChildren(el("p", { className: "shj-gm" }, `Jami: ${list.length} ta odam · bosib profilini va Telegramini oching`), qi, ul);
 }
 function tarixChiz(box) {
   const hamma = [...ITT.map(t => ({ t: TART_IT[t.n], n: t.n, tur: "Ittifoq", yil: t.yil, c: AKS[t.n], tarix: t.tarix || [] })), ...ZONA.map(z => ({ t: TART_Z[z.id], n: z.n + " zonasi", tur: z.id === "padshax" ? "Family zona" : "Turnir zonasi", yil: "", c: ZCOL[z.id], tarix: [] }))].sort((a, b) => a.t - b.t);
@@ -395,15 +410,15 @@ window.galaktikaEkran = async function () {
   const pList = el("div", { className: "shj-pn", hidden: true });
   const pTarix = el("div", { className: "shj-pn", hidden: true });
   const tab = el("nav", { className: "shj-tabs" });
-  const ICON = { map: "◈", list: "☷", tx: "◷" };
+  const ICON = { map: "◈", list: "☻", tx: "◷" };
   const tabs = {};
   const kor = k => {
     [["map", pMap], ["list", pList], ["tx", pTarix]].forEach(([kk, pn]) => { pn.hidden = kk !== k; tabs[kk].classList.toggle("on", kk === k) });
-    if (k === "list" && !pList.childNodes.length) ittifoqlarChiz(pList, nom => { kor("map"); xarita.tanla(nom); try { dosye.scrollIntoView({ behavior: "smooth", block: "start" }) } catch {} });
+    if (k === "list") mansabChiz(pList, (o, c) => profil(o, c));
     if (k === "tx") tarixChiz(pTarix);
     try { window.scrollTo({ top: 0, behavior: TINCH ? "auto" : "smooth" }) } catch {}
   };
-  [["map", "Shajara"], ["list", "Ittifoqlar"], ["tx", "Tarix"]].forEach(([k, t]) => { tabs[k] = el("button", { type: "button", className: "shj-tb", onclick: () => kor(k) }, el("i", null, ICON[k]), el("span", null, t)); tab.append(tabs[k]) });
+  [["map", "Shajara"], ["list", "Mansabparastlar"], ["tx", "Tarix"]].forEach(([k, t]) => { tabs[k] = el("button", { type: "button", className: "shj-tb", onclick: () => kor(k) }, el("i", null, ICON[k]), el("span", null, t)); tab.append(tabs[k]) });
   tabs.map.classList.add("on");
   document.body.append(tab);
   const tozaTab = () => { if (location.hash !== "#/galaktika") { tab.remove(); removeEventListener("hashchange", tozaTab) } };
