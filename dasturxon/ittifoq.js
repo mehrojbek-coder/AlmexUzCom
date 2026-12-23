@@ -266,7 +266,7 @@ function doska(onPick) {
 
 // IMPERIYA XARITASI: har ittifoq alohida orol, ichida logosi va hozirgi organizatorlari (statik, yengil)
 function imperiya(onPick) {
-  const W = 380, H = 960, GOLD = "#c4a468", CREAM = "#ece6d6", INK = "#0e0f11", PANEL = "#17181b", MUTED = "#8d8f94";
+  const W = 380, H = 1300, GOLD = "#c4a468", CREAM = "#ece6d6", INK = "#0e0f11", PANEL = "#17181b", MUTED = "#8d8f94";
   const SANS = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
   const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Imperiya xaritasi" });
   svg.style.cssText = "display:block;border-radius:22px;border:1px solid #2a2c31";
@@ -288,7 +288,7 @@ function imperiya(onPick) {
   };
   const me = (typeof TG !== "undefined" && TG?.initDataUnsafe?.user) || {};
   const OX = W / 2, OY = 78;
-  const pos = [[98, 372], [284, 392], [96, 552], [286, 572], [102, 722], [282, 740]];
+  const pos = [[98, 330], [284, 348], [96, 472], [286, 490], [102, 614], [282, 630]];
   const isl = ITT.map((t, i) => ({ t, i, x: pos[i][0], y: pos[i][1], col: AKS[t.n] || GOLD }));
   const avs = (g, list, x, y, col, per, r, step, max) => {
     const arr = [...list.filter(o => o.joriy), ...list.filter(o => !o.joriy)], show = arr.slice(0, max), more = arr.length - show.length;
@@ -319,29 +319,33 @@ function imperiya(onPick) {
     const zx = [68, 190, 312][k], zy = 196, zc = ZC2[z.id] || GOLD;
     mk("path", { d: `M${OX} ${OY + 40} C${OX} ${OY + 70} ${zx} ${zy - 50} ${zx} ${zy - 30}`, fill: "none", stroke: zc, "stroke-width": 1.2, opacity: 0.6 }, svg);
     const g = mk("g", { role: "img", "aria-label": z.n + " zonasi" }, svg);
-    mk("rect", { x: zx - 56, y: zy - 30, width: 112, height: 86, rx: 14, fill: "#101417", "fill-opacity": 0.92, stroke: zc, "stroke-opacity": 0.6, "stroke-width": 1.2 }, g);
-    const zt = mk("text", { x: zx, y: zy - 10, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800, "letter-spacing": 1.2, fill: zc, "font-family": SANS }, g); zt.textContent = z.n;
-    avs(g, z.orglar, zx, zy + 14, zc, 4, 9, 24, 8);
+    mk("rect", { x: zx - 56, y: zy - 30, width: 112, height: 44, rx: 14, fill: "#101417", "fill-opacity": 0.92, stroke: zc, "stroke-opacity": 0.6, "stroke-width": 1.2 }, g);
+    const zt = mk("text", { x: zx, y: zy - 4, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800, "letter-spacing": 1.2, fill: zc, "font-family": SANS }, g); zt.textContent = z.n;
   });
   // ittifoq orollari
   isl.forEach(({ t, i, x, y, col }) => {
     const g = mk("g", { role: "img", "aria-label": t.n + " oroli" }, svg);
-    mk("path", { d: blob(x, y, 96, 31 + i * 17), fill: col, opacity: 0.07, stroke: col, "stroke-opacity": 0.14, "stroke-width": 8 }, g);   // qirg'oq
-    mk("path", { d: blob(x, y, 88, 31 + i * 17), fill: "#141719", stroke: col, "stroke-opacity": 0.55, "stroke-width": 1.2 }, g);
+    mk("path", { d: blob(x, y, 78, 31 + i * 17), fill: col, opacity: 0.07, stroke: col, "stroke-opacity": 0.14, "stroke-width": 8 }, g);   // qirg'oq
+    mk("path", { d: blob(x, y, 70, 31 + i * 17), fill: "#141719", stroke: col, "stroke-opacity": 0.55, "stroke-width": 1.2 }, g);
     const cp = mk("clipPath", { id: "imp_l" + i }, D); mk("rect", { x: x - 27, y: y - 50, width: 54, height: 54, rx: 13 }, cp);
     mk("rect", { x: x - 29, y: y - 52, width: 58, height: 58, rx: 14, fill: INK, stroke: col, "stroke-opacity": 0.7 }, g);
     mk("image", { href: t.photo, x: x - 27, y: y - 50, width: 54, height: 54, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#imp_l${i})` }, g);
     const nm = mk("text", { x, y: y + 22, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: CREAM, "font-family": SANS }, g); nm.textContent = t.n;
-    avs(g, t.orglar, x, y + 46, col, 5, 9, 22, 9);
   });
-  // FULL: hamma ittifoqlarni ko'ra oladigan odamlar (alohida keng lavha)
-  const fy = 838, fc = "#c4a468", fl = FULL.filter(o => !o.owner);
-  mk("path", { d: `M${OX} ${H - 130} V${fy - 8}`, stroke: fc, "stroke-opacity": 0.0, fill: "none" }, svg);
-  const fg = mk("g", { role: "img", "aria-label": "Full" }, svg);
-  mk("rect", { x: 22, y: fy - 22, width: W - 44, height: 112, rx: 16, fill: "#101417", "fill-opacity": 0.92, stroke: fc, "stroke-opacity": 0.6, "stroke-width": 1.2 }, fg);
-  const ft = mk("text", { x: OX, y: fy - 2, "text-anchor": "middle", "font-size": 12.5, "font-weight": 800, "letter-spacing": 1.2, fill: fc, "font-family": SANS }, fg); ft.textContent = "FULL";
-  const fs = mk("text", { x: OX, y: fy + 12, "text-anchor": "middle", "font-size": 9.5, fill: MUTED, "font-family": SANS }, fg); fs.textContent = "hamma ittifoqni ko'ra oladiganlar";
-  avs(fg, fl, OX, fy + 34, fc, 8, 10, 38, 16);
+  // MANSABPARASTLAR: hamma odam alohida (rasm + ism), dizayn uchun
+  const pm = new Map();
+  const add = (o, c) => { const k = o.tg || o.n; let r = pm.get(k); if (!r) pm.set(k, r = { o, c, n: 0, j: false }); if (o.photo && !r.o.photo) r.o = o; r.n++; if (o.joriy) r.j = true; if (o.owner) r.o.owner = true };
+  FULL.forEach(o => add(o, "#c4a468")); ZONA.forEach(z => z.orglar.forEach(o => add(o, ZC2[z.id]))); ITT.forEach(t => t.orglar.forEach(o => add(o, AKS[t.n])));
+  const ppl = [...pm.values()].filter(r => !r.o.owner).sort((p, q) => (q.n - p.n) || (q.j - p.j));
+  const py = 742, pg2 = mk("g", { role: "img", "aria-label": "Мансабпараслар" }, svg);
+  const pt = mk("text", { x: OX, y: py - 22, "text-anchor": "middle", "font-size": 11, "letter-spacing": 2, fill: GOLD, opacity: 0.85, "font-family": SANS, "font-weight": 700 }, pg2); pt.textContent = "МАНСАБПАРАСЛАР";
+  ppl.forEach((r, k) => {
+    const ax = 52 + (k % 4) * 92, ay = py + 20 + Math.floor(k / 4) * 74, o = r.o, rr = 19, id = `imp_p${k}`, col = r.j ? r.c : "#6b6e75";
+    mk("circle", { cx: ax, cy: ay, r: rr + 2, fill: INK, stroke: col, "stroke-width": 1.4, "stroke-opacity": r.j ? 0.9 : 0.6 }, pg2);
+    if (o.photo && /^(https:|data:image|img\/)/.test(o.photo)) { const c2 = mk("clipPath", { id }, pg2); mk("circle", { cx: ax, cy: ay, r: rr }, c2); mk("image", { href: o.photo, x: ax - rr, y: ay - rr, width: rr * 2, height: rr * 2, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#${id})` }, pg2) }
+    else { const ch = mk("text", { x: ax, y: ay + 5, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: col, "font-family": SANS }, pg2); ch.textContent = (String(o.n || "?").replace(/^ID\s*/, "#")[0] || "?").toUpperCase() }
+    const nm0 = String(o.n || "?"), nm = mk("text", { x: ax, y: ay + rr + 15, "text-anchor": "middle", "font-size": 9.5, fill: r.j ? CREAM : MUTED, "font-family": SANS }, pg2); nm.textContent = nm0.length > 12 ? nm0.slice(0, 11) + "…" : nm0;
+  });
   return svg;
 }
 
@@ -529,7 +533,7 @@ window.galaktikaEkran = async function () {
   const pMap = el("div", { className: "shj-pn" }, xarita, el("p", { className: "shj-hint" }, "◦ Ittifoq ustiga bosib dosyeni oching"), dosye);
   const pList = el("div", { className: "shj-pn", hidden: true });
   const pImp = el("div", { className: "shj-pn", hidden: true });
-  const impChiz = () => pImp.replaceChildren(imperiya(() => {}), el("p", { className: "shj-hint" }, "◦ Yorqin rasm: hozirgi organizator · xira: avvalgi"));
+  const impChiz = () => pImp.replaceChildren(imperiya(() => {}), el("p", { className: "shj-hint" }, "◦ Kulrang halqa: avvalgi"));
   const pTarix = el("div", { className: "shj-pn", hidden: true });
   const tab = el("nav", { className: "shj-tabs" });
   const ICON = { map: "◈", imp: "⚑", list: "☻", tx: "◷" };
