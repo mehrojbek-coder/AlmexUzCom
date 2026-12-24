@@ -383,11 +383,11 @@ body.rek .ochilish{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(
 #kirish button{max-width:340px}
 @media (prefers-reduced-motion:reduce){#kirish .quticha{animation:none}}
 </style>
-<link rel="stylesheet" href="yangi.css?v=20261225x">
+<link rel="stylesheet" href="yangi.css?v=20261225y">
 </head>
 <body>
 <main id="app"></main>
-<script src="til/til.js?v=15"></script>
+<script src="til/til.js?v=16"></script>
 <script src="savollar.js?v=3"></script>
 <script src="taomlar.js?v=2"></script>
 <script>
@@ -743,7 +743,7 @@ async function home(){
     men.querySelector("b").after(el("small",null,T("Mening profilim")));
   }
   if(!r.id) return screen(ynTepa(true), men, h1(T("Seni kim yaxshi taniydi?")), namoyish(NAMUNA, T("Namuna dasturxon. Sizniki do'stlaringiz bilan to'ladi.")),
-    btn(T("O'z dasturxonimni ochaman"), ()=>go("#/new"), "gold"), kirish(), ynLavha(), borgan, YN ? null : ittifoqTugma(), end(back(orqaga)));
+    btn(T("O'z dasturxonimni ochaman"), ()=>go("#/new"), "gold"), kirish(), ynGuruh(), ynLavha(), borgan, YN ? null : ittifoqTugma(), end(back(orqaga)));
   const son = (n, t) => el("div",null, el("b",null,String(n)), el("span",null,t));
   let mehmon = [];
   if(r.stats.guests){ try{ mehmon = (await api(`/api/tables/${r.id}`, null, r.key)).guests }catch{} }
@@ -754,7 +754,7 @@ async function home(){
     btn(T("Mening dasturxonim"), ()=>go(`#/t/${r.id}/o/${r.key}`), "gold"),
     Date.now() < OCHILISH ? sanoq() : btn(T("🎁 Tilaklarni ochish"), ()=>go("#/marosim"), "gold"),
     r.profil ? null : el("div",{className:"stat"}, son(r.stats.guests,T("mehmon")), son(r.stats.wishes,T("tilak")), son(r.stats.avg,T("o'rtacha ball"))),
-    ynLavha(), r.profil ? null : borgan, YN ? null : ittifoqTugma(), end(back(orqaga)));
+    ynGuruh(), ynLavha(), r.profil ? null : borgan, YN ? null : ittifoqTugma(), end(back(orqaga)));
 }
 
 const vaqt = ms => {
@@ -1742,6 +1742,8 @@ if(YN){
 }
 // Dasturxon bo'limining tepasi: sovg'a lavhasi va Meniki / Dasturxonlar
 const ynLavha = () => YN ? el("button",{type:"button",className:"yn-sov yn-uyum",onclick:()=>go("#/sovga")}, sovgaRasm(sovgaTop("gift")), el("span",null, T("Yaqinlaringizga sovg'a ulashing"), el("small",null,T("Telegram sovg'alari, Stars va Premium")))) : null;
+// guruhimiz: bosh menyuda va "Meniki"da ko'zga tashlanib turadi
+const ynGuruh = () => YN ? el("button",{type:"button",className:"yn-gur",onclick:()=>openTg(DX_GURUH)}, el("i",null,"💬"), el("span",null, T("Dasturxonchilar guruhi"), el("small",null,T("Suhbat va yangiliklar"))), el("em",null,T("Qo'shilish"))) : null;
 const ynTepa = meniki => YN ? [el("div",{className:"yn-seg"}, [[T("Meniki"),"#/",meniki],[T("Dasturxonlar"),"#/top",!meniki]].map(([t,h,on]) => btn(t, ()=>{ if(!on) go(h) }, on ? "on" : "")))] : null;
 let bozorEski = null;   // do'konning oxirgi holati: qayta ochilganda miltillamasin
 const YN_NUR = {angel:"#ffb34d", teddy:"#ff9d3b", heart:"#ff3d8b", gift:"#ff4d4d", rose:"#f0385f", cake:"#ff8fc7", flowers:"#ff7ad1", champagne:"#ffd24d", rocket:"#4da3ff", trophy:"#ffc14d", ring:"#7fd4ff", diamond:"#5bc8ff"};
@@ -1758,7 +1760,7 @@ function ynBosh(){
   const kun = Math.ceil((OCHILISH - Date.now())/86400000);
   const tez = (belgi,nom,fn) => el("button",{type:"button",onclick:fn}, el("i",null,belgi), nom);
   screen(
-    el("div",{className:"yn-bosh"}, el("img",{src:"img/hero.webp",alt:""}), ynQor(12), el("p",null,T`Salom, ${MEN}`), el("strong",null, kun>0 ? T`Yangi yilga ${kun} kun qoldi` : T("Yangi yil muborak!")), holat, och),
+    el("div",{className:"yn-bosh"}, el("img",{src:"img/hero.webp",alt:""}), ynQor(12), el("p",null,T`Salom, ${MEN}`), el("strong",null, kun>0 ? T`Yangi yilga ${kun} kun qoldi` : T("Yangi yil muborak!")), holat, och), ynGuruh(),
     el("div",{className:"yn-sar"}, h2(T("Yaqinlaringizga sovg'a ulashing")), btn(T("Hammasi"), ()=>{ dokonBolim = "sovga"; go("#/sovga") })), lenta,
     el("button",{type:"button",className:"yn-itt yn-uyum",onclick:()=>go("#/galaktika")}, el("div",null, el("b",null,T("Ittifoq shajarasi")), el("small",null,T("Ittifoqlar, mansablar va xarita")),
       el("span",null, ["kazino","camelot","padshax","azakaban","xarvard","omon"].map(l => el("img",{src:`img/${l}.jpg`,alt:""}))))),
@@ -1766,7 +1768,7 @@ function ynBosh(){
     el("button",{type:"button",className:"yn-anon",onclick:()=>{ rekBosildi("anonim"); openTg("https://t.me/anonim_savollarbbot") }}, el("i",null,"💌"),
       el("b",null,T("Anonim gaplashamizmi?")), el("small",null,T("Do'stlaringizdan anonim savol oling yoki yangi odam bilan suhbatlashing")), el("span",null,T("Botni ochish"))),
     el("div",{className:"yn-tez"},
-      tez("📖",T("Rollar"),()=>{ location.href="../roles.html?dx=1" }), tez("📰",T("Yangiliklar"),()=>openTg("https://t.me/almexnews")), tez("💬",T("Guruh"),()=>openTg(DX_GURUH)),
+      tez("📖",T("Rollar"),()=>{ location.href="../roles.html?dx=1" }), tez("📰",T("Yangiliklar"),()=>openTg("https://t.me/almexnews")),
       egaMi ? tez("📊","Statistika",()=>go("#/sstat")) : null),
     end(back(()=>TG.close())));
   toldir(bozorEski?.sovgalar);
@@ -1821,7 +1823,7 @@ async function saytStat(){
     r.ochishdan ? p("* 🔁 hisobi 24.12 kuni soat 15:50 da boshlangan, shuning uchun o'sha kungi son to'liq emas") : null,
     end(back(ortga)));
 }
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225x"; s.onload = ok; document.head.append(s) });
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225y"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala(); ynYangila();
   document.body.classList.toggle("menyu", /^#\/(menyu|sovga|sstat)$/.test(location.hash));
@@ -1897,7 +1899,7 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(YN && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261225x';
+const SAYT_VER = '20261225y';
 // odam biror narsa yozayotgan yoki tanlayotgan payt sahifa yangilanmaydi: xavfsiz sahifaga o'tganda yangilanadi
 function mashgul(){ return !!(chala || yozilyapti || document.querySelector(".opt, textarea, .tanlov, .parda, .shj-bk, .ol-rasm, .ol-kim, .fonkatta")) }
 function yangila(){
