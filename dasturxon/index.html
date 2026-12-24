@@ -383,11 +383,11 @@ body.rek .ochilish{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(
 #kirish button{max-width:340px}
 @media (prefers-reduced-motion:reduce){#kirish .quticha{animation:none}}
 </style>
-<link rel="stylesheet" href="yangi.css?v=20261225s">
+<link rel="stylesheet" href="yangi.css?v=20261225t">
 </head>
 <body>
 <main id="app"></main>
-<script src="til/til.js?v=12"></script>
+<script src="til/til.js?v=13"></script>
 <script src="savollar.js?v=3"></script>
 <script src="taomlar.js?v=2"></script>
 <script>
@@ -1658,7 +1658,7 @@ function buyurtma(){
   quti.append(x.rasm());
 }
 // ---------- yangi tartib ----------
-const ynMenyu = YN ? el("button",{type:"button", id:"yn-menyu", onclick:()=>go("#/menyu")}, el("span",null,T("Menyu"))) : null;
+const ynMenyu = YN ? el("button",{type:"button", id:"yn-menyu", onclick:()=>go("#/menyu")}, el("span",null,T("Bosh menyu"))) : null;
 if(ynMenyu) ynMenyu.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500 12 4.500l8 7M6.500 10v9.500h11V10"/></svg>');
 // Telegramning o'z "orqaga" tugmasi: ochiq oynani yopadi, bo'lmasa sahifadagi "Orqaga" ni bosadi
 function ynOrtga(){
@@ -1671,9 +1671,9 @@ function ynYangila(){
   try{ location.hash==="#/menyu" ? TG.BackButton.hide() : TG.BackButton.show() }catch{}
 }
 if(YN) try{ TG.BackButton.onClick(ynOrtga) }catch{}
-// Dasturxon bo'limining tepasi: sovg'a lavhasi va Meniki / Barchasi
+// Dasturxon bo'limining tepasi: sovg'a lavhasi va Meniki / Dasturxonlar
 const ynTepa = meniki => YN ? [el("button",{type:"button",className:"yn-sov yn-uyum",onclick:()=>go("#/sovga")}, sovgaRasm(sovgaTop("gift")), el("span",null, T("Yaqinlaringizga sovg'a ulashing"), el("small",null,T("Telegram sovg'alari, Stars va Premium")))),
-  el("div",{className:"yn-seg"}, [[T("Meniki"),"#/",meniki],[T("Barchasi"),"#/top",!meniki]].map(([t,h,on]) => btn(t, ()=>{ if(!on) go(h) }, on ? "on" : "")))] : null;
+  el("div",{className:"yn-seg"}, [[T("Meniki"),"#/",meniki],[T("Dasturxonlar"),"#/top",!meniki]].map(([t,h,on]) => btn(t, ()=>{ if(!on) go(h) }, on ? "on" : "")))] : null;
 let bozorEski = null;   // do'konning oxirgi holati: qayta ochilganda miltillamasin
 const YN_NUR = {teddy:"#ff9d3b", heart:"#ff3d8b", gift:"#ff4d4d", rose:"#f0385f", cake:"#ff8fc7", flowers:"#ff7ad1", champagne:"#ffd24d", rocket:"#4da3ff", trophy:"#ffc14d", ring:"#7fd4ff", diamond:"#5bc8ff"};
 function ynQor(){
@@ -1682,21 +1682,20 @@ function ynQor(){
     q.style.cssText = `left:${Math.random()*100}%;width:${d}px;height:${d}px;opacity:${yaqin?.28:orta?.55:.75};--s:${(Math.random()*60-30).toFixed()}px;animation-duration:${(t+Math.random()*6).toFixed(1)}s;animation-delay:-${(Math.random()*25).toFixed(1)}s${yaqin?";filter:blur(2px)":""}`;
     return q }));
 }
-// bosh menyu. Yangi loyiha qo'shish: pastdagi yn-ikki (karta) yoki yn-tez (dumaloq tugma) ro'yxatiga bitta qator
+// bosh menyu. Yangi loyiha qo'shish: pastdagi yn-tez (dumaloq tugma) ro'yxatiga bitta qator
 function ynBosh(){
   const lenta = el("div",{className:"yn-lenta"}), holat = el("p",null,T("Do'stlaringiz sizni qanchalik biladi?")), och = btn(T("Dasturxonimni ochish"), ()=>go("#/"), "gold");
   const toldir = r => lenta.replaceChildren(...(r||[]).map(molga).map(g => { const b = el("button",{type:"button",onclick:()=>molOyna(g)}, molRasm(g), el("b",null,g.s[2]), el("span",null,som(g.narx))); b.style.setProperty("--nur",(YN_NUR[g.kod]||"#8fa9ff")+"88"); return b }));
   const kun = Math.ceil((OCHILISH - Date.now())/86400000);
-  const karta = (c1,c2,belgi,nom,izoh,fn) => { const b = el("button",{type:"button",onclick:fn}, el("i",null,belgi), el("b",null,nom), el("small",null,izoh)); b.style.setProperty("--c1",c1); b.style.setProperty("--c2",c2); return b };
   const tez = (belgi,nom,fn) => el("button",{type:"button",onclick:fn}, el("i",null,belgi), nom);
   screen(
     el("div",{className:"yn-bosh"}, el("img",{src:"img/hero.webp",alt:""}), el("p",null,T`Salom, ${MEN}`), el("strong",null, kun>0 ? T`Yangi yilga ${kun} kun qoldi` : T("Yangi yil muborak!")), holat, och),
     el("div",{className:"yn-sar"}, h2(T("Yaqinlaringizga sovg'a ulashing")), btn(T("Hammasi"), ()=>{ dokonBolim = "sovga"; go("#/sovga") })), lenta,
     el("button",{type:"button",className:"yn-itt yn-uyum",onclick:()=>go("#/galaktika")}, el("div",null, el("b",null,T("Ittifoq shajarasi")), el("small",null,T("Ittifoqlar, mansablar va xarita")),
       el("span",null, ["kazino","camelot","padshax","azakaban","xarvard","omon"].map(l => el("img",{src:`img/${l}.jpg`,alt:""}))))),
-    el("div",{className:"yn-ikki"},
-      karta("#f0385f","#8a1040","🎭","Almex Mafia",T("Guruhda mafiya o'yini"),()=>openTg("https://t.me/AlmexMafiaBot")),
-      karta("#3b4bb8","#141b52","🕶️","Almex Black",T("Mafiya, ikkinchi bot"),()=>openTg("https://t.me/AlmexBlackBot"))),
+    // anonim botimiz reklamasi
+    el("button",{type:"button",className:"yn-anon",onclick:()=>openTg("https://t.me/anonim_savollarbbot")}, el("i",null,"💌"),
+      el("b",null,T("Anonim gaplashamizmi?")), el("small",null,T("Do'stlaringizdan anonim savol oling yoki yangi odam bilan suhbatlashing")), el("span",null,T("Botni ochish"))),
     el("div",{className:"yn-tez"},
       tez("📖",T("Rollar"),()=>{ location.href="../roles.html?dx=1" }), tez("📰",T("Yangiliklar"),()=>openTg("https://t.me/almexnews")), tez("💬",T("Guruh"),()=>openTg(DX_GURUH)),
       egaMi ? tez("📊","Statistika",()=>go("#/sstat")) : null),
@@ -1747,7 +1746,7 @@ async function saytStat(){
     r.ochishdan ? p("* 🔁 hisobi 24.12 kuni soat 15:50 da boshlangan, shuning uchun o'sha kungi son to'liq emas") : null,
     end(back(ortga)));
 }
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225s"; s.onload = ok; document.head.append(s) });
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225t"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala(); ynYangila();
   document.body.classList.toggle("menyu", /^#\/(menyu|sovga|sstat)$/.test(location.hash));
@@ -1820,7 +1819,7 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(YN && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261225s';
+const SAYT_VER = '20261225t';
 // odam biror narsa yozayotgan yoki tanlayotgan payt sahifa yangilanmaydi: xavfsiz sahifaga o'tganda yangilanadi
 function mashgul(){ return !!(chala || yozilyapti || document.querySelector(".opt, textarea, .tanlov, .parda, .shj-bk, .ol-rasm, .ol-kim, .fonkatta")) }
 function yangila(){
