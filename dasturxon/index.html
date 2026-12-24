@@ -35,7 +35,7 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--chiroq2);out
 .bz b{font-size:13px;font-weight:600;color:var(--sut)}
 .bz .narx{white-space:nowrap}
 .bz-narx{font-size:22px!important;font-weight:750;color:var(--chiroq2)!important}
-body.menyu #guruh,body.menyu #hamma{display:none!important}
+body.menyu #guruh,body.menyu #hamma,body.tugmasiz #guruh,body.tugmasiz #hamma{display:none!important}
 button.shjbtn{background:linear-gradient(135deg,#7b4dff 0%,#c94fd8 45%,#ff8a5c 100%);color:#fff;font-weight:750;letter-spacing:.2px;text-shadow:0 1px 2px #0005;box-shadow:inset 0 1px 0 #ffffff55,0 10px 26px -8px #b44dff99}
 button.gold{background:linear-gradient(180deg,#fce6ae,#eebd5f);color:#3a2503;box-shadow:inset 0 1px 0 #fff9,0 10px 26px -10px #f1c36a99}
 button.back{background:none;box-shadow:none;color:var(--xira);font-weight:500;min-height:46px}
@@ -373,6 +373,7 @@ body #rek{border-radius:13px}
 body #hamma{bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 8px);height:34px;line-height:34px;padding:0 18px;font-size:13px}
 body #guruh{bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 48px);width:max-content;max-width:calc(100% - 32px);height:32px;line-height:32px;padding:0 18px;font-size:12.5px}
 body main{padding-bottom:calc(92px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+body.tugmasiz:not(.yn) main{padding-bottom:calc(24px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
 body .varaq{padding-bottom:calc(88px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
 body .ochilish{padding-bottom:calc(88px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
 body.rek main,body.rek .varaq{padding-bottom:calc(86px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
@@ -387,11 +388,11 @@ body.rek .ochilish{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(
 #kirish button{max-width:340px}
 @media (prefers-reduced-motion:reduce){#kirish .quticha{animation:none}}
 </style>
-<link rel="stylesheet" href="yangi.css?v=20261225p">
+<link rel="stylesheet" href="yangi.css?v=20261225q">
 </head>
 <body>
 <main id="app"></main>
-<script src="til/til.js?v=10"></script>
+<script src="til/til.js?v=11"></script>
 <script src="savollar.js?v=3"></script>
 <script src="taomlar.js?v=2"></script>
 <script>
@@ -465,7 +466,16 @@ const MEN = (TG?.initDataUnsafe?.user?.first_name||"").trim().slice(0,24) || "Me
 const mem = {};
 const store = {
   get(k){ try{ return localStorage.getItem(k) ?? mem[k] }catch{ return mem[k] } },
-  set(k,v){ mem[k]=v; try{ localStorage.setItem(k,v) }catch{} }
+  set(k,v){ mem[k]=v; try{ localStorage.setItem(k,v) }catch{} },
+  del(k){ delete mem[k]; try{ localStorage.removeItem(k) }catch{} }
+};
+// qoralama: yozilgan tilak va savol javoblari yuborilguncha qurilmada turadi (bitta telefonda ikki akkaunt aralashmasin)
+const qoralama = nom => `q:${TG?.initDataUnsafe?.user?.id||0}:${nom}`;
+const savolOl = (kalit, qs) => {
+  try{
+    const q = JSON.parse(store.get(kalit));
+    if(Array.isArray(q.qs) && q.qs.length && q.qs.every(k=>SAVOLLAR[k]) && q.i>=0 && q.i<q.qs.length && (!qs || JSON.stringify(qs)===JSON.stringify(q.qs))) return q;
+  }catch{}
 };
 // matnlar faqat textContent orqali qo'yiladi (XSS bo'lmasin)
 function el(tag, props, ...kids){
@@ -479,7 +489,7 @@ const btn = (t,fn,cls="") => el("button",{type:"button",className:cls,onclick:fn
 const back = fn => btn(T("Orqaga"), fn, "back");
 // "Barcha dasturxonlar" hamma oynada tepada turadi. Savol yoki tilak paytida bosilsa oyna saqlab qolinadi:
 // ro'yxatdan "Orqaga" bosilganda odam o'sha joyiga qaytadi (javoblari va yozgani o'chmaydi)
-let chala = null;
+let chala = null, yangiBor = false;   // yangiBor: saytning yangi versiyasi chiqqan, hali yuklanmagan
 const hammaTugma = el("button",{type:"button", id:"hamma", onclick:()=>{
   if(app.querySelector(".opt, textarea, .tanlov")) chala = {hash:location.hash, oyna:[...app.children].filter(e => !e.matches(".parda"))};
   go("#/top");
@@ -498,6 +508,8 @@ function screen(...kids){
   app.replaceChildren(...q); scrollTo(0,0);
   tilTugma.hidden = !!app.querySelector(".opt, textarea, .tanlov");
   document.body.classList.toggle("band", tilTugma.hidden);
+  // savol, natija va birovning dasturxonida pastdagi suzuvchi tugmalar asosiy tugmalarni to'smasin
+  document.body.classList.toggle("tugmasiz", tilTugma.hidden || !!app.querySelector(".taxt, .begona"));
 }
 // harakat odamning qilgan ishiga javoban; "kamroq harakat" sozlamasida hammasi o'chadi
 const TINCH = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -564,20 +576,38 @@ const go = h => { if(location.hash===h) route(); else location.hash=h };
 
 // server xatoni o'zbekcha yuboradi: shu yerda tarjima qilinadi
 const serverXato = x => { const m = x.match(/^Olmos yetarli emas: sizda (\d+), kerak (\d+)$/); return m ? T`Olmos yetarli emas: sizda ${m[1]}, kerak ${m[2]}` : T(x) };
+const kut = ms => new Promise(ok => setTimeout(ok, ms));
+let yozilyapti = 0;   // javobi kutilayotgan yozish so'rovlari: shu paytda sahifa yangilanmaydi
 async function api(path, body, key){
   let r, data;
-  // o'qish so'rovi osilib qolmasin: 8 soniyada javob bo'lmasa bir marta qayta urinadi (yozish qayta yuborilmaydi)
-  for(let urinish = body ? 1 : 0; ; urinish++){
-    try{
-      r = await fetch(API+path, {method: body?"POST":"GET",
-        headers: Object.assign(body?{"content-type":"application/json"}:{}, key?{"x-key":key}:{}, TG?{"x-tg":TG.initData}:{}),
-        body: body?JSON.stringify(body):undefined, signal: body ? undefined : AbortSignal.timeout?.(8000)});
-      data = await r.json();
+  if(body) yozilyapti++;
+  try{
+    // o'qish so'rovi osilib qolmasin: 8 soniyada javob bo'lmasa bir marta qayta urinadi (yozish qayta yuborilmaydi)
+    for(let urinish = body ? 1 : 0, band = 0; ; ){
+      try{
+        r = await fetch(API+path, {method: body?"POST":"GET",
+          headers: Object.assign(body?{"content-type":"application/json"}:{}, key?{"x-key":key}:{}, TG?{"x-tg":TG.initData}:{}),
+          body: body?JSON.stringify(body):undefined, signal: body ? undefined : AbortSignal.timeout?.(8000)});
+        data = await r.json();
+      }catch{ if(urinish++) throw new Error(T("Internet yoki server bilan aloqa yo'q")); continue }
+      // server band: hamma bir paytda qayta urinmasin, har kim tasodifiy vaqt kutadi (3 martagacha)
+      if(r.status===429 && !body && band<3){ await kut((1 + Math.random()*2) * 800 * ++band); continue }
       break;
-    }catch{ if(urinish) throw new Error(T("Internet yoki server bilan aloqa yo'q")) }
-  }
+    }
+  }finally{ if(body) yozilyapti-- }
+  if(r.status===401 && TG){ muddatOyna(); throw new Error(T("Ilovani yopib, qayta oching")) }
   if(!r.ok) throw new Error(serverXato(data.error || "Xatolik"));
   return data;
+}
+// ilova 24 soatdan ortiq ochiq tursa Telegram imzosi eskiradi: faqat qayta ochish yordam beradi (yozilgani qoralamada qoladi)
+function muddatOyna(){
+  if(document.getElementById("muddat")) return;
+  const parda = el("div",{className:"parda", id:"muddat"}), yop = () => parda.remove();
+  parda.onclick = e => { if(e.target===parda) yop() };
+  parda.append(el("div",{className:"varaq ios"}, el("em"), el("h3",null,T("Ilovani yopib, qayta oching")),
+    el("p",null,T("Ilova uzoq vaqt ochiq turgan. Yozganlaringiz saqlanib qoladi.")),
+    btn(T("Yopish"), ()=>{ try{ TG.disableClosingConfirmation?.() }catch{} TG.close() }, "asosiy"), btn(T("Orqaga"), yop, "ikkinchi")));
+  document.body.append(parda);   // app ichida emas: ekran almashsa ham ko'rinib tursin
 }
 
 // akkaunt profili: o'z dasturxoni, statistika va borgan dasturxonlari
@@ -868,12 +898,12 @@ async function qayta(){
   if(location.hash!=="#/qayta") return;
   if(!r.id) return go("#/");
   const boshla = ()=>{
-    const qs = pickQuestions();
+    const kalit = qoralama("qayta"), q = savolOl(kalit), qs = q?.qs || pickQuestions();
     quiz(qs, q=>q[1], async function send(answers){
       screen(p(T("Dasturxon qayta taxlanyapti...")), end(back(orq)));
-      try{ await api("/api/reset", {answers, qs}); go(`#/t/${r.id}/o/${r.key}`) }
+      try{ await api("/api/reset", {answers, qs}); store.del(kalit); go(`#/t/${r.id}/o/${r.key}`) }
       catch(e){ failed(e, ()=>send(answers), orq) }
-    }, qayta, [], 0, true);
+    }, qayta, q?.answers, q?.i, true, undefined, 1, kalit);
   };
   screen(h1(T("Qayta taxlaysizmi?")),
     p(T`Yangi savollar tanlaysiz. ${r.stats.guests} ta mehmoningiz ro'yxatda qoladi, qayta javob bersa natijasi yangilanadi.`),
@@ -991,16 +1021,18 @@ function faqatTelegram(id){
 }
 
 // almash: dasturxon egasi yoqmagan savolni o'sha turdagi boshqasiga almashtira oladi (korilgan = qaytib chiqmasin)
-function quiz(qs, titleOf, onDone, onBack, answers=[], i=0, almash=false, korilgan=new Set(qs), yon=1){
+function quiz(qs, titleOf, onDone, onBack, answers=[], i=0, almash=false, korilgan=new Set(qs), yon=1, kalit=null){
   if(i<0) return onBack();
-  const keyingi = k => quiz(qs,titleOf,onDone,onBack,answers,k,almash,korilgan, k<i ? -1 : 1);
+  const keyingi = k => quiz(qs,titleOf,onDone,onBack,answers,k,almash,korilgan, k<i ? -1 : 1, kalit);
+  const saqla = () => { if(kalit) store.set(kalit, JSON.stringify({qs, answers, i})) };
+  saqla();
   const q = SAVOLLAR[qs[i]];
   if(!q) return failed(new Error(T("Sahifa eskirgan, qaytadan oching")), ()=>location.reload(), onBack);
   screen(p(T`Savol ${i+1} / ${qs.length}`),
     el("div",{className:"bar"}, qs.map((_,n)=>el("i",{className:n<=i?"on":""}))),
     h1(titleOf(q)),
     q[3].map((t,n)=>{ const b = btn(t, ()=>{
-      answers[i]=n; b.classList.add("tanlandi"); app.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+      answers[i]=n; saqla(); b.classList.add("tanlandi"); app.querySelectorAll(".opt").forEach(x=>x.disabled=true);
       setTimeout(()=>{ if(b.isConnected) i+1<qs.length ? keyingi(i+1) : onDone(answers) }, TINCH ? 0 : 220);
     }, "opt"); return b }),
     almash ? btn(T("🔄 Boshqa savol"), ()=>{
@@ -1034,15 +1066,15 @@ async function create(){
   let men;
   try{ men = await profil() }catch(e){ return failed(e, create, ()=>go("#/")) }
   if(men.id) return go(`#/t/${men.id}/o/${men.key}`);  // dasturxoni bor: yangisi ochilmaydi
-  const qs = pickQuestions();
+  const kalit = qoralama("yangi"), q = savolOl(kalit), qs = q?.qs || pickQuestions();
   quiz(qs, q=>q[1], async function send(answers){
     screen(p(T("Dasturxon tayyorlanyapti...")), end(back(()=>go("#/"))));
     try{
       const {id,key} = await api("/api/tables", {name:MEN, answers, qs});
-      const link = `#/t/${id}/o/${key}`;
+      const link = `#/t/${id}/o/${key}`; store.del(kalit);
       store.set("mine", link); store.set("own:"+id, key); go(link); yozishRuxsati();
     }catch(e){ failed(e, ()=>send(answers), ()=>go("#/")) }
-  }, ()=>go("#/"), [], 0, true);
+  }, ()=>go("#/"), q?.answers, q?.i, true, undefined, 1, kalit);
 }
 
 // tepadan ko'rinish, rasm o'lchami 1086x1448: [markaz x, markaz y, kenglik]
@@ -1289,7 +1321,8 @@ async function table(id, key){
     note.scrollIntoView({block:"nearest"});
   };
   const wishes = t.guests.filter(g=>g.hasWish).length;
-  const common = [h1(t.isOwner ? T("Sizning dasturxoningiz") : T`${t.name} dasturxoni`),
+  const bosh = h1(t.isOwner ? T("Sizning dasturxoningiz") : T`${t.name} dasturxoni`); if(!t.isOwner) bosh.classList.add("begona");
+  const common = [bosh,
     p(T`${t.guests.length} ta mehmon, ${wishes} ta tilak`), stolKatta(t.guests, pick, t.fon, {}), note];
   if(!TG && !t.isOwner) return faqatTelegram(id);
   if(t.isOwner){
@@ -1307,7 +1340,7 @@ async function table(id, key){
   } else {
     const played = t.played;   // faqat server biladi: qayta taxlansa yana o'ynaladi
     screen(common,
-      played ? p(T("Siz bu dasturxonda o'ynab bo'lgansiz"))
+      played ? [p(T("Siz bu dasturxonda o'ynab bo'lgansiz")), t.tilakYoq ? btn(T("💌 Tilak qoldirish"), ()=>tilakOyna(id, t.name), "gold") : null]
              : btn(T`${t.name}ni taniyman!`, ()=>play(id, t.name, t.qs), "gold"),
       TG ? btn(T("🎮 Birga Mafia o'ynash"), async () => {
         try{ await api(`/api/tables/${id}/mafia`, {}) }catch(e){ note.textContent = e.message; return }
@@ -1315,17 +1348,18 @@ async function table(id, key){
       }, "mafia") : null,
       TG && t.open ? btn(T("👤 Profil va sovg'a"), ()=>go(`#/top/${id}`)) : null,
       topList(t.guests), el("p",{className:"kichik"},T("Dasturxon egasi kim kirganini ko'radi")),
-      end(btn(T("O'z dasturxoningni och"), ()=>go("#/new"), played?"gold":""), back(()=>go("#/"))));
+      end(btn(T("O'z dasturxoningni och"), ()=>go("#/new"), played && !t.tilakYoq ? "gold" : ""), back(()=>go("#/"))));
   }
 }
 
 function play(id, owner, qs){
-  const home_ = ()=>table(id);
+  const home_ = ()=>table(id), kalit = qoralama("oyin:"+id), saqlangan = savolOl(kalit, qs);
   quiz(qs, q => q[2].replaceAll("{n}", () => owner),
     async function send(answers){
       screen(p(T("Hisoblanyapti...")), end(back(home_)));
       try{
         const r = await api(`/api/tables/${id}/play`, {answers});
+        store.del(kalit);
         let n = arala(GURUH[TAOM_RASM(r.score)], r.at||0)[0];   // dasturxonga qaysi taom bo'lib tushganini ko'rsatamiz
         try{
           const t = await api(`/api/tables/${id}`), kim = taomlar(t.guests);
@@ -1334,7 +1368,7 @@ function play(id, owner, qs){
         }catch{}
         result(id, owner, r, n);
       }catch(e){ failed(e, ()=>send(answers), home_) }
-    }, home_);
+    }, home_, saqlangan?.answers, saqlangan?.i, false, undefined, 1, kalit);
 }
 
 // telefonda klaviatura o'zi tushmaydi: "Tayyor" tugmasi yoki yozuv maydonidan tashqariga bosish yopadi
@@ -1349,22 +1383,34 @@ addEventListener("pointerup", e => {
   if(bosildi && Math.hypot(e.clientX-bosildi[0], e.clientY-bosildi[1]) < 10 && !e.target.closest?.("textarea,button")) klaviaturaYop();
 });
 
-function result(id, owner, r, n){
-  const line = hazil(r.score, owner), dish = NOM[n];
-  const text = el("textarea",{maxLength:300, placeholder:T`${owner}ga yangi yil tilagingiz`, enterKeyHint:"done",
+// tilak yozish joyi: natija oynasida va dasturxon sahifasidagi "💌 Tilak qoldirish" da bir xil
+function tilakQuti(id, owner, token, tilakBor){
+  const kalit = qoralama("tilak:"+id);
+  const text = el("textarea",{maxLength:300, placeholder:T`${owner}ga yangi yil tilagingiz`, enterKeyHint:"done", value:store.get(kalit)||"",
+    oninput:()=>{ text.value.trim() ? store.set(kalit, text.value) : store.del(kalit) },
     onkeydown:e=>{ if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); klaviaturaYop() } }});
   const msg = el("p",null,T("1-yanvar 00:00 gacha yopiq turadi"));
   const send = btn(T("Tilakni qoldirish"), async ()=>{
     const wish = text.value.trim(); if(!wish) return text.focus();
     send.disabled = true; klaviaturaYop();
     try{
-      await api(`/api/tables/${id}/wish`, {token:r.token, wish});
-      send.remove(); msg.hidden = true; await jonat(wish, text);
+      await api(`/api/tables/${id}/wish`, {token, wish});
+      store.del(kalit); send.remove(); msg.hidden = true; await jonat(wish, text);
       msg.textContent=T("Tilagingiz dasturxonga qo'yildi 🔒"); msg.hidden = false;
     }catch(e){ msg.textContent=e.message; send.disabled=false }
   });
   // qayta taxlangan dasturxon: tilagi oldin qoldirgan odamdan yana so'ralmaydi
-  if(r.tilakBor){ text.hidden = send.hidden = true; msg.textContent = T("Tilagingiz allaqachon dasturxonda turibdi 🔒") }
+  if(tilakBor){ store.del(kalit); text.hidden = send.hidden = true; msg.textContent = T("Tilagingiz allaqachon dasturxonda turibdi 🔒") }
+  return [text, msg, send];
+}
+// o'ynagan, lekin tilak yozmay chiqib ketgan odam uchun
+function tilakOyna(id, owner){
+  screen(h1(T`${owner}ga tilak`), tilakQuti(id, owner), end(back(()=>table(id))));
+}
+
+function result(id, owner, r, n){
+  const line = hazil(r.score, owner), dish = NOM[n];
+  const [text, msg, send] = tilakQuti(id, owner, r.token, r.tilakBor);
   const rasm = el("img",{src:RASM(n),alt:dish,className:"natija"});
   const sarlavha = h1(T`${r.score}/10 — ${dish} olib keldingiz`);
   // 10/10 topgan odam taomini o'zi tanlaydi (server ruxsat bersa)
@@ -1548,12 +1594,15 @@ function sovgaVaraq(id, ism, s, balans){
   parda.onclick = e => { if(e.target===parda) yop() };
   const ichi = (...kids) => varaq.replaceChildren(el("em"), ...kids);
   const xato = el("p",null,""), rasm = el("div",{style:"width:100%"});
-  // bitta oyna = bitta xarid: qayta bosilsa ham olmos ikki marta yechilmaydi
-  const bir = Date.now().toString(36) + Math.random().toString(36).slice(2,10);
+  // aniq javob (yetib bordi yoki olmos yetmadi) kelguncha xarid kaliti saqlanadi: javob kechiksa, oyna yopilib
+  // qayta ochilsa ham o'sha kalit yuboriladi va olmos ikki marta yechilmaydi
+  const kalit = qoralama(`sovga:${id}:${s[0]}`);
   const yubor = btn(T`Yuborish: ${s[3]} 💎`, async () => {
     yubor.disabled = true; xato.textContent = "";
+    if(!store.get(kalit)) store.set(kalit, Date.now().toString(36) + Math.random().toString(36).slice(2,10));
     try{
-      const r = await api(`/api/tables/${id}/sovga`, {gift:s[0], bir});
+      const r = await api(`/api/tables/${id}/sovga`, {gift:s[0], bir:store.get(kalit)});
+      store.del(kalit);
       balans.textContent = T`Sizda ${r.diamond.toLocaleString("ru-RU")} 💎`;
       if(r.poor){
         ichi(rasm, el("h3",null,T("Olmos yetarli emas")), el("p",null,T`Sizda ${r.diamond} 💎, kerak ${s[3]} 💎. Botda olmos olib, qaytib sovg'ani yuboring.`),
@@ -1706,7 +1755,7 @@ async function saytStat(){
     r.ochishdan ? p("* 🔁 hisobi 24.12 kuni soat 15:50 da boshlangan, shuning uchun o'sha kungi son to'liq emas") : null,
     end(back(ortga)));
 }
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225p"; s.onload = ok; document.head.append(s) });
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225q"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala(); ynYangila();
   document.body.classList.toggle("menyu", /^#\/(menyu|sovga|sstat)$/.test(location.hash));
@@ -1758,7 +1807,11 @@ if(REK){
   document.body.append(el("button",{type:"button", id:"rek", onclick:()=>{ rekSan("qator"); hamkorKanal() }},
     el("i",{className:"rek-quti"},"🎧"), el("span",null, el("b",null,"Плейлист | 🎧"), el("small",null,"Eng yaxshi qo'shiqlar, har kuni")), el("em",null,"Kirish")));
 }
-addEventListener("hashchange", route);
+// yangi versiya kutib turgan bo'lsa shu yerda yangilanadi (eski ekran hali turibdi, uni hisobga olmaymiz; buyurtma xotirada turadi)
+addEventListener("hashchange", () => {
+  if(yangiBor && !chala && location.hash!=="#/olish"){ app.replaceChildren(); if(yangila()) return }
+  route();
+});
 // bot tugmasi ?t=ID bilan ochadi (Telegram # qismini o'zi ishlatadi)
 const qt = new URLSearchParams(location.search).get("t");
 if(/^[\w-]{8}$/.test(qt||"")) history.replaceState(null, "", location.pathname + "#/t/" + qt);
@@ -1775,14 +1828,23 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(YN && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261225p';
+const SAYT_VER = '20261225q';
+// odam biror narsa yozayotgan yoki tanlayotgan payt sahifa yangilanmaydi: xavfsiz sahifaga o'tganda yangilanadi
+function mashgul(){ return !!(chala || yozilyapti || document.querySelector(".opt, textarea, .tanlov, .parda, .shj-bk, .ol-rasm, .ol-kim, .fonkatta")) }
+function yangila(){
+  if(!yangiBor || mashgul()) return false;
+  yangiBor = false;
+  try{ sessionStorage.setItem("yangila", String(+(sessionStorage.getItem("yangila") || 0) + 1)) }catch{ return false }
+  location.reload(); return true;
+}
 const yangiMi = async () => {
+  if(yangiBor) return yangila();
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
     const m = t.match(/SAYT_VER = '([\w-]+)'/);
     if(!m || m[1] === SAYT_VER) return;
     const n = +(sessionStorage.getItem("yangila") || 0); if(n >= 2) return;   // aylanib qolmasin
-    sessionStorage.setItem("yangila", String(n+1)); location.reload();
+    yangiBor = true; yangila();
   }catch{}
 };
 setTimeout(yangiMi, 2500);
