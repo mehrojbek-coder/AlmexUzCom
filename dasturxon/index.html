@@ -383,11 +383,11 @@ body.rek .ochilish{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(
 #kirish button{max-width:340px}
 @media (prefers-reduced-motion:reduce){#kirish .quticha{animation:none}}
 </style>
-<link rel="stylesheet" href="yangi.css?v=20261225t">
+<link rel="stylesheet" href="yangi.css?v=20261225u">
 </head>
 <body>
 <main id="app"></main>
-<script src="til/til.js?v=13"></script>
+<script src="til/til.js?v=14"></script>
 <script src="savollar.js?v=3"></script>
 <script src="taomlar.js?v=2"></script>
 <script>
@@ -1694,7 +1694,7 @@ function ynBosh(){
     el("button",{type:"button",className:"yn-itt yn-uyum",onclick:()=>go("#/galaktika")}, el("div",null, el("b",null,T("Ittifoq shajarasi")), el("small",null,T("Ittifoqlar, mansablar va xarita")),
       el("span",null, ["kazino","camelot","padshax","azakaban","xarvard","omon"].map(l => el("img",{src:`img/${l}.jpg`,alt:""}))))),
     // anonim botimiz reklamasi
-    el("button",{type:"button",className:"yn-anon",onclick:()=>openTg("https://t.me/anonim_savollarbbot")}, el("i",null,"💌"),
+    el("button",{type:"button",className:"yn-anon",onclick:()=>{ rekBosildi("anonim"); openTg("https://t.me/anonim_savollarbbot") }}, el("i",null,"💌"),
       el("b",null,T("Anonim gaplashamizmi?")), el("small",null,T("Do'stlaringizdan anonim savol oling yoki yangi odam bilan suhbatlashing")), el("span",null,T("Botni ochish"))),
     el("div",{className:"yn-tez"},
       tez("📖",T("Rollar"),()=>{ location.href="../roles.html?dx=1" }), tez("📰",T("Yangiliklar"),()=>openTg("https://t.me/almexnews")), tez("💬",T("Guruh"),()=>openTg(DX_GURUH)),
@@ -1705,6 +1705,8 @@ function ynBosh(){
     .catch(() => { if(lenta.isConnected && !lenta.childElementCount) lenta.replaceWith(btn(T("Sovg'a tanlash"), ()=>go("#/sovga"))) });
   profil().then(r => { if(r.id && r.stats) holat.textContent = T`Dasturxoningizda ${r.stats.guests} mehmon va ${r.stats.wishes} tilak bor`; else och.textContent = T("O'z dasturxonimni ochaman") }).catch(()=>{});
 }
+// reklama bosilganini sayt statistikasiga yozadi (ilova yopilib ketsa ham yetib boradi, xato bo'lsa jim o'tadi)
+const rekBosildi = w => { try{ fetch(API+"/api/rek", {method:"POST", keepalive:true, headers:{"content-type":"application/json", "x-tg":TG.initData}, body:JSON.stringify({w})}).catch(()=>{}) }catch{} };
 let dokonBolim = "sovga";
 async function bozor(){
   const bosh = h1(T("Yaqinlaringizga sovg'a ulashing"));
@@ -1742,11 +1744,12 @@ async function saytStat(){
   screen(h2(T("Sayt statistikasi")),
     p(T`Jami kirgan odamlar: ${r.jami}`),
     p(T("👤 — nechta odam kirdi, 🔁 — jami necha marta ochildi (qayta kirishlar ham)")),
-    r.kunlar.map((k, i) => el("div",{className:"row"}, el("b",null, i===0 ? T("Bugun") : i===1 ? T("Kecha") : kun(k.kun)), el("span",null,`👤 ${k.kirdi}` + (!r.ochishdan || k.kun < r.ochishdan ? "" : ` · 🔁 ${k.ochdi}` + (k.kun === "2026-12-24" ? "*" : ""))))),
+    r.anonim===undefined ? null : p(T`💌 — anonim bot reklamasini bosganlar. Jami: ${r.anonim} odam`),
+    r.kunlar.map((k, i) => el("div",{className:"row"}, el("b",null, i===0 ? T("Bugun") : i===1 ? T("Kecha") : kun(k.kun)), el("span",null,`👤 ${k.kirdi}` + (!r.ochishdan || k.kun < r.ochishdan ? "" : ` · 🔁 ${k.ochdi}` + (k.kun === "2026-12-24" ? "*" : "")) + (k.anonim ? ` · 💌 ${k.anonim}` : "")))),
     r.ochishdan ? p("* 🔁 hisobi 24.12 kuni soat 15:50 da boshlangan, shuning uchun o'sha kungi son to'liq emas") : null,
     end(back(ortga)));
 }
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225t"; s.onload = ok; document.head.append(s) });
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225u"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala(); ynYangila();
   document.body.classList.toggle("menyu", /^#\/(menyu|sovga|sstat)$/.test(location.hash));
@@ -1819,7 +1822,7 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(YN && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261225t';
+const SAYT_VER = '20261225u';
 // odam biror narsa yozayotgan yoki tanlayotgan payt sahifa yangilanmaydi: xavfsiz sahifaga o'tganda yangilanadi
 function mashgul(){ return !!(chala || yozilyapti || document.querySelector(".opt, textarea, .tanlov, .parda, .shj-bk, .ol-rasm, .ol-kim, .fonkatta")) }
 function yangila(){
