@@ -383,11 +383,11 @@ body.rek .ochilish{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(
 #kirish button{max-width:340px}
 @media (prefers-reduced-motion:reduce){#kirish .quticha{animation:none}}
 </style>
-<link rel="stylesheet" href="yangi.css?v=20261225w">
+<link rel="stylesheet" href="yangi.css?v=20261225x">
 </head>
 <body>
 <main id="app"></main>
-<script src="til/til.js?v=14"></script>
+<script src="til/til.js?v=15"></script>
 <script src="savollar.js?v=3"></script>
 <script src="taomlar.js?v=2"></script>
 <script>
@@ -1534,6 +1534,9 @@ function demo(n){
 const SOVGA = [["qor","❄️",T("Qor parchasi"),5],["archa","🎄",T("Archa"),5],["teddy","🧸",T("Ayiqcha"),7],["heart","💝",T("Yurak"),7],
   ["gift","🎁",T("Sovg'a qutisi"),10],["rose","🌹",T("Atirgul"),10],["cake","🎂",T("Tort"),12],["flowers","💐",T("Guldasta"),15],
   ["champagne","🍾",T("Shampan"),15],["rocket","🚀",T("Raketa"),20],["trophy","🏆",T("Kubok"),25],["ring","💍",T("Uzuk"),30],["diamond","💎",T("Olmos"),30]];
+// faqat do'konda sotiladigan (olmosga olinmaydigan) yangi sovg'alar: animatsiyasi shu saytda turadi, do'konda birinchi ko'rinadi
+const YANGI_SOVGA = {angel:["angel","🧸",T("Farishta ayiqcha"),0]};
+const yangiOldin = r => [...(r||[])].sort((a,b) => (b.kod in YANGI_SOVGA) - (a.kod in YANGI_SOVGA));
 const sovgaTop = kod => SOVGA.find(s => s[0]===kod);
 const animKesh = {};
 let anim = [], lottieYuk = null;
@@ -1547,7 +1550,7 @@ let tortilmoqda = 0; const navbat = [];
 async function animOl(kod){
   if(tortilmoqda >= 3) await new Promise(ok => navbat.push(ok)); else tortilmoqda++;
   try{
-    const r = await fetch(`${API}/api/gift_anim/${kod}`, {signal: AbortSignal.timeout?.(30000)});
+    const r = await fetch(kod in YANGI_SOVGA ? `anim/${kod}.json` : `${API}/api/gift_anim/${kod}`, {signal: AbortSignal.timeout?.(30000)});
     if(!r.ok) throw new Error("yo'q");
     return await r.text();
   }finally{ const keyingi = navbat.shift(); keyingi ? keyingi() : tortilmoqda-- }
@@ -1556,8 +1559,10 @@ async function animOl(kod){
 let galdagi = 0;
 setInterval(() => {
   // qor parchasi o'z animatsiyasida deyarli yo'qolib ketadi: kichik katakda bo'sh ko'rinmasin, qimirlamay turadi
-  const kichik = anim.filter(a => !a.jonli && a.kod !== "qor" && a.wrapper?.isConnected);
+  const kichik = anim.filter(a => !a.jonli && a.kod !== "qor" && !(a.kod in YANGI_SOVGA) && a.wrapper?.isConnected);
   if(kichik.length && !TINCH && !document.hidden) kichik[galdagi++ % kichik.length].goToAndPlay(0, true);
+  // yangi sovg'a navbat kutmaydi: ko'rinib turgan bo'lsa har safar o'ynaydi
+  if(!TINCH && !document.hidden) anim.forEach(a => { if(a.kod in YANGI_SOVGA && !a.jonli && a.wrapper?.isConnected){ const q = a.wrapper.getBoundingClientRect(); if(q.bottom > 0 && q.top < innerHeight) a.goToAndPlay(0, true) } });
 }, 4000);   // har biri (3 s) oxirigacha o'ynab, to'liq holida to'xtaydi
 // animatsiya kelguncha (yoki kelmasa) emoji turadi; jonli = katta ko'rinish, to'xtovsiz o'ynaydi
 function sovgaRasm([kod, emoji], cls="", jonli = cls==="katta"){
@@ -1568,6 +1573,7 @@ function sovgaRasm([kod, emoji], cls="", jonli = cls==="katta"){
     quti.textContent = "";
     const a = lottie.loadAnimation({container:quti, renderer:"canvas", loop:jonli && !TINCH, autoplay:jonli && !TINCH, animationData:JSON.parse(json)});
     a.jonli = jonli; a.kod = kod; anim.push(a);
+    if(kod in YANGI_SOVGA && !jonli && !TINCH) a.play();
   }).catch(() => { delete animKesh[kod] });
   return quti;
 }
@@ -1676,7 +1682,7 @@ const ittifoqTugma = () => [btn(T("🕵️ Ittifoq shajarasi"), () => go("#/gala
 // do'kon: hamma narsa saytda tanlanadi (nima, nechta, kimga, izoh), market botda faqat to'lanadi (?start=or_<kod>)
 const MARKET = start => openTg("https://t.me/IttifoqMarketBot?start=" + start);
 const som = n => T`${n.toLocaleString("ru-RU")} so'm`;
-const molga = g => { const s = sovgaTop(g.kod), m = g.nom.match(/^(\S+)\s+(.+)$/); return {...g, s: s || [g.kod, m?.[1] || "🎁", m?.[2] || g.nom, 0], anim: !!s} };
+const molga = g => { const s = sovgaTop(g.kod) || YANGI_SOVGA[g.kod], m = g.nom.match(/^(\S+)\s+(.+)$/); return {...g, s: s || [g.kod, m?.[1] || "🎁", m?.[2] || g.nom, 0], anim: !!s} };
 const molRasm = (g, cls) => g.anim ? sovgaRasm(g.s, cls) : el("div",{className:"sovga "+(cls||"")}, el("i",null,g.s[1]));
 // tanlangan mahsulot va buyurtma sahifasi
 let xarid = null;
@@ -1738,7 +1744,7 @@ if(YN){
 const ynLavha = () => YN ? el("button",{type:"button",className:"yn-sov yn-uyum",onclick:()=>go("#/sovga")}, sovgaRasm(sovgaTop("gift")), el("span",null, T("Yaqinlaringizga sovg'a ulashing"), el("small",null,T("Telegram sovg'alari, Stars va Premium")))) : null;
 const ynTepa = meniki => YN ? [el("div",{className:"yn-seg"}, [[T("Meniki"),"#/",meniki],[T("Dasturxonlar"),"#/top",!meniki]].map(([t,h,on]) => btn(t, ()=>{ if(!on) go(h) }, on ? "on" : "")))] : null;
 let bozorEski = null;   // do'konning oxirgi holati: qayta ochilganda miltillamasin
-const YN_NUR = {teddy:"#ff9d3b", heart:"#ff3d8b", gift:"#ff4d4d", rose:"#f0385f", cake:"#ff8fc7", flowers:"#ff7ad1", champagne:"#ffd24d", rocket:"#4da3ff", trophy:"#ffc14d", ring:"#7fd4ff", diamond:"#5bc8ff"};
+const YN_NUR = {angel:"#ffb34d", teddy:"#ff9d3b", heart:"#ff3d8b", gift:"#ff4d4d", rose:"#f0385f", cake:"#ff8fc7", flowers:"#ff7ad1", champagne:"#ffd24d", rocket:"#4da3ff", trophy:"#ffc14d", ring:"#7fd4ff", diamond:"#5bc8ff"};
 function ynQor(soni){
   return el("div",{className:"yn-qor", ariaHidden:"true"}, Array.from({length:soni}, (_,k) => {
     const q = el("i"), yaqin = k%9===0, orta = k%3===0, d = yaqin ? 9+Math.random()*6 : orta ? 4+Math.random()*2 : 1.5+Math.random()*1.5, t = yaqin ? 9 : orta ? 13 : 19;
@@ -1748,7 +1754,7 @@ function ynQor(soni){
 // bosh menyu. Yangi loyiha qo'shish: pastdagi yn-tez (dumaloq tugma) ro'yxatiga bitta qator
 function ynBosh(){
   const lenta = el("div",{className:"yn-lenta"}), holat = el("p",null,T("Do'stlaringiz sizni qanchalik biladi?")), och = btn(T("Dasturxonimni ochish"), ()=>go("#/"), "gold");
-  const toldir = r => lenta.replaceChildren(...(r||[]).map(molga).map(g => { const b = el("button",{type:"button",onclick:()=>molOyna(g)}, molRasm(g), el("b",null,g.s[2]), el("span",null,som(g.narx))); b.style.setProperty("--nur",(YN_NUR[g.kod]||"#8fa9ff")+"88"); return b }));
+  const toldir = r => lenta.replaceChildren(...yangiOldin(r).map(molga).map(g => { const b = el("button",{type:"button",onclick:()=>molOyna(g)}, molRasm(g), el("b",null,g.s[2]), el("span",null,som(g.narx))); b.style.setProperty("--nur",(YN_NUR[g.kod]||"#8fa9ff")+"88"); return b }));
   const kun = Math.ceil((OCHILISH - Date.now())/86400000);
   const tez = (belgi,nom,fn) => el("button",{type:"button",onclick:fn}, el("i",null,belgi), nom);
   screen(
@@ -1781,7 +1787,7 @@ async function bozor(){
   if(!r) return screen(bosh, p(T("Do'kon hozir ochilmadi. Birozdan keyin qayta urining.")), end(btn(T("Qayta urinish"), bozor, "gold"), back(()=>go("#/menyu"))));
   const ichi = {
     sovga: () => [el("p",{className:"mn-ism"},T("Haqiqiy Telegram sovg'alari: do'stingizning profilida turadi")),
-      el("div",{className:"sovgalar ios"}, r.sovgalar.map(molga).map(g => el("button",{type:"button",className:"bz",onclick:()=>molOyna(g)}, molRasm(g), el("b",null,g.s[2]), el("span",{className:"narx"},som(g.narx)))))],
+      el("div",{className:"sovgalar ios"}, yangiOldin(r.sovgalar).map(molga).map(g => el("button",{type:"button",className:"bz",onclick:()=>molOyna(g)}, molRasm(g), el("b",null,g.s[2]), el("span",{className:"narx"},som(g.narx)))))],
     stars: () => {
       const st = r.stars;
       if(!st || !st.bor) return p(T("Stars hozircha sotuvda yo'q. Birozdan keyin kiring."));
@@ -1815,7 +1821,7 @@ async function saytStat(){
     r.ochishdan ? p("* 🔁 hisobi 24.12 kuni soat 15:50 da boshlangan, shuning uchun o'sha kungi son to'liq emas") : null,
     end(back(ortga)));
 }
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225w"; s.onload = ok; document.head.append(s) });
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225x"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala(); ynYangila();
   document.body.classList.toggle("menyu", /^#\/(menyu|sovga|sstat)$/.test(location.hash));
@@ -1891,7 +1897,7 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(YN && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261225w';
+const SAYT_VER = '20261225x';
 // odam biror narsa yozayotgan yoki tanlayotgan payt sahifa yangilanmaydi: xavfsiz sahifaga o'tganda yangilanadi
 function mashgul(){ return !!(chala || yozilyapti || document.querySelector(".opt, textarea, .tanlov, .parda, .shj-bk, .ol-rasm, .ol-kim, .fonkatta")) }
 function yangila(){
