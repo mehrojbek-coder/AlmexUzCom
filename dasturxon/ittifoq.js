@@ -284,7 +284,7 @@ function doska(onPick) {
 
 // IMPERIYA XARITASI: har ittifoq alohida orol, ichida logosi va hozirgi organizatorlari (statik, yengil)
 function imperiya(onPick) {
-  const W = 380, H = 1430, GOLD = "#c4a468", CREAM = "#ece6d6", INK = "#0e0f11", PANEL = "#17181b", MUTED = "#8d8f94";
+  const W = 380, RH = 675, H = 1900, GOLD = "#c4a468", CREAM = "#ece6d6", INK = "#0e0f11", PANEL = "#17181b", MUTED = "#8d8f94";
   const SANS = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
   const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Imperiya xaritasi" });
   svg.style.cssText = "display:block;border-radius:22px;border:1px solid #2a2c31";
@@ -292,21 +292,17 @@ function imperiya(onPick) {
   const lg = mk("linearGradient", { id: "sea", x1: 0, y1: 0, x2: 0, y2: 1 }, D);
   [[0, "#0f1a22"], [1, "#0a0f14"]].forEach(([o, c]) => mk("stop", { offset: o, "stop-color": c }, lg));
   mk("rect", { width: W, height: H, fill: "url(#sea)" }, svg);
-  mk("image", { href: "img/xarita-fon.jpg", x: 0, y: 0, width: W, height: H, preserveAspectRatio: "xMidYMid slice", "pointer-events": "none" }, svg);
-  mk("rect", { width: W, height: H, fill: "#05090c", opacity: 0.1, "pointer-events": "none" }, svg);
-  // orol shakli: tartibli "tasodifiy" ko'pburchak, silliq egri chiziqlar bilan
-  const blob = (cx, cy, r, seed) => {
-    let sd = seed; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-    const n = 9, pts = [];
-    for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, rr = r * (0.82 + rnd() * 0.3); pts.push([cx + Math.cos(a) * rr * 1.12, cy + Math.sin(a) * rr * 0.9]) }
-    const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    let d = `M${m(pts[n - 1], pts[0]).join(" ")}`;
-    for (let k = 0; k < n; k++) { const c = pts[k], e = m(pts[k], pts[(k + 1) % n]); d += ` Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${e[0].toFixed(1)} ${e[1].toFixed(1)}` }
-    return d + "Z";
-  };
+  // egasi bergan rasm: butun holicha, cho'zilmagan (941x1672). Pastda o'sha rasm ko'zgudagidek davom etadi, odamlar ro'yxati o'sha yerda
+  const FON = "img/xarita-toliq.webp";
+  mk("image", { href: FON, x: 0, y: 0, width: W, height: RH, preserveAspectRatio: "none", "pointer-events": "none" }, svg);
+  mk("image", { href: FON, x: 0, y: 0, width: W, height: RH, preserveAspectRatio: "none", transform: `translate(0 ${RH * 2 - 0.5}) scale(1 -1)`, "pointer-events": "none" }, svg);
+  mk("image", { href: FON, x: 0, y: RH * 2 - 1, width: W, height: RH, preserveAspectRatio: "none", "pointer-events": "none" }, svg);
+  const soya = mk("linearGradient", { id: "imp_soya", x1: 0, y1: 0, x2: 0, y2: 1 }, D);
+  [[0, 0], [0.12, 0.5], [1, 0.6]].forEach(([o, op]) => mk("stop", { offset: o, "stop-color": "#05070a", "stop-opacity": op }, soya));
+  mk("rect", { x: 0, y: RH - 60, width: W, height: H - RH + 60, fill: "url(#imp_soya)", "pointer-events": "none" }, svg);
   const me = (typeof TG !== "undefined" && TG?.initDataUnsafe?.user?.id === 7045637579 && TG.initDataUnsafe.user) || {};
-  const OX = W / 2, OY = 78;
-  const pos = [[98, 330], [284, 348], [96, 472], [286, 490], [102, 614], [282, 630]];
+  const OX = 218, OY = 84;   // rasmdagi eng yorug' shahar
+  const pos = [[72, 266], [300, 262], [94, 392], [306, 384], [150, 530], [284, 510]];
   const isl = ITT.map((t, i) => ({ t, i, x: pos[i][0], y: pos[i][1], col: AKS[t.n] || GOLD }));
   const avs = (g, list, x, y, col, per, r, step, max) => {
     const arr = [...list.filter(o => o.joriy), ...list.filter(o => !o.joriy)], show = arr.slice(0, max), more = arr.length - show.length;
@@ -322,48 +318,50 @@ function imperiya(onPick) {
     });
   };
   // ko'priklar (Ownerdan har orolga)
-  isl.forEach(o => mk("path", { d: `M${OX} ${OY + 40} C${OX} ${(OY + o.y) / 2 + 40} ${o.x} ${(OY + o.y) / 2 - 20} ${o.x} ${o.y - 60}`, fill: "none", stroke: o.col, "stroke-width": 1.2, "stroke-dasharray": "3 5", opacity: 0.5 }, svg));
+  isl.forEach(o => mk("path", { d: `M${OX} ${OY + 40} C${OX} ${(OY + o.y) / 2 + 40} ${o.x} ${(OY + o.y) / 2 - 20} ${o.x} ${o.y - 60}`, fill: "none", stroke: o.col, "stroke-width": 1.4, "stroke-dasharray": "2 5", opacity: 0.6 }, svg));
   // Owner oroli
-  mk("path", { d: blob(OX, OY, 52, 7), fill: "#1b1810", stroke: GOLD, "stroke-opacity": 0.6, "stroke-width": 1.4 }, svg);
   const ocp = mk("clipPath", { id: "imp_o" }, D); mk("circle", { cx: OX, cy: OY - 4, r: 24 }, ocp);
   mk("circle", { cx: OX, cy: OY - 4, r: 26, fill: PANEL, stroke: GOLD, "stroke-width": 1.8 }, svg);
-  if (me.photo_url && /^https:\/\//.test(me.photo_url)) mk("image", { href: me.photo_url, x: OX - 24, y: OY - 28, width: 48, height: 48, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#imp_o)" }, svg);
+  const ega = FULL.find(o => o.owner) || {}, efoto = me.photo_url || ega.photo || "";
+  if (/^https:\/\//.test(efoto)) mk("image", { href: efoto, x: OX - 24, y: OY - 28, width: 48, height: 48, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#imp_o)" }, svg);
   else { mk("circle", { cx: OX, cy: OY - 10, r: 8, fill: GOLD, opacity: 0.8 }, svg); mk("path", { d: `M${OX - 17} ${OY + 16} Q${OX} ${OY - 8} ${OX + 17} ${OY + 16} Z`, fill: GOLD, opacity: 0.8, "clip-path": "url(#imp_o)" }, svg) }
   toj(svg, OX, OY - 34, 12);
-  const ot = mk("text", { x: OX, y: OY + 36, "text-anchor": "middle", "font-size": 14, "font-weight": 800, fill: CREAM, "font-family": SANS }, svg); ot.textContent = "Padshax Owner";
+  const ot = mk("text", { x: OX, y: OY + 36, "text-anchor": "middle", "font-size": 14, "font-weight": 800, fill: CREAM, "font-family": SANS, "paint-order": "stroke", stroke: "#05070a", "stroke-width": 4, "stroke-linejoin": "round" }, svg); ot.textContent = "Padshax Owner";
   // zonalar: Ownerdan keyingi qatorda uchta lavha (ichida zona organizatorlari)
   const ZC2 = { pik: "#ff7a90", padshax: "#ffc247", almex: "#3fd9a8" };
   ZONA.forEach((z, k) => {
-    const zx = [68, 190, 312][k], zy = 196, zc = ZC2[z.id] || GOLD;
-    mk("path", { d: `M${OX} ${OY + 40} C${OX} ${OY + 70} ${zx} ${zy - 50} ${zx} ${zy - 30}`, fill: "none", stroke: zc, "stroke-width": 1.2, opacity: 0.6 }, svg);
+    const zx = [66, 190, 314][k], zy = 178, zc = ZC2[z.id] || GOLD;
+    mk("path", { d: `M${OX} ${OY + 40} C${OX} ${OY + 70} ${zx} ${zy - 50} ${zx} ${zy - 24}`, fill: "none", stroke: zc, "stroke-width": 1.2, opacity: 0.6 }, svg);
     const g = mk("g", { role: "img", "aria-label": z.n + " zonasi" }, svg);
-    mk("rect", { x: zx - 56, y: zy - 30, width: 112, height: 44, rx: 14, fill: zc, "fill-opacity": 0.14, stroke: zc, "stroke-opacity": 0.85, "stroke-width": 1.5 }, g);
-    const zt = mk("text", { x: zx, y: zy - 4, "text-anchor": "middle", "font-size": 15, "font-weight": 800, "letter-spacing": 1.2, fill: zc, "font-family": SANS }, g); zt.textContent = z.n;
+    mk("rect", { x: zx - 53, y: zy - 24, width: 106, height: 34, rx: 12, fill: "#090c11", "fill-opacity": 0.78, stroke: zc, "stroke-opacity": 0.85, "stroke-width": 1.5 }, g);
+    const zt = mk("text", { x: zx, y: zy - 2, "text-anchor": "middle", "font-size": 14, "font-weight": 800, "letter-spacing": 1.2, fill: zc, "font-family": SANS }, g); zt.textContent = z.n;
   });
   // ittifoq orollari
   isl.forEach(({ t, i, x, y, col }) => {
     const g = mk("g", { role: "img", "aria-label": t.n + " oroli" }, svg);
-    mk("path", { d: blob(x, y, 78, 31 + i * 17), fill: col, opacity: 0.2, stroke: col, "stroke-opacity": 0.3, "stroke-width": 8 }, g);   // qirg'oq
-    mk("path", { d: blob(x, y, 70, 31 + i * 17), fill: "#0f1417", "fill-opacity": 0.82, stroke: col, "stroke-opacity": 0.85, "stroke-width": 1.5 }, g);
+    const rg = mk("radialGradient", { id: "imp_n" + i }, D);   // logo ortidagi yengil nur, rasmni yopmaydi
+    [[0, 0.55], [0.5, 0.25], [1, 0]].forEach(([o, op]) => mk("stop", { offset: o, "stop-color": col, "stop-opacity": op }, rg));
+    mk("circle", { cx: x, cy: y - 23, r: 58, fill: `url(#imp_n${i})` }, g);
     const cp = mk("clipPath", { id: "imp_l" + i }, D); mk("rect", { x: x - 27, y: y - 50, width: 54, height: 54, rx: 13 }, cp);
-    mk("rect", { x: x - 29, y: y - 52, width: 58, height: 58, rx: 14, fill: INK, stroke: col, "stroke-opacity": 0.7 }, g);
+    mk("rect", { x: x - 29, y: y - 52, width: 58, height: 58, rx: 14, fill: INK, stroke: col, "stroke-width": 1.8 }, g);
     mk("image", { href: t.photo, x: x - 27, y: y - 50, width: 54, height: 54, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#imp_l${i})` }, g);
-    const nm = mk("text", { x, y: y + 22, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: CREAM, "font-family": SANS }, g); nm.textContent = t.n;
+    const nm = mk("text", { x, y: y + 22, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: CREAM, "font-family": SANS, "paint-order": "stroke", stroke: "#05070a", "stroke-width": 4, "stroke-linejoin": "round" }, g); nm.textContent = t.n;
   });
   // MANSABPARASTLAR: hamma odam alohida (rasm + ism), dizayn uchun
   const pm = new Map();
   const add = (o, c) => { const k = o.tg || o.n; let r = pm.get(k); if (!r) pm.set(k, r = { o, c, n: 0, j: false }); if (o.photo && !r.o.photo) r.o = o; r.n++; if (o.joriy) r.j = true; if (o.owner) r.o.owner = true };
   FULL.forEach(o => add(o, "#c4a468")); ZONA.forEach(z => z.orglar.forEach(o => add(o, ZC2[z.id]))); ITT.forEach(t => t.orglar.forEach(o => add(o, AKS[t.n])));
   const ppl = [...pm.values()].filter(r => !r.o.owner).sort((p, q) => (q.n - p.n) || (q.j - p.j));
-  const py = 742, pg2 = mk("g", { role: "img", "aria-label": "Мансабпараслар" }, svg);
-  const pt = mk("text", { x: OX, y: py - 22, "text-anchor": "middle", "font-size": 14, "letter-spacing": 2, fill: GOLD, opacity: 1, "font-family": SANS, "font-weight": 700 }, pg2); pt.textContent = "МАНСАБПАРАСЛАР";
+  const py = 690, pg2 = mk("g", { role: "img", "aria-label": "Мансабпараслар" }, svg);
+  const pt = mk("text", { x: W / 2, y: py - 22, "text-anchor": "middle", "font-size": 14, "letter-spacing": 2, fill: GOLD, opacity: 1, "font-family": SANS, "font-weight": 700 }, pg2); pt.textContent = "МАНСАБПАРАСЛАР";
   ppl.forEach((r, k) => {
     const ax = 52 + (k % 4) * 92, ay = py + 24 + Math.floor(k / 4) * 84, o = r.o, rr = 22, id = `imp_p${k}`, col = r.j ? r.c : "#6b6e75";
     mk("circle", { cx: ax, cy: ay, r: rr + 2, fill: INK, stroke: col, "stroke-width": 1.4, "stroke-opacity": r.j ? 0.9 : 0.6 }, pg2);
     if (o.photo && /^(https:|data:image|img\/)/.test(o.photo)) { const c2 = mk("clipPath", { id }, pg2); mk("circle", { cx: ax, cy: ay, r: rr }, c2); mk("image", { href: o.photo, x: ax - rr, y: ay - rr, width: rr * 2, height: rr * 2, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#${id})` }, pg2) }
     else { const ch = mk("text", { x: ax, y: ay + 5, "text-anchor": "middle", "font-size": 17, "font-weight": 700, fill: col, "font-family": SANS }, pg2); ch.textContent = (String(o.n || "?").replace(/^ID\s*/, "#")[0] || "?").toUpperCase() }
-    const nm0 = String(o.n || "?"), nm = mk("text", { x: ax, y: ay + rr + 17, "text-anchor": "middle", "font-size": 11.5, fill: r.j ? CREAM : MUTED, "font-family": SANS }, pg2); nm.textContent = nm0.length > 11 ? nm0.slice(0, 10) + "…" : nm0;
+    const nm0 = String(o.n || "?"), nm = mk("text", { x: ax, y: ay + rr + 17, "text-anchor": "middle", "font-size": 11.5, fill: r.j ? CREAM : "#b3b5ba", "font-family": SANS, "paint-order": "stroke", stroke: "#05070a", "stroke-width": 3, "stroke-linejoin": "round" }, pg2); nm.textContent = nm0.length > 11 ? nm0.slice(0, 10) + "…" : nm0;
   });
+  svg.setAttribute("viewBox", `0 0 ${W} ${py + Math.ceil(ppl.length / 4) * 84 + 14}`);   // balandlik odamlar soniga qarab
   return svg;
 }
 
