@@ -1565,8 +1565,20 @@ const ortga = () => go(qaytish);
 const egaMi = TG?.initDataUnsafe?.user?.id === 7045637579;
 const SHJ_RUXSAT = [1239540970,1684346222,5153714924,5809547952,6380279876,6590670246,7045637579,7582952871,8110374958,8232464824,8334919786,8421198122,8557337301,8634466699,8726960590,8769647744,8820654218,8845007911,8899443067,8997018392,8997139393,9291724037,9293434813];
 const shjMi = true;   // shajara hamma uchun ochiq (izoh yozish faqat yordamchilarga, serverda)
-const ittifoqTugma = () => btn("🕵️ Ittifoq shajarasi", () => go("#/galaktika"), "shjbtn");
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225e"; s.onload = ok; document.head.append(s) });
+const ittifoqTugma = () => [btn("🕵️ Ittifoq shajarasi", () => go("#/galaktika"), "shjbtn"), egaMi ? btn("📊 Sayt statistikasi", () => go("#/sstat")) : null];
+async function saytStat(){
+  screen(p(T("Yuklanmoqda...")), end(back(()=>go("#/top"))));
+  let r; try{ r = await api("/api/sayt_stat") }catch(e){ return failed(e, saytStat, ()=>go("#/top")) }
+  if(location.hash!=="#/sstat") return;
+  const kun = k => { const [,m,d] = k.split("-"); return d + "." + m };
+  screen(h2(T("Sayt statistikasi")),
+    p(T`Jami kirgan odamlar: ${r.jami}`),
+    p(T("👤 — nechta odam kirdi, 🔁 — jami necha marta ochildi (qayta kirishlar ham)")),
+    r.kunlar.map((k, i) => el("div",{className:"row"}, el("b",null, i===0 ? T("Bugun") : i===1 ? T("Kecha") : kun(k.kun)), el("span",null,`👤 ${k.kirdi} · 🔁 ${k.ochdi}`))),
+    r.ochishdan ? p(T`«🔁» hisobi ${kun(r.ochishdan)} dan boshlangan`) : null,
+    end(back(()=>go("#/top"))));
+}
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225f"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala();
   if(chala && location.hash===chala.hash){
@@ -1575,10 +1587,11 @@ function route(){
     return;
   }
   if(!/^#\/top/.test(location.hash)) topdan = location.hash || "#/";
-  if(!/^#\/(mehmonlar|fon|qayta|marosim|galaktika)$/.test(location.hash)) qaytish = location.hash || "#/";
+  if(!/^#\/(mehmonlar|fon|qayta|marosim|galaktika|sstat)$/.test(location.hash)) qaytish = location.hash || "#/";
   const d = location.hash.match(/^#\/demo(?:\/(\d+))?$/);
   if(d) return demo(d[1]);
   if(location.hash==="#/galaktika" && shjMi) return galaktikaOch().then(() => window.galaktikaEkran?.());
+  if(location.hash==="#/sstat" && egaMi) return saytStat();
   if(location.hash==="#/mehmonlar" && TG) return mehmonlar();
   if(location.hash==="#/fon" && TG) return fonTanlash();
   if(location.hash==="#/profil" && TG) return mening();
@@ -1628,7 +1641,7 @@ else if(sp==="demo") history.replaceState(null, "", location.pathname + "#/demo"
 else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname + "#/t/" + sp);
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261225e';
+const SAYT_VER = '20261225f';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
