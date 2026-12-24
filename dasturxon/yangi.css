@@ -44,9 +44,11 @@ body.yn button.mafia{background:linear-gradient(120deg,#f0385f,#b3123f);animatio
 @keyframes yn-yog{50%{transform:translate3d(var(--s),52vh,0)}to{transform:translate3d(0,106vh,0)}}
 @media (prefers-reduced-motion:reduce){.yn-qor{display:none}}
 /* tepada chapda: menyu */
-#yn-menyu{position:fixed;top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 5px);left:max(12px,calc(50% - 203px));z-index:4001;display:flex;align-items:center;gap:6px;width:auto;height:30px;min-height:0;padding:0 13px 0 10px;border-radius:99px;background:#0a113fb3;color:#fff;font-size:12px;font-weight:650}
-#yn-menyu svg{width:16px;height:16px;fill:none;stroke:var(--chiroq);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-body.menyu-bosh #yn-menyu,body.band #yn-menyu{display:none}
+#yn-menyu{position:fixed;left:50%;translate:-50% 0;bottom:calc(12px + var(--yb));z-index:4001;display:flex;align-items:center;gap:8px;width:auto;height:46px;min-height:0;padding:0 22px 0 18px;border-radius:99px;background:#1a2676f2;color:#fff;font-size:15px;font-weight:650;box-shadow:inset 0 0 0 1px #ffffff2e,0 8px 24px #050a2ab3}
+#yn-menyu svg{width:20px;height:20px;fill:none;stroke:var(--chiroq);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body.menyu-bosh #yn-menyu,body.tugmasiz #yn-menyu,body:has(input:focus,textarea:focus) #yn-menyu{display:none}
+body.yn:not(.menyu-bosh,.tugmasiz,.shj) main{padding-bottom:calc(76px + var(--yb))}   /* tugma ostida matn qolib ketmasin */
+body.yn.shj #yn-menyu{bottom:calc(84px + var(--yb))}body.yn.shj.and #yn-menyu{bottom:calc(max(24px,var(--yb)) + 84px)}   /* shajaraning pastki bo'limlari ustida */
 /* Dasturxon bo'limining tepasi */
 .yn-seg{display:flex;gap:4px;padding:4px;border-radius:99px;background:#0a113f80;flex:none}
 body.yn .yn-seg button{min-height:40px;padding:0 6px;border-radius:99px;font-size:14px;font-weight:650;background:none;color:var(--xira)}
@@ -113,3 +115,6 @@ body.yn .ol-kim input[type=text]{flex:1;min-width:0;padding:0 6px;background:non
 .ol-belgi input:checked{background:var(--chiroq)}
 .ol-belgi input:checked::after{transform:translateX(20px)}
 .ol-belgi input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* bosh sahifadagi dasturxon: ostidagi asosiy tugma Menyu tugmasining ustida to'liq ko'rinsin */
+body.yn .namoyish .cloth{width:min(100% + 20px, max(215px, (100dvh - var(--tepa) - var(--yb) - 404px) * .75))}
+@media (max-height:700px){body.yn .namoyish .cloth{width:min(100% + 20px, 260px)}}   /* past ekranda tugma pastroqda, aylantirganda to'liq chiqadi */
