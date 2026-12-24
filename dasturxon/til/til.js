@@ -13,4 +13,4 @@ function T(s, ...v){
   return (window.LUGAT?.[kalit] ?? kalit).replace(/\{(\d+)\}/g, (_, i) => v[i]);
 }
 document.documentElement.lang = TIL;
-if(TIL !== "uz") document.write(`<script src="til/${TIL}.js?v=4"><\/script>`);
+if(TIL !== "uz") document.write(`<script src="til/${TIL}.js?v=5"><\/script>`);

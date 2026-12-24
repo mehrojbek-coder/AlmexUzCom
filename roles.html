@@ -250,5 +250,11 @@ document.addEventListener("DOMContentLoaded", function(){
   document.body.style.paddingBottom = "calc(82px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))";
 });
 </script>
+<script>
+// Mini App menyusidan kelgan bo'lsa, "ortga" havolalari saytning bosh sahifasiga emas, o'sha menyuga qaytaradi
+if(/[?&]dx=1/.test(location.search)) document.querySelectorAll('a[href="/"]').forEach(function(a){
+  a.href = "dasturxon/#/menyu"; if(a.className === "back") a.textContent = "← Orqaga";
+});
+</script>
 </body>
 </html>
