@@ -383,7 +383,7 @@ body.rek .ochilish{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(
 #kirish button{max-width:340px}
 @media (prefers-reduced-motion:reduce){#kirish .quticha{animation:none}}
 </style>
-<link rel="stylesheet" href="yangi.css?v=20261225u">
+<link rel="stylesheet" href="yangi.css?v=20261225v">
 </head>
 <body>
 <main id="app"></main>
@@ -445,8 +445,8 @@ const hazil = (ball, n) => { const g = HAZIL.find(([min]) => ball >= min)[1]; re
 const app = document.getElementById("app");
 // Telegram Mini App ichida ochilganmi
 const TG = window.Telegram?.WebApp?.initData ? window.Telegram.WebApp : null;
-// yangi ko'rinish va bosh menyu (yangi.css): hozircha faqat saytning egasiga. Hammaga ochish: YANGI_HAMMAGA = true
-const YANGI_HAMMAGA = false;
+// yangi ko'rinish va bosh menyu (yangi.css): 24-dekabrdan hammaga. Faqat egasiga qaytarish: YANGI_HAMMAGA = false
+const YANGI_HAMMAGA = true;
 const YN = !!TG && (YANGI_HAMMAGA || TG.initDataUnsafe?.user?.id === 7045637579);
 if(YN) document.body.classList.add("yn");
 if(TG){ TG.ready(); TG.expand(); try{ TG.setHeaderColor(YN ? "#1b2980" : "#0b1230"); TG.setBackgroundColor(YN ? "#0b1346" : "#0b1230") }catch{}
@@ -1749,7 +1749,7 @@ async function saytStat(){
     r.ochishdan ? p("* 🔁 hisobi 24.12 kuni soat 15:50 da boshlangan, shuning uchun o'sha kungi son to'liq emas") : null,
     end(back(ortga)));
 }
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225u"; s.onload = ok; document.head.append(s) });
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225v"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala(); ynYangila();
   document.body.classList.toggle("menyu", /^#\/(menyu|sovga|sstat)$/.test(location.hash));
@@ -1822,7 +1822,7 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(YN && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261225u';
+const SAYT_VER = '20261225v';
 // odam biror narsa yozayotgan yoki tanlayotgan payt sahifa yangilanmaydi: xavfsiz sahifaga o'tganda yangilanadi
 function mashgul(){ return !!(chala || yozilyapti || document.querySelector(".opt, textarea, .tanlov, .parda, .shj-bk, .ol-rasm, .ol-kim, .fonkatta")) }
 function yangila(){
