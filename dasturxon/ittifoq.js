@@ -10,6 +10,15 @@ const toj = (p, cx, cy, r) => {
   mk("path", { d: "M-9.5 6.5 L-11 -5.5 L-5 -0.5 L0 -8.5 L5 -0.5 L11 -5.5 L9.5 6.5 Z", fill: "#0a1a2e", "stroke-linejoin": "round", stroke: "#0a1a2e", "stroke-width": 2 }, g);
   return g;
 };
+// tarjima: odam, ittifoq va zona nomlari o'zgarmaydi, faqat atrofidagi so'zlar T() dan o'tadi (ma'lumotning o'zi o'zbekcha turadi)
+const NOMLAR = ["Kazino va Camelot", "Padshax Tournament", "Kazino", "Camelot", "Padshax", "Azakaban", "Xarvard", "Omon", "PIK", "Almex"];
+const rolT = s => TIL === "uz" || !s ? s : String(s).split(" · ").map(q => {
+  const n = NOMLAR.find(x => q.startsWith(x + " ")); if (!n) return T(q);
+  const nom = n === "Kazino va Camelot" ? T`${"Kazino"} va ${"Camelot"}` : n, qol = q.slice(n.length + 1).toLowerCase(), m = /^(\d+)-organizator$/.exec(qol);
+  if (m) return T`${nom} ${m[1]}-organizator`;
+  const kalit = "{0} " + qol, r = T(kalit); return r === kalit ? q : r.replace("{0}", nom);
+}).join(" · ");
+const nomT = n => { const m = /^(.+) zonasi$/.exec(n); return m ? T`${m[1]} zonasi` : T(n) };
 const kes = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
 const SERIF = "Lora,Georgia,serif", MONO = "'Courier New',Courier,monospace";
 // [quyuq, o'rta, harf rangi]
@@ -153,7 +162,7 @@ function doska(onPick) {
   const GOLD = "#c4a468", CREAM = "#ece6d6", PANEL = "#17181b", LINE = "#2c2e33", INK = "#0e0f11", MUTED = "#8d8f94";
   const SANS = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif", SERIF = "Lora,Georgia,serif";
   const ZC = { pik: "#ff7a90", padshax: "#ffc247", almex: "#3fd9a8" };
-  const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Ittifoq shajarasi" });
+  const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": T("Ittifoq shajarasi") });
   svg.style.cssText = "display:block;border-radius:22px;border:1px solid #2a2c31";
   const D = mk("defs", {}, svg);
   const rad = (id, a, stops) => { const g = mk("radialGradient", { id, ...a }, D); stops.forEach(([o, c, op]) => mk("stop", { offset: o, "stop-color": c, "stop-opacity": op ?? 1 }, g)) };
@@ -175,11 +184,11 @@ function doska(onPick) {
   const me = (typeof TG !== "undefined" && TG?.initDataUnsafe?.user?.id === 7045637579 && TG.initDataUnsafe.user) || {};
   const colX = i => GX + i * (CW + GX) + CW / 2;
   const nodes = [];
-  nodes.push({ id: "o", lv: "owner", x: W / 2, y: Y_OWN, w: OR * 2, h: OR * 2, accent: GOLD, info: { accent: GOLD, title: me.first_name || "Mehroj", belgi: "Padshax Owner", rol: (me.username ? "@" + me.username + " · " : "") + "Eng tepada", items: ZONA.map(z => z.n + " zonasi"), orglar: FULL } });
+  nodes.push({ id: "o", lv: "owner", x: W / 2, y: Y_OWN, w: OR * 2, h: OR * 2, accent: GOLD, info: { accent: GOLD, title: me.first_name || "Mehroj", belgi: "Padshax Owner", rol: (me.username ? "@" + me.username + " · " : "") + T("Eng tepada"), items: ZONA.map(z => nomT(z.n + " zonasi")), orglar: FULL } });
   ZONA.forEach((z, i) => nodes.push({ id: "z" + z.id, lv: "zona", n: z.n, x: colX(i), y: Y_Z, w: CW, h: ZH, p: "o", accent: ZC[z.id], tart: TART_Z[z.id],
-    info: { accent: ZC[z.id], title: z.n + " zonasi", rol: (z.id === "padshax" ? "Yagona family zona: hamma ittifoqni birlashtirib turadi" : "Turnir zonasi") + " · " + TART_Z[z.id] + "-bo'lib ochilgan", items: z.id === "padshax" ? ITT.map(t => t.n) : ITT.filter(t => t.zona === z.id).map(t => t.n), orglar: z.orglar } }));
+    info: { accent: ZC[z.id], title: z.n + " zonasi", rol: (z.id === "padshax" ? T("Yagona family zona: hamma ittifoqni birlashtirib turadi") : T("Turnir zonasi")) + " · " + T`${TART_Z[z.id]}-bo'lib ochilgan`, items: z.id === "padshax" ? ITT.map(t => t.n) : ITT.filter(t => t.zona === z.id).map(t => t.n), orglar: z.orglar } }));
   ITT.forEach((t, i) => nodes.push({ id: "i" + i, lv: "it", n: t.n, photo: t.photo, yil: t.yil, zona: t.zona, x: colX(i % 3), y: i < 3 ? Y_I1 : Y_I2, w: CW, h: CH, p: t.zona ? "z" + t.zona : null, accent: AKS[t.n], tart: TART_IT[t.n],
-    info: { accent: AKS[t.n], title: t.n, rol: (t.n === "Padshax" ? "Ham ittifoq, ham yagona family zona" : "Ittifoq") + (t.yil ? ` · ${t.yil}-yil` : "") + ` · ${TART_IT[t.n]}-bo'lib ochilgan`, items: [], orglar: t.orglar, tarix: t.tarix, guruhBot: (TG?.initDataUnsafe?.user?.id === 7045637579) ? t.n.toLowerCase() : undefined } }));
+    info: { accent: AKS[t.n], title: t.n, rol: (t.n === "Padshax" ? T("Ham ittifoq, ham yagona family zona") : T("Ittifoq")) + (t.yil ? " · " + T`${t.yil}-yil` : "") + " · " + T`${TART_IT[t.n]}-bo'lib ochilgan`, items: [], orglar: t.orglar, tarix: t.tarix, guruhBot: (TG?.initDataUnsafe?.user?.id === 7045637579) ? t.n.toLowerCase() : undefined } }));
   const by = {}; nodes.forEach(n => by[n.id] = n);
   const lvOrder = { owner: 0, zona: 1, it: 2 };
 
@@ -201,7 +210,7 @@ function doska(onPick) {
     const tn = mk("text", { x: cx + 10.5, y: cy + 10, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700, fill: n.accent, "font-family": SANS }, g); tn.textContent = "#" + n.tart };
 
   nodes.forEach((n, idx) => {
-    const outer = mk("g", { tabindex: "0", role: "button", "aria-label": `${n.info.title}, ${n.info.rol}` }, C);
+    const outer = mk("g", { tabindex: "0", role: "button", "aria-label": `${nomT(n.info.title)}, ${n.info.rol}` }, C);
     outer.style.cssText = "cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .25s ease,opacity .25s;outline:none";
     n.g = outer;
     const g = mk("g", {}, outer), x = n.x - n.w / 2, y = n.y;
@@ -218,7 +227,7 @@ function doska(onPick) {
     } else if (n.lv === "zona") {
       n.paper = mk("rect", { x, y, width: n.w, height: n.h, rx: 13, fill: PANEL, stroke: n.accent, "stroke-opacity": 0.5, "stroke-width": 1.2 }, g); n.sk = n.accent; n.sw = 1.2; n.paper.setAttribute("stroke-opacity", 0.5);
       const tt = mk("text", { x: n.x, y: y + 27, "text-anchor": "middle", "font-size": 14.5, "font-weight": 800, fill: n.accent, "font-family": SANS, "letter-spacing": 1.4 }, g); tt.textContent = n.n;
-      const st = mk("text", { x: n.x, y: y + 45, "text-anchor": "middle", "font-size": 10.5, fill: MUTED, "font-family": SANS }, g); st.textContent = n.id === "zpadshax" ? "Family zonasi" : "Turnir zonasi";
+      const st = mk("text", { x: n.x, y: y + 45, "text-anchor": "middle", "font-size": 10.5, fill: MUTED, "font-family": SANS }, g); st.textContent = n.id === "zpadshax" ? T("Family zonasi") : T("Turnir zonasi");
       if (n.tart) chip(g, n, x + n.w - 25, y + 5);
     } else {
       n.paper = mk("rect", { x, y, width: n.w, height: n.h, rx: 15, fill: PANEL, stroke: n.accent, "stroke-opacity": 0.55, "stroke-width": 1.4 }, g); n.sk = n.accent; n.sw = 1.4;
@@ -228,7 +237,7 @@ function doska(onPick) {
       mk("image", { href: n.photo, x: lx, y: ly, width: ls, height: ls, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#cpi${idx})` }, g);
       mk("rect", { x: lx, y: ly, width: ls, height: ls, rx: 15, fill: "none", stroke: n.accent, "stroke-opacity": 0.4 }, g);
       const t = mk("text", { x: n.x, y: y + n.h - 24, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: CREAM, "font-family": SANS }, g); t.textContent = n.n;
-      const c = mk("text", { x: n.x, y: y + n.h - 9, "text-anchor": "middle", "font-size": 10.5, fill: MUTED, "font-family": SANS }, g); c.textContent = n.yil ? `${n.yil}-yil` : "ittifoq";
+      const c = mk("text", { x: n.x, y: y + n.h - 9, "text-anchor": "middle", "font-size": 10.5, fill: MUTED, "font-family": SANS }, g); c.textContent = n.yil ? T`${n.yil}-yil` : T("ittifoq");
       if (n.tart) chip(g, n, x + 7, y + 7);
     }
     if (n.p) pin(g, n.x, y + 1, n.col || GOLD);
@@ -253,7 +262,7 @@ function doska(onPick) {
   svg.ildiz = () => {
     RG.replaceChildren();
     const x0 = W / 2, y0 = Y_I2 + CH, yT = Y_R + 14;
-    const lbl = mk("text", { x: x0, y: Y_R + 8, "text-anchor": "middle", "font-size": 12, "letter-spacing": 2, fill: GOLD, "font-family": SANS, "font-weight": 700 }, RG); lbl.textContent = "ORGANIZATORLAR";
+    const lbl = mk("text", { x: x0, y: Y_R + 8, "text-anchor": "middle", "font-size": 12, "letter-spacing": 2, fill: GOLD, "font-family": SANS, "font-weight": 700 }, RG); lbl.textContent = T("ORGANIZATORLAR");
     ITT.forEach((t, i) => {
       const cx = colX(i % 3), gy = Y_R + 38 + (i < 3 ? 0 : GH), col = AKS[t.n] || GOLD, n = by["i" + i];
       const d = i < 3 ? `M${x0} ${y0} C${x0} ${y0 + 16} ${cx} ${yT} ${cx} ${gy}` : `M${cx} ${gy - 10} L${cx} ${gy}`;
@@ -286,7 +295,7 @@ function doska(onPick) {
 function imperiya(onPick) {
   const W = 380, RH = 675, H = 1900, GOLD = "#c4a468", CREAM = "#ece6d6", INK = "#0e0f11", PANEL = "#17181b", MUTED = "#8d8f94";
   const SANS = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
-  const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Imperiya xaritasi" });
+  const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": T("Imperiya xaritasi") });
   svg.style.cssText = "display:block;border-radius:22px;border:1px solid #2a2c31";
   const D = mk("defs", {}, svg);
   const lg = mk("linearGradient", { id: "sea", x1: 0, y1: 0, x2: 0, y2: 1 }, D);
@@ -332,13 +341,13 @@ function imperiya(onPick) {
   ZONA.forEach((z, k) => {
     const zx = [66, 190, 314][k], zy = 178, zc = ZC2[z.id] || GOLD;
     mk("path", { d: `M${OX} ${OY + 40} C${OX} ${OY + 70} ${zx} ${zy - 50} ${zx} ${zy - 24}`, fill: "none", stroke: zc, "stroke-width": 1.2, opacity: 0.6 }, svg);
-    const g = mk("g", { role: "img", "aria-label": z.n + " zonasi" }, svg);
+    const g = mk("g", { role: "img", "aria-label": nomT(z.n + " zonasi") }, svg);
     mk("rect", { x: zx - 53, y: zy - 24, width: 106, height: 34, rx: 12, fill: "#090c11", "fill-opacity": 0.78, stroke: zc, "stroke-opacity": 0.85, "stroke-width": 1.5 }, g);
     const zt = mk("text", { x: zx, y: zy - 2, "text-anchor": "middle", "font-size": 14, "font-weight": 800, "letter-spacing": 1.2, fill: zc, "font-family": SANS }, g); zt.textContent = z.n;
   });
   // ittifoq orollari
   isl.forEach(({ t, i, x, y, col }) => {
-    const g = mk("g", { role: "img", "aria-label": t.n + " oroli" }, svg);
+    const g = mk("g", { role: "img", "aria-label": t.n }, svg);
     const rg = mk("radialGradient", { id: "imp_n" + i }, D);   // logo ortidagi yengil nur, rasmni yopmaydi
     [[0, 0.55], [0.5, 0.25], [1, 0]].forEach(([o, op]) => mk("stop", { offset: o, "stop-color": col, "stop-opacity": op }, rg));
     mk("circle", { cx: x, cy: y - 23, r: 58, fill: `url(#imp_n${i})` }, g);
@@ -389,7 +398,7 @@ async function odamlarniYukla() {
   try {
     const r = { odamlar: {} };   // serverga bir so'rovda 20 tadan ko'p ID yuborib bo'lmaydi: bo'laklab so'raymiz
     for (let i = 0; i < ids.length; i += 15) { try { Object.assign(r.odamlar, (await api("/api/shajara?ids=" + ids.slice(i, i + 15).join(","))).odamlar || {}) } catch (e) { HOLAT = String(e?.message || e).slice(0, 80) } }
-    BARCHA.forEach(t => t.orglar.forEach(o => { const d = o.tg && r.odamlar?.[o.tg]; if (d?.yashirin) { HOLAT = "yashirin"; if (!String(o.n).startsWith("ID ")) { o.n = "ID " + o.tg; delete o.photo; delete o.user } } else if (r.odamlar && o.tg && !d) HOLAT = HOLAT || "bazada topilmadi"; if (d && d.name) { o.n = d.name; if (d.photo) o.photo = d.photo; o.user = d.username } }));
+    BARCHA.forEach(t => t.orglar.forEach(o => { const d = o.tg && r.odamlar?.[o.tg]; if (d?.yashirin) { HOLAT = T("yashirin"); if (!String(o.n).startsWith("ID ")) { o.n = "ID " + o.tg; delete o.photo; delete o.user } } else if (r.odamlar && o.tg && !d) HOLAT = HOLAT || T("bazada topilmadi"); if (d && d.name) { o.n = d.name; if (d.photo) o.photo = d.photo; o.user = d.username } }));
   } catch (e) { HOLAT = String(e?.message || e).slice(0, 80) }
 }
 
@@ -425,21 +434,21 @@ function mansabChiz(box, ochish) {
     const nom = String(r.o.n || ""), yoq = nom.startsWith("ID ");
     const av = r.o.photo ? el("img", { src: r.o.photo, alt: "" }) : el("span", { className: "shj-av" }, yoq ? "?" : nom.slice(0, 1).toUpperCase());
     const row = el("button", { type: "button", className: "shj-lr" }, av,
-      el("div", null, el("b", null, nom), el("small", null, [r.o.user ? "@" + r.o.user : (r.o.tg && !yoq ? "ID " + r.o.tg : ""), r.joriy ? "HOZIRGI" : "AVVALGI"].filter(Boolean).join(" · ")),
-        el("small", null, r.rol.slice(0, 2).join(" | ") + (r.rol.length > 2 ? ` | +${r.rol.length - 2}` : "")), el("div", { className: "shj-lgs" }, [...new Set(r.rol.map(x => x.split(":")[0].replace(" zonasi", "") === "Imperiya" ? "Imperiya" : x.split(":")[0]))].map(n => logoEl(n)).filter(Boolean))), el("span", { className: "shj-ch" }, "›"));
+      el("div", null, el("b", null, nom), el("small", null, [r.o.user ? "@" + r.o.user : (r.o.tg && !yoq ? "ID " + r.o.tg : ""), r.joriy ? T("HOZIRGI") : T("AVVALGI")].filter(Boolean).join(" · ")),
+        el("small", null, r.rol.slice(0, 2).map(x => { const k = x.indexOf(": "); return nomT(x.slice(0, k)) + ": " + rolT(x.slice(k + 2)) }).join(" | ") + (r.rol.length > 2 ? ` | +${r.rol.length - 2}` : "")), el("div", { className: "shj-lgs" }, [...new Set(r.rol.map(x => x.split(":")[0].replace(" zonasi", "") === "Imperiya" ? "Imperiya" : x.split(":")[0]))].map(n => logoEl(n)).filter(Boolean))), el("span", { className: "shj-ch" }, "›"));
     const sc = el("span", { className: "shj-sc" }); sc.dataset.k = String(r.o.tg || "n_" + (String(r.o.n || "").toLowerCase().replace(/[^a-z0-9]+/g, "") || "old").slice(0, 30)); row.querySelector("div").append(sc);
-    row.style.setProperty("--c", r.c); row.onclick = () => ochish(r.o, r.c); return row }), ...(arr.length > (ul._lim || 50) ? [el("button", { type: "button", className: "shj-more", onclick: () => { ul._lim = (ul._lim || 50) + 50; qur(arr); sanash() } }, `Yana ${arr.length - (ul._lim || 50)} ta…`)] : []));
+    row.style.setProperty("--c", r.c); row.onclick = () => ochish(r.o, r.c); return row }), ...(arr.length > (ul._lim || 50) ? [el("button", { type: "button", className: "shj-more", onclick: () => { ul._lim = (ul._lim || 50) + 50; qur(arr); sanash() } }, T`Yana ${arr.length - (ul._lim || 50)} ta…`)] : []));
   const sanash = () => { if (!ul.isConnected && !box.isConnected) return; api("/api/shj_soc").then(x => { SOC = x; ul.querySelectorAll(".shj-sc").forEach(e => { const l = x.layk?.[e.dataset.k] || 0, z = x.izoh?.[e.dataset.k] || 0; e.textContent = (l ? "♥ " + l : "") + (l && z ? "  " : "") + (z ? "💬 " + z : "") }) }).catch(() => {}) };
   qur(list); sanash(); box.sanash = sanash;
-  const qi = el("input", { className: "shj-gq", type: "search", placeholder: "Ism, @username yoki ID…", oninput: e => { ul._lim = 50; const q = e.target.value.trim().toLowerCase();
+  const qi = el("input", { className: "shj-gq", type: "search", placeholder: T("Ism, @username yoki ID…"), oninput: e => { ul._lim = 50; const q = e.target.value.trim().toLowerCase();
     qur(q ? list.filter(r => [r.o.n, r.o.user, r.o.tg, r.rol.join(" ")].join(" ").toLowerCase().includes(q)) : list); sanash() } });
-  box.replaceChildren(el("div", { className: "shj-mh" }, el("img", { src: "img/mansab.jpg", alt: "" }), el("div", null, el("b", null, "Мансабпараслар"), el("small", null, `${list.length} ta odam · bosib profilini va Telegramini oching`))), ul);
+  box.replaceChildren(el("div", { className: "shj-mh" }, el("img", { src: "img/mansab.jpg", alt: "" }), el("div", null, el("b", null, "Мансабпараслар"), el("small", null, T`${list.length} ta odam · bosib profilini va Telegramini oching`))), ul);
 }
 function tarixChiz(box) {
-  const hamma = [...ITT.map(t => ({ t: TART_IT[t.n], n: t.n, tur: "Ittifoq", yil: t.yil, c: AKS[t.n], tarix: t.tarix || [] })), ...ZONA.map(z => ({ t: TART_Z[z.id], n: z.n + " zonasi", tur: z.id === "padshax" ? "Family zona" : "Turnir zonasi", yil: "", c: ZCOL[z.id], tarix: [] }))].sort((a, b) => a.t - b.t);
-  box.replaceChildren(el("p", { className: "shj-gm" }, "Ochilish tartibi bo'yicha"), el("div", { className: "shj-tx" }, hamma.map(h => {
-    const it = el("div", { className: "shj-ti" }, (() => { const w = el("span", { className: "shj-tw" }, logoEl(h.n, true), el("i", null, "#" + h.t)); return w })(), el("div", null, el("b", null, h.n), el("small", null, [h.tur, h.yil ? h.yil + "-yil" : ""].filter(Boolean).join(" · ")),
-      h.tarix.map(([d, m]) => el("p", null, el("strong", null, d), " " + m))));
+  const hamma = [...ITT.map(t => ({ t: TART_IT[t.n], n: t.n, tur: T("Ittifoq"), yil: t.yil, c: AKS[t.n], tarix: t.tarix || [] })), ...ZONA.map(z => ({ t: TART_Z[z.id], n: z.n + " zonasi", tur: z.id === "padshax" ? T("Family zona") : T("Turnir zonasi"), yil: "", c: ZCOL[z.id], tarix: [] }))].sort((a, b) => a.t - b.t);
+  box.replaceChildren(el("p", { className: "shj-gm" }, T("Ochilish tartibi bo'yicha")), el("div", { className: "shj-tx" }, hamma.map(h => {
+    const it = el("div", { className: "shj-ti" }, (() => { const w = el("span", { className: "shj-tw" }, logoEl(h.n, true), el("i", null, "#" + h.t)); return w })(), el("div", null, el("b", null, nomT(h.n)), el("small", null, [h.tur, h.yil ? T`${h.yil}-yil` : ""].filter(Boolean).join(" · ")),
+      h.tarix.map(([d, m]) => el("p", null, el("strong", null, d), " " + T(m)))));
     it.style.setProperty("--c", h.c); return it })));
 }
 
@@ -469,14 +478,14 @@ window.galaktikaEkran = async function () {
     const esc = e => { if (e.key === "Escape") yopish() };
     const nom = String(o.n || "");
     const av = o.photo ? el("img", { className: "shj-pf", src: o.photo, alt: "" }) : el("span", { className: "shj-pf" }, nom.startsWith("ID ") ? "?" : nom.slice(0, 1).toUpperCase());
-    const tgb = o.tg ? el("button", { className: "shj-tgb" }, "Telegramda ochish") : null;
+    const tgb = o.tg ? el("button", { className: "shj-tgb" }, T("Telegramda ochish")) : null;
     // layk va izohlar
     const SK = String(o.tg || "n_" + (String(o.n || "").toLowerCase().replace(/[^a-z0-9]+/g, "") || "old").slice(0, 30));
     const lb = el("button", { type: "button", className: "shj-lk" }, "♡ 0");
-    const ta = el("textarea", { className: "shj-ta", rows: 2, maxLength: 500, placeholder: "Izoh yoki sharh yozing…" });
-    const yb = el("button", { type: "button", className: "shj-yb" }, "Yuborish");
-    const lst = el("div", { className: "shj-cl" }, el("p", { className: "shj-gm" }, "Izohlar yuklanmoqda…"));
-    const soc = el("div", { className: "shj-soc" }, el("small", null, "SHARHLAR"), el("div", { className: "shj-lkr" }, lb), ta, yb, lst);
+    const ta = el("textarea", { className: "shj-ta", rows: 2, maxLength: 500, placeholder: T("Izoh yoki sharh yozing…") });
+    const yb = el("button", { type: "button", className: "shj-yb" }, T("Yuborish"));
+    const lst = el("div", { className: "shj-cl" }, el("p", { className: "shj-gm" }, T("Izohlar yuklanmoqda…")));
+    const soc = el("div", { className: "shj-soc" }, el("small", null, T("SHARHLAR")), el("div", { className: "shj-lkr" }, lb), ta, yb, lst);
     api("/api/shj_soc").then(x => { if (x?.yoza === false) { ta.style.display = "none"; yb.style.display = "none" } }).catch(() => {});
     let liked = (SOC.men || []).includes(SK), ln = SOC.layk?.[SK] || 0;
     const lbYoz = () => { lb.textContent = (liked ? "♥ " : "♡ ") + ln; lb.classList.toggle("on", liked) };
@@ -485,18 +494,18 @@ window.galaktikaEkran = async function () {
       try { const r = await api("/api/shj_layk", { k: SK }); liked = r.liked; ln = r.n; SOC.layk = { ...(SOC.layk || {}), [SK]: ln }; SOC.men = liked ? [...new Set([...(SOC.men || []), SK])] : (SOC.men || []).filter(x => x !== SK) } catch { liked = !liked; ln += liked ? 1 : -1 } lbYoz() };
     const vaqt = t => new Date(t).toLocaleString("uz-UZ", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
     const izRow = z => { const d = el("div", { className: "shj-ci" }, z.photo ? el("img", { src: z.photo, alt: "" }) : el("span", { className: "shj-ca" }, (z.name || "?").slice(0, 1).toUpperCase()),
-        el("div", null, el("b", null, z.name || "Mehmon", el("small", null, " · " + vaqt(z.t))), el("p", null, z.text)));
-      if (z.mine) { const x = el("button", { type: "button", className: "shj-cx", title: "O'chirish" }, "✕"); x.onclick = async () => { try { await api("/api/shj_izoh_del", { id: z.id }); d.remove() } catch {} }; d.append(x) } return d };
-    const yukla = async () => { try { const r = await api("/api/shj_izoh?k=" + SK); lst.replaceChildren(...(r.izohlar.length ? r.izohlar.map(izRow) : [el("p", { className: "shj-gm" }, "Hali izoh yo'q. Birinchi bo'ling.")])) } catch { lst.replaceChildren(el("p", { className: "shj-gm" }, "Server javob bermadi.")) } };
+        el("div", null, el("b", null, z.name || T("Mehmon"), el("small", null, " · " + vaqt(z.t))), el("p", null, z.text)));
+      if (z.mine) { const x = el("button", { type: "button", className: "shj-cx", title: T("O'chirish") }, "✕"); x.onclick = async () => { try { await api("/api/shj_izoh_del", { id: z.id }); d.remove() } catch {} }; d.append(x) } return d };
+    const yukla = async () => { try { const r = await api("/api/shj_izoh?k=" + SK); lst.replaceChildren(...(r.izohlar.length ? r.izohlar.map(izRow) : [el("p", { className: "shj-gm" }, T("Hali izoh yo'q. Birinchi bo'ling."))])) } catch { lst.replaceChildren(el("p", { className: "shj-gm" }, T("Server javob bermadi."))) } };
     yb.onclick = async () => { const t = ta.value.trim(); if (!t) return; yb.disabled = true;
-      try { const r = await api("/api/shj_izoh", { k: SK, t }); ta.value = ""; if (lst.querySelector(".shj-gm")) lst.replaceChildren(); lst.prepend(izRow(r.izoh)); SOC.izoh = { ...(SOC.izoh || {}), [SK]: (SOC.izoh?.[SK] || 0) + 1 } } catch (e) { alert(e?.message || "Yuborilmadi") } yb.disabled = false };
+      try { const r = await api("/api/shj_izoh", { k: SK, t }); ta.value = ""; if (lst.querySelector(".shj-gm")) lst.replaceChildren(); lst.prepend(izRow(r.izoh)); SOC.izoh = { ...(SOC.izoh || {}), [SK]: (SOC.izoh?.[SK] || 0) + 1 } } catch (e) { alert(e?.message || T("Yuborilmadi")) } yb.disabled = false };
     yukla();
-    const bk = el("button", { className: "shj-bk" }, "Orqaga");
-    const card = el("div", { className: "shj-pr" }, el("small", null, "PROFIL"),
+    const bk = el("button", { className: "shj-bk" }, T("Orqaga"));
+    const card = el("div", { className: "shj-pr" }, el("small", null, T("PROFIL")),
       el("div", { className: "shj-ph" }, av, el("div", null, el("h3", null, nom), o.user ? el("div", { className: "shj-un" }, "@" + o.user) : null, o.tg && !nom.startsWith("ID ") ? el("div", { className: "shj-id" }, "ID " + o.tg) : null)),
-      el("small", null, "LAVOZIMLARI"), roles.length ? roles.map(r => { const d = el("div", { className: "shj-ls" }, el("b", null, logoEl(r.n), r.n, el("span", { className: "shj-hl" }, r.joriy ? "HOZIRGI" : "AVVALGI")), el("span", null, r.rol || "")); d.style.setProperty("--c", r.c || "#b88a2e"); return d })
-        : el("div", { className: "shj-ls" }, el("span", null, o.rol || "")),
-      o.izoh ? el("div", { className: "shj-ls" }, el("span", null, o.izoh)) : null,
+      el("small", null, T("LAVOZIMLARI")), roles.length ? roles.map(r => { const d = el("div", { className: "shj-ls" }, el("b", null, logoEl(r.n), nomT(r.n), el("span", { className: "shj-hl" }, r.joriy ? T("HOZIRGI") : T("AVVALGI"))), el("span", null, rolT(r.rol) || "")); d.style.setProperty("--c", r.c || "#b88a2e"); return d })
+        : el("div", { className: "shj-ls" }, el("span", null, rolT(o.rol) || "")),
+      o.izoh ? el("div", { className: "shj-ls" }, el("span", null, rolT(o.izoh))) : null,
       soc, el("div", { className: "shj-bt" }, tgb, bk));
     card.style.setProperty("--ac", ac || "#ffc27a");
     const bg = el("div", { className: "shj-pr-bg" }, card);
@@ -511,9 +520,9 @@ window.galaktikaEkran = async function () {
     const chiz = r => {
       if (!box.isConnected) return;
       const list = r?.guruhlar;
-      const sar = el("span", { className: "shj-h" }, list ? `GURUHLAR · ${list.length}` : "GURUHLAR");
-      if (!list) { box.replaceChildren(sar, el("p", { className: "shj-gm" }, "Ma'lumot hali kelmadi. Bot guruhlarni tekshirib yozadi: birinchi marta bir necha daqiqa, keyin har 3 soatda.")); return }
-      if (!list.length) { box.replaceChildren(sar, el("p", { className: "shj-gm" }, "Bu bot hali birorta guruhni ko'rmagan.")); return }
+      const sar = el("span", { className: "shj-h" }, list ? T("GURUHLAR") + " · " + list.length : T("GURUHLAR"));
+      if (!list) { box.replaceChildren(sar, el("p", { className: "shj-gm" }, T("Ma'lumot hali kelmadi. Bot guruhlarni tekshirib yozadi: birinchi marta bir necha daqiqa, keyin har 3 soatda."))); return }
+      if (!list.length) { box.replaceChildren(sar, el("p", { className: "shj-gm" }, T("Bu bot hali birorta guruhni ko'rmagan."))); return }
       const jami = list.reduce((a, g) => a + (g.members || 0), 0), adm = list.filter(g => g.admin).length;
       const vaqt = r.updated ? new Date(r.updated * 1000).toLocaleString("uz-UZ", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
       const logo = ITT.find(t => t.n.toLowerCase() === bot)?.photo || "";
@@ -522,32 +531,32 @@ window.galaktikaEkran = async function () {
         const ochiq = !!g.username;
         const row = el("div", { className: "shj-gr" },
           (g.photo && /^(https:|data:image)/.test(g.photo) ? g.photo : logo) ? el("img", { className: "shj-gl-i", src: (g.photo && /^(https:|data:image)/.test(g.photo) ? g.photo : logo), alt: "", loading: "lazy" }) : null,
-          el("div", null, el("b", null, (g.admin ? "⭐ " : "") + (g.title || "Nomsiz")),
-            el("small", null, [ochiq ? "@" + g.username : "yopiq guruh", g.owner ? "egasi: " + g.owner + (g.owner_user ? " @" + g.owner_user : "") : ""].filter(Boolean).join(" · "))),
+          el("div", null, el("b", null, (g.admin ? "⭐ " : "") + (g.title || T("Nomsiz"))),
+            el("small", null, [ochiq ? "@" + g.username : T("yopiq guruh"), g.owner ? T("egasi: ") + g.owner + (g.owner_user ? " @" + g.owner_user : "") : ""].filter(Boolean).join(" · "))),
           g.members != null ? el("span", { className: "shj-gn" }, "👥 " + g.members.toLocaleString("en-US")) : null);
-        return row }), ...(list2.length > (ul._lim || 60) ? [el("button", { type: "button", className: "shj-more", onclick: () => { ul._lim = (ul._lim || 60) + 60; qur(list2) } }, `Yana ${list2.length - (ul._lim || 60)} ta guruh…`)] : []));
+        return row }), ...(list2.length > (ul._lim || 60) ? [el("button", { type: "button", className: "shj-more", onclick: () => { ul._lim = (ul._lim || 60) + 60; qur(list2) } }, T`Yana ${list2.length - (ul._lim || 60)} ta guruh…`)] : []));
       qur(list);
-      const qi = list.length > 8 ? el("input", { className: "shj-gq", type: "search", placeholder: "Guruh qidirish…", oninput: e => { ul._lim = 60; ul.scrollTop = 0; const q = e.target.value.trim().toLowerCase(); qur(q ? list.filter(g => [g.title, g.username, g.owner].filter(Boolean).join(" ").toLowerCase().includes(q)) : list) } }) : null;
-      box.replaceChildren(sar, el("p", { className: "shj-gm" }, `Jami a'zo: ${jami.toLocaleString("en-US")} · bot admin: ${adm}` + (vaqt ? ` · yangilangan: ${vaqt}` : "")), ul);
+      const qi = list.length > 8 ? el("input", { className: "shj-gq", type: "search", placeholder: T("Guruh qidirish…"), oninput: e => { ul._lim = 60; ul.scrollTop = 0; const q = e.target.value.trim().toLowerCase(); qur(q ? list.filter(g => [g.title, g.username, g.owner].filter(Boolean).join(" ").toLowerCase().includes(q)) : list) } }) : null;
+      box.replaceChildren(sar, el("p", { className: "shj-gm" }, T`Jami a'zo: ${jami.toLocaleString("en-US")} · bot admin: ${adm}` + (vaqt ? " · " + T`yangilangan: ${vaqt}` : "")), ul);
     };
-    if (GKESH[bot]) chiz(GKESH[bot]); else box.replaceChildren(el("span", { className: "shj-h" }, "GURUHLAR"), el("p", { className: "shj-gm shj-kut" }, "Yuklanmoqda…"));
+    if (GKESH[bot]) chiz(GKESH[bot]); else box.replaceChildren(el("span", { className: "shj-h" }, T("GURUHLAR")), el("p", { className: "shj-gm shj-kut" }, T("Yuklanmoqda...")));
     // ro'yxat har safar yangidan olinadi; ochiq turganda har 60 soniyada (qidirayotgan bo'lsa tegilmaydi)
     const yangila = async (jim) => { const r = await api("/api/ittifoq_guruh?b=" + bot); if (r?.guruhlar) GKESH[bot] = r; if (box.isConnected && !(jim && box.querySelector(".shj-gq")?.value)) chiz(r) };
     const iv = setInterval(() => { if (!box.isConnected) return clearInterval(iv); if (!document.hidden) yangila(true).catch(() => {}) }, 60000);
     try { await yangila(false) }
-    catch { if (box.isConnected) box.replaceChildren(el("span", { className: "shj-h" }, "GURUHLAR"), el("p", { className: "shj-gm" }, "Server javob bermadi. Keyinroq qayta bosing.")) }
+    catch { if (box.isConnected) box.replaceChildren(el("span", { className: "shj-h" }, T("GURUHLAR")), el("p", { className: "shj-gm" }, T("Server javob bermadi. Keyinroq qayta bosing."))) }
   };
   const ORGLIM = {};
   const info = (i, stg) => {
     const L = ORGLIM[i.title] || 12, og = (i.orglar || []).slice(0, L);   // ko'p organizator bo'lsa dastlab 12 tasi chiziladi
     dosye.classList.toggle("shj-stg", !!stg && !TINCH);
     dosye.style.borderLeftColor = i.accent || "#c4a468"; dosye.hidden = false; dosye.classList.remove("yangi"); void dosye.offsetWidth; dosye.classList.add("yangi");
-    dosye.replaceChildren(...[el("small", null, "DOSYE"), i.belgi ? el("div", { className: "shj-t" }, el("b", null, logoEl(i.title), i.title), egasi(i.belgi)) : el("b", null, logoEl(i.title), i.title), i.rol,
+    dosye.replaceChildren(...[el("small", null, T("DOSYE")), i.belgi ? el("div", { className: "shj-t" }, el("b", null, logoEl(i.title), nomT(i.title)), egasi(i.belgi)) : el("b", null, logoEl(i.title), nomT(i.title)), i.rol,
       i.items.length ? el("div", null, i.items.map(t => el("i", null, t))) : null,
-      i.orglar?.length ? [el("span", { className: "shj-h" }, "ORGLAR"), og.map(o => el("div", { className: "shj-o" }, (o.photo ? el("img", { src: o.photo, alt: "" }) : el("span", { className: "shj-av" + (YUK > 0 && o.tg ? " shj-kut" : "") }, YUK > 0 && o.tg ? "" : "?")), el("div", null, el("strong", { className: YUK > 0 && String(o.n).startsWith("ID ") ? "shj-kut" : "" }, YUK > 0 && String(o.n).startsWith("ID ") ? "Yuklanmoqda…" : o.n), o.user ? " @" + o.user : "", egasi(o.rol), o.izoh ? el("span", { className: "shj-iz" }, o.izoh) : null))), (i.orglar.length > og.length ? el("button", { type: "button", className: "shj-more", onclick: () => { ORGLIM[i.title] = L + 15; info(i, false) } }, `Yana ${i.orglar.length - og.length} ta organizator…`) : null)] : null,
+      i.orglar?.length ? [el("span", { className: "shj-h" }, T("ORGLAR")), og.map(o => el("div", { className: "shj-o" }, (o.photo ? el("img", { src: o.photo, alt: "" }) : el("span", { className: "shj-av" + (YUK > 0 && o.tg ? " shj-kut" : "") }, YUK > 0 && o.tg ? "" : "?")), el("div", null, el("strong", { className: YUK > 0 && String(o.n).startsWith("ID ") ? "shj-kut" : "" }, YUK > 0 && String(o.n).startsWith("ID ") ? T("Yuklanmoqda...") : o.n), o.user ? " @" + o.user : "", egasi(rolT(o.rol)), o.izoh ? el("span", { className: "shj-iz" }, rolT(o.izoh)) : null))), (i.orglar.length > og.length ? el("button", { type: "button", className: "shj-more", onclick: () => { ORGLIM[i.title] = L + 15; info(i, false) } }, T`Yana ${i.orglar.length - og.length} ta organizator…`) : null)] : null,
       i.guruhBot ? el("div", { className: "shj-gbox" }) : null,
       (YUK <= 0 && i.orglar?.some(o => o.tg && String(o.n).startsWith("ID ")) && HOLAT) ? el("small", null, "Server: " + HOLAT) : null,
-      i.tarix?.length ? [el("span", { className: "shj-h" }, "TARIX"), el("div", { className: "shj-tl" }, i.tarix.map(([d, m]) => el("p", null, el("strong", null, d), " " + m)))] : null].flat(Infinity).filter(x => x != null));
+      i.tarix?.length ? [el("span", { className: "shj-h" }, T("TARIX")), el("div", { className: "shj-tl" }, i.tarix.map(([d, m]) => el("p", null, el("strong", null, d), " " + T(m))))] : null].flat(Infinity).filter(x => x != null));
     if (i.guruhBot) guruhYoz(dosye.querySelector(".shj-gbox"), i.guruhBot);
     if (stg && !TINCH) dosye.querySelectorAll(".shj-o,.shj-tl p,div>i").forEach((e, k) => e.style.setProperty("--k", Math.min(k, 12)));
     dosye.querySelectorAll(".shj-o").forEach((r, k) => { const o = og[k]; if (!o) return; r.classList.add("shj-tap"); r.onclick = () => { try { TG?.HapticFeedback?.impactOccurred?.("light") } catch {} profil(o, i.accent) }; });
@@ -555,10 +564,10 @@ window.galaktikaEkran = async function () {
   };
   let joriy = null; const infoK = i => { joriy = i; info(i, true) };
   const xarita = doska(infoK);
-  const pMap = el("div", { className: "shj-pn" }, xarita, el("p", { className: "shj-hint" }, "◦ Ittifoq ustiga bosib dosyeni oching"), dosye);
+  const pMap = el("div", { className: "shj-pn" }, xarita, el("p", { className: "shj-hint" }, T("◦ Ittifoq ustiga bosib dosyeni oching")), dosye);
   const pList = el("div", { className: "shj-pn", hidden: true });
   const pImp = el("div", { className: "shj-pn", hidden: true });
-  const impChiz = () => pImp.replaceChildren(imperiya(() => {}), el("p", { className: "shj-hint" }, "◦ Kulrang halqa: avvalgi"));
+  const impChiz = () => pImp.replaceChildren(imperiya(() => {}), el("p", { className: "shj-hint" }, T("◦ Kulrang halqa: avvalgi")));
   const pTarix = el("div", { className: "shj-pn", hidden: true });
   const tab = el("nav", { className: "shj-tabs" });
   const ICON = { map: "◈", imp: "⚑", list: "☻", tx: "◷" };
@@ -570,13 +579,13 @@ window.galaktikaEkran = async function () {
     if (k === "list") mansabChiz(pList, (o, c) => profil(o, c));
     try { window.scrollTo({ top: 0, behavior: TINCH ? "auto" : "smooth" }) } catch {}
   };
-  [["map", "Shajara"], ["list", "Мансабпараслар"], ["imp", "Xarita"]].forEach(([k, t]) => { tabs[k] = el("button", { type: "button", className: "shj-tb", onclick: () => kor(k) }, el("i", null, k === "list" ? el("img", { src: "img/mansab.jpg", alt: "", className: "shj-ti-img" }) : ICON[k]), el("span", null, t)); tab.append(tabs[k]) });
+  [["map", T("Shajara")], ["list", "Мансабпараслар"], ["imp", T("Xarita")]].forEach(([k, t]) => { tabs[k] = el("button", { type: "button", className: "shj-tb", onclick: () => kor(k) }, el("i", null, k === "list" ? el("img", { src: "img/mansab.jpg", alt: "", className: "shj-ti-img" }) : ICON[k]), el("span", null, t)); tab.append(tabs[k]) });
   tabs.map.classList.add("on");
   document.body.append(tab);
   const tozaTab = () => { if (location.hash !== "#/galaktika") { tab.remove(); removeEventListener("hashchange", tozaTab) } };
   addEventListener("hashchange", tozaTab);
-  screen(el("div", { className: "shj-hd" }, el("h1", { className: "shj-h1" }, "Padshax imperiyasi"),
-      el("div", { className: "shj-hr" }, el("p", { className: "shj-sub" }, "3 zona · 6 ittifoq"), el("button", { type: "button", className: "shj-hb", onclick: () => kor("tx") }, "▷ Tarixni ko'rish"))),
+  screen(el("div", { className: "shj-hd" }, el("h1", { className: "shj-h1" }, T("Padshax imperiyasi")),
+      el("div", { className: "shj-hr" }, el("p", { className: "shj-sub" }, T("3 zona · 6 ittifoq")), el("button", { type: "button", className: "shj-hb", onclick: () => kor("tx") }, T("▷ Tarixni ko'rish")))),
     pMap, pImp, pList, pTarix, end(back(orq)));
   // sahifa darrov ochiladi; ma'lumot orqada yuklanadi va ochiq turgan dosye o'zi yangilanadi
   const tugat = () => {

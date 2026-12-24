@@ -62,21 +62,16 @@ textarea{background:var(--sut);color:#1b2146;padding:16px 20px;min-height:120px;
 .item{position:absolute;transform:translate(-50%,-50%)}
 button.dish{background:none;box-shadow:none;padding:0;min-height:0;border-radius:0;display:block}
 button.tag{position:absolute;transform:translate(-50%,0);margin-top:5px;z-index:2000;width:max-content;max-width:104px;min-height:0;padding:2px 9px 2px 2px;border-radius:16px;background:var(--sut);box-shadow:0 3px 10px #0007;color:#1b2146;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px}
-.cloth.katta button.tag{font-size:8.5px;max-width:78px;padding:1px 5px 1px 1px;gap:3px;margin-top:4px}
-.cloth.katta button.tag[style*="--p"]{width:min(calc(var(--p) * 100cqw / 1086 - 3px), 78px);max-width:none;justify-content:flex-start}
-.cloth.katta button.tag.chef[style*="--p"]{width:max-content;max-width:min(calc(var(--p) * 100cqw / 1086 - 3px), 112px)}
-.cloth.katta.kam button.tag[style*="--p"]{width:min(calc(var(--p) * 100cqw / 1086 - 3px), 132px)}
-.cloth.katta.kam button.tag.chef[style*="--p"]{width:max-content;max-width:min(calc(var(--p) * 100cqw / 1086 - 3px), 150px)}
-.cloth.katta.zich button.tag .yuz{width:12px;height:12px;font-size:7px}.cloth.katta.zich button.tag{gap:2px}
+.cloth.katta button.tag{font-size:11px;line-height:14px;max-width:104px;padding:1px 4px 1px 1px;gap:2px;margin-top:3px;letter-spacing:-.2px}
+.cloth.katta button.tag[style*="--p"]{width:max-content;max-width:min(calc(var(--p) * 100cqw / 1086 - 3px), 112px);justify-content:flex-start}
+.cloth.katta.kam button.tag[style*="--p"]{width:max-content;max-width:min(calc(var(--p) * 100cqw / 1086 - 3px), 150px)}
 .cloth.katta button.tag span{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
-.cloth.katta button.tag em{font-style:normal;font-size:7px;flex:none;margin-right:-1px}
-.cloth.katta.zich button.tag{font-size:8px}.cloth.katta.zich button.tag em{display:none}
-.cloth.katta.bezak button.tag{margin-top:-11px}
+.cloth.katta button.tag em{position:absolute;left:8px;bottom:-4px;font-style:normal;font-size:8px;line-height:1}
+.cloth.katta.bezak button.tag{margin-top:-6px}
 .cloth.katta .tag img.yuz,.cloth.katta .tag .yuz{width:14px;height:14px;font-size:8px}
-.cloth.katta button.tag.chef{max-width:118px;font-size:11px;padding:2px 7px 2px 2px;gap:4px}.cloth.katta .tag.chef img.yuz,.cloth.katta .tag.chef .yuz{width:18px;height:18px;font-size:9px}
-.cloth.katta.kam button.tag{font-size:12px;max-width:120px;padding:2px 9px 2px 2px;gap:5px}
+.cloth.katta button.tag.chef{font-size:11.5px;padding:2px 6px 2px 2px;gap:3px}.cloth.katta .tag.chef img.yuz,.cloth.katta .tag.chef .yuz{width:15px;height:15px;font-size:8.5px}
+.cloth.katta.kam button.tag{font-size:12px;padding:2px 9px 2px 2px;gap:5px}
 .cloth.katta.kam .tag img.yuz,.cloth.katta.kam .tag .yuz{width:22px;height:22px;font-size:11px}
-.cloth.katta.kam button.tag.chef{max-width:140px}
 .cloth.katta.kam .dish.zor::after{font-size:26px}
 button.tag.chef{background:linear-gradient(180deg,#fce6ae,#eebd5f);max-width:134px}
 /* strelka: ism qaysi taomniki ekani ko'rinsin */
@@ -100,7 +95,7 @@ button.tag{animation:suz-ism var(--t,3s) ease-in-out var(--d,0s) infinite altern
 .taxt{background:radial-gradient(closest-side,#f1c36a40,transparent);padding:8px 0}
 @keyframes suz{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-7%) rotate(2deg)}}
 @keyframes suz-taom{from{transform:translateY(0)}to{transform:translateY(calc(-1 * var(--h,9px)))}}
-.cloth.katta{--h:3px}.cloth.katta.zich{--h:0px}
+.cloth.katta{--h:3px}
 @keyframes suz-ism{from{transform:translate(-50%,0)}to{transform:translate(-50%,calc(-1 * var(--h,9px)))}}
 .row .orin{flex:none;width:26px;text-align:center;font-style:normal;font-weight:700;color:var(--chiroq2)}
 #guruh{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px) + 66px);z-index:6001;height:42px;min-height:0;width:auto;max-width:398px;margin:0 auto;padding:0 14px;border-radius:99px;background:linear-gradient(135deg,#fce6ae,#eebd5f);color:#1b2146;font-size:14px;font-weight:700;line-height:42px;white-space:nowrap;overflow:hidden;box-shadow:0 0 0 1.5px #fff7,0 8px 22px -6px #000c,0 0 18px #f1c36a88}
@@ -187,7 +182,7 @@ button.row{background:none;box-shadow:none;border-radius:0;text-align:left;color
 @keyframes qor{to{transform:translate(24px,105vh)}}
 @media (prefers-reduced-motion:reduce){.qor{display:none}}
 .namoyish.kirish .cloth{width:min(100% + 8px, 46dvh, max(220px, (100dvh - var(--tepa) - 370px) * .75))}
-.namoyish.kirish button.tag{font-size:8.5px;max-width:72px;padding:1px 5px 1px 1px;gap:3px;margin-top:3px}
+.namoyish.kirish button.tag{font-size:11px;line-height:14px;letter-spacing:-.2px;max-width:76px;padding:1px 5px 1px 1px;gap:2px;margin-top:3px}
 .namoyish.kirish .tag img.yuz,.namoyish.kirish .tag .yuz{width:13px;height:13px;font-size:7.5px}
 .namoyish.kirish button.tag::before{border-width:0 4px 6px}
 .hero.past{height:clamp(96px, 100dvh - 610px, 40dvh)}
@@ -388,11 +383,11 @@ body.rek .ochilish{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(
 #kirish button{max-width:340px}
 @media (prefers-reduced-motion:reduce){#kirish .quticha{animation:none}}
 </style>
-<link rel="stylesheet" href="yangi.css?v=20261225q">
+<link rel="stylesheet" href="yangi.css?v=20261225r">
 </head>
 <body>
 <main id="app"></main>
-<script src="til/til.js?v=11"></script>
+<script src="til/til.js?v=12"></script>
 <script src="savollar.js?v=3"></script>
 <script src="taomlar.js?v=2"></script>
 <script>
@@ -534,13 +529,18 @@ const qondir = stol => { stol.querySelectorAll(".dish").forEach((d,i) =>
   qimir(d, [{opacity:0, translate:"0 -46px", scale:"1.25"},{opacity:1, translate:"0 0", scale:"1"}],
     {duration:520, delay:Math.min(i,14)*80, easing:"cubic-bezier(.2,1.3,.45,1)", fill:"backwards"})); return stol };
 // mehmon ko'p bo'lsa dasturxon joyida turadi, mehmonlar sahifa-sahifa almashadi (hozircha faqat Padshax Owner ko'radi)
-function stolKatta(guests, onPick, fon, props){
-  const stol = (g, oxirgi) => Object.assign(cloth(g, onPick, true, fon, oxirgi), props);
-  if(guests.length <= KATTA_SONI) return qondir(stol(guests));
+// katta dasturxon sahifalari: [boshi, soni, oxirgimi]
+function sahifalar(guests, fon){
   const sah = []; for(let b = 0; b < guests.length;){
     const oxirgi = guests.length - b <= KATTA_SONI, n = oxirgi ? guests.length - b : kattaJoy(guests.slice(b, b+KATTA_SONI), fon).length;
     sah.push([b, n, oxirgi]); b += n;
   }
+  return sah;
+}
+function stolKatta(guests, onPick, fon, props){
+  const stol = (g, oxirgi) => Object.assign(cloth(g, onPick, true, fon, oxirgi), props);
+  if(guests.length <= KATTA_SONI) return qondir(stol(guests));
+  const sah = sahifalar(guests, fon);
   let i = 0;
   const quti = el("div",{className:"sahifa"}), belgi = el("b"), nav = el("div",{className:"sahnav"});
   const ochish = () => { const [b,n,o] = sah[i]; quti.replaceChildren(qondir(stol(guests.slice(b,b+n), o))); belgi.textContent = `${i+1} / ${sah.length}` };
@@ -868,7 +868,7 @@ async function fonTanlash(xabar){
   const karta = (f, nom) => {
     const tanlangan = (r.fon||"oddiy")===f, bor = f==="oddiy" || r.owned.includes(f);
     return el("button",{type:"button", className:"fonk"+(tanlangan?" tanlangan":""), onclick:()=>fonKorish(f, nom, r, tanlangan, bor)},
-      el("img",{src:fonRasm(f), alt:""}), el("b",null,nom),
+      el("img",{loading:"lazy", decoding:"async", src:`img/fon/kichik/${f}.webp`, alt:""}), el("b",null,nom),
       el("span",null, tanlangan ? T("✅ Tanlangan") : bor ? (f==="oddiy" ? T("Bepul") : T("Sizniki")) : `${r.narx} 💎`));
   };
   screen(h1(T("Dasturxon tanlash")), p(T`Sizda ${r.diamond.toLocaleString("ru-RU")} olmos`),
@@ -1082,19 +1082,11 @@ const JOY = [[543,700,225],[273,1010,220],[813,1010,220],[273,390,220],[813,390,
 // har bir mehmon bilan 3 tadan qo'shiladigan noz-ne'matlar uchun joylar
 const NOZ = [[408,545,140],[678,855,150],[408,855,150],[678,545,140],[145,855,125],[941,545,125],[408,1200,150],[678,1200,150],[180,225,140],[906,225,140],[145,545,125],[941,855,125],[180,1200,140],[906,1200,140],[408,220,130],[678,220,120],[543,1205,125]];
 // bitta dasturxonda hech narsa takrorlanmaydi: ball turni belgilaydi, taom shu turdan bo'shi olinadi
-// ekranga sig'adigan dasturxon (1086x1848): 27 tagacha taom, tartibli qatorlar.
+// ekranga sig'adigan dasturxon (1086x1848): 15 tagacha taom, qatorda 3 tadan (ismlar 11px da o'qilsin), qolgan mehmonlar keyingi sahifada.
 // 8, 9, 10 ball olganlar (6 tagacha) o'rtada, alohida va kattaroq; qolganlari ustun-qator bo'lib atrofda
-const KATTA_SONI = 29;
+const KATTA_SONI = 15;
 function qatorlarga(m, c){ const q = Math.ceil(m/c), b = Math.floor(m/q), k = m - b*q; return Array.from({length:q}, (_,i)=> b + (i<k ? 1 : 0)) }
 // mehmonlar ball bo'yicha kamayish tartibida; har biriga [markaz x, markaz y, kenglik], shu tartibda. .v = katta (o'rtadagi) taomlar soni
-// asalari uyasi: 5,4,5,4... — qatorlar yarim qadamga siljigan, taomlar kattaroq sig'adi
-function asalari(m, c){
-  let q = 1; while(Math.ceil(q/2)*c + Math.floor(q/2)*(c-1) < m) q++;
-  const a = Array.from({length:q}, (_,i)=> i%2 ? c-1 : c);
-  let ortiq = a.reduce((x,y)=>x+y,0) - m;
-  for(let i=q-1; ortiq>0 && i>=0; i--) { const k = Math.min(ortiq, a[i]-1); a[i] -= k; ortiq -= k }
-  return a;
-}
 function kattaJoy(g, f, oxirgi){
   let U = 826, X0 = 130, Y0 = 170, H = 1520;
   let kenglik = () => [X0, X0+U];
@@ -1105,12 +1097,12 @@ function kattaJoy(g, f, oxirgi){
   }
   const v = Math.min(g.filter(x=>x.score>=8).length, 6);
   // oxirgi qator yarim bo'sh qolmasin: taomlar soni to'liq qatorlarga tushadigan eng yaqin songacha kamayadi (qolganlari ro'yxatda)
-  let r = g.length - v, ust = r<=2 ? 1 : r<=4 ? 2 : r<=15 ? 3 : 5;
-  if(ust===5 && !oxirgi){ if(r>=23) r = 23; else if(r>=18) r = 18; else { r = 14; ust = 4 } }
+  let r = g.length - v, ust = r<=2 ? 1 : r<=4 ? 2 : 3;
+  if(ust===3 && !oxirgi) r = Math.min(r - r%3, v ? 12 : 15);
   const n = v + r;
   const vq = v ? (v<=3 ? [v] : v===4 ? [2,2] : v===5 ? [3,2] : [3,3]) : [];
-  const oq = ust>=4 ? asalari(r, ust) : qatorlarga(r, ust), yuqori = Math.ceil(oq.length/2);
-  const VAZN = f ? 1.45 : 1.65;
+  const oq = qatorlarga(r, ust), yuqori = Math.ceil(oq.length/2);
+  const VAZN = f ? 1.45 : 1.65, ISM = f ? 34 : 74;   // ISM: qatorlar orasida ism yorlig'i uchun joy
   let birlik = H / (oq.length + VAZN*vq.length), Yb = Y0;
   const kap = U / ust * 1.5;   // qatorlar orasi taom enidan juda katta bo'lmasin: kam mehmonda qatorlar o'rtaga yig'iladi
   if(birlik > kap){ birlik = kap; Yb = Y0 + (H - birlik*(oq.length + VAZN*vq.length))/2 }
@@ -1119,8 +1111,8 @@ function kattaJoy(g, f, oxirgi){
   let y = Yb;
   tuzilma.forEach(q => { const h = birlik*(q.katta ? VAZN : 1); q.y = y + h/2; q.h = h; y += h; [q.l, q.r] = kenglik(q.y); q.U = q.r - q.l });
   const Um = Math.min(...tuzilma.map(q=>q.U));   // eng tor qator: taom o'lchami hamma qatorda bir xil
-  const oddiyEni = Math.round(ust>=4 ? Math.min(birlik - (f ? 14 : 46), Um/ust - 4, 520) : Math.min(birlik - 44, Um/ust - 30, 520));
-  const kattaEni = Math.round(Math.max(Math.min(birlik*VAZN - 56, Um/Math.max(...vq, 1) - 30, 600), oddiyEni*1.3));
+  const oddiyEni = Math.round(Math.min(birlik - ISM, Um/ust - 30, 520));
+  const kattaEni = Math.round(Math.max(Math.min(birlik*VAZN - ISM, Um/Math.max(...vq, 1) - 30, 600), oddiyEni*1.3));
   // o'rtaga yaqin qatorlar avval to'ladi (katta ball o'rtaroqda), to'liqmas qator eng chetda
   const markaz = tuzilma.map((q,i)=>[Math.abs(q.y-(Y0+H/2)), i]).filter(([,i])=>!tuzilma[i].katta).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[1]);
   const toliq = markaz.filter(i=>tuzilma[i].m===ust), chala = markaz.filter(i=>tuzilma[i].m!==ust);
@@ -1212,7 +1204,7 @@ function cloth(guests, onPick, katta, fon, oxirgi){
   const jonli = (...ee) => { soni++; ee.forEach(e => { e.style.setProperty("--t",(3.6+soni*7%11/8)+"s"); e.style.setProperty("--d",-(soni*13%29/9)+"s") }) };
   const kim = taomlar(guests, katta ? KATTA_SONI : joy.length), band = new Set([...kim.values()].map(f=>NOM[f]));
   const bezak = arala(BEZAK, urug(guests)).filter(f => !band.has(NOM[f]) && band.add(NOM[f])).slice(0, Math.min(guests.length*3, noz.length));
-  const c = el("div",{className:katta ? "cloth katta" + (guests.length<=6 ? " kam" : "") + (fon ? " bezak" : "") + (guests.length>21 ? " zich" : "") : "cloth"},
+  const c = el("div",{className:katta ? "cloth katta" + (guests.length<=6 ? " kam" : "") + (fon ? " bezak" : "") : "cloth"},
     katta && guests.length ? null : joyla(el("div",{className:"item"}, rasm("choy")), guests.length ? [543,215,175] : [543, fon ? 1000 : katta ? 891 : 700, 330]),
     bezak.map((n,i) => joyla(el("div",{className:"item"}, rasm(n)), noz[i])),
     guests.length ? null : p(T("Hali mehmon kelmagan")),
@@ -1362,9 +1354,9 @@ function play(id, owner, qs){
         store.del(kalit);
         let n = arala(GURUH[TAOM_RASM(r.score)], r.at||0)[0];   // dasturxonga qaysi taom bo'lib tushganini ko'rsatamiz
         try{
-          const t = await api(`/api/tables/${id}`), kim = taomlar(t.guests);
-          const men = [...kim.keys()].find(g => r.at ? g.at===r.at : g.name===MEN && g.score===r.score);
-          if(men) n = kim.get(men);
+          const t = await api(`/api/tables/${id}`), k = t.guests.findIndex(g => r.at ? g.at===r.at : g.name===MEN && g.score===r.score);
+          const [b,soni] = sahifalar(t.guests, t.fon).find(([b,soni]) => k>=b && k<b+soni) || [];   // men turgan sahifa
+          if(soni) n = taomlar(t.guests.slice(b, b+soni)).get(t.guests[k]) || n;
         }catch{}
         result(id, owner, r, n);
       }catch(e){ failed(e, ()=>send(answers), home_) }
@@ -1420,7 +1412,7 @@ function result(id, owner, r, n){
       screen(hozir);
       if(f){ rasm.src = RASM(f); rasm.alt = NOM[f]; sarlavha.textContent = T`10/10 — ${NOM[f]} olib keldingiz`; tanla.remove() }
     });
-  }, "gold") : null;
+  }) : null;
   const taxt = el("div",{className:"taxt"}, rasm);
   // natijadan birinchi marta chiqayotganda kutib olish ekrani (tilak yozishga xalaqit bermaydi)
   const chiqish = joy => {
@@ -1428,10 +1420,10 @@ function result(id, owner, r, n){
     const hozir = [...app.children];
     oila(()=>screen(hozir), joy==="#/new" ? null : ()=>go(joy));
   };
-  screen(taxt, sarlavha, el("p",{className:"hazil"},line), tanla,
-    btn(T("🎮 Mafia'ni birinchi marta o'ynash"), ()=>{ openTg("https://t.me/AlmexMafiaBot?start=mafiadx"); if(TG) setTimeout(()=>TG.close(), 300) }, "mafia"),
-    text, msg, send,
-    end(btn(T("O'z dasturxoningni och"), ()=>chiqish("#/new"), "gold"),
+  send.classList.add("gold");   // bu oynadagi asosiy ish: tilak
+  screen(taxt, sarlavha, el("p",{className:"hazil"},line), tanla, text, msg, send,
+    btn(T("🎮 Mafia'ni birinchi marta o'ynash"), ()=>{ openTg("https://t.me/AlmexMafiaBot?start=mafiadx"); if(TG) setTimeout(()=>TG.close(), 300) }),
+    end(btn(T("O'z dasturxoningni och"), ()=>chiqish("#/new"), r.tilakBor ? "gold" : ""),
       btn(T("Dasturxonni ko'rish"), ()=>chiqish(`#/t/${id}`)),
       back(()=>table(id))));
   if(TINCH) return;
@@ -1626,7 +1618,7 @@ const ortga = () => go(qaytish);
 const egaMi = TG?.initDataUnsafe?.user?.id === 7045637579;
 const SHJ_RUXSAT = [1239540970,1684346222,5153714924,5809547952,6380279876,6590670246,7045637579,7582952871,8110374958,8232464824,8334919786,8421198122,8557337301,8634466699,8726960590,8769647744,8820654218,8845007911,8899443067,8997018392,8997139393,9291724037,9293434813];
 const shjMi = true;   // shajara hamma uchun ochiq (izoh yozish faqat yordamchilarga, serverda)
-const ittifoqTugma = () => [btn("🕵️ Ittifoq shajarasi", () => go("#/galaktika"), "shjbtn"), null];
+const ittifoqTugma = () => [btn(T("🕵️ Ittifoq shajarasi"), () => go("#/galaktika"), "shjbtn"), null];
 // do'kon: hamma narsa saytda tanlanadi (nima, nechta, kimga, izoh), market botda faqat to'lanadi (?start=or_<kod>)
 const MARKET = start => openTg("https://t.me/IttifoqMarketBot?start=" + start);
 const som = n => T`${n.toLocaleString("ru-RU")} so'm`;
@@ -1755,7 +1747,7 @@ async function saytStat(){
     r.ochishdan ? p("* 🔁 hisobi 24.12 kuni soat 15:50 da boshlangan, shuning uchun o'sha kungi son to'liq emas") : null,
     end(back(ortga)));
 }
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225q"; s.onload = ok; document.head.append(s) });
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225r"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala(); ynYangila();
   document.body.classList.toggle("menyu", /^#\/(menyu|sovga|sstat)$/.test(location.hash));
@@ -1828,7 +1820,7 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(YN && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261225q';
+const SAYT_VER = '20261225r';
 // odam biror narsa yozayotgan yoki tanlayotgan payt sahifa yangilanmaydi: xavfsiz sahifaga o'tganda yangilanadi
 function mashgul(){ return !!(chala || yozilyapti || document.querySelector(".opt, textarea, .tanlov, .parda, .shj-bk, .ol-rasm, .ol-kim, .fonkatta")) }
 function yangila(){
