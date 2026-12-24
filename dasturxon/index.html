@@ -49,6 +49,9 @@ button.mn-k.sov{min-height:0;background:radial-gradient(120% 90% at 85% 0%,#ffb3
 .sov .sovga{flex:1;max-width:74px;font-size:44px}
 button.mn-k .sovga i{font-size:inherit;margin:0}
 button.mn-k em{align-self:stretch;margin-top:12px;padding:12px;border-radius:14px;background:#fff;color:#7a1f6e;text-align:center;font:700 15px system-ui,sans-serif}
+.bz b{font-size:13px;font-weight:600;color:var(--sut)}
+.bz .narx{white-space:nowrap}
+.bz-narx{font-size:22px!important;font-weight:750;color:var(--chiroq2)!important}
 body.menyu #guruh,body.menyu #hamma{display:none!important}
 button.shjbtn{background:linear-gradient(135deg,#7b4dff 0%,#c94fd8 45%,#ff8a5c 100%);color:#fff;font-weight:750;letter-spacing:.2px;text-shadow:0 1px 2px #0005;box-shadow:inset 0 1px 0 #ffffff55,0 10px 26px -8px #b44dff99}
 button.gold{background:linear-gradient(180deg,#fce6ae,#eebd5f);color:#3a2503;box-shadow:inset 0 1px 0 #fff9,0 10px 26px -10px #f1c36a99}
@@ -404,7 +407,7 @@ body.rek .ochilish{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(
 </head>
 <body>
 <main id="app"></main>
-<script src="til/til.js?v=5"></script>
+<script src="til/til.js?v=6"></script>
 <script src="savollar.js?v=3"></script>
 <script src="taomlar.js?v=2"></script>
 <script>
@@ -597,7 +600,7 @@ async function profil(){
 const orqaga = () => TG ? go("#/menyu") : location.href="/";
 const kirish = () => p(T("Dasturxon och, havolani tashla. Do'stlaring qanchalik bilsa, shunchalik to'kin bo'ladi. Tilaklar 1-yanvar 00:00 da ochiladi."));
 
-const boshqaSahifa = () => /^#\/(menyu|galaktika|sstat|new|demo|top|mehmonlar|marosim|profil|fon|qayta|t\/)/.test(location.hash);
+const boshqaSahifa = () => /^#\/(menyu|sovga|galaktika|sstat|new|demo|top|mehmonlar|marosim|profil|fon|qayta|t\/)/.test(location.hash);
 // profil kartasi: Telegram rasmi va ismi darrov, olmos va PRO botdan kelganda qo'shiladi
 let kartam;
 async function kartaMalumot(){
@@ -1595,8 +1598,7 @@ function menyu(){
   screen(h1(T("Loyihalarimiz")), el("p",{className:"mn-ism"},T`Xush kelibsiz, ${MEN}!`),
     el("div",{className:"mn"},
       karta("keng","#1c2f6e","#0b1230","img/hero.webp","",T("Dasturxon"),T("Do'stlaringiz sizni qanchalik biladi?"),()=>go("#/")),
-      // market bot reklamasi: go_gift — botda sovg'alar oynasini darrov ochadi
-      karta("keng sov","#ff5c8a","#7a1fa2",null,"",T("Yaqinlaringizga sovg'a ulashing"),T("Telegram sovg'alari, Stars va Premium"),()=>openTg("https://t.me/IttifoqMarketBot?start=go_gift"),
+      karta("keng sov","#ff5c8a","#7a1fa2",null,"",T("Yaqinlaringizga sovg'a ulashing"),T("Telegram sovg'alari, Stars va Premium"),()=>go("#/sovga"),
         ["teddy","heart","rose","gift"].map(k => SOVGA.find(x => x[0]===k)).filter(Boolean).map(x => sovgaRasm(x)), T("Sovg'a tanlash")),
       karta("keng","#3a2a12","#0e0f11","img/xarita-fon.jpg","",T("Ittifoq shajarasi"),T("Ittifoqlar, mansablar va xarita"),()=>go("#/galaktika"),["kazino","camelot","padshax","azakaban","xarvard","omon"].map(l => el("img",{src:`img/${l}.jpg`,alt:""}))),
       karta("","#c8323a","#5a1020",null,"🎭","Almex Mafia",T("Guruhda mafiya o'yini"),()=>openTg("https://t.me/AlmexMafiaBot")),
@@ -1605,6 +1607,33 @@ function menyu(){
     btn(T("📰 Yangiliklar kanali"), ()=>openTg("https://t.me/almexnews")),
     egaMi ? btn("📊 Sayt statistikasi", ()=>go("#/sstat")) : null,
     end(back(()=>TG ? TG.close() : location.href="/")));
+}
+// haqiqiy Telegram sovg'alari: tanlash saytda, to'lov va yuborish market botda (sg_<kod> — botda aynan shu sovg'a ochiladi)
+const MARKET = start => openTg("https://t.me/IttifoqMarketBot?start=" + start);
+const som = n => T`${n.toLocaleString("ru-RU")} so'm`;
+async function bozor(){
+  const past = () => [el("div",{className:"mn"}, btn("⭐ Stars", ()=>MARKET("go_stars")), btn("💎 Premium", ()=>MARKET("go_premium"))),
+    btn(T("Boshqa sovg'alar botda"), ()=>MARKET("go_gift")), end(back(ortga))];
+  const bosh = [h1(T("Yaqinlaringizga sovg'a ulashing"))];
+  screen(bosh, p(T("Yuklanmoqda...")), end(back(ortga)));
+  let r; try{ r = (await api("/api/bozor")).sovgalar }catch{}
+  if(location.hash!=="#/sovga") return;
+  if(!r?.length) return screen(bosh, p(T("Sovg'alar ro'yxati hozir ochilmadi. Ularni botning o'zidan tanlashingiz mumkin.")), past());
+  const mol = r.map(g => { const s = sovgaTop(g.kod), m = g.nom.match(/^(\S+)\s+(.+)$/); return {...g, s: s || [g.kod, m?.[1] || "🎁", m?.[2] || g.nom, 0], anim: !!s} });
+  const rasm = (g, cls) => g.anim ? sovgaRasm(g.s, cls) : el("div",{className:"sovga "+(cls||"")}, el("i",null,g.s[1]));
+  const oyna = g => {
+    const quti = el("div",{style:"width:100%"}), parda = el("div",{className:"parda"});
+    const yop = () => { parda.remove(); animSupur() };
+    const varaq = el("div",{className:"varaq ios"}, el("em"), quti, el("h3",null,g.s[2]), el("p",{className:"bz-narx"},som(g.narx)),
+      el("p",null,T("Market botda kimga yuborishni tanlaysiz va to'laysiz. Sovg'ani bot o'zi yuboradi.")),
+      btn(T("Olish"), ()=>MARKET("sg_"+g.kod), "asosiy"), btn(T("Orqaga"), yop, "ikkinchi"));
+    parda.append(varaq); parda.onclick = e => { if(e.target===parda) yop() };
+    app.append(parda); quti.append(rasm(g, "katta"));
+    qimir(varaq, [{translate:"0 100%"},{translate:"0 0"}], {duration:320, easing:"cubic-bezier(.2,.9,.3,1)"});
+  };
+  screen(bosh, el("p",{className:"mn-ism"},T("Haqiqiy Telegram sovg'alari: do'stingizning profilida turadi")),
+    el("div",{className:"sovgalar ios"}, mol.map(g => el("button",{type:"button",className:"bz",onclick:()=>oyna(g)}, rasm(g), el("b",null,g.s[2]), el("span",{className:"narx"},som(g.narx))))),
+    past());
 }
 async function saytStat(){
   screen(p(T("Yuklanmoqda...")), end(back(ortga)));
@@ -1618,21 +1647,22 @@ async function saytStat(){
     r.ochishdan ? p(T`«🔁» hisobi ${kun(r.ochishdan)} dan boshlangan`) : null,
     end(back(ortga)));
 }
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225h"; s.onload = ok; document.head.append(s) });
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225i"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala();
-  document.body.classList.toggle("menyu", location.hash==="#/menyu");
+  document.body.classList.toggle("menyu", /^#\/(menyu|sovga)$/.test(location.hash));
   if(chala && location.hash===chala.hash){
     const {oyna} = chala; chala = null; screen(oyna);
     app.querySelectorAll(".opt").forEach(b => { b.disabled = false; b.classList.remove("tanlandi") });
     return;
   }
   if(!/^#\/top/.test(location.hash)) topdan = location.hash || "#/";
-  if(!/^#\/(mehmonlar|fon|qayta|marosim|galaktika|sstat)$/.test(location.hash)) qaytish = location.hash || "#/";
+  if(!/^#\/(mehmonlar|fon|qayta|marosim|galaktika|sstat|sovga)$/.test(location.hash)) qaytish = location.hash || "#/";
   const d = location.hash.match(/^#\/demo(?:\/(\d+))?$/);
   if(d) return demo(d[1]);
   if(location.hash==="#/galaktika" && shjMi) return galaktikaOch().then(() => window.galaktikaEkran?.());
   if(location.hash==="#/menyu") return menyu();
+  if(location.hash==="#/sovga") return bozor();
   if(location.hash==="#/sstat" && egaMi) return saytStat();
   if(location.hash==="#/mehmonlar" && TG) return mehmonlar();
   if(location.hash==="#/fon" && TG) return fonTanlash();
@@ -1685,7 +1715,7 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(TG && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261225h';
+const SAYT_VER = '20261225i';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
