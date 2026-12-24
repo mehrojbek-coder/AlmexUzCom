@@ -44,6 +44,11 @@ button.mn-k>img+u{position:absolute;inset:0;z-index:0;background:linear-gradient
 button.mn-k>:not(img):not(u){position:relative;z-index:1}
 .mn-l{display:flex;gap:7px;width:100%;margin-bottom:auto}
 .mn-l img{flex:1;min-width:0;max-width:48px;aspect-ratio:1;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1.5px #f1c36a99,0 6px 14px -6px #000}
+button.mn-k.sov{min-height:0;background:radial-gradient(120% 90% at 85% 0%,#ffb35c 0%,transparent 55%),linear-gradient(150deg,var(--c1),var(--c2))}
+.sov .mn-l{gap:4px;margin-bottom:10px}
+.sov .sovga{flex:1;max-width:74px;font-size:44px}
+button.mn-k .sovga i{font-size:inherit;margin:0}
+button.mn-k em{align-self:stretch;margin-top:12px;padding:12px;border-radius:14px;background:#fff;color:#7a1f6e;text-align:center;font:700 15px system-ui,sans-serif}
 body.menyu #guruh,body.menyu #hamma{display:none!important}
 button.shjbtn{background:linear-gradient(135deg,#7b4dff 0%,#c94fd8 45%,#ff8a5c 100%);color:#fff;font-weight:750;letter-spacing:.2px;text-shadow:0 1px 2px #0005;box-shadow:inset 0 1px 0 #ffffff55,0 10px 26px -8px #b44dff99}
 button.gold{background:linear-gradient(180deg,#fce6ae,#eebd5f);color:#3a2503;box-shadow:inset 0 1px 0 #fff9,0 10px 26px -10px #f1c36a99}
@@ -399,7 +404,7 @@ body.rek .ochilish{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(
 </head>
 <body>
 <main id="app"></main>
-<script src="til/til.js?v=4"></script>
+<script src="til/til.js?v=5"></script>
 <script src="savollar.js?v=3"></script>
 <script src="taomlar.js?v=2"></script>
 <script>
@@ -1583,18 +1588,20 @@ const shjMi = true;   // shajara hamma uchun ochiq (izoh yozish faqat yordamchil
 const ittifoqTugma = () => [btn("🕵️ Ittifoq shajarasi", () => go("#/galaktika"), "shjbtn"), egaMi ? btn("📊 Sayt statistikasi", () => go("#/sstat")) : null];
 // bosh menyu: Mini App ochilganda birinchi chiqadigan oyna. Yangi loyiha qo'shish uchun ro'yxatga bitta qator yoziladi
 function menyu(){
-  const karta = (cls, c1, c2, rasm, belgi, nom, izoh, fn, logolar) => {
+  const karta = (cls, c1, c2, rasm, belgi, nom, izoh, fn, qator, tugma) => {
     const b = el("button",{type:"button",className:"mn-k "+cls,onclick:fn}, rasm ? [el("img",{src:rasm,alt:""}), el("u")] : el("i",null,belgi),
-      logolar ? el("span",{className:"mn-l"}, logolar.map(l => el("img",{src:`img/${l}.jpg`,alt:""}))) : null, el("b",null,nom), el("small",null,izoh));
+      qator ? el("span",{className:"mn-l"}, qator) : null, el("b",null,nom), el("small",null,izoh), tugma ? el("em",null,tugma) : null);
     b.style.setProperty("--c1",c1); b.style.setProperty("--c2",c2); return b };
   screen(h1(T("Loyihalarimiz")), el("p",{className:"mn-ism"},T`Xush kelibsiz, ${MEN}!`),
     el("div",{className:"mn"},
       karta("keng","#1c2f6e","#0b1230","img/hero.webp","",T("Dasturxon"),T("Do'stlaringiz sizni qanchalik biladi?"),()=>go("#/")),
-      karta("keng","#3a2a12","#0e0f11","img/xarita-fon.jpg","",T("Ittifoq shajarasi"),T("Ittifoqlar, mansablar va xarita"),()=>go("#/galaktika"),["kazino","camelot","padshax","azakaban","xarvard","omon"]),
+      // market bot reklamasi: go_gift — botda sovg'alar oynasini darrov ochadi
+      karta("keng sov","#ff5c8a","#7a1fa2",null,"",T("Yaqinlaringizga sovg'a ulashing"),T("Telegram sovg'alari, Stars va Premium"),()=>openTg("https://t.me/IttifoqMarketBot?start=go_gift"),
+        ["teddy","heart","rose","gift"].map(k => SOVGA.find(x => x[0]===k)).filter(Boolean).map(x => sovgaRasm(x)), T("Sovg'a tanlash")),
+      karta("keng","#3a2a12","#0e0f11","img/xarita-fon.jpg","",T("Ittifoq shajarasi"),T("Ittifoqlar, mansablar va xarita"),()=>go("#/galaktika"),["kazino","camelot","padshax","azakaban","xarvard","omon"].map(l => el("img",{src:`img/${l}.jpg`,alt:""}))),
       karta("","#c8323a","#5a1020",null,"🎭","Almex Mafia",T("Guruhda mafiya o'yini"),()=>openTg("https://t.me/AlmexMafiaBot")),
-      karta("","#4a4f63","#15171f",null,"🕶","Almex Black",T("Mafiya, ikkinchi bot"),()=>openTg("https://t.me/AlmexBlackBot")),
-      karta("","#6b46d8","#2a1a66",null,"📖",T("Rollar"),T("Har bir rol nima qiladi"),()=>{ location.href="../roles.html?dx=1" }),
-      karta("","#0f9b7a","#0a4a44",null,"⭐","Ittifoq Market",T("Stars, Premium va sovg'alar"),()=>openTg("https://t.me/IttifoqMarketBot"))),
+      karta("","#4a4f63","#15171f",null,"🕶","Almex Black",T("Mafiya, ikkinchi bot"),()=>openTg("https://t.me/AlmexBlackBot"))),
+    btn("📖 "+T("Rollar"), ()=>{ location.href="../roles.html?dx=1" }),
     btn(T("📰 Yangiliklar kanali"), ()=>openTg("https://t.me/almexnews")),
     egaMi ? btn("📊 Sayt statistikasi", ()=>go("#/sstat")) : null,
     end(back(()=>TG ? TG.close() : location.href="/")));
@@ -1611,7 +1618,7 @@ async function saytStat(){
     r.ochishdan ? p(T`«🔁» hisobi ${kun(r.ochishdan)} dan boshlangan`) : null,
     end(back(ortga)));
 }
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225g"; s.onload = ok; document.head.append(s) });
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225h"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala();
   document.body.classList.toggle("menyu", location.hash==="#/menyu");
@@ -1678,7 +1685,7 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(TG && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261225g';
+const SAYT_VER = '20261225h';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
