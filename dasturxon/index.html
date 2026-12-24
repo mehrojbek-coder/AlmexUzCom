@@ -1643,14 +1643,14 @@ async function saytStat(){
   screen(h2(T("Sayt statistikasi")),
     p(T`Jami kirgan odamlar: ${r.jami}`),
     p(T("👤 — nechta odam kirdi, 🔁 — jami necha marta ochildi (qayta kirishlar ham)")),
-    r.kunlar.map((k, i) => el("div",{className:"row"}, el("b",null, i===0 ? T("Bugun") : i===1 ? T("Kecha") : kun(k.kun)), el("span",null,`👤 ${k.kirdi} · 🔁 ${k.ochdi}`))),
-    r.ochishdan ? p(T`«🔁» hisobi ${kun(r.ochishdan)} dan boshlangan`) : null,
+    r.kunlar.map((k, i) => el("div",{className:"row"}, el("b",null, i===0 ? T("Bugun") : i===1 ? T("Kecha") : kun(k.kun)), el("span",null,`👤 ${k.kirdi}` + (!r.ochishdan || k.kun < r.ochishdan ? "" : ` · 🔁 ${k.ochdi}` + (k.kun === "2026-12-24" ? "*" : ""))))),
+    r.ochishdan ? p("* 🔁 hisobi 24.12 kuni soat 15:50 da boshlangan, shuning uchun o'sha kungi son to'liq emas") : null,
     end(back(ortga)));
 }
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225i"; s.onload = ok; document.head.append(s) });
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225j"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala();
-  document.body.classList.toggle("menyu", /^#\/(menyu|sovga)$/.test(location.hash));
+  document.body.classList.toggle("menyu", /^#\/(menyu|sovga|sstat)$/.test(location.hash));
   if(chala && location.hash===chala.hash){
     const {oyna} = chala; chala = null; screen(oyna);
     app.querySelectorAll(".opt").forEach(b => { b.disabled = false; b.classList.remove("tanlandi") });
@@ -1715,7 +1715,7 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(TG && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261225i';
+const SAYT_VER = '20261225j';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
