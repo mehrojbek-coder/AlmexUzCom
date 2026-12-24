@@ -1,77 +1,29 @@
-/* Yangi ko'rinish (oddiy va toza): faqat body.yn bo'lganda ishlaydi. Yoqish: index.html dagi YANGI_HAMMAGA */
-body.yn{--tun:#101318;--kobalt:#1b2028;--chiroq:#f2c14e;--chiroq2:#f5d180;--sut:#f4f5f7;--xira:#98a1ae;--chiziq:#ffffff14;--kart:#1b2028;--yb:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px));background:var(--tun);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Roboto,"Segoe UI",sans-serif}
-body.yn.yna{--yb:max(28px,calc(env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px)))}
-body.yn::before{background:linear-gradient(var(--tun) 82%,#10131800)}
-body.yn::after,body.yn .qor.doimiy,body.yn #guruh,body.yn #hamma,body.yn button.gold::after{display:none!important}
-body.yn main{padding-left:16px;padding-right:16px;padding-bottom:calc(84px + var(--yb));gap:12px}
-body.yn.band main{padding-bottom:calc(24px + var(--yb))}
-body.yn h1{font-family:inherit;font-size:26px;font-weight:750;line-height:1.2;letter-spacing:-.02em;color:var(--sut)}
-body.yn h1.zar{background:none;color:var(--sut);animation:none}
-body.yn h2{font-family:inherit;font-size:18px;font-weight:700;letter-spacing:-.01em;color:var(--sut);margin-top:12px}
-:where(body.yn) button{border-radius:14px;min-height:50px;background:var(--kart);box-shadow:none}
-body.yn button.gold{background:var(--chiroq);color:#241a02;box-shadow:none}
-body.yn button.back{background:none;color:var(--xira);min-height:44px}
-body.yn button.row{background:none;border-radius:0;min-height:52px}
-body.yn button.opt:active,body.yn button.opt.tanlandi{background:var(--chiroq);color:#241a02}
-body.yn #til,body.yn #ovoz{background:var(--kart);box-shadow:none;min-height:0}
-body.yn #til{border-radius:99px}body.yn #ovoz{border-radius:50%}
-body.yn .stat{border:0;box-shadow:none;background:var(--kart);border-radius:16px;padding:14px 0}
-body.yn .stat b,body.yn .sanoq b,body.yn .karta b,body.yn .supa .pog{font-family:inherit;font-weight:700}
-body.yn .stat b{font-size:22px;color:var(--sut)}
-body.yn .karta{background:var(--kart);box-shadow:none;border-radius:16px}
-body.yn .sanoq>div>div{background:var(--kart);box-shadow:none}
-body.yn .varaq{background:#1a1f27;padding-bottom:calc(20px + var(--yb));border-radius:24px 24px 0 0}
-body.yn .varaq button{min-height:50px}
-body.yn .ochilish{padding-bottom:calc(24px + var(--yb));background:radial-gradient(circle at 50% 42%,#2a3240,#101318 72%)}
-body.yn button.amal{background:var(--kart)}
-body.yn .supa>*{background:none}
-body.yn .supa .toj>.yuz{box-shadow:0 0 0 2.5px var(--rang)}
-body.yn .sovgalar button{background:var(--kart);border-radius:16px;box-shadow:none}
-body.yn .vitrina>button{background:#ffffff0d;border-radius:14px}
-body.yn .xabar{background:#1b2028f2;box-shadow:0 6px 18px #0008}
-body.yn button.yn-matn{background:none;color:var(--xira);font-size:14px;font-weight:500;min-height:36px}
-/* pastdagi doimiy panel */
-#yn-bar{display:none}
-body.yn #yn-bar{position:fixed;left:0;right:0;bottom:0;z-index:3000;display:flex;justify-content:center;padding:6px 6px calc(6px + var(--yb));background:#14181e;border-top:.5px solid #ffffff1f}
-body.yn.band #yn-bar,body.yn.shj #yn-bar,body.yn:has(textarea:focus) #yn-bar{display:none}
-#yn-bar button{flex:1;max-width:92px;width:auto;min-width:0;min-height:48px;padding:2px 0;background:none;color:#8a93a1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;line-height:1.1;border-radius:12px}
-#yn-bar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#yn-bar button.on{color:var(--chiroq)}
-/* Meniki / Barcha */
-.yn-seg{display:flex;gap:3px;padding:3px;border-radius:12px;background:var(--kart);flex:none}
-body.yn .yn-seg button{min-height:38px;padding:0 6px;border-radius:10px;font-size:15px;font-weight:600;background:none;color:var(--xira)}
-body.yn .yn-seg button.on{background:#353d4a;color:var(--sut)}
-/* bosh sahifa */
-.yn-bosh{display:flex;align-items:center;gap:12px;flex:none}
-.yn-bosh .yuz{width:46px;height:46px;flex:none;box-shadow:none}
-.yn-bosh div{min-width:0;flex:1}
-.yn-bosh b{display:block;font-size:22px;font-weight:750;letter-spacing:-.02em;line-height:1.2;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.yn-bosh small{color:var(--xira);font-size:14px}
-.yn-sar{display:flex;align-items:baseline;gap:10px;margin-top:10px;flex:none}
-.yn-sar h2{flex:1;margin:0}
-body.yn .yn-sar button{width:auto;min-height:32px;padding:0;background:none;color:var(--chiroq);font-size:15px;font-weight:600;flex:none}
-.yn-lenta{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:16px;flex:none}
+/* Yangi tartib (body.yn): bayramona ko'rinish o'zgarmaydi, pastda hech narsa turmaydi, menyu va sovg'alar tepada. Yoqish: index.html dagi YANGI_HAMMAGA */
+body.yn #guruh,body.yn #hamma{display:none!important}
+body.yn main{padding-bottom:calc(28px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+body.yn .varaq{padding-bottom:calc(24px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+body.yn .ochilish{padding-bottom:calc(28px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px))}
+/* tepada chapda: menyuga qaytish */
+#yn-menyu{position:fixed;top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 4px);left:max(12px,calc(50% - 203px));z-index:4001;width:auto;height:34px;min-height:0;padding:0 14px 0 11px;border-radius:99px;background:linear-gradient(180deg,#fce6ae,#eebd5f);color:#3a2503;box-shadow:0 4px 14px -4px #000a;font-size:13px;font-weight:700;line-height:34px}
+body.menyu-bosh #yn-menyu,body.band #yn-menyu{display:none}
+/* Meniki / Barchasi */
+.yn-seg{display:flex;gap:4px;padding:4px;border-radius:16px;background:#0b123099;box-shadow:inset 0 0 0 1px var(--chiziq);flex:none}
+.yn-seg button{min-height:40px;padding:0 6px;border-radius:12px;font-size:15px;background:none;box-shadow:none;color:var(--xira)}
+.yn-seg button.on{background:linear-gradient(180deg,#fce6ae,#eebd5f);color:#3a2503}
+/* sovg'a lavhasi: Dasturxon oynalarining tepasida */
+button.yn-sov{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px 8px 10px;border-radius:18px;text-align:left;color:#fff;flex:none;background:radial-gradient(90% 160% at 92% 0%,#ffb35c 0%,transparent 60%),linear-gradient(120deg,#ff5c8a,#7a1fa2);box-shadow:inset 0 0 0 1px #ffffff33,0 10px 24px -12px #ff5c8acc}
+.yn-sov .sovga{width:46px;flex:none;font-size:32px}
+.yn-sov span{flex:1;min-width:0;font-size:15px;font-weight:700;line-height:1.25;text-shadow:0 1px 3px #0006}
+.yn-sov small{display:block;font-size:12.5px;font-weight:500;color:#ffffffdd}
+.yn-sov::after{content:"›";font-size:26px;line-height:1;font-weight:400}
+/* menyudagi sovg'a kartasi: narxlari bilan suriladigan qator */
+.yn-kat{position:relative;overflow:hidden;border-radius:20px;padding:16px 0 16px;flex:none;background:radial-gradient(110% 80% at 88% 0%,#ffb35c 0%,transparent 58%),linear-gradient(150deg,#ff5c8a,#7a1fa2);box-shadow:inset 0 0 0 1px #ffffff33,0 14px 30px -16px #ff5c8acc}
+.yn-kat>b{display:block;padding:0 18px;font:600 23px/1.2 Lora,Georgia,serif;text-shadow:0 1px 3px #0006}
+.yn-kat>small{display:block;padding:2px 18px 12px;font-size:14px;color:#ffffffdd}
+.yn-lenta{display:flex;gap:10px;overflow-x:auto;padding:0 18px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:18px}
 .yn-lenta::-webkit-scrollbar{display:none}
-body.yn .yn-lenta button{flex:0 0 112px;width:112px;min-height:150px;padding:10px 6px 12px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;scroll-snap-align:start}
-.yn-lenta .sovga{width:74px;font-size:52px;margin-bottom:auto}
-.yn-lenta b{font-size:14px;font-weight:600;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.yn-lenta span{font-size:14px;font-weight:700;color:var(--chiroq);white-space:nowrap}
-body.yn button.yn-dx{padding:0;overflow:hidden;border-radius:18px;text-align:left;height:auto;flex:none}
-.yn-dx img{display:block;width:100%;height:124px;object-fit:cover;object-position:center 45%}
-.yn-dx div{padding:12px 16px 14px}
-.yn-dx b{display:block;font-size:19px;font-weight:700;line-height:1.3}
-.yn-dx small{display:block;font-size:14px;font-weight:400;line-height:1.4;color:var(--xira)}
-.yn-guruh{background:var(--kart);border-radius:16px;overflow:hidden;flex:none}
-body.yn .yn-guruh button{display:flex;align-items:center;gap:13px;min-height:58px;padding:9px 14px;border-radius:0;background:none;text-align:left}
-.yn-guruh button+button{border-top:.5px solid #ffffff17!important}
-.yn-guruh i{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:20px;background:var(--r,#2b323d)}
-.yn-guruh span{flex:1;min-width:0;font-size:16px;font-weight:600;line-height:1.3}
-.yn-guruh small{display:block;font-size:13px;font-weight:400;color:var(--xira)}
-.yn-guruh button::after{content:"›";font-size:22px;line-height:1;color:#5f6875;font-weight:400}
-.yn-logo{display:flex;gap:5px;margin-top:7px}
-.yn-logo img{width:28px;height:28px;border-radius:8px;object-fit:cover}
-.yn-izoh{font-size:13px;margin-top:4px}
-body.yn .varaq button.asosiy{background:var(--chiroq);color:#241a02}
-body.yn .varaq button.ikkinchi{color:var(--xira)}
-body.yn .sovgalar .narx{background:none;color:var(--chiroq);font-size:14px;font-weight:700;padding:0}
-body.yn button.mafia{animation:none;box-shadow:none}
+.yn-lenta button{flex:0 0 104px;width:104px;min-height:138px;padding:8px 5px 10px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;scroll-snap-align:start;background:#ffffff26;box-shadow:inset 0 0 0 1px #ffffff2e;color:#fff}
+.yn-lenta .sovga{width:68px;font-size:46px;margin-bottom:auto}
+.yn-lenta b{font-size:13px;font-weight:600;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.yn-lenta span{padding:3px 9px;border-radius:99px;background:#fff;color:#7a1f6e;font-size:12.5px;font-weight:750;white-space:nowrap}
+.yn-kat>button{display:block;width:calc(100% - 36px);margin:14px 18px 0;min-height:46px;border-radius:14px;background:#fff;color:#7a1f6e;box-shadow:none;font-size:15px;font-weight:700}

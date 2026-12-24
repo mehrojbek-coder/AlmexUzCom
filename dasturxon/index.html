@@ -404,11 +404,11 @@ body.rek .ochilish{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(
 #kirish button{max-width:340px}
 @media (prefers-reduced-motion:reduce){#kirish .quticha{animation:none}}
 </style>
-<link rel="stylesheet" href="yangi.css?v=20261225m">
+<link rel="stylesheet" href="yangi.css?v=20261225n">
 </head>
 <body>
 <main id="app"></main>
-<script src="til/til.js?v=7"></script>
+<script src="til/til.js?v=8"></script>
 <script src="savollar.js?v=3"></script>
 <script src="taomlar.js?v=2"></script>
 <script>
@@ -466,11 +466,11 @@ const hazil = (ball, n) => { const g = HAZIL.find(([min]) => ball >= min)[1]; re
 const app = document.getElementById("app");
 // Telegram Mini App ichida ochilganmi
 const TG = window.Telegram?.WebApp?.initData ? window.Telegram.WebApp : null;
-// yangi ko'rinish (pastda panel, toza uslub): hozircha faqat saytning egasiga. Hammaga ochish: YANGI_HAMMAGA = true
+// yangi tartib (menyu va sovg'alar tepada, pastda hech narsa yo'q; ko'rinish bayramona): hozircha faqat saytning egasiga. Hammaga ochish: YANGI_HAMMAGA = true
 const YANGI_HAMMAGA = false;
 const YN = !!TG && (YANGI_HAMMAGA || TG.initDataUnsafe?.user?.id === 7045637579);
-if(YN){ document.body.classList.add("yn"); if(/Android/i.test(navigator.userAgent)) document.body.classList.add("yna") }
-if(TG){ TG.ready(); TG.expand(); try{ TG.setHeaderColor(YN ? "#101318" : "#0b1230"); TG.setBackgroundColor(YN ? "#101318" : "#0b1230") }catch{}
+if(YN) document.body.classList.add("yn");
+if(TG){ TG.ready(); TG.expand(); try{ TG.setHeaderColor("#0b1230"); TG.setBackgroundColor("#0b1230") }catch{}
   // telefonda to'liq ekran (Telegram 8.0+)
   try{ TG.enableClosingConfirmation() }catch{}   // yopishdan oldin Telegram so'raydi
   if(TG.isVersionAtLeast?.("8.0") && /^(ios|android)/.test(TG.platform)){ try{ TG.requestFullscreen(); TG.disableVerticalSwipes() }catch{} }
@@ -676,13 +676,13 @@ async function home(){
     men.classList.add("bosiladi");
     men.querySelector("b").after(el("small",null,T("Mening profilim")));
   }
-  if(!r.id) return screen(ynSeg(true), men, h1(T("Seni kim yaxshi taniydi?")), namoyish(NAMUNA, T("Namuna dasturxon. Sizniki do'stlaringiz bilan to'ladi.")),
+  if(!r.id) return screen(ynTepa(true), men, h1(T("Seni kim yaxshi taniydi?")), namoyish(NAMUNA, T("Namuna dasturxon. Sizniki do'stlaringiz bilan to'ladi.")),
     btn(T("O'z dasturxonimni ochaman"), ()=>go("#/new"), "gold"), kirish(), borgan, ittifoqTugma(), end(back(orqaga)));
   const son = (n, t) => el("div",null, el("b",null,String(n)), el("span",null,t));
   let mehmon = [];
   if(r.stats.guests){ try{ mehmon = (await api(`/api/tables/${r.id}`, null, r.key)).guests }catch{} }
   if(boshqaSahifa()) return;
-  screen(ynSeg(true), men,
+  screen(ynTepa(true), men,
     mehmon.length ? namoyish(mehmon.slice(0,9)) : namoyish(NAMUNA, T("Namuna: mehmonlar kelganda sizniki shunday to'ladi.")),
     r.stats.guests ? null : p(T("Hali hech kim kelmadi. Dasturxonni do'stlaringizga ulashing.")),
     btn(T("Mening dasturxonim"), ()=>go(`#/t/${r.id}/o/${r.key}`), "gold"),
@@ -781,10 +781,10 @@ async function reyting(ochiq){
     band = false;
     if(davomi.isConnected && davomi.getBoundingClientRect().top < innerHeight + 300) yukla();
   }
-  screen(ynSeg(false), YN ? null : h1(T("Dasturxonlar")), p(T("Eng ko'p mehmon yig'ganlar yuqorida")),
+  screen(ynTepa(false), h1(T("Dasturxonlar")), p(T("Eng ko'p mehmon yig'ganlar yuqorida")),
     el("div",{className:"stat"}, son(r.jami.tables,T("dasturxon")), son(r.jami.players,T("o'ynagan")), son(r.jami.wishes,T("tilak"))),
     me ? p(me.place ? T`Siz ${me.place}-o'rindasiz, ${me.guests} ta mehmon` : T("Dasturxon ochsangiz, ro'yxatga tushasiz")) : null,
-    me ? btn(me.open ? T("Ismimni ro'yxatdan yashirish") : T("Ismimni ro'yxatda ko'rsatish"), ()=>reyting(!me.open), me.open?(YN?"yn-matn":""):"gold") : null,
+    me ? btn(me.open ? T("Ismimni ro'yxatdan yashirish") : T("Ismimni ro'yxatda ko'rsatish"), ()=>reyting(!me.open), me.open?"":"gold") : null,
     ittifoqTugma(),
     supa, r.top.length ? r.top.map(qator).slice(supa ? 3 : 0) : p(T("Hali ro'yxat bo'sh. Birinchi bo'ling!")),
     davomi,
@@ -1594,7 +1594,7 @@ const ortga = () => go(qaytish);
 const egaMi = TG?.initDataUnsafe?.user?.id === 7045637579;
 const SHJ_RUXSAT = [1239540970,1684346222,5153714924,5809547952,6380279876,6590670246,7045637579,7582952871,8110374958,8232464824,8334919786,8421198122,8557337301,8634466699,8726960590,8769647744,8820654218,8845007911,8899443067,8997018392,8997139393,9291724037,9293434813];
 const shjMi = true;   // shajara hamma uchun ochiq (izoh yozish faqat yordamchilarga, serverda)
-const ittifoqTugma = () => YN ? el("div",{className:"yn-guruh"}, ynQator("🎁","#7a2a5c",T("Yaqinlaringizga sovg'a ulashing"),T("Telegram sovg'alari, Stars va Premium"),()=>go("#/sovga"))) : [btn("🕵️ Ittifoq shajarasi", () => go("#/galaktika"), "shjbtn"), egaMi ? btn("📊 Sayt statistikasi", () => go("#/sstat")) : null];
+const ittifoqTugma = () => [btn("🕵️ Ittifoq shajarasi", () => go("#/galaktika"), "shjbtn"), egaMi && !YN ? btn("📊 Sayt statistikasi", () => go("#/sstat")) : null];
 // bosh menyu: Mini App ochilganda birinchi chiqadigan oyna. Yangi loyiha qo'shish uchun ro'yxatga bitta qator yoziladi
 function menyu(){
   const karta = (cls, c1, c2, rasm, belgi, nom, izoh, fn, qator, tugma) => {
@@ -1602,15 +1602,17 @@ function menyu(){
       qator ? el("span",{className:"mn-l"}, qator) : null, el("b",null,nom), el("small",null,izoh), tugma ? el("em",null,tugma) : null);
     b.style.setProperty("--c1",c1); b.style.setProperty("--c2",c2); return b };
   screen(h1(T("Loyihalarimiz")), el("p",{className:"mn-ism"},T`Xush kelibsiz, ${MEN}!`),
+    YN ? ynSovgaKarta() : null,
     el("div",{className:"mn"},
       karta("keng","#1c2f6e","#0b1230","img/hero.webp","",T("Dasturxon"),T("Do'stlaringiz sizni qanchalik biladi?"),()=>go("#/")),
-      karta("keng sov","#ff5c8a","#7a1fa2",null,"",T("Yaqinlaringizga sovg'a ulashing"),T("Telegram sovg'alari, Stars va Premium"),()=>go("#/sovga"),
+      YN ? null : karta("keng sov","#ff5c8a","#7a1fa2",null,"",T("Yaqinlaringizga sovg'a ulashing"),T("Telegram sovg'alari, Stars va Premium"),()=>go("#/sovga"),
         ["teddy","heart","rose","gift"].map(k => SOVGA.find(x => x[0]===k)).filter(Boolean).map(x => sovgaRasm(x)), T("Sovg'a tanlash")),
       karta("keng","#3a2a12","#0e0f11","img/xarita-fon.jpg","",T("Ittifoq shajarasi"),T("Ittifoqlar, mansablar va xarita"),()=>go("#/galaktika"),["kazino","camelot","padshax","azakaban","xarvard","omon"].map(l => el("img",{src:`img/${l}.jpg`,alt:""}))),
       karta("","#c8323a","#5a1020",null,"🎭","Almex Mafia",T("Guruhda mafiya o'yini"),()=>openTg("https://t.me/AlmexMafiaBot")),
       karta("","#4a4f63","#15171f",null,"🕶","Almex Black",T("Mafiya, ikkinchi bot"),()=>openTg("https://t.me/AlmexBlackBot"))),
     btn("📖 "+T("Rollar"), ()=>{ location.href="../roles.html?dx=1" }),
     btn(T("📰 Yangiliklar kanali"), ()=>openTg("https://t.me/almexnews")),
+    YN ? btn("💬 "+T("Dasturxonchilar guruhi"), ()=>openTg(DX_GURUH)) : null,
     egaMi ? btn("📊 Sayt statistikasi", ()=>go("#/sstat")) : null,
     end(back(()=>TG ? TG.close() : location.href="/")));
 }
@@ -1629,18 +1631,8 @@ function molOyna(g){
   app.append(parda); quti.append(molRasm(g, "katta"));
   qimir(varaq, [{translate:"0 100%"},{translate:"0 0"}], {duration:320, easing:"cubic-bezier(.2,.9,.3,1)"});
 }
-// ---------- yangi ko'rinish ----------
-const YN_BELGI = {
-  menyu:'<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/>',
-  dx:'<circle cx="12" cy="12" r="4.6"/><path d="M4 4v5.2c0 1 .7 1.6 1.5 1.6V20M4 7h3M7 4v5.2c0 1-.7 1.6-1.5 1.6"/><path d="M19.5 20v-6h-1.7c-.3-4 .4-8 1.7-10v10"/>',
-  sovga:'<path d="M4 11.5h16V20H4z"/><path d="M3 7.5h18v4H3zM12 7.5V20"/><path d="M12 7.5C10.5 3.4 6.6 3.300 6.600 5.500c0 1.700 2.800 2 5.400 2 2.600 0 5.400-.3 5.400-2 0-2.200-3.900-2.100-5.400 2z"/>',
-  ittifoq:'<rect x="9" y="3" width="6" height="5" rx="1.400"/><rect x="3" y="16" width="6" height="5" rx="1.400"/><rect x="15" y="16" width="6" height="5" rx="1.400"/><path d="M12 8v4M6 16v-4h12v4"/>',
-  profil:'<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/>'};
-const ynTab = () => { const h = location.hash;
-  return h==="#/menyu" || h==="#/sstat" ? "menyu" : h==="#/sovga" ? "sovga" : h==="#/galaktika" ? "ittifoq" : h==="#/profil" ? "profil" : "dx" };
-const ynBar = YN ? el("nav",{id:"yn-bar"}, [["menyu",T("Bosh sahifa"),"#/menyu"],["dx",T("Dasturxon"),"#/"],["sovga",T("Sovg'alar"),"#/sovga"],["ittifoq",T("Ittifoq"),"#/galaktika"],["profil",T("Profil"),"#/profil"]]
-  .map(([k,nom,h]) => { const b = el("button",{type:"button",onclick:()=>{ if(location.hash===h) scrollTo({top:0,behavior:"smooth"}); else go(h) }});
-    b.dataset.k = k; b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${YN_BELGI[k]}</svg>`; b.append(nom); return b })) : null;
+// ---------- yangi tartib ----------
+const ynMenyu = YN ? el("button",{type:"button", id:"yn-menyu", onclick:()=>go("#/menyu")}, "🏠 "+T("Menyu")) : null;
 // Telegramning o'z "orqaga" tugmasi: ochiq oynani yopadi, bo'lmasa sahifadagi "Orqaga" ni bosadi
 function ynOrtga(){
   const p = document.querySelector(".shj-bk") || document.querySelector(".parda"); if(p) return p.click();
@@ -1648,40 +1640,20 @@ function ynOrtga(){
 }
 function ynYangila(){
   if(!YN) return;
-  const k = ynTab(); ynBar.querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.k===k); b.ariaCurrent = b.dataset.k===k ? "page" : null });
+  document.body.classList.toggle("menyu-bosh", location.hash==="#/menyu");
   try{ location.hash==="#/menyu" ? TG.BackButton.hide() : TG.BackButton.show() }catch{}
 }
 if(YN) try{ TG.BackButton.onClick(ynOrtga) }catch{}
-const ynSeg = meniki => YN ? el("div",{className:"yn-seg"}, [[T("Mening dasturxonim"),"#/",meniki],[T("Barcha dasturxonlar"),"#/top",!meniki]]
-  .map(([t,h,on]) => btn(t, ()=>{ if(!on) go(h) }, on ? "on" : ""))) : null;
-const ynQator = (belgi, rang, nom, izoh, fn, past) => { const i = el("i",null,belgi); i.style.setProperty("--r", rang);
-  return el("button",{type:"button",onclick:fn}, i, el("span",null, nom, izoh ? el("small",null,izoh) : null, past||null)) };
-let bozorEski = null;   // bosh sahifa qayta ochilganda lenta miltillamasin
-function boshSahifa(){
-  const lenta = el("div",{className:"yn-lenta"}), holat = el("small",null,T("Do'stlaringiz sizni qanchalik biladi?"));
-  const toldir = r => { if(r?.length) lenta.replaceChildren(...r.map(molga).map(g => el("button",{type:"button",onclick:()=>molOyna(g)}, molRasm(g), el("b",null,g.s[2]), el("span",null,som(g.narx))))) };
-  const kun = Math.ceil((OCHILISH - Date.now())/86400000);
-  screen(el("div",{className:"yn-bosh"}, yuz({name:MEN, photo:TG?.initDataUnsafe?.user?.photo_url}), el("div",null, el("b",null,T`Salom, ${MEN}`), el("small",null, kun>0 ? T`Yangi yilga ${kun} kun qoldi` : T("Yangi yil muborak!")))),
-    el("div",{className:"yn-sar"}, h2(T("Yaqinlaringizga sovg'a ulashing")), btn(T("Hammasi"), ()=>go("#/sovga"))), lenta,
-    h2(T("Dasturxon")),
-    el("button",{type:"button",className:"yn-dx",onclick:()=>go("#/")}, el("img",{src:"img/hero.webp",alt:""}), el("div",null, el("b",null,T("Mening dasturxonim")), holat)),
-    h2(T("Loyihalarimiz")),
-    el("div",{className:"yn-guruh"},
-      ynQator("🕵️","#4a3a1c",T("Ittifoq shajarasi"),T("Ittifoqlar, mansablar va xarita"),()=>go("#/galaktika"),
-        el("div",{className:"yn-logo"}, ["kazino","camelot","padshax","azakaban","xarvard","omon"].map(l => el("img",{src:`img/${l}.jpg`,alt:""})))),
-      ynQator("🎭","#7a1f2b","Almex Mafia",T("Guruhda mafiya o'yini"),()=>openTg("https://t.me/AlmexMafiaBot")),
-      ynQator("🕶","#3a4150","Almex Black",T("Mafiya, ikkinchi bot"),()=>openTg("https://t.me/AlmexBlackBot")),
-      ynQator("📖","#43358a",T("Rollar"),T("Har bir rol nima qiladi"),()=>{ location.href="../roles.html?dx=1" })),
-    el("div",{className:"yn-guruh"},
-      ynQator("📰","#1f5a86",T("Yangiliklar"),null,()=>openTg("https://t.me/almexnews")),
-      ynQator("💬","#1f6b4a",T("Dasturxonchilar guruhi"),null,()=>openTg(DX_GURUH)),
-      egaMi ? ynQator("📊","#5a4a1f","Sayt statistikasi","Faqat senga ko'rinadi",()=>go("#/sstat")) : null),
-    egaMi && !YANGI_HAMMAGA ? el("p",{className:"yn-izoh"},"Yangi ko'rinish hozircha faqat senda ochiq") : null,
-    end(back(()=>TG.close())));
+// Dasturxon bo'limining tepasi: sovg'a lavhasi va Meniki / Barchasi
+const ynTepa = meniki => YN ? [el("button",{type:"button",className:"yn-sov",onclick:()=>go("#/sovga")}, sovgaRasm(sovgaTop("gift")), el("span",null, T("Yaqinlaringizga sovg'a ulashing"), el("small",null,T("Telegram sovg'alari, Stars va Premium")))),
+  el("div",{className:"yn-seg"}, [[T("Meniki"),"#/",meniki],[T("Barchasi"),"#/top",!meniki]].map(([t,h,on]) => btn(t, ()=>{ if(!on) go(h) }, on ? "on" : "")))] : null;
+let bozorEski = null;   // menyu qayta ochilganda qator miltillamasin
+function ynSovgaKarta(){
+  const lenta = el("div",{className:"yn-lenta"});
+  const toldir = r => lenta.replaceChildren(...(r||[]).map(molga).map(g => el("button",{type:"button",onclick:()=>molOyna(g)}, molRasm(g), el("b",null,g.s[2]), el("span",null,som(g.narx)))));
   toldir(bozorEski);
-  api("/api/bozor").then(x => { const yangi = JSON.stringify(x.sovgalar) !== JSON.stringify(bozorEski); bozorEski = x.sovgalar; if(lenta.isConnected && yangi) toldir(x.sovgalar) })
-    .catch(() => { if(lenta.isConnected && !lenta.childElementCount) lenta.replaceWith(el("div",{className:"yn-guruh"}, ynQator("🎁","#7a2a5c",T("Sovg'a tanlash"),T("Telegram sovg'alari, Stars va Premium"),()=>MARKET("go_gift")))) });
-  profil().then(r => { if(r.id && r.stats) holat.textContent = T`${r.stats.guests} mehmon, ${r.stats.wishes} tilak` }).catch(()=>{});
+  api("/api/bozor").then(x => { const yangi = JSON.stringify(x.sovgalar) !== JSON.stringify(bozorEski); bozorEski = x.sovgalar; if(lenta.isConnected && yangi) toldir(x.sovgalar) }).catch(()=>{});
+  return el("div",{className:"yn-kat"}, el("b",null,T("Yaqinlaringizga sovg'a ulashing")), el("small",null,T("Telegram sovg'alari, Stars va Premium")), lenta, btn(T("Hammasini ko'rish"), ()=>go("#/sovga")));
 }
 async function bozor(){
   const past = () => [el("div",{className:"mn"}, btn("⭐ Stars", ()=>MARKET("go_stars")), btn("💎 Premium", ()=>MARKET("go_premium"))),
@@ -1708,7 +1680,7 @@ async function saytStat(){
     r.ochishdan ? p("* 🔁 hisobi 24.12 kuni soat 15:50 da boshlangan, shuning uchun o'sha kungi son to'liq emas") : null,
     end(back(ortga)));
 }
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225m"; s.onload = ok; document.head.append(s) });
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225n"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala(); ynYangila();
   document.body.classList.toggle("menyu", /^#\/(menyu|sovga|sstat)$/.test(location.hash));
@@ -1722,7 +1694,7 @@ function route(){
   const d = location.hash.match(/^#\/demo(?:\/(\d+))?$/);
   if(d) return demo(d[1]);
   if(location.hash==="#/galaktika" && shjMi) return galaktikaOch().then(() => window.galaktikaEkran?.());
-  if(location.hash==="#/menyu") return YN ? boshSahifa() : menyu();
+  if(location.hash==="#/menyu") return menyu();
   if(location.hash==="#/sovga") return bozor();
   if(location.hash==="#/sstat" && egaMi) return saytStat();
   if(location.hash==="#/mehmonlar" && TG) return mehmonlar();
@@ -1740,7 +1712,7 @@ function route(){
   else if(/^#\/top\/[\w-]{8}$/.test(location.hash)) topProfil(location.hash.slice(6));
   else home();
 }
-document.body.append(qorYog(), hammaTugma, guruhTugma, tilTugma, ...(ynBar ? [ynBar] : []));
+document.body.append(qorYog(), hammaTugma, guruhTugma, tilTugma, ...(ynMenyu ? [ynMenyu] : []));
 // reklama: hammaga ko'rinadi (o'chirish uchun false)
 const REK = false;   // hammaga ko'rinadi (o'chirish: false)
 if(REK){
@@ -1776,7 +1748,7 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(TG && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261225m';
+const SAYT_VER = '20261225n';
 const yangiMi = async () => {
   try{
     const t = await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"}).then(r => r.text());
