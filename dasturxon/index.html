@@ -383,7 +383,7 @@ body.rek .ochilish{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(
 #kirish button{max-width:340px}
 @media (prefers-reduced-motion:reduce){#kirish .quticha{animation:none}}
 </style>
-<link rel="stylesheet" href="yangi.css?v=20261226a">
+<link rel="stylesheet" href="yangi.css?v=20261226b">
 </head>
 <body>
 <main id="app"></main>
@@ -1532,11 +1532,11 @@ function demo(n){
 }
 // ---------- sovg'alar: tekinlari emoji, pulliklari Telegramning o'z animatsiyasi bilan ----------
 // olmosga olinadigan sovg'alar: [kalit, belgi, nom, olmos]. Haqiqiy Telegram sovg'asi emas, profilda turadi
-const SOVGA = [["qor","❄️",T("Qor parchasi"),5],["archa","🎄",T("Archa"),5],["teddy","🧸",T("Ayiqcha"),7],["heart","💝",T("Yurak"),7],
+const SOVGA = [["angel","🧸",T("Farishta ayiqcha"),15],["qor","❄️",T("Qor parchasi"),5],["archa","🎄",T("Archa"),5],["teddy","🧸",T("Ayiqcha"),7],["heart","💝",T("Yurak"),7],
   ["gift","🎁",T("Sovg'a qutisi"),10],["rose","🌹",T("Atirgul"),10],["cake","🎂",T("Tort"),12],["flowers","💐",T("Guldasta"),15],
   ["champagne","🍾",T("Shampan"),15],["rocket","🚀",T("Raketa"),20],["trophy","🏆",T("Kubok"),25],["ring","💍",T("Uzuk"),30],["diamond","💎",T("Olmos"),30]];
-// faqat do'konda sotiladigan (olmosga olinmaydigan) yangi sovg'alar: animatsiyasi shu saytda turadi, do'konda birinchi ko'rinadi
-const YANGI_SOVGA = {angel:["angel","🧸",T("Farishta ayiqcha"),0]};
+// yangi sovg'alar: animatsiyasi shu saytda turadi (anim/), do'konda birinchi ko'rinadi
+const YANGI_SOVGA = {angel:SOVGA[0]};
 const yangiOldin = r => [...(r||[])].sort((a,b) => (b.kod in YANGI_SOVGA) - (a.kod in YANGI_SOVGA));
 const sovgaTop = kod => SOVGA.find(s => s[0]===kod);
 const animKesh = {};
@@ -1848,7 +1848,7 @@ async function saytStat(){
     r.ochishdan ? p("* 🔁 hisobi 24.12 kuni soat 15:50 da boshlangan, shuning uchun o'sha kungi son to'liq emas") : null,
     end(back(ortga)));
 }
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261226a"; s.onload = ok; document.head.append(s) });
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261226b"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala(); ynYangila();
   document.body.classList.toggle("menyu", /^#\/(menyu|sovga|sstat)$/.test(location.hash));
@@ -1924,7 +1924,7 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(YN && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261226a';
+const SAYT_VER = '20261226b';
 // odam biror narsa yozayotgan yoki tanlayotgan payt sahifa yangilanmaydi: xavfsiz sahifaga o'tganda yangilanadi
 function mashgul(){ return !!(chala || yozilyapti || document.querySelector(".opt, textarea, .tanlov, .parda, .shj-bk, .ol-rasm, .ol-kim, .fonkatta")) }
 function yangila(){
