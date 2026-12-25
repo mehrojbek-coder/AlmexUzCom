@@ -383,7 +383,7 @@ body.rek .ochilish{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(
 #kirish button{max-width:340px}
 @media (prefers-reduced-motion:reduce){#kirish .quticha{animation:none}}
 </style>
-<link rel="stylesheet" href="yangi.css?v=20261225y">
+<link rel="stylesheet" href="yangi.css?v=20261225z">
 </head>
 <body>
 <main id="app"></main>
@@ -1817,13 +1817,13 @@ async function saytStat(){
   const kun = k => { const [,m,d] = k.split("-"); return d + "." + m };
   screen(h2(T("Sayt statistikasi")),
     p(T`Jami kirgan odamlar: ${r.jami}`),
-    p(T("👤 — nechta odam kirdi, 🔁 — jami necha marta ochildi (qayta kirishlar ham)")),
+    p(T("🙂 — nechta odam kirdi, 🔁 — jami necha marta ochildi (qayta kirishlar ham)")),
     r.anonim===undefined ? null : p(T`💌 — anonim bot reklamasini bosganlar. Jami: ${r.anonim} odam`),
-    r.kunlar.map((k, i) => el("div",{className:"row"}, el("b",null, i===0 ? T("Bugun") : i===1 ? T("Kecha") : kun(k.kun)), el("span",null,`👤 ${k.kirdi}` + (!r.ochishdan || k.kun < r.ochishdan ? "" : ` · 🔁 ${k.ochdi}` + (k.kun === "2026-12-24" ? "*" : "")) + (k.anonim ? ` · 💌 ${k.anonim}` : "")))),
+    r.kunlar.map((k, i) => el("div",{className:"row"}, el("b",null, i===0 ? T("Bugun") : i===1 ? T("Kecha") : kun(k.kun)), el("span",null,`🙂 ${k.kirdi}` + (!r.ochishdan || k.kun < r.ochishdan ? "" : ` · 🔁 ${k.ochdi}` + (k.kun === "2026-12-24" ? "*" : "")) + (k.anonim ? ` · 💌 ${k.anonim}` : "")))),
     r.ochishdan ? p("* 🔁 hisobi 24.12 kuni soat 15:50 da boshlangan, shuning uchun o'sha kungi son to'liq emas") : null,
     end(back(ortga)));
 }
-const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225y"; s.onload = ok; document.head.append(s) });
+const galaktikaOch = () => new Promise(ok => { if(window.galaktikaEkran) return ok(); const s = document.createElement("script"); s.src = "ittifoq.js?v=20261225z"; s.onload = ok; document.head.append(s) });
 function route(){
   animTozala(); ynYangila();
   document.body.classList.toggle("menyu", /^#\/(menyu|sovga|sstat)$/.test(location.hash));
@@ -1899,7 +1899,7 @@ else if(/^[\w-]{8}$/.test(sp)) history.replaceState(null, "", location.pathname 
 if(YN && !/^#\//.test(location.hash)) history.replaceState(null, "", location.pathname + "#/menyu");
 route();
 // Mini App ochiq turib qolsa ham yangi versiya chiqqanda o'zi yangilanadi (eski ko'rinishda qolib ketmasin)
-const SAYT_VER = '20261225y';
+const SAYT_VER = '20261225z';
 // odam biror narsa yozayotgan yoki tanlayotgan payt sahifa yangilanmaydi: xavfsiz sahifaga o'tganda yangilanadi
 function mashgul(){ return !!(chala || yozilyapti || document.querySelector(".opt, textarea, .tanlov, .parda, .shj-bk, .ol-rasm, .ol-kim, .fonkatta")) }
 function yangila(){
