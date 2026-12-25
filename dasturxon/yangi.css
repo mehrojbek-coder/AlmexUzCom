@@ -146,3 +146,13 @@ body.yn button.yn-gur{display:flex;align-items:center;gap:12px;flex:none;height:
 .yn-gur small{display:block;font-size:12.5px;font-weight:500;color:#1b2146cc}
 .yn-gur em{flex:none;font-style:normal;padding:8px 14px;border-radius:99px;background:#141f69;color:#fff;font-size:13px;font-weight:700}
 #yn-menyu span{white-space:nowrap}
+/* do'st chaqirish kartasi */
+.yn-takjoy:empty{display:none}
+.yn-tak{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 16px 16px;border-radius:26px;background:linear-gradient(#fff,#e6edff);color:#141c4d;text-align:center;box-shadow:0 14px 34px -16px #050a2a}
+.yn-orin{display:flex;gap:10px;margin-bottom:4px}
+.yn-orin i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:18px;font-weight:700;color:#7f8bc4;border:2px dashed #a9b4e4}
+.yn-orin i.tola{border:0;background:#1fa463;color:#fff}
+.yn-tak b{font-size:18px;font-weight:750;line-height:1.25}
+body.yn .yn-tak p{margin:0;color:#4a548a;font-size:14px;line-height:1.35}
+body.yn .yn-tak button{width:100%;height:52px;margin-top:8px;border-radius:18px;background:#1c2f9c;color:#fff;font-size:16.5px;font-weight:700;box-shadow:0 10px 22px -10px #1c2f9ccc}
+body.yn .yn-tak button:disabled{opacity:.6}
