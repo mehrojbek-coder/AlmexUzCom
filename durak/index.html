@@ -2,39 +2,12 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="robots" content="noindex">
 <title>Almex</title>
-<meta name="theme-color" content="#0a0a0f">
+<meta name="theme-color" content="#0b1512">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-  :root{ --bg:#0a0a0f; --card:#13131b; --line:rgba(255,255,255,.1); --tx:#f4f1ea; --mu:#a09cab; --red:#ff3b30; --ok:#3ddc84; --gold:#f5b942; color-scheme:dark; }
-  *{ box-sizing:border-box; margin:0; padding:0; }
-  body{ background:var(--bg); color:var(--tx); font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; padding-bottom:calc(28px + env(safe-area-inset-bottom,0px)); }
-  .w{ max-width:560px; margin:0 auto; padding:0 18px; }
-  header .w{ display:flex; align-items:center; gap:14px; min-height:60px; }
-  header b{ font-weight:900; font-size:18px; }
-  button{ font:inherit; color:inherit; cursor:pointer; }
-  .back{ background:var(--card); border:1px solid var(--line); border-radius:999px; min-height:44px; padding:0 16px; font-weight:700; font-size:15px; }
-  h2{ font-size:20px; line-height:1.25; margin-bottom:4px; }
-  p{ color:var(--mu); font-size:15px; }
-  section{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; margin-top:14px; }
-  .btn{ display:block; width:100%; min-height:52px; border-radius:14px; border:0; background:var(--red); color:#fff; font-weight:800; margin-top:14px; }
-  .btn.ikki{ background:#22222d; }
-  .btn:disabled{ opacity:.45; }
-  .bar{ height:14px; border-radius:7px; background:#22222d; overflow:hidden; margin-top:14px; }
-  .bar i{ display:block; height:100%; width:100%; background:var(--ok); transform:scaleX(0); transform-origin:left; }
-  .st{ margin-top:12px; font-size:15px; font-weight:700; color:var(--tx); min-height:23px; }
-  .st.ok{ color:var(--ok); } .st.xato{ color:#ff7a70; }
-  .kod{ font-size:40px; font-weight:900; letter-spacing:.12em; text-align:center; margin-top:12px; font-variant-numeric:tabular-nums; }
-  input{ width:100%; min-height:52px; border-radius:14px; border:1px solid var(--line); background:#0d0d14; color:var(--tx); font:800 22px/1 system-ui,sans-serif; letter-spacing:.12em; text-align:center; margin-top:14px; }
-  input::placeholder{ font-weight:500; font-size:16px; letter-spacing:0; color:#8a8696; }
-  dl{ display:grid; grid-template-columns:auto 1fr; gap:7px 16px; margin-top:12px; font-size:15px; }
-  dt{ color:var(--mu); } dd{ font-weight:700; text-align:right; overflow-wrap:anywhere; }
-  [hidden]{ display:none!important; }
-  .yopiq header b,.yopiq main{ display:none; }
-  #yopiq{ display:none; } .yopiq #yopiq{ display:block; padding-top:30vh; text-align:center; font-size:17px; }
-</style>
+<link rel="stylesheet" href="stol.css">
 <script>
 // sinov davri: sahifa faqat egasiga ochiladi (Dasturxondagi kabi)
 const EGASI=[7045637579];
@@ -43,158 +16,49 @@ if(!OCHIQ) document.documentElement.classList.add("yopiq");
 </script>
 </head>
 <body>
-<header><div class="w"><button class="back" id="orqaga">← Orqaga</button><b>Ovoz sinovi</b></div></header>
-<p id="yopiq" class="w">Bu sahifa hali ochilmagan</p>
-<main class="w">
-  <section>
-    <h2>1. Mikrofon</h2>
-    <p>Tugmani bosing, ruxsat so'ralsa bering va gapiring.</p>
-    <button class="btn" id="mik">Mikrofonni yoqish</button>
-    <div class="bar"><i id="daraja"></i></div>
-    <div class="st" id="mikSt" role="status"></div>
-    <button class="btn ikki" id="yoz" disabled>3 soniya yozib, eshitish</button>
-  </section>
+<p id="yopiq">Bu sahifa hali ochilmagan</p>
 
-  <section>
-    <h2>2. Ikki telefon orasida suhbat</h2>
-    <p>Biringiz stol oching, ikkinchingiz kodni yozib ulaning.</p>
-    <div id="tanlov">
-      <button class="btn" id="och" disabled>Stol ochish</button>
-      <input id="kod" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Do'stingiz kodi" aria-label="Do'stingiz kodi">
-      <button class="btn ikki" id="ulan" disabled>Ulanish</button>
+<div id="menyu" class="ekran">
+  <header><button class="back" data-orqaga>← Orqaga</button></header>
+  <main class="w">
+    <div class="yelpigich" id="yelpigich" aria-hidden="true"></div>
+    <h1>Kozyol</h1>
+    <p class="izoh">4 tadan suziladi, 12 ga yetgan kozyol bo'ladi.</p>
+    <button class="btn asosiy" id="davom" hidden>Davom ettirish</button>
+    <div class="tanlov">
+      <button class="btn" data-n="2"><b>2 kishi</b><span>yakkama-yakka</span></button>
+      <button class="btn" data-n="3"><b>3 kishi</b><span>har kim o'ziga</span></button>
+      <button class="btn" data-n="4"><b>4 kishi</b><span>2 ga 2, sherik bilan</span></button>
     </div>
-    <div class="kod" id="kodim" hidden></div>
-    <div class="st" id="suhSt" role="status">Avval mikrofonni yoqing</div>
-    <button class="btn ikki" id="tugat" hidden>Suhbatni tugatish</button>
-    <audio id="ovoz" autoplay playsinline></audio>
-  </section>
+    <div class="past">
+      <button class="yengil" id="qoidaOch">Qoidalar</button>
+      <a class="yengil" href="ovoz.html">Ovoz sinovi</a>
+    </div>
+  </main>
+</div>
 
-  <section>
-    <h2>Natija</h2>
-    <p>Shu qismni skrinshot qilib yuboring.</p>
-    <dl>
-      <dt>Qurilma</dt><dd id="rQ"></dd>
-      <dt>Mikrofon</dt><dd id="rM">sinalmadi</dd>
-      <dt>Ovoz keldi</dt><dd id="rO">sinalmadi</dd>
-      <dt>Ulanish</dt><dd id="rU">sinalmadi</dd>
-      <dt>Kechikish</dt><dd id="rK">sinalmadi</dd>
-    </dl>
-  </section>
-</main>
+<div id="oyin" class="ekran" hidden>
+  <header>
+    <button class="back" data-orqaga>← Orqaga</button>
+    <div id="hisob" class="hisob"></div>
+  </header>
+  <div id="stol" class="stol">
+    <div id="koloda" class="koloda"></div>
+    <div id="joylar"></div>
+    <div id="maydon"></div>
+    <div id="xabar" class="xabar" role="status"></div>
+  </div>
+  <div class="qolqism">
+    <div id="holat" class="holat" aria-live="polite"></div>
+    <div id="qol" class="qol"></div>
+    <div id="amal" class="amal"></div>
+  </div>
+</div>
+
+<div id="parda" class="parda" hidden><div id="oyna" class="oyna" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+
 <script src="/tg.js"></script>
-<script src="peerjs.min.js"></script>
-<script>
-const $=id=>document.getElementById(id), T=window.Telegram&&window.Telegram.WebApp;
-const miniApp=!!(T&&T.initData);
-let oqim=null, ctx=null, peer=null, qongiroq=null, soat=null;
-
-function st(id,matn,tur){ const e=$(id); e.textContent=matn; e.className="st"+(tur?" "+tur:""); }
-$("rQ").textContent=(miniApp?"Mini App, "+T.platform+" "+T.version:"Oddiy brauzer")+", "+
-  ((navigator.userAgent.match(/Android [\d.]+|OS \d+[_\d]*/)||["kompyuter"])[0].replace(/_/g,".").replace(/^OS/,"iOS"));
-
-function orqaga(){ tugat(); if(miniApp) T.close(); else if(history.length>1) history.back(); else location.href="/"; }
-$("orqaga").onclick=orqaga;
-if(miniApp){ try{ T.BackButton.show(); T.BackButton.onClick(orqaga); }catch(e){} }
-
-const XATO={ NotAllowedError:"Ruxsat berilmadi. Telegram sozlamasida mikrofonga ruxsat bering", NotFoundError:"Mikrofon topilmadi",
-  NotReadableError:"Mikrofon band, boshqa ilova ishlatyapti" };
-
-$("mik").onclick=async()=>{
-  if(!OCHIQ) return;
-  $("mik").disabled=true; st("mikSt","Ruxsat kutilmoqda…");
-  try{
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw {name:"Qo'llanmaydi"};
-    ctx=new (window.AudioContext||window.webkitAudioContext)(); ctx.resume();
-    oqim=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-  }catch(e){
-    $("mik").disabled=false;
-    st("mikSt",XATO[e.name]||"Bu telefonda mikrofon ochilmadi ("+e.name+")","xato");
-    $("rM").textContent="ishlamadi: "+e.name; return;
-  }
-  $("mik").textContent="Mikrofon yoqilgan"; st("mikSt","Endi gapiring");
-  $("rM").textContent="yoqildi, ovoz kutilmoqda";
-  $("yoz").disabled=!window.MediaRecorder; $("och").disabled=$("ulan").disabled=false; st("suhSt","");
-  olch(oqim,x=>{ $("daraja").style.transform="scaleX("+Math.min(1,x*6)+")"; },()=>{ st("mikSt","Ovozingiz eshitilyapti","ok"); $("rM").textContent="ishlaydi"; });
-};
-
-// ovoz balandligini o'lchash; ovoz birinchi marta kelganda "bor" chaqiriladi
-function olch(s,har,bor){
-  const a=ctx.createAnalyser(); a.fftSize=1024; ctx.createMediaStreamSource(s).connect(a);
-  const b=new Uint8Array(a.fftSize); let n=0;
-  (function qadam(){
-    if(!s.active) return;
-    a.getByteTimeDomainData(b); let k=0; for(const v of b) k+=(v-128)*(v-128);
-    const x=Math.sqrt(k/b.length)/128; har(x);
-    if(bor&&x>.02&&++n>8){ bor(); bor=null; }
-    requestAnimationFrame(qadam);
-  })();
-}
-
-$("yoz").onclick=()=>{
-  const bol=[], r=new MediaRecorder(oqim); $("yoz").disabled=true; $("yoz").textContent="Yozilyapti, gapiring…";
-  r.ondataavailable=e=>bol.push(e.data);
-  r.onstop=()=>{
-    const u=URL.createObjectURL(new Blob(bol,{type:r.mimeType})), a=new Audio(u);
-    const tayyor=()=>{ $("yoz").disabled=false; $("yoz").textContent="3 soniya yozib, eshitish"; URL.revokeObjectURL(u); };
-    $("yoz").textContent="Eshiting…"; a.onended=tayyor;
-    a.play().catch(()=>{ tayyor(); st("mikSt","Yozildi, lekin ijro etilmadi","xato"); });
-  };
-  r.start(); setTimeout(()=>r.stop(),3000);
-};
-
-const OLD="almexdurak-";
-const PEER=window.PEER_SOZLAMA||{};
-function peerXato(e){
-  const m={ "peer-unavailable":"Bunday stol yo'q, kodni tekshiring", network:"Internet uzildi, qayta urinib ko'ring", "server-error":"Ulovchi server javob bermadi" };
-  tugat(); st("suhSt",m[e.type]||"Ulanmadi ("+e.type+")","xato"); $("rU").textContent="xato: "+e.type;
-}
-function band(){ $("tanlov").hidden=true; $("tugat").hidden=false; }
-
-$("och").onclick=()=>{
-  const k=String(crypto.getRandomValues(new Uint32Array(1))[0]%900000+100000);
-  band(); st("suhSt","Stol ochilyapti…");
-  peer=new Peer(OLD+k,PEER);
-  peer.on("open",()=>{ $("kodim").textContent=k; $("kodim").hidden=false; st("suhSt","Kodni do'stingizga ayting, kutyapmiz"); });
-  peer.on("call",c=>{ if(qongiroq){ c.close(); return; } c.answer(oqim); boshla(c); });
-  peer.on("error",peerXato);
-};
-$("ulan").onclick=()=>{
-  const k=$("kod").value.replace(/\D/g,"");
-  if(k.length!==6){ st("suhSt","Kod 6 ta raqamdan iborat","xato"); return; }
-  band(); st("suhSt","Ulanyapti…");
-  peer=new Peer(PEER);
-  peer.on("open",()=>boshla(peer.call(OLD+k,oqim)));
-  peer.on("error",peerXato);
-};
-
-function boshla(c){
-  qongiroq=c; let bor=false; $("kodim").hidden=true; st("suhSt","Ovoz ulanyapti…");
-  const kut=setTimeout(()=>{ if(!bor&&qongiroq===c){ tugat(); st("suhSt","Ovoz o'tmadi: internetlar to'g'ridan-to'g'ri ulanmadi","xato"); $("rU").textContent="o'tmadi"; } },20000);
-  c.on("stream",s=>{
-    if(c.oldim) return; c.oldim=true;
-    $("ovoz").srcObject=s; $("ovoz").play().catch(()=>st("suhSt","Ovoz chiqmadi, ekranga bir bosing","xato"));
-    document.addEventListener("click",()=>$("ovoz").play().catch(()=>{}),{once:true});
-    olch(s,()=>{},()=>{ $("rO").textContent="ha, eshitildi"; });
-  });
-  c.on("close",()=>{ if(qongiroq===c){ tugat(); st("suhSt","Suhbat tugadi"); } });
-  soat=setInterval(async()=>{
-    const pc=c.peerConnection; if(!pc) return;
-    if(!bor&&/^(connected|completed)$/.test(pc.iceConnectionState)){ bor=true; clearTimeout(kut); st("suhSt","Ulandi, gaplashing","ok"); if($("rO").textContent==="sinalmadi") $("rO").textContent="ulandi, ovoz kutilmoqda"; }
-    if(!bor) return;
-    const r=await pc.getStats(); let j=null;
-    r.forEach(x=>{ if(x.type==="candidate-pair"&&x.nominated&&x.state==="succeeded") j=x; });
-    if(!j) return;
-    const l=r.get(j.localCandidateId), m=r.get(j.remoteCandidateId);
-    $("rU").textContent=[l,m].some(x=>x&&x.candidateType==="relay")?"server orqali":"to'g'ridan-to'g'ri";
-    if(j.currentRoundTripTime!=null) $("rK").textContent=Math.round(j.currentRoundTripTime*1000)+" ms";
-  },1000);
-}
-function tugat(){
-  clearInterval(soat); const c=qongiroq,p=peer; qongiroq=peer=null;
-  if(c) c.close(); if(p) p.destroy();
-  $("ovoz").srcObject=null; $("tanlov").hidden=false; $("tugat").hidden=true; $("kodim").hidden=true;
-}
-$("tugat").onclick=()=>{ tugat(); st("suhSt","Suhbat tugadi"); };
-</script>
+<script src="oyin.js"></script>
+<script src="stol.js"></script>
 </body>
 </html>
