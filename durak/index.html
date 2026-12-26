@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Durak: ovoz sinovi</title>
+<title>Almex</title>
 <meta name="theme-color" content="#0a0a0f">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -32,10 +32,19 @@
   dl{ display:grid; grid-template-columns:auto 1fr; gap:7px 16px; margin-top:12px; font-size:15px; }
   dt{ color:var(--mu); } dd{ font-weight:700; text-align:right; overflow-wrap:anywhere; }
   [hidden]{ display:none!important; }
+  .yopiq header b,.yopiq main{ display:none; }
+  #yopiq{ display:none; } .yopiq #yopiq{ display:block; padding-top:30vh; text-align:center; font-size:17px; }
 </style>
+<script>
+// sinov davri: sahifa faqat egasiga ochiladi (Dasturxondagi kabi)
+const EGASI=[7045637579];
+const OCHIQ=EGASI.includes(window.Telegram?.WebApp?.initDataUnsafe?.user?.id);
+if(!OCHIQ) document.documentElement.classList.add("yopiq");
+</script>
 </head>
 <body>
 <header><div class="w"><button class="back" id="orqaga">← Orqaga</button><b>Ovoz sinovi</b></div></header>
+<p id="yopiq" class="w">Bu sahifa hali ochilmagan</p>
 <main class="w">
   <section>
     <h2>1. Mikrofon</h2>
@@ -91,6 +100,7 @@ const XATO={ NotAllowedError:"Ruxsat berilmadi. Telegram sozlamasida mikrofonga 
   NotReadableError:"Mikrofon band, boshqa ilova ishlatyapti" };
 
 $("mik").onclick=async()=>{
+  if(!OCHIQ) return;
   $("mik").disabled=true; st("mikSt","Ruxsat kutilmoqda…");
   try{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw {name:"Qo'llanmaydi"};
